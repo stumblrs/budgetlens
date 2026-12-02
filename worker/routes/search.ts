@@ -451,11 +451,18 @@ searchRouter.get('/procurement/contractor-history', async (c) => {
   }
 
   if (c.env?.DB_APP) {
-    const dossier = await c.env.DB_APP.prepare(
-      'SELECT contractor_key, payload_json FROM contractor_dossiers WHERE contractor_key IN (?, ?, ?, ?) OR contractor_key = ? LIMIT 1'
+    let dossier = await c.env.DB_APP.prepare(
+      'SELECT contractor_key, payload_json FROM contractor_dossiers WHERE contractor_key IN (?, ?, ?, ?, ?, ?) LIMIT 1'
     )
-      .bind(...candidates, name.toUpperCase())
+      .bind(name, name.toUpperCase(), ...candidates)
       .first<{ contractor_key: string; payload_json: string }>();
+    if (!dossier) {
+      dossier = await c.env.DB_APP.prepare(
+        'SELECT contractor_key, payload_json FROM contractor_dossiers WHERE LOWER(contractor_key) = LOWER(?) LIMIT 1'
+      )
+        .bind(name)
+        .first<{ contractor_key: string; payload_json: string }>();
+    }
     if (dossier?.payload_json) {
       const parsed = JSON.parse(dossier.payload_json) as {
         contracts?: Array<Record<string, unknown>>;
