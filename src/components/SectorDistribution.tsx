@@ -48,6 +48,7 @@ import {
   findCompoundForProject,
   type CompoundFlaggedProject,
 } from '../utils/ruleEngine';
+import type { YearEvidencePayload } from '../utils/evidenceEngineV3';
 import {
   buildReconciledDonutSlices,
   computeFlaggedExposureByGroup,
@@ -63,6 +64,7 @@ import { buildCanonicalPermalink } from '../utils/urlState';
 export interface SectorDistributionProps {
   financialYear: number;
   compoundProjects?: CompoundFlaggedProject[];
+  yearEvidence?: YearEvidencePayload | null;
   onSelectProject?: (project: any) => void;
 }
 
@@ -118,6 +120,7 @@ function toModalProjectShape(record: BudgetRecord, fallbackYear: number): Record
 export const SectorDistribution: React.FC<SectorDistributionProps> = ({
   financialYear,
   compoundProjects,
+  yearEvidence = null,
   onSelectProject,
 }) => {
   const { records, activeYear, getSectorDistribution, getRecordsForYear } = useBudgetDatabase();
@@ -196,10 +199,20 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
     return null;
   }, [yearRecords.length, activeYear, financialYear, getSectorDistribution]);
 
-  const flaggedExposure = useMemo(
-    () => computeFlaggedExposureByGroup(yearRecords, compoundProjects, financialYear),
-    [yearRecords, compoundProjects, financialYear]
-  );
+  const flaggedExposure = useMemo(() => {
+    if (
+      yearEvidence &&
+      yearEvidence.financialYear === financialYear &&
+      yearEvidence.flaggedBySector &&
+      yearEvidence.flaggedByMda
+    ) {
+      return {
+        bySector: yearEvidence.flaggedBySector,
+        byMda: yearEvidence.flaggedByMda,
+      };
+    }
+    return computeFlaggedExposureByGroup(yearRecords, compoundProjects, financialYear);
+  }, [yearEvidence, financialYear, yearRecords, compoundProjects]);
 
   // Build consistent inputs for both 'sector' (11 canonical sectors) and 'mda' (all MDAs vs true tail)
   const sectorSummary = useMemo(() => {
@@ -255,17 +268,17 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
     const statsTopMdas = statsMapToEntries(statsData?.topMinistries);
 
     const entries =
-      engineAllMdas.length > 0
-        ? engineAllMdas
-        : statsVerbatimMdas.length > 0
-          ? statsVerbatimMdas
-          : statsTopMdas;
+      statsVerbatimMdas.length > 0
+        ? statsVerbatimMdas
+        : statsTopMdas.length > 0
+          ? statsTopMdas
+          : engineAllMdas;
 
     const totalAmount =
-      dbDist?.totalAmount && dbDist.totalAmount > 0
-        ? dbDist.totalAmount
-        : statsData?.totalCapitalAmount && statsData.totalCapitalAmount > 0
-          ? statsData.totalCapitalAmount
+      statsData?.totalCapitalAmount && statsData.totalCapitalAmount > 0
+        ? statsData.totalCapitalAmount
+        : dbDist?.totalAmount && dbDist.totalAmount > 0
+          ? dbDist.totalAmount
           : entries.reduce((sum, e) => sum + e.amount, 0);
 
     const priorVerbatim = statsMapToEntries(priorStatsData?.verbatimMdaAllocations);

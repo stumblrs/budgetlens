@@ -68,30 +68,42 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
   );
 
   useEffect(() => {
-    const topMdas = getTopMinistries(15);
-    if (topMdas && topMdas.length > 0) {
-      setMinistries(topMdas);
-    } else {
-      fetchDataset<any>(`${financialYear}/statistics`)
-        .then(stats => {
-          if (stats?.topMinistries) {
-            const rawTop = stats.topMinistries as RawMinistry[];
-            const grandTotal = stats.officialTotalBudget || stats.totalCapitalAmount || 50e12;
-            const maxVal = rawTop[0]?.amount || 1;
+    let active = true;
+    const applyFromRecordsFallback = () => {
+      const topMdas = getTopMinistries(15);
+      if (active && topMdas && topMdas.length > 0) {
+        setMinistries(topMdas);
+      }
+    };
 
-            const formatted: FormattedMinistry[] = rawTop.map((m, idx) => ({
-              rank: idx + 1,
-              name: m.name,
-              amountRaw: m.amount,
-              amountFormatted: m.amount >= 1e12 ? `₦${(m.amount / 1e12).toFixed(2)} Trillion` : `₦${(m.amount / 1e9).toFixed(2)} Billion`,
-              sharePct: grandTotal > 0 ? (m.amount / grandTotal) * 100 : 0,
-              relativePct: (m.amount / maxVal) * 100
-            }));
-            setMinistries(formatted);
-          }
-        })
-        .catch(() => {});
-    }
+    fetchDataset<any>(`${financialYear}/statistics`)
+      .then((stats) => {
+        if (!active) return;
+        if (stats?.topMinistries && stats.topMinistries.length > 0) {
+          const rawTop = stats.topMinistries as RawMinistry[];
+          const grandTotal = stats.officialTotalBudget || stats.totalCapitalAmount || 50e12;
+          const maxVal = rawTop[0]?.amount || 1;
+
+          const formatted: FormattedMinistry[] = rawTop.map((m, idx) => ({
+            rank: idx + 1,
+            name: m.name,
+            amountRaw: m.amount,
+            amountFormatted: m.amount >= 1e12 ? `₦${(m.amount / 1e12).toFixed(2)} Trillion` : `₦${(m.amount / 1e9).toFixed(2)} Billion`,
+            sharePct: grandTotal > 0 ? (m.amount / grandTotal) * 100 : 0,
+            relativePct: (m.amount / maxVal) * 100
+          }));
+          setMinistries(formatted);
+        } else {
+          applyFromRecordsFallback();
+        }
+      })
+      .catch(() => {
+        applyFromRecordsFallback();
+      });
+
+    return () => {
+      active = false;
+    };
   }, [financialYear, isLoading]);
 
   // Filter ministries by search query

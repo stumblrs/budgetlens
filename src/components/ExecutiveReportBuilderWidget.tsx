@@ -31,7 +31,9 @@ import {
 import { detectDuplicates, DuplicateCluster } from '../utils/duplicateDetector';
 import {
   loadEvidenceEngineAllYears,
+  loadYearEvidence,
   type EvidenceEngineAllYearsPayload,
+  type YearEvidencePayload,
 } from '../utils/evidenceEngineV3';
 import { getMacroForYear } from '../data/historicalMacroData';
 import { getPresidentForYear } from '../data/presidentialTerms';
@@ -64,6 +66,7 @@ interface Props {
   registryLength?: number;
   previousYearProjects?: any[];
   evidenceAllYears?: EvidenceEngineAllYearsPayload | null;
+  yearEvidence?: YearEvidencePayload | null;
 }
 
 type SortField = 'amount' | 'projectName' | 'agency' | 'page';
@@ -105,6 +108,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
   registryLength = 0,
   previousYearProjects = [],
   evidenceAllYears = null,
+  yearEvidence = null,
 }) => {
   const { records } = useBudgetDatabase();
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -153,8 +157,25 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
   const [evidenceAllYearsState, setEvidenceAllYearsState] = useState<EvidenceEngineAllYearsPayload | null>(
     evidenceAllYears
   );
+  const [yearEvidenceState, setYearEvidenceState] = useState<YearEvidencePayload | null>(yearEvidence);
   const [sixLedgerBundle, setSixLedgerBundle] = useState<SixLedgerBundleCache | null>(cachedSixLedgerBundle);
   const [sixLedgerLoading, setSixLedgerLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (yearEvidence && yearEvidence.financialYear === financialYear) {
+      setYearEvidenceState(yearEvidence);
+      return;
+    }
+    let active = true;
+    loadYearEvidence(financialYear)
+      .then((payload) => {
+        if (active && payload) setYearEvidenceState(payload);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [financialYear, yearEvidence]);
 
   useEffect(() => {
     if (evidenceAllYears) {
@@ -434,14 +455,57 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
     });
   }, [lineagesData, financialYear, capitalOnlyLineages, minAmount, searchTerm]);
 
-  // Real Aggregated Stats
+  // Real Aggregated Stats (preferring full-year D1 stats & yearEvidence when unfiltered)
+  const isUnfilteredScope =
+    selectedSector === 'ALL' && minAmount === 0 && !searchTerm.trim();
+  const activeYearEv =
+    yearEvidenceState && yearEvidenceState.financialYear === financialYear
+      ? yearEvidenceState
+      : null;
+  const effectiveDuplicateClusters = useMemo(
+    () =>
+      isUnfilteredScope && activeYearEv?.duplicateClusters
+        ? activeYearEv.duplicateClusters
+        : duplicateClusters,
+    [isUnfilteredScope, activeYearEv, duplicateClusters]
+  );
+  const effectiveCompoundProjects = useMemo(
+    () =>
+      isUnfilteredScope && activeYearEv?.topCompoundProjects?.length
+        ? activeYearEv.topCompoundProjects
+        : compoundProjects,
+    [isUnfilteredScope, activeYearEv, compoundProjects]
+  );
+  const effectiveRuleFindingsCount =
+    isUnfilteredScope && activeYearEv
+      ? activeYearEv.ruleFindingsCount
+      : ruleFindings.length;
+  const effectiveCrossLedgerCount =
+    isUnfilteredScope && activeYearEv
+      ? activeYearEv.crossLedgerFindingsCount
+      : crossLedgerFindingsCount;
+  const effectiveCompoundCount =
+    isUnfilteredScope && activeYearEv
+      ? activeYearEv.flaggedProjectsCount
+      : compoundProjects.length;
+
   const stats = useMemo(() => {
-    const count = filteredProjects.length;
-    const totalAllocated = filteredProjects.reduce((sum, p) => sum + (p.amount || 0), 0);
+    const sampleCount = filteredProjects.length;
+    const sampleTotal = filteredProjects.reduce((sum, p) => sum + (p.amount || 0), 0);
+    const fullCount =
+      isUnfilteredScope && yearStats
+        ? Number(yearStats.totalCapitalProjects || yearStats.totalProjects || sampleCount)
+        : sampleCount;
+    const fullTotal =
+      isUnfilteredScope && yearStats
+        ? Number(yearStats.totalCapitalAmount || yearStats.officialTotalBudget || sampleTotal)
+        : sampleTotal;
+    const count = fullCount || sampleCount;
+    const totalAllocated = fullTotal || sampleTotal;
     const avgAmount = count > 0 ? totalAllocated / count : 0;
 
     let medianAmount = 0;
-    if (count > 0) {
+    if (sampleCount > 0) {
       const sortedAmounts = filteredProjects.map((p) => p.amount).sort((a, b) => a - b);
       const mid = Math.floor(sortedAmounts.length / 2);
       medianAmount =
@@ -470,7 +534,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
       agencyMap.set(aKey, aPrev);
     }
 
-    const sectorBreakdown = Array.from(sectorMap.entries())
+    let sectorBreakdown = Array.from(sectorMap.entries())
       .map(([sector, d]) => ({
         sector,
         totalAmount: d.totalAmount,
@@ -479,7 +543,21 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
       }))
       .sort((a, b) => b.totalAmount - a.totalAmount);
 
-    const topAgencies = Array.from(agencyMap.entries())
+    if (isUnfilteredScope && yearStats?.sectorDistribution) {
+      const rawSec = yearStats.sectorDistribution as Record<string, number>;
+      const entries = Object.entries(rawSec)
+        .filter(([, amt]) => Number(amt) > 0)
+        .map(([sector, amt]) => ({
+          sector,
+          totalAmount: Number(amt),
+          sharePct: totalAllocated > 0 ? (Number(amt) / totalAllocated) * 100 : 0,
+          count: 0,
+        }))
+        .sort((a, b) => b.totalAmount - a.totalAmount);
+      if (entries.length > 0) sectorBreakdown = entries;
+    }
+
+    let topAgencies = Array.from(agencyMap.entries())
       .map(([agency, d]) => ({
         agency,
         totalAmount: d.totalAmount,
@@ -487,6 +565,15 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
         count: d.count,
       }))
       .sort((a, b) => b.totalAmount - a.totalAmount);
+
+    if (isUnfilteredScope && Array.isArray(yearStats?.topMinistries) && yearStats.topMinistries.length > 0) {
+      topAgencies = (yearStats.topMinistries as Array<{ name: string; amount: number }>).map((m) => ({
+        agency: m.name,
+        totalAmount: Number(m.amount) || 0,
+        sharePct: totalAllocated > 0 ? ((Number(m.amount) || 0) / totalAllocated) * 100 : 0,
+        count: 0,
+      }));
+    }
 
     let highSeverityCount = 0;
     let mediumSeverityCount = 0;
@@ -506,8 +593,22 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
       }
     }
 
-    const duplicateTotalAmount = duplicateClusters.reduce((s, c) => s + c.totalAmount, 0);
-    const duplicateItemCount = duplicateClusters.reduce((s, c) => s + c.count, 0);
+    if (isUnfilteredScope && activeYearEv) {
+      flaggedTotalAmount = activeYearEv.flaggedAmountNaira;
+    }
+
+    const duplicateClusterCount =
+      isUnfilteredScope && activeYearEv
+        ? activeYearEv.duplicateClustersCount
+        : effectiveDuplicateClusters.length;
+    const duplicateTotalAmount =
+      isUnfilteredScope && activeYearEv
+        ? activeYearEv.duplicateAmountNaira
+        : effectiveDuplicateClusters.reduce((s, c) => s + c.totalAmount, 0);
+    const duplicateItemCount =
+      isUnfilteredScope && activeYearEv
+        ? activeYearEv.duplicateItemsCount
+        : effectiveDuplicateClusters.reduce((s, c) => s + c.count, 0);
 
     return {
       count,
@@ -521,11 +622,11 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
       mediumSeverityCount,
       lowSeverityCount,
       flaggedTotalAmount,
-      duplicateClusterCount: duplicateClusters.length,
+      duplicateClusterCount,
       duplicateTotalAmount,
       duplicateItemCount,
     };
-  }, [filteredProjects, ruleFindings, duplicateClusters]);
+  }, [filteredProjects, ruleFindings, effectiveDuplicateClusters, isUnfilteredScope, yearStats, activeYearEv]);
 
   // Verified Inflation-Scaled Civic Infrastructure Equivalents
   const civicEquivalents = useMemo(() => {
@@ -636,7 +737,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
     const opaqueHead = sixLedgerBundle?.govspend?.discretionaryAndOpaqueAudit;
     const vnHead = sixLedgerBundle?.vendorNetwork?.headline;
 
-    const topCompFromLive = compoundProjects.slice(0, 25).map((cp) => ({
+    const topCompFromLive = effectiveCompoundProjects.slice(0, 25).map((cp) => ({
       projectCode: cp.projectCode,
       projectName: cp.projectName,
       agency: cp.agency,
@@ -685,9 +786,9 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
     return {
       engineVersion: evidenceAllYearsState?.engineVersion || '3.0.0',
       totalRulesCount: eeSum?.totalRulesCount || 22,
-      activeYearFindingsCount: ruleFindings.length,
-      activeYearCrossLedgerCount: crossLedgerFindingsCount,
-      activeYearCompoundProjectsCount: compoundProjects.length,
+      activeYearFindingsCount: effectiveRuleFindingsCount,
+      activeYearCrossLedgerCount: effectiveCrossLedgerCount,
+      activeYearCompoundProjectsCount: effectiveCompoundCount,
       allYearsRecordsScanned: eeSum?.totalRecordsScanned || 559391,
       allYearsRuleFindings: eeSum?.totalRuleFindings || 49679,
       allYearsFlaggedProjects: eeSum?.totalFlaggedProjects || 28681,
@@ -749,9 +850,10 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
     evidenceAllYearsState,
     sixLedgerBundle,
     financialYear,
-    ruleFindings.length,
-    crossLedgerFindingsCount,
-    compoundProjects,
+    effectiveRuleFindingsCount,
+    effectiveCrossLedgerCount,
+    effectiveCompoundCount,
+    effectiveCompoundProjects,
     stats.flaggedTotalAmount,
   ]);
 
@@ -793,11 +895,11 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
       stats,
       civicEquivalents,
       findings: ruleFindings,
-      duplicateClusters,
+      duplicateClusters: effectiveDuplicateClusters,
       lineages: filteredLineages,
       projects: filteredProjects,
-      crossLedgerFindingsCount,
-      compoundProjectsCount: compoundProjects.length,
+      crossLedgerFindingsCount: effectiveCrossLedgerCount,
+      compoundProjectsCount: effectiveCompoundCount,
       sixLedgerSummary,
     };
   }, [
@@ -819,11 +921,11 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
     stats,
     civicEquivalents,
     ruleFindings,
-    duplicateClusters,
+    effectiveDuplicateClusters,
     filteredLineages,
     filteredProjects,
-    crossLedgerFindingsCount,
-    compoundProjects.length,
+    effectiveCrossLedgerCount,
+    effectiveCompoundCount,
     sixLedgerSummary,
   ]);
 
@@ -929,20 +1031,20 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
 
   const exportRowCountText = useMemo(() => {
     if (template === 'six_ledger_brief') {
-      return `${compoundProjects.length.toLocaleString()} compound projects · ${sixLedgerSummary.topConvergentMdas.length} convergent MDAs`;
+      return `${effectiveCompoundCount.toLocaleString()} compound projects · ${sixLedgerSummary.topConvergentMdas.length} convergent MDAs`;
     }
-    if (template === 'forensic_digest') return `${ruleFindings.length.toLocaleString()} flagged records`;
-    if (template === 'duplicate_audit') return `${duplicateClusters.length.toLocaleString()} duplicate clusters`;
+    if (template === 'forensic_digest') return `${effectiveRuleFindingsCount.toLocaleString()} flagged findings`;
+    if (template === 'duplicate_audit') return `${effectiveDuplicateClusters.length.toLocaleString()} duplicate clusters`;
     if (template === 'recurring_lineage') return `${filteredLineages.length.toLocaleString()} multi-year lineages`;
-    return `${filteredProjects.length.toLocaleString()} filtered line items`;
+    return `${stats.count.toLocaleString()} line items`;
   }, [
     template,
-    compoundProjects.length,
+    effectiveCompoundCount,
     sixLedgerSummary.topConvergentMdas.length,
-    ruleFindings.length,
-    duplicateClusters.length,
+    effectiveRuleFindingsCount,
+    effectiveDuplicateClusters.length,
     filteredLineages.length,
-    filteredProjects.length,
+    stats.count,
   ]);
 
   return (
@@ -1125,12 +1227,12 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
               {
                 id: 'forensic_digest',
                 icon: <ShieldAlert size={15} />,
-                badge: `${ruleFindings.length.toLocaleString()} flags (${crossLedgerFindingsCount} XL)`,
+                badge: `${effectiveRuleFindingsCount.toLocaleString()} flags (${effectiveCrossLedgerCount} XL)`,
               },
               {
                 id: 'duplicate_audit',
                 icon: <Layers size={15} />,
-                badge: `${duplicateClusters.length.toLocaleString()} clusters`,
+                badge: `${effectiveDuplicateClusters.length.toLocaleString()} clusters`,
               },
               {
                 id: 'recurring_lineage',
@@ -1627,11 +1729,11 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
 
               <div style={kpiCardStyle}>
                 <div style={kpiLabelStyle}>Evidence Engine v3.0 Flags</div>
-                <div className="font-mono" style={{ ...kpiValStyle, color: ruleFindings.length > 0 ? '#b91c1c' : '#0f172a' }}>
-                  {ruleFindings.length.toLocaleString()}
+                <div className="font-mono" style={{ ...kpiValStyle, color: effectiveRuleFindingsCount > 0 ? '#b91c1c' : '#0f172a' }}>
+                  {effectiveRuleFindingsCount.toLocaleString()}
                 </div>
                 <div style={kpiSubStyle}>
-                  {stats.highSeverityCount} High · {crossLedgerFindingsCount} Cross-Ledger · {compoundProjects.length} Compound
+                  {stats.highSeverityCount} High · {effectiveCrossLedgerCount.toLocaleString()} Cross-Ledger · {effectiveCompoundCount.toLocaleString()} Compound
                 </div>
               </div>
 
@@ -2223,8 +2325,8 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
               <section style={sectionBlockStyle}>
                 <h2 className="font-editorial" style={sectionHeadingStyle}>
                   Duplicate, Disguised-Rewording & Split-Allocation Clusters (
-                  {Math.min(tableRowLimit, duplicateClusters.length).toLocaleString()} of{' '}
-                  {duplicateClusters.length.toLocaleString()} Clusters)
+                  {Math.min(tableRowLimit, effectiveDuplicateClusters.length).toLocaleString()} of{' '}
+                  {effectiveDuplicateClusters.length.toLocaleString()} Clusters)
                 </h2>
                 <p style={{ fontSize: '0.78rem', color: '#475569', margin: '0 0 0.65rem 0' }}>
                   Detected deterministically via O(N) token-synonym normalization with MDA rollup and COA 21xx/22xx exclusions.
@@ -2242,7 +2344,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                       </tr>
                     </thead>
                     <tbody>
-                      {duplicateClusters.slice(0, tableRowLimit).map((c) => (
+                      {effectiveDuplicateClusters.slice(0, tableRowLimit).map((c) => (
                         <tr key={c.id}>
                           <td style={{ ...tdStyle, fontFamily: 'var(--font-mono)', fontSize: '0.73rem', color: '#047857', fontWeight: 600 }}>
                             {c.id}
@@ -2283,7 +2385,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                           <td style={{ ...tdNumStyle, fontWeight: 700 }}>{formatNairaCompact(c.totalAmount)}</td>
                         </tr>
                       ))}
-                      {duplicateClusters.length === 0 && (
+                      {effectiveDuplicateClusters.length === 0 && (
                         <tr>
                           <td colSpan={6} style={{ ...tdStyle, textAlign: 'center', color: '#64748b', padding: '1.25rem' }}>
                             No duplicate or split-allocation clusters detected within the active filter scope.

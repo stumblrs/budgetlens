@@ -19,7 +19,8 @@ import {
   type CompoundFlaggedProject,
   type EvidenceItem,
 } from '../utils/ruleEngine';
-import type { EvidenceEngineAllYearsPayload } from '../utils/evidenceEngineV3';
+import type { EvidenceEngineAllYearsPayload, YearEvidencePayload } from '../utils/evidenceEngineV3';
+import { apiUrl } from '../services/apiClient';
 import {
   exportEvidenceEngineDossierDocx,
   exportEvidenceEngineDossierPdf,
@@ -32,6 +33,7 @@ interface Props {
   evidenceItems?: EvidenceItem[];
   compoundProjects?: CompoundFlaggedProject[];
   allYearsData?: EvidenceEngineAllYearsPayload | null;
+  yearEvidence?: YearEvidencePayload | null;
   selectedRuleId?: string | null;
   onClearRuleFilter?: () => void;
   onSelectProject?: (project: any) => void;
@@ -46,6 +48,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
   evidenceItems = [],
   compoundProjects,
   allYearsData = null,
+  yearEvidence = null,
   selectedRuleId = null,
   onClearRuleFilter,
   onSelectProject,
@@ -58,8 +61,59 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
     'ALL' | 'MULTI_FLAG' | 'PAID_ON_PAPER' | 'NASS_INSERTION' | 'OAUGF_INDICTED' | 'PERSONAL_PAYOUT_MDA'
   >('ALL');
   const [query, setQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
   const [page, setPage] = useState(1);
   const [exportingFormat, setExportingFormat] = useState<'pdf' | 'docx' | null>(null);
+  const [serverPageState, setServerPageState] = useState<{
+    ready: boolean;
+    items: CompoundFlaggedProject[];
+    totalMatches: number;
+  }>({ ready: false, items: [], totalMatches: 0 });
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedQuery(query.trim());
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+
+  useEffect(() => {
+    if (viewMode === 'historical') return;
+    let active = true;
+    const controller = new AbortController();
+    const qs = new URLSearchParams({
+      year: String(financialYear),
+      limit: String(ITEMS_PER_PAGE),
+      offset: String((page - 1) * ITEMS_PER_PAGE),
+    });
+    if (selectedRuleId) qs.set('rule_id', selectedRuleId);
+    if (severityFilter !== 'all') qs.set('severity', severityFilter);
+    if (crossFilter !== 'ALL') qs.set('cross_filter', crossFilter);
+    if (debouncedQuery) qs.set('q', debouncedQuery);
+
+    fetch(apiUrl(`/api/v1/forensics/evidence?${qs.toString()}`), {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { ok?: boolean; totalMatches?: number; items?: CompoundFlaggedProject[] } | null) => {
+        if (!active || !data?.ok || !Array.isArray(data.items)) return;
+        setServerPageState({
+          ready: true,
+          items: data.items,
+          totalMatches: Number(data.totalMatches ?? data.items.length),
+        });
+      })
+      .catch(() => {
+        if (active) {
+          setServerPageState((prev) => ({ ...prev, ready: false }));
+        }
+      });
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [viewMode, financialYear, page, selectedRuleId, severityFilter, crossFilter, debouncedQuery]);
 
   useEffect(() => {
     if (selectedRuleId && viewMode === 'historical') {
@@ -151,29 +205,90 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
     });
   }, [listSource, selectedRuleId, severityFilter, crossFilter, query]);
 
-  const activeListLength =
-    viewMode === 'compound' ? filteredCompound.length : filteredFindings.length;
+  const serverExpandedFindings = useMemo<EvidenceItem[]>(() => {
+    if (!serverPageState.ready) return [];
+    const expanded: EvidenceItem[] = [];
+    for (const cp of serverPageState.items) {
+      for (const r of cp.triggeredRules || []) {
+        if (selectedRuleId && r.ruleId !== selectedRuleId) continue;
+        if (severityFilter !== 'all' && r.severity !== severityFilter) continue;
+        expanded.push({
+          id: `${cp.id}:${r.ruleId}`,
+          ruleId: r.ruleId,
+          ruleName: r.ruleName,
+          ruleVersion: '3.0.0',
+          ledgerScope: r.ledgerScope,
+          projectName: cp.projectName,
+          projectCode: cp.projectCode,
+          amount: cp.amount,
+          page: cp.page,
+          sector: cp.sector,
+          financialYear: cp.financialYear,
+          severity: r.severity,
+          confidence: 0.95,
+          reason: r.reason,
+          budgetCode: cp.projectCode || cp.id,
+          agency: cp.agency,
+          crossLedgerBadges: cp.crossLedgerBadges,
+        });
+      }
+    }
+    return expanded;
+  }, [serverPageState, selectedRuleId, severityFilter]);
+
+  const useServerPaging = serverPageState.ready && (serverPageState.totalMatches > 0 || Boolean(debouncedQuery || selectedRuleId || severityFilter !== 'all' || crossFilter !== 'ALL'));
+  const activeListLength = useServerPaging
+    ? serverPageState.totalMatches
+    : (viewMode === 'compound' ? filteredCompound.length : filteredFindings.length);
   const totalPages = Math.max(1, Math.ceil(activeListLength / ITEMS_PER_PAGE));
   const safePage = Math.min(page, totalPages);
 
-  const displayCompound = filteredCompound.slice(
-    (safePage - 1) * ITEMS_PER_PAGE,
-    safePage * ITEMS_PER_PAGE
-  );
-  const displayFindings = filteredFindings.slice(
-    (safePage - 1) * ITEMS_PER_PAGE,
-    safePage * ITEMS_PER_PAGE
-  );
+  const displayCompound = useServerPaging
+    ? serverPageState.items
+    : filteredCompound.slice((safePage - 1) * ITEMS_PER_PAGE, safePage * ITEMS_PER_PAGE);
+  const displayFindings = useServerPaging
+    ? serverExpandedFindings
+    : filteredFindings.slice((safePage - 1) * ITEMS_PER_PAGE, safePage * ITEMS_PER_PAGE);
 
+  const fullYearCompoundCount =
+    yearEvidence?.flaggedProjectsCount ?? resolvedCompoundProjects.length;
+  const fullYearRuleFindingsCount =
+    yearEvidence?.ruleFindingsCount ?? evidenceItems.length;
   const crossLedgerFindingsCount = useMemo(
-    () => evidenceItems.filter((i) => i.ledgerScope === 'CROSS_LEDGER').length,
-    [evidenceItems]
+    () =>
+      yearEvidence?.crossLedgerFindingsCount ??
+      evidenceItems.filter((i) => i.ledgerScope === 'CROSS_LEDGER').length,
+    [yearEvidence, evidenceItems]
   );
 
   const handleExport = async (fmt: 'pdf' | 'docx') => {
     if (exportingFormat) return;
     setExportingFormat(fmt);
     try {
+      let exportCompoundSource = filteredCompound;
+      if (viewMode !== 'historical' && useServerPaging) {
+        try {
+          const qs = new URLSearchParams({
+            year: String(financialYear),
+            limit: '60',
+            offset: '0',
+          });
+          if (selectedRuleId) qs.set('rule_id', selectedRuleId);
+          if (severityFilter !== 'all') qs.set('severity', severityFilter);
+          if (crossFilter !== 'ALL') qs.set('cross_filter', crossFilter);
+          if (debouncedQuery) qs.set('q', debouncedQuery);
+          const res = await fetch(apiUrl(`/api/v1/forensics/evidence?${qs.toString()}`));
+          if (res.ok) {
+            const payload = (await res.json()) as { items?: CompoundFlaggedProject[] };
+            if (Array.isArray(payload.items) && payload.items.length > 0) {
+              exportCompoundSource = payload.items;
+            }
+          }
+        } catch {
+          // Keep current source on transient network error
+        }
+      }
+
       const exportInput = {
         financialYear,
         modeLabel:
@@ -192,7 +307,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
         totalRuleFindings:
           viewMode === 'historical' && allYearsData
             ? allYearsData.summary.totalRuleFindings
-            : evidenceItems.length,
+            : fullYearRuleFindingsCount,
         totalCrossLedgerFindings:
           viewMode === 'historical' && allYearsData
             ? allYearsData.summary.totalCrossLedgerFindings
@@ -200,7 +315,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
         totalCompoundProjects:
           viewMode === 'historical' && allYearsData
             ? allYearsData.summary.totalFlaggedProjects
-            : resolvedCompoundProjects.length,
+            : fullYearCompoundCount,
         compoundProjects:
           viewMode === 'historical' && allYearsData
             ? allYearsData.topCompoundProjectsAllTime.map((p) => ({
@@ -219,7 +334,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                 mdaOaugfIssuesCount: p.mdaOaugfIssues,
                 mdaIntegrityGrade: p.mdaGrade,
               }))
-            : filteredCompound.slice(0, 60).map((cp) => ({
+            : exportCompoundSource.slice(0, 60).map((cp) => ({
                 projectCode: cp.projectCode,
                 projectName: cp.projectName,
                 agency: cp.agency,
@@ -285,7 +400,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
             }}
           >
             <Layers size={13} />
-            Compound Multi-Flag Projects ({resolvedCompoundProjects.length.toLocaleString()})
+            Compound Multi-Flag Projects ({fullYearCompoundCount.toLocaleString()})
           </button>
 
           <button
@@ -302,7 +417,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
               cursor: 'pointer',
             }}
           >
-            All Rule Findings ({evidenceItems.length.toLocaleString()})
+            All Rule Findings ({fullYearRuleFindingsCount.toLocaleString()})
           </button>
 
           {allYearsData && (

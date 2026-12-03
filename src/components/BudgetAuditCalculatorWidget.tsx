@@ -142,15 +142,26 @@ function fmtNaira(amt: number): string {
 export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) => {
   const { records } = useBudgetDatabase();
   const [budgetMap, setBudgetMap] = useState<Record<number, OfficialBudgetBreakdown>>(INITIAL_BUDGET_MAP);
+  const [statsPools, setStatsPools] = useState<{
+    discretionaryOverheadPool?: { count: number; amountNaira: number };
+    scrutinyCapitalPool?: { count: number; amountNaira: number };
+  } | null>(null);
 
   useEffect(() => {
     let active = true;
+    setStatsPools(null);
     const yearsToLoad = [financialYear, financialYear - 1].filter((y) => y >= 1999);
     yearsToLoad.forEach((year) => {
       fetch(datasetUrl(`/datasets/${year}/statistics.json`), { cache: 'no-store' })
         .then((res) => (res.ok ? res.json() : null))
         .then((stats) => {
           if (!active || !stats) return;
+          if (year === financialYear && (stats.discretionaryOverheadPool || stats.scrutinyCapitalPool)) {
+            setStatsPools({
+              discretionaryOverheadPool: stats.discretionaryOverheadPool,
+              scrutinyCapitalPool: stats.scrutinyCapitalPool,
+            });
+          }
           if (stats.recurrentNonDebtTotal || stats.totalCapitalBudget || stats.officialTotalBudget) {
             const baseFallback = INITIAL_BUDGET_MAP[year] || buildBreakdownFromMacro(year);
             const recTotal = stats.recurrentNonDebtTotal || baseFallback.recurrentNonDebtTotal;
@@ -195,13 +206,22 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
   const data: OfficialBudgetBreakdown = budgetMap[financialYear] || buildBreakdownFromMacro(financialYear);
   const safeTotal = Math.max(1, data.officialTotalBudget);
 
-  // Compute live extracted pools from `records` (memoized so sliders are instant & rollup-free)
+  // Compute live extracted pools from full-year statsPools when available, else fallback to records
   const {
     extractedDiscretionaryOverhead,
     discretionaryLineCount,
     extractedScrutinyCapitalPool,
     scrutinyFlaggedLineCount,
   } = useMemo(() => {
+    if (statsPools?.discretionaryOverheadPool && statsPools?.scrutinyCapitalPool) {
+      return {
+        extractedDiscretionaryOverhead: statsPools.discretionaryOverheadPool.amountNaira || 0,
+        discretionaryLineCount: statsPools.discretionaryOverheadPool.count || 0,
+        extractedScrutinyCapitalPool: statsPools.scrutinyCapitalPool.amountNaira || 0,
+        scrutinyFlaggedLineCount: statsPools.scrutinyCapitalPool.count || 0,
+      };
+    }
+
     const activeRecs = records.filter((r) => (r.recordIdentity?.financialYear || financialYear) === financialYear);
     let overheadSum = 0;
     let overheadCount = 0;
@@ -248,7 +268,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
       extractedScrutinyCapitalPool: flaggedSum,
       scrutinyFlaggedLineCount: uniqueFlagged.size,
     };
-  }, [records, financialYear]);
+  }, [records, financialYear, statsPools]);
 
   // UI & Simulator State
   const [simulatorOpen, setSimulatorOpen] = useState(false);

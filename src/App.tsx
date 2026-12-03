@@ -136,7 +136,9 @@ import type { CompoundFlaggedProject, EvidenceItem } from './utils/ruleEngine';
 import type { DuplicateCluster } from './utils/duplicateDetector';
 import {
   loadEvidenceEngineAllYears,
+  loadYearEvidence,
   type EvidenceEngineAllYearsPayload,
+  type YearEvidencePayload,
 } from './utils/evidenceEngineV3';
 import { runForensicScan } from './services/forensicRunner';
 import { useBudgetDatabase } from './context/BudgetDatabaseContext';
@@ -183,6 +185,8 @@ export function App() {
   const [compoundProjects, setCompoundProjects] = useState<CompoundFlaggedProject[]>([]);
   const [duplicateClusters, setDuplicateClusters] = useState<DuplicateCluster[]>([]);
   const [evidenceAllYears, setEvidenceAllYears] = useState<EvidenceEngineAllYearsPayload | null>(null);
+  const [yearEvidence, setYearEvidence] = useState<YearEvidencePayload | null>(null);
+  const [yearEvidenceReadyYear, setYearEvidenceReadyYear] = useState<number | null>(null);
   const [isScanningForensics, setIsScanningForensics] = useState(false);
 
   // Search query state for Capital Projects Workbench (?q= permalink synced)
@@ -196,6 +200,26 @@ export function App() {
     activeTab === 'duplicates' ||
     activeTab === 'forensics' ||
     activeTab === 'reports';
+
+  // Lazy-load full-year Evidence Engine v3.0 summary & duplicate clusters for selectedYear
+  useEffect(() => {
+    if (activeTab === 'record' || activeTab === 'document') return;
+    let active = true;
+    loadYearEvidence(selectedYear, Boolean(lastSyncedAt))
+      .then((data) => {
+        if (!active) return;
+        setYearEvidence(data);
+        setYearEvidenceReadyYear(selectedYear);
+      })
+      .catch(() => {
+        if (!active) return;
+        setYearEvidence(null);
+        setYearEvidenceReadyYear(selectedYear);
+      });
+    return () => {
+      active = false;
+    };
+  }, [selectedYear, lastSyncedAt, activeTab]);
 
   // Lazy-load 28-Year Evidence Engine v3.0 Cross-Ledger Index only for tabs that consume it
   useEffect(() => {
@@ -214,9 +238,14 @@ export function App() {
     };
   }, [isForensicTab, lastSyncedAt]);
 
-  // Off-main-thread Web Worker computation of Rule Engine v3.0 & Duplicate Clusters (lazy per tab)
+  // Off-main-thread Web Worker fallback only when full-year yearEvidence is unavailable
   useEffect(() => {
     if (!isForensicTab) return;
+    if (yearEvidenceReadyYear !== selectedYear) return;
+    if (yearEvidence && yearEvidence.financialYear === selectedYear) {
+      setIsScanningForensics(false);
+      return;
+    }
     if (!extractedProjects || extractedProjects.length === 0) {
       setEvidenceItems([]);
       setCompoundProjects([]);
@@ -250,7 +279,26 @@ export function App() {
       });
 
     return () => controller.abort();
-  }, [extractedProjects, selectedYear, evidenceAllYears, isForensicTab]);
+  }, [extractedProjects, selectedYear, evidenceAllYears, isForensicTab, yearEvidence, yearEvidenceReadyYear]);
+
+  const activeYearEvidence =
+    yearEvidence && yearEvidence.financialYear === selectedYear ? yearEvidence : null;
+  const eeYearSummary = useMemo(
+    () => evidenceAllYears?.byYear.find((y) => y.financialYear === selectedYear) || null,
+    [evidenceAllYears, selectedYear]
+  );
+  const effectiveRuleFindingsCount =
+    activeYearEvidence?.ruleFindingsCount ?? eeYearSummary?.ruleFindingsCount ?? evidenceItems.length;
+  const effectiveFlaggedProjectsCount =
+    activeYearEvidence?.flaggedProjectsCount ?? eeYearSummary?.flaggedProjectsCount ?? compoundProjects.length;
+  const effectiveCrossLedgerCount =
+    activeYearEvidence?.crossLedgerFindingsCount ??
+    eeYearSummary?.crossLedgerFindingsCount ??
+    evidenceItems.filter((i) => i.ledgerScope === 'CROSS_LEDGER').length;
+  const effectiveDuplicateClusters =
+    activeYearEvidence?.duplicateClusters ?? duplicateClusters;
+  const effectiveCompoundProjects =
+    activeYearEvidence?.topCompoundProjects ?? compoundProjects;
 
   // Lazy-load recurring lineages only when the Recurring tab is active
   useEffect(() => {
@@ -601,7 +649,7 @@ export function App() {
             {/* 1. RECURRING LINEAGES EXPLORER */}
             {activeTab === 'citizen' ? (
               <CitizenAccountabilityHub
-                compoundProjects={compoundProjects}
+                compoundProjects={effectiveCompoundProjects}
                 evidenceAllYears={evidenceAllYears}
                 onSelectProject={(p) => setSelectedModalProject(p)}
               />
@@ -653,7 +701,7 @@ export function App() {
                           <CapitalProjectsDirectory
                             financialYear={selectedYear}
                             projects={extractedProjects}
-                            compoundProjects={compoundProjects}
+                            compoundProjects={effectiveCompoundProjects}
                             isScanningForensics={isScanningForensics}
                             searchQuery={projectSearchQuery}
                             onSearchQueryChange={setProjectSearchQuery}
@@ -675,7 +723,8 @@ export function App() {
                               <div className="grid-2-cols">
                                 <SectorDistribution
                                   financialYear={selectedYear}
-                                  compoundProjects={compoundProjects}
+                                  compoundProjects={effectiveCompoundProjects}
+                                  yearEvidence={activeYearEvidence}
                                   onSelectProject={(proj) => setSelectedModalProject(proj)}
                                 />
                                 <TopMinistriesWidget financialYear={selectedYear} />
@@ -718,13 +767,14 @@ export function App() {
                                   <EvidenceEngineSummary
                                     availableYearsCount={registryDocs.length}
                                     evidenceItems={evidenceItems}
-                                    compoundProjectsCount={compoundProjects.length}
-                                    duplicateClusters={duplicateClusters}
+                                    compoundProjectsCount={effectiveFlaggedProjectsCount}
+                                    duplicateClusters={effectiveDuplicateClusters}
+                                    yearEvidence={activeYearEvidence}
                                     selectedRuleId={selectedRuleId}
                                     onSelectRule={setSelectedRuleId}
                                   />
                                   <TopDuplicateClustersWidget
-                                    duplicateClusters={duplicateClusters}
+                                    duplicateClusters={effectiveDuplicateClusters}
                                     onViewAll={() => setActiveTab('duplicates')}
                                   />
                                 </div>
@@ -734,8 +784,9 @@ export function App() {
                                     projects={extractedProjects}
                                     financialYear={selectedYear}
                                     evidenceItems={evidenceItems}
-                                    compoundProjects={compoundProjects}
+                                    compoundProjects={effectiveCompoundProjects}
                                     allYearsData={evidenceAllYears}
+                                    yearEvidence={activeYearEvidence}
                                     selectedRuleId={selectedRuleId}
                                     onClearRuleFilter={() => setSelectedRuleId(null)}
                                     onSelectProject={(p: any) => setSelectedModalProject(p)}
@@ -786,9 +837,9 @@ export function App() {
                                         </div>
                                       )}
                                       <DuplicateClustersExplorer
-                                        clusters={duplicateClusters}
+                                        clusters={effectiveDuplicateClusters}
                                         financialYear={selectedYear}
-                                        totalScannedProjects={extractedProjects.length}
+                                        totalScannedProjects={activeYearEvidence?.recordsScanned || datasetStats.totalProjects}
                                         crossLedgerContext={evidenceAllYears?.crossLedgerContext || null}
                                         onSelectProject={(p: any) => setSelectedModalProject(p)}
                                       />
@@ -801,6 +852,7 @@ export function App() {
                                         extractedProjects={extractedProjects}
                                         registryLength={registryDocs.length}
                                         evidenceAllYears={evidenceAllYears}
+                                        yearEvidence={activeYearEvidence}
                                       />
                                     ) :
 
@@ -885,18 +937,19 @@ export function App() {
                                                               totalProjects={datasetStats.totalProjects}
                                                               totalAmount={datasetStats.totalAmount}
                                                               priorAmount={priorAmount}
-                                                              evidenceItemsCount={evidenceItems.length}
-                                                              compoundProjectsCount={compoundProjects.length}
-                                                              crossLedgerFindingsCount={evidenceItems.filter((i) => i.ledgerScope === 'CROSS_LEDGER').length}
+                                                              evidenceItemsCount={effectiveRuleFindingsCount}
+                                                              compoundProjectsCount={effectiveFlaggedProjectsCount}
+                                                              crossLedgerFindingsCount={effectiveCrossLedgerCount}
                                                               onNavigateTab={(tab) => setActiveTab(tab)}
                                                             />
 
                                                             <Suspense fallback={<div className="dossier-card skeleton-shimmer" style={{ height: '210px', marginBottom: '1.25rem' }} />}>
                                                               <OverviewCrossLedgerWidget
                                                                 financialYear={selectedYear}
-                                                                evidenceItemsCount={evidenceItems.length}
-                                                                compoundProjects={compoundProjects}
+                                                                evidenceItemsCount={effectiveRuleFindingsCount}
+                                                                compoundProjects={effectiveCompoundProjects}
                                                                 evidenceAllYears={evidenceAllYears}
+                                                                yearEvidence={activeYearEvidence}
                                                                 onNavigateTab={(tab) => setActiveTab(tab)}
                                                                 onSelectProject={(proj) => setSelectedModalProject(proj)}
                                                               />
@@ -920,7 +973,8 @@ export function App() {
                                                               <Suspense fallback={<div className="dossier-card skeleton-shimmer" style={{ height: '260px' }} />}>
                                                                 <SectorDistribution
                                                                   financialYear={selectedYear}
-                                                                  compoundProjects={compoundProjects}
+                                                                  compoundProjects={effectiveCompoundProjects}
+                                                                  yearEvidence={activeYearEvidence}
                                                                   onSelectProject={(proj) => setSelectedModalProject(proj)}
                                                                 />
                                                               </Suspense>

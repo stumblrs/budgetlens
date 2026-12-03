@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Layers, ShieldAlert, SlidersHorizontal } from 'lucide-react';
 import { getRulesSummary } from '../utils/ruleEngine';
+import type { YearEvidencePayload } from '../utils/evidenceEngineV3';
 
 interface EvidenceSummaryProps {
   totalExtracted?: number;
@@ -8,6 +9,7 @@ interface EvidenceSummaryProps {
   evidenceItems?: any[];
   compoundProjectsCount?: number;
   duplicateClusters?: any[];
+  yearEvidence?: YearEvidencePayload | null;
   selectedRuleId?: string | null;
   onSelectRule?: (ruleId: string | null) => void;
 }
@@ -17,20 +19,23 @@ export const EvidenceEngineSummaryWidget: React.FC<EvidenceSummaryProps> = ({
   evidenceItems = [],
   compoundProjectsCount = 0,
   duplicateClusters = [],
+  yearEvidence = null,
   selectedRuleId = null,
   onSelectRule,
 }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const [scopeTab, setScopeTab] = useState<'ALL' | 'CROSS_LEDGER' | 'TEXT_AND_DOMAIN'>('ALL');
 
-  const realEvidenceCount = evidenceItems.length;
-  const realClustersCount = duplicateClusters.length;
+  const realEvidenceCount = yearEvidence?.ruleFindingsCount ?? evidenceItems.length;
+  const effectiveCompoundCount = yearEvidence?.flaggedProjectsCount ?? compoundProjectsCount;
+  const realClustersCount = yearEvidence?.duplicateClustersCount ?? duplicateClusters.length;
 
   const rulesSummary = useMemo(() => getRulesSummary(true), []);
   const totalRulesCount = rulesSummary.length;
 
   const crossLedgerFindingsCount = useMemo(
     () =>
+      yearEvidence?.crossLedgerFindingsCount ??
       evidenceItems.filter(
         (i) =>
           i.ledgerScope === 'CROSS_LEDGER' ||
@@ -43,12 +48,21 @@ export const EvidenceEngineSummaryWidget: React.FC<EvidenceSummaryProps> = ({
             'REPEAT_ASSET_LIFESPAN_VIOLATION',
           ].includes(i.ruleId)
       ).length,
-    [evidenceItems]
+    [yearEvidence, evidenceItems]
   );
 
-  // Calculate real findings per rule from evidenceItems
+  // Populate per-rule stats from full-year yearEvidence when available, else fallback to evidenceItems
   const ruleStats = useMemo(() => {
     const map = new Map<string, { count: number; totalAmount: number }>();
+    if (yearEvidence?.ruleStats) {
+      for (const [ruleId, st] of Object.entries(yearEvidence.ruleStats)) {
+        map.set(ruleId, {
+          count: st.count || 0,
+          totalAmount: st.totalAmount || 0,
+        });
+      }
+      return map;
+    }
     for (const item of evidenceItems) {
       const existing = map.get(item.ruleId) || { count: 0, totalAmount: 0 };
       map.set(item.ruleId, {
@@ -57,7 +71,7 @@ export const EvidenceEngineSummaryWidget: React.FC<EvidenceSummaryProps> = ({
       });
     }
     return map;
-  }, [evidenceItems]);
+  }, [yearEvidence, evidenceItems]);
 
   // Rank rules dynamically by triggered count & total exposure
   const rankedRules = useMemo(() => {
@@ -127,7 +141,7 @@ export const EvidenceEngineSummaryWidget: React.FC<EvidenceSummaryProps> = ({
             </div>
             <p style={{ fontSize: '0.74rem', color: 'var(--text-muted)', margin: '0.18rem 0 0' }}>
               {realEvidenceCount.toLocaleString()} rule findings ({crossLedgerFindingsCount.toLocaleString()} cross-ledger) ·{' '}
-              {compoundProjectsCount > 0 ? `${compoundProjectsCount.toLocaleString()} flagged projects · ` : ''}
+              {effectiveCompoundCount > 0 ? `${effectiveCompoundCount.toLocaleString()} flagged projects · ` : ''}
               {realClustersCount.toLocaleString()} duplicate clusters · {availableYearsCount} years indexed
             </p>
           </div>

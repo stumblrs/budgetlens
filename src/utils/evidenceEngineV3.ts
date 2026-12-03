@@ -8,6 +8,9 @@
 
 import { fetchDataset } from '../services/apiClient';
 import { normalizeMdaCoreClient } from './projectLifecycle';
+import type { CompoundFlaggedProject } from './ruleEngine';
+import type { DuplicateCluster } from './duplicateDetector';
+import type { GroupFlaggedSummary } from './sectorDistribution';
 
 export interface CompactMdaRiskProfile {
   /** Verbatim or canonical MDA name */
@@ -129,10 +132,29 @@ export interface EvidenceEngineAllYearsPayload {
   crossLedgerContext: CrossLedgerContextWire;
 }
 
+export interface YearEvidencePayload {
+  financialYear: number;
+  recordsScanned: number;
+  flaggedProjectsCount: number;
+  ruleFindingsCount: number;
+  crossLedgerFindingsCount: number;
+  flaggedAmountNaira: number;
+  duplicateClustersCount: number;
+  duplicateItemsCount: number;
+  duplicateAmountNaira: number;
+  ruleStats: Record<string, { count: number; totalAmount: number }>;
+  flaggedBySector: Record<string, GroupFlaggedSummary>;
+  flaggedByMda: Record<string, GroupFlaggedSummary>;
+  duplicateClusters: DuplicateCluster[];
+  topCompoundProjects: CompoundFlaggedProject[];
+}
+
 let cachedAllYearsPromise: Promise<EvidenceEngineAllYearsPayload | null> | null = null;
+const cachedYearEvidencePromises = new Map<number, Promise<YearEvidencePayload | null>>();
 
 export function resetEvidenceEngineV3Cache(): void {
   cachedAllYearsPromise = null;
+  cachedYearEvidencePromises.clear();
 }
 
 export function loadEvidenceEngineAllYears(): Promise<EvidenceEngineAllYearsPayload | null> {
@@ -142,6 +164,27 @@ export function loadEvidenceEngineAllYears(): Promise<EvidenceEngineAllYearsPayl
     ).catch(() => null);
   }
   return cachedAllYearsPromise;
+}
+
+export function loadYearEvidence(
+  year: number,
+  forceRefresh = false
+): Promise<YearEvidencePayload | null> {
+  if (!Number.isFinite(year) || year < 1999 || year > 2030) {
+    return Promise.resolve(null);
+  }
+  if (!forceRefresh && cachedYearEvidencePromises.has(year)) {
+    return cachedYearEvidencePromises.get(year)!;
+  }
+  const promise = fetchDataset<YearEvidencePayload>(
+    `evidence_year/${year}`,
+    forceRefresh
+  ).catch(() => {
+    cachedYearEvidencePromises.delete(year);
+    return null;
+  });
+  cachedYearEvidencePromises.set(year, promise);
+  return promise;
 }
 
 export function lookupMdaRiskProfile(

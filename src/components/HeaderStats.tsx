@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { datasetUrl } from '../services/apiClient';
+import { datasetUrl, fetchDataset } from '../services/apiClient';
 import { Building2, Coins, Flag, FolderKanban } from 'lucide-react';
 import { useBudgetDatabase } from '../context/BudgetDatabaseContext';
 import { getPresidentForYear } from '../data/presidentialTerms';
@@ -51,9 +51,18 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
   const [narrative, setNarrative] = useState<YearNarrativeDossier | null>(null);
   const [yearDebt, setYearDebt] = useState<{ totalDebtNairaM?: number | null; totalDebtUsdM?: number | null } | null>(null);
   const [coverageAudit, setCoverageAudit] = useState<CoverageAuditIndexPayload | null>(null);
+  const [spendingBreakdown, setSpendingBreakdown] = useState<{
+    capitalCount?: number;
+    capitalAmountNaira?: number;
+    recurrentCount?: number;
+    recurrentAmountNaira?: number;
+    capitalSharePct?: number;
+    recurrentSharePct?: number;
+  } | null>(null);
 
   useEffect(() => {
     let active = true;
+    setSpendingBreakdown(null);
     fetch(datasetUrl(`/datasets/narratives/${effectiveYear}.json`), { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: YearNarrativeDossier | null) => {
@@ -61,6 +70,13 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
       })
       .catch(() => {
         if (active) setNarrative(null);
+      });
+    fetchDataset<any>(`${effectiveYear}/statistics`)
+      .then((stats) => {
+        if (active) setSpendingBreakdown(stats?.spendingTypeBreakdown || null);
+      })
+      .catch(() => {
+        if (active) setSpendingBreakdown(null);
       });
     fetch(datasetUrl('/datasets/debt_profile.json'), { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
@@ -107,45 +123,51 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
   );
 
   const computedMetrics = useMemo(() => {
-    const recCount = records.length;
-    if (recCount === 0) {
+    let flagged = 0;
+    for (const r of records) {
+      if ((r.forensicEvidenceFlags?.length || 0) > 0) flagged++;
+    }
+    const evidenceCount = evidenceItemsCount ?? flagged;
+
+    if (
+      spendingBreakdown &&
+      typeof spendingBreakdown.capitalSharePct === 'number' &&
+      typeof spendingBreakdown.recurrentSharePct === 'number'
+    ) {
       return {
-        evidenceCount: evidenceItemsCount ?? 0,
-        infraCount: 0,
-        adminCount: 0,
+        evidenceCount,
+        capitalSharePct: spendingBreakdown.capitalSharePct,
+        recurrentSharePct: spendingBreakdown.recurrentSharePct,
+        capitalAmountNaira: spendingBreakdown.capitalAmountNaira || 0,
+        recurrentAmountNaira: spendingBreakdown.recurrentAmountNaira || 0,
+        capitalCount: spendingBreakdown.capitalCount || 0,
+        recurrentCount: spendingBreakdown.recurrentCount || 0,
+        fromMacroFallback: false,
       };
     }
 
-    let flagged = 0;
-    let infra = 0;
-    let admin = 0;
-    for (const r of records) {
-      if ((r.forensicEvidenceFlags?.length || 0) > 0) flagged++;
-      const sec = (r.mdaGovernanceTaxonomy?.sector || '').toLowerCase();
-      const sType = (r.recordIdentity?.spendingType || '').toUpperCase();
-      if (
-        sType === 'OVERHEAD' ||
-        sType === 'PERSONNEL' ||
-        sec.includes('administration') ||
-        sec.includes('finance') ||
-        sec.includes('legislature')
-      ) {
-        admin++;
-      } else {
-        infra++;
-      }
-    }
+    // Fallback to official enacted macro breakdown (never divide 200 sampled rows by totalProjects)
+    const macroTotal = historicalMacro?.officialTotalBudget || totalAmount || 1;
+    const macroCapAmt = historicalMacro?.totalCapitalBudget || 0;
+    const macroRecAmt = Math.max(0, macroTotal - macroCapAmt);
+    const capPct = Math.round((macroCapAmt / macroTotal) * 1000) / 10;
+    const recPct = Math.round((100 - capPct) * 10) / 10;
 
     return {
-      evidenceCount: evidenceItemsCount ?? flagged,
-      infraCount: infra,
-      adminCount: admin,
+      evidenceCount,
+      capitalSharePct: capPct,
+      recurrentSharePct: recPct,
+      capitalAmountNaira: macroCapAmt,
+      recurrentAmountNaira: macroRecAmt,
+      capitalCount: 0,
+      recurrentCount: 0,
+      fromMacroFallback: true,
     };
-  }, [records, evidenceItemsCount]);
+  }, [records, evidenceItemsCount, spendingBreakdown, historicalMacro, totalAmount]);
 
   const evidencePct = totalProjects > 0 ? ((computedMetrics.evidenceCount / totalProjects) * 100).toFixed(1) : '0.0';
-  const infraPct = totalProjects > 0 ? ((computedMetrics.infraCount / totalProjects) * 100).toFixed(1) : '0.0';
-  const adminPct = totalProjects > 0 ? ((computedMetrics.adminCount / totalProjects) * 100).toFixed(1) : '0.0';
+  const infraPct = computedMetrics.capitalSharePct.toFixed(1);
+  const adminPct = computedMetrics.recurrentSharePct.toFixed(1);
 
   const formatNairaCompact = (amt?: number) => {
     if (amt === undefined || amt === null || Number.isNaN(amt) || amt === 0) return '₦0';
@@ -416,8 +438,16 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
             <div className="font-mono tabular-nums" style={{ fontSize: '1.45rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0.35rem 0 0.25rem' }}>
               {infraPct}% / {adminPct}%
             </div>
-            <div className="font-mono tabular-nums" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-              {computedMetrics.infraCount.toLocaleString('en-US')} cap · {computedMetrics.adminCount.toLocaleString('en-US')} admin
+            <div
+              className="font-mono tabular-nums"
+              style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}
+              title={
+                computedMetrics.capitalCount > 0 || computedMetrics.recurrentCount > 0
+                  ? `${computedMetrics.capitalCount.toLocaleString('en-US')} capital · ${computedMetrics.recurrentCount.toLocaleString('en-US')} recurrent line items`
+                  : 'Enacted macro Capital vs. Recurrent & Debt split'
+              }
+            >
+              {formatNairaCompact(computedMetrics.capitalAmountNaira)} cap · {formatNairaCompact(computedMetrics.recurrentAmountNaira)} rec
             </div>
           </div>
           <div style={{ width: '36px', height: '36px', borderRadius: '8px', backgroundColor: '#f5f3ff', color: '#6d28d9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>

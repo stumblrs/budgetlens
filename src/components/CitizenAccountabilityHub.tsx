@@ -14,6 +14,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useBudgetDatabase } from '../context/BudgetDatabaseContext';
+import { apiUrl } from '../services/apiClient';
+import type { BudgetRecord } from '../services/budgetDatabaseEngine';
 import { NIGERIA_CONSTITUENCIES_DIRECTORY } from '../data/constituenciesDirectory';
 import {
   CITIZEN_INCOME_PRESETS,
@@ -82,8 +84,46 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
   const [areaQuery, setAreaQuery] = useState<string>('');
   const [stateFilter, setStateFilter] = useState<string>('ALL');
   const [paidOnly, setPaidOnly] = useState<boolean>(false);
+  const [serverNeighborhoodRecords, setServerNeighborhoodRecords] = useState<BudgetRecord[] | null>(null);
   const [copiedSummary, setCopiedSummary] = useState<boolean>(false);
   const [exporting, setExporting] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (subTab !== 'neighborhood') return;
+    let active = true;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      const qs = new URLSearchParams({
+        year: String(activeYear),
+        format: 'record',
+        limit: '50',
+      });
+      if (stateFilter !== 'ALL') {
+        qs.set('state', stateFilter);
+      }
+      if (areaQuery.trim().length >= 2) {
+        qs.set('q', areaQuery.trim());
+      }
+      fetch(apiUrl(`/api/v1/projects?${qs.toString()}`), {
+        signal: controller.signal,
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data: { items?: BudgetRecord[] } | null) => {
+          if (active && Array.isArray(data?.items)) {
+            setServerNeighborhoodRecords(data.items);
+          }
+        })
+        .catch(() => {
+          if (active) setServerNeighborhoodRecords(null);
+        });
+    }, 220);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [subTab, activeYear, stateFilter, areaQuery]);
 
   useEffect(() => {
     let active = true;
@@ -127,20 +167,25 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
     [activeYear, macroCred, oaugfIndex, lifecycleIndex]
   );
 
+  const effectiveNeighborhoodRecords =
+    serverNeighborhoodRecords && serverNeighborhoodRecords.length > 0
+      ? serverNeighborhoodRecords
+      : records;
+
   const areaHits = useMemo(
     () =>
       searchNeighborhoodProjects({
         query: areaQuery,
         stateFilter,
         paidOnly,
-        records,
+        records: effectiveNeighborhoodRecords,
         lifecycleIndex,
         compoundProjects,
         crossLedgerContext: effectiveEvidenceAllYears?.crossLedgerContext || null,
         oaugfIndex,
         limit: 50,
       }),
-    [areaQuery, stateFilter, paidOnly, records, lifecycleIndex, compoundProjects, effectiveEvidenceAllYears, oaugfIndex]
+    [areaQuery, stateFilter, paidOnly, effectiveNeighborhoodRecords, lifecycleIndex, compoundProjects, effectiveEvidenceAllYears, oaugfIndex]
   );
 
   const localSummary = useMemo(

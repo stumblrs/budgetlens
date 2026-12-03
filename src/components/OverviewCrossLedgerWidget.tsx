@@ -9,7 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { CompoundFlaggedProject } from '../utils/ruleEngine';
-import type { EvidenceEngineAllYearsPayload } from '../utils/evidenceEngineV3';
+import type { EvidenceEngineAllYearsPayload, YearEvidencePayload } from '../utils/evidenceEngineV3';
 import { getPresidentForYear } from '../data/presidentialTerms';
 import { ExpandableText } from './ExpandableText';
 
@@ -18,6 +18,7 @@ interface OverviewCrossLedgerWidgetProps {
   evidenceItemsCount: number;
   compoundProjects: CompoundFlaggedProject[];
   evidenceAllYears: EvidenceEngineAllYearsPayload | null;
+  yearEvidence?: YearEvidencePayload | null;
   onNavigateTab: (tab: string) => void;
   onSelectProject?: (project: any) => void;
 }
@@ -134,6 +135,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
   evidenceItemsCount,
   compoundProjects,
   evidenceAllYears,
+  yearEvidence = null,
   onNavigateTab,
   onSelectProject,
 }) => {
@@ -233,8 +235,13 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
   const oaugfYear = oaugfYearCountMap[financialYear] || null;
   const crossTotals = sweepMini?.headlineMetrics?.crossLedgerTotals;
 
+  const effectiveCompoundList =
+    yearEvidence?.topCompoundProjects && yearEvidence.topCompoundProjects.length > 0
+      ? yearEvidence.topCompoundProjects
+      : compoundProjects;
+
   const topCompoundItems = useMemo(() => {
-    return [...compoundProjects]
+    return [...effectiveCompoundList]
       .sort(
         (a, b) =>
           b.compoundRiskScore - a.compoundRiskScore ||
@@ -242,9 +249,18 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
           b.amount - a.amount
       )
       .slice(0, 5);
-  }, [compoundProjects]);
+  }, [effectiveCompoundList]);
 
+  const ruleFindingsCountInYear =
+    yearEvidence?.ruleFindingsCount ??
+    eeYearRow?.ruleFindingsCount ??
+    evidenceItemsCount;
+  const flaggedProjectsCountInYear =
+    yearEvidence?.flaggedProjectsCount ??
+    eeYearRow?.flaggedProjectsCount ??
+    compoundProjects.length;
   const crossLedgerCountInYear =
+    yearEvidence?.crossLedgerFindingsCount ??
     eeYearRow?.crossLedgerFindingsCount ??
     compoundProjects.reduce((acc, p) => acc + p.crossLedgerRuleCount, 0);
 
@@ -382,10 +398,10 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
           </div>
           <div>
             <div className="font-mono tabular-nums" style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-              {(eeYearRow?.ruleFindingsCount ?? evidenceItemsCount).toLocaleString()} Rule Hits
+              {ruleFindingsCountInYear.toLocaleString()} Rule Hits
             </div>
             <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: '#047857', fontWeight: 600 }}>
-              {crossLedgerCountInYear.toLocaleString()} cross-ledger · {(eeYearRow?.flaggedProjectsCount ?? compoundProjects.length).toLocaleString()} flagged projects
+              {crossLedgerCountInYear.toLocaleString()} cross-ledger · {flaggedProjectsCountInYear.toLocaleString()} flagged projects
             </div>
           </div>
           <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>

@@ -604,12 +604,16 @@ class BudgetDatabaseEngine {
     return years.map(yr => {
       const sumEntry = this.summaryData?.yearSummaries?.[String(yr)];
       const records = this.recordsByYear.get(yr);
-      const totalAmount = records && records.length > 0
-        ? records.reduce((s, r) => s + r.recordIdentity.amountNaira, 0)
-        : (sumEntry?.totalAmountNaira || 0);
-      const capitalCount = records && records.length > 0
-        ? records.length
-        : (sumEntry?.recordCount || 0);
+      const totalAmount =
+        sumEntry && sumEntry.totalAmountNaira > 0
+          ? sumEntry.totalAmountNaira
+          : (records && records.length > 0
+              ? records.reduce((s, r) => s + r.recordIdentity.amountNaira, 0)
+              : 0);
+      const capitalCount =
+        sumEntry && sumEntry.recordCount > 0
+          ? sumEntry.recordCount
+          : (records?.length || 0);
       return {
         year: yr,
         totalAmount,
@@ -621,6 +625,11 @@ class BudgetDatabaseEngine {
 
   // Feature Query 9: Benford's Law Mathematical Audit Engine (Nigrini MAD + Chi-Square df=8 + Flagged MDAs)
   public getBenfordAnalysis(year: number = this.activeYear): BenfordAnalysisResult {
+    const pre = this.forensicsData?.byYear?.[String(year)]?.benford;
+    if (pre) {
+      return pre;
+    }
+
     const records = this.recordsByYear.get(year);
     if (records && records.length > 0) {
       const amounts: number[] = [];
@@ -633,11 +642,6 @@ class BudgetDatabaseEngine {
       return computeBenfordFromAmounts(amounts, year, mdaPairs);
     }
 
-    const pre = this.forensicsData?.byYear?.[String(year)]?.benford;
-    if (pre) {
-      return pre;
-    }
-
     return computeBenfordFromAmounts([], year);
   }
 
@@ -645,9 +649,10 @@ class BudgetDatabaseEngine {
   public getRealTermsSpending(year: number = this.activeYear) {
     const macro = getMacroForYear(year);
     const records = this.recordsByYear.get(year) || [];
-    const totalNaira = records.length > 0
-      ? records.reduce((s, r) => s + r.recordIdentity.amountNaira, 0)
-      : (this.summaryData?.yearSummaries?.[String(year)]?.totalAmountNaira || 0);
+    const summaryTotal = this.summaryData?.yearSummaries?.[String(year)]?.totalAmountNaira || 0;
+    const totalNaira = summaryTotal > 0
+      ? summaryTotal
+      : records.reduce((s, r) => s + r.recordIdentity.amountNaira, 0);
     const equivalentUsd = totalNaira / macro.fxNairaPerUsd;
     const real2026Naira = totalNaira * macro.cpiDeflatorTo2026;
 
@@ -670,6 +675,26 @@ class BudgetDatabaseEngine {
     year: number = this.activeYear,
     includeRoutineOverhead: boolean = false
   ): DuplicateRingCluster[] {
+    const pre = this.forensicsData?.byYear?.[String(year)]?.duplicateRings;
+    if (pre) {
+      const combined = includeRoutineOverhead
+        ? [...(pre.topRings || []), ...(pre.boilerplateSampleRings || [])]
+        : [...(pre.topRings || [])];
+
+      return combined.map((c) => {
+        const mdas = c.mdasInvolved || c.mdasIninvolved || [];
+        return {
+          ...c,
+          mdasInvolved: mdas,
+          mdasIninvolved: mdas,
+          sampleRecords: (c.sampleRecords || []).map((sr) => ({
+            ...sr,
+            projectName: sr.projectName || c.normalizedTitle,
+          })),
+        };
+      });
+    }
+
     const records = this.recordsByYear.get(year);
     if (records && records.length > 0) {
       const titleMap = new Map<string, BudgetRecord[]>();
@@ -737,29 +762,19 @@ class BudgetDatabaseEngine {
       });
     }
 
-    const pre = this.forensicsData?.byYear?.[String(year)]?.duplicateRings;
-    if (!pre) return [];
-
-    const combined = includeRoutineOverhead
-      ? [...(pre.topRings || []), ...(pre.boilerplateSampleRings || [])]
-      : [...(pre.topRings || [])];
-
-    return combined.map((c) => {
-      const mdas = c.mdasInvolved || c.mdasIninvolved || [];
-      return {
-        ...c,
-        mdasInvolved: mdas,
-        mdasIninvolved: mdas,
-        sampleRecords: (c.sampleRecords || []).map((sr) => ({
-          ...sr,
-          projectName: sr.projectName || c.normalizedTitle,
-        })),
-      };
-    });
+    return [];
   }
 
   // Feature Query 12: Off-Budget & Virement Fund Injection Analytics (4 Forensic Buckets)
   public getVirementAnalytics(year: number = this.activeYear): VirementAnalyticsResult {
+    const pre = this.forensicsData?.byYear?.[String(year)]?.virements;
+    if (pre) {
+      return {
+        ...pre,
+        records: pre.records || pre.topRecords || [],
+      };
+    }
+
     const records = this.recordsByYear.get(year);
     if (records && records.length > 0) {
       const buckets = new Map<VirementCategoryKey, { key: VirementCategoryKey; label: string; count: number; totalNaira: number }>();
@@ -803,14 +818,6 @@ class BudgetDatabaseEngine {
         totalNairaFormatted: this.formatNaira(totalNaira),
         categoryBreakdown: VIREMENT_CATEGORY_DEFS.map((d) => buckets.get(d.key)!),
         records: matched,
-      };
-    }
-
-    const pre = this.forensicsData?.byYear?.[String(year)]?.virements;
-    if (pre) {
-      return {
-        ...pre,
-        records: pre.records || pre.topRecords || [],
       };
     }
 
