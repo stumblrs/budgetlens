@@ -45,6 +45,11 @@ const MIGRATION_SPECS = [
     path: resolve(process.cwd(), 'worker/migrations/app/0002_tip_photos.sql'),
     requiredTables: ['tip_photos', 'idx_tip_photos_tip'],
   },
+  {
+    name: 'app_0003_evidence_flagged_projects',
+    path: resolve(process.cwd(), 'worker/migrations/app/0003_evidence_flagged_projects.sql'),
+    requiredTables: ['evidence_flagged_projects', 'idx_efp_year_score', 'idx_efp_year_sev'],
+  },
 ];
 
 describe('Cloudflare D1 Migrations & Health Probe (P8-CP-2)', () => {

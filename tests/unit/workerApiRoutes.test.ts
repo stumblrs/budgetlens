@@ -100,6 +100,7 @@ describe('Cloudflare Worker API Routes (P8-CP-3) against Real SQLite + FTS5', ()
     dbLedgers.exec(readFileSync(resolve(process.cwd(), 'worker/migrations/ledgers/0001_init.sql'), 'utf8'));
     dbApp.exec(readFileSync(resolve(process.cwd(), 'worker/migrations/app/0001_init.sql'), 'utf8'));
     dbApp.exec(readFileSync(resolve(process.cwd(), 'worker/migrations/app/0002_tip_photos.sql'), 'utf8'));
+    dbApp.exec(readFileSync(resolve(process.cwd(), 'worker/migrations/app/0003_evidence_flagged_projects.sql'), 'utf8'));
 
     // Seed DB_BUDGETS
     dbBudgets
@@ -391,6 +392,79 @@ describe('Cloudflare Worker API Routes (P8-CP-3) against Real SQLite + FTS5', ()
         JSON.stringify({ docId: '33', year: 2019, mdaName: 'FEDERAL MINISTRY OF WATER RESOURCES', amountNaira: 55_000_000 })
       );
 
+    dbApp
+      .prepare(
+        `INSERT INTO evidence_flagged_projects (
+          id, financial_year, project_code, project_name, mda_name, sector,
+          amount_naira, pdf_page, highest_severity, rule_count, cross_ledger_count,
+          compound_risk_score, paid_on_paper, bill_inserted, mda_oaugf_issues,
+          mda_personal_payout, rule_ids_csv, payload_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      )
+      .run(
+        '2026:EV-TEST-1',
+        2026,
+        'ERGP2026999',
+        'PURCHASE OF VEHICLES BY AGRIC AGENCY',
+        'MINISTRY OF AGRICULTURE',
+        'Agriculture & Water',
+        250_000_000,
+        14,
+        'high',
+        2,
+        1,
+        62,
+        1,
+        0,
+        12,
+        0,
+        ',MDA_MANDATE_MISMATCH,PAID_ON_PAPER_HIGH_RISK,',
+        JSON.stringify({
+          projectKey: '2026:ERGP2026999:14:250000000',
+          id: 'P-2026-999',
+          projectCode: 'ERGP2026999',
+          projectName: 'PURCHASE OF VEHICLES BY AGRIC AGENCY',
+          agency: 'MINISTRY OF AGRICULTURE',
+          sector: 'Agriculture & Water',
+          financialYear: 2026,
+          amount: 250_000_000,
+          page: 14,
+          highestSeverity: 'high',
+          compoundRiskScore: 62,
+          ruleCount: 2,
+          crossLedgerRuleCount: 1,
+          triggeredRules: [
+            {
+              ruleId: 'MDA_MANDATE_MISMATCH',
+              ruleName: 'MDA Mandate Mismatch',
+              severity: 'high',
+              ledgerScope: 'TEXT_AND_DOMAIN',
+              reason: 'Test mismatch',
+            },
+            {
+              ruleId: 'PAID_ON_PAPER_HIGH_RISK',
+              ruleName: 'Paid-on-Paper High-Risk Disbursement',
+              severity: 'high',
+              ledgerScope: 'CROSS_LEDGER',
+              reason: 'Test POP',
+            },
+          ],
+          crossLedgerBadges: {
+            paidOnPaper: true,
+            billInsertedOrInflated: false,
+            zombieRecurringLineage: false,
+            mdaOaugfIssuesCount: 12,
+            mdaOaugfRepeatCount: 1,
+            mdaOaugfAmountNaira: 100_000_000,
+            mdaIntegrityGrade: 'D',
+            mdaCompositeScore: 42,
+            mdaPersonalOrOpaquePayoutFlag: false,
+            mdaConvergenceFlags: [],
+            mdaRepeatAssetCategories: [],
+          },
+        })
+      );
+
     env = {
       ENVIRONMENT: 'test',
       ADMIN_KEY: 'test-secret-admin-key',
@@ -493,6 +567,13 @@ describe('Cloudflare Worker API Routes (P8-CP-3) against Real SQLite + FTS5', ()
     expect(linRes.status).toBe(200);
     const linBody = (await linRes.json()) as { totalMatches: number };
     expect(linBody.totalMatches).toBe(1);
+
+    const evRes = await app.request('/api/v1/forensics/evidence?year=2026&rule_id=MDA_MANDATE_MISMATCH&cross_filter=PAID_ON_PAPER&limit=5', undefined, env);
+    expect(evRes.status).toBe(200);
+    const evBody = (await evRes.json()) as { ok: boolean; totalMatches: number; items: Array<{ projectCode: string }> };
+    expect(evBody.ok).toBe(true);
+    expect(evBody.totalMatches).toBe(1);
+    expect(evBody.items[0].projectCode).toBe('ERGP2026999');
   });
 
   it('serves dynamic /debt projections and /cbn governors directory', async () => {

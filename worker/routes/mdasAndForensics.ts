@@ -332,6 +332,76 @@ mdasAndForensicsRouter.get('/forensics/:pillar', async (c) => {
     });
   }
 
+  if (pillar === 'evidence') {
+    const yearRaw = (c.req.query('year') || '').trim();
+    const year = Number.parseInt(yearRaw, 10);
+    if (!Number.isFinite(year) || year < 1999 || year > 2030) {
+      return c.json({ ok: false, error: 'Valid financial year (1999–2030) is required' }, 400);
+    }
+
+    const evLimit = clampInt(c.req.query('limit'), 15, 1, 100);
+    const evOffset = clampInt(c.req.query('offset'), 0, 0, 50000);
+    const ruleId = (c.req.query('rule_id') || '').trim().replace(/[,%]/g, '');
+    const severity = (c.req.query('severity') || '').trim().toLowerCase();
+    const crossFilter = (c.req.query('cross_filter') || '').trim().toUpperCase();
+    const qLow = (c.req.query('q') || '').trim().slice(0, 120).toLowerCase();
+
+    const clauses: string[] = ['financial_year = ?'];
+    const params: unknown[] = [year];
+
+    if (ruleId) {
+      clauses.push('rule_ids_csv LIKE ?');
+      params.push(`%,${ruleId},%`);
+    }
+    if (severity && severity !== 'all' && ['high', 'medium', 'low'].includes(severity)) {
+      clauses.push('highest_severity = ?');
+      params.push(severity);
+    }
+    if (crossFilter === 'MULTI_FLAG') {
+      clauses.push('rule_count >= 2');
+    } else if (crossFilter === 'PAID_ON_PAPER') {
+      clauses.push('paid_on_paper = 1');
+    } else if (crossFilter === 'NASS_INSERTION') {
+      clauses.push('bill_inserted = 1');
+    } else if (crossFilter === 'OAUGF_INDICTED') {
+      clauses.push('mda_oaugf_issues >= 5');
+    } else if (crossFilter === 'PERSONAL_PAYOUT_MDA') {
+      clauses.push('mda_personal_payout = 1');
+    }
+    if (qLow) {
+      const likeArg = `%${qLow}%`;
+      clauses.push(
+        '(LOWER(project_name) LIKE ? OR LOWER(project_code) LIKE ? OR LOWER(mda_name) LIKE ? OR LOWER(rule_ids_csv) LIKE ?)'
+      );
+      params.push(likeArg, likeArg, likeArg, likeArg);
+    }
+
+    const whereSql = `WHERE ${clauses.join(' AND ')}`;
+    const [itemsRes, countRow] = await Promise.all([
+      dbApp
+        .prepare(
+          `SELECT payload_json FROM evidence_flagged_projects ${whereSql} ORDER BY compound_risk_score DESC, cross_ledger_count DESC, amount_naira DESC LIMIT ? OFFSET ?`
+        )
+        .bind(...params, evLimit, evOffset)
+        .all<{ payload_json: string }>(),
+      dbApp
+        .prepare(`SELECT COUNT(*) AS cnt FROM evidence_flagged_projects ${whereSql}`)
+        .bind(...params)
+        .first<{ cnt: number }>(),
+    ]);
+
+    c.header('Cache-Control', CACHE_PUBLIC_SHORT);
+    return c.json({
+      ok: true,
+      pillar: 'evidence',
+      financialYear: year,
+      totalMatches: Number(countRow?.cnt ?? 0),
+      limit: evLimit,
+      offset: evOffset,
+      items: (itemsRes.results || []).map((r) => JSON.parse(r.payload_json)),
+    });
+  }
+
   if (pillar === 'lineages') {
     const lineagesData = await loadAppDataset<{
       generatedAt?: string;
