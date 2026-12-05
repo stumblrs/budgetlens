@@ -26,6 +26,7 @@ const TAB_BREADCRUMBS: Record<string, { group: string; label: string }> = {
   overview: { group: 'Observatory', label: 'Executive Overview' },
   citizen: { group: 'Observatory', label: 'Citizen Tax Receipt & Neighborhood' },
   oaugf: { group: 'Observatory', label: 'OAuGF Audit Negligences' },
+  extractive: { group: 'Observatory', label: 'Extractive & FAAC' },
   compare: { group: 'Observatory', label: '1999–2026 Presidential Compare' },
   scrutiny: { group: 'Observatory', label: 'Presidential Scrutiny Sweep' },
   cbn: { group: 'Observatory', label: 'CBN Governors & Debt Ledger' },

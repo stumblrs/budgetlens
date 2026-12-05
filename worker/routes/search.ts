@@ -10,6 +10,48 @@ import {
 
 export const searchRouter = new Hono<{ Bindings: WorkerEnv }>();
 
+async function queryContractorRitcPayments(
+  dbLedgers: D1Database | undefined,
+  candidates: string[],
+  coreKey: string
+): Promise<Array<Record<string, unknown>>> {
+  if (!dbLedgers || candidates.length === 0) return [];
+  try {
+    const inPlaceholders = candidates.map(() => '?').join(', ');
+    const likeClauses =
+      coreKey.length >= 3
+        ? ' OR norm_vendor = ? OR norm_vendor LIKE ? OR norm_vendor LIKE ? OR norm_vendor LIKE ?'
+        : '';
+    const bindParams: unknown[] =
+      coreKey.length >= 3
+        ? [...candidates, coreKey, `${coreKey} %`, `MESSRS ${coreKey}%`, `M S ${coreKey}%`]
+        : [...candidates];
+    const ritcRes = await dbLedgers
+      .prepare(
+        `SELECT id, tranche, payment_date, road_description, fi_number, currency, amount_local, fx_rate, amount_usd, matched_budget_count
+         FROM neiti_ritc_payments
+         WHERE (norm_vendor IN (${inPlaceholders})${likeClauses})
+         ORDER BY amount_local DESC LIMIT 50`
+      )
+      .bind(...bindParams)
+      .all<Record<string, unknown>>();
+    return (ritcRes.results || []).map((r) => ({
+      id: r.id,
+      tranche: r.tranche || '',
+      paymentDate: r.payment_date || '',
+      roadDescription: r.road_description || '',
+      fiNumber: r.fi_number || '',
+      currency: r.currency || 'NGN',
+      amountLocal: Number(r.amount_local || 0),
+      fxRate: Number(r.fx_rate || 0),
+      amountUsd: Number(r.amount_usd || 0),
+      matchedBudgetCount: Number(r.matched_budget_count || 0),
+    }));
+  } catch {
+    return [];
+  }
+}
+
 searchRouter.get('/search', async (c) => {
   const t0 = Date.now();
   const q = (c.req.query('q') || '').slice(0, 200);
@@ -353,10 +395,24 @@ searchRouter.get('/procurement/contractor-history', async (c) => {
     });
   }
 
-  const candidates = [key, `M S ${key}`, `MS ${key}`, `MESSRS ${key}`];
+  const normFull = normalizeEntityName(name);
+  const candidates = Array.from(
+    new Set(
+      [
+        key,
+        `M S ${key}`,
+        `MS ${key}`,
+        `MESSRS ${key}`,
+        ...(normFull
+          ? [normFull, `M S ${normFull}`, `MS ${normFull}`, `MESSRS ${normFull}`]
+          : []),
+      ].filter(Boolean)
+    )
+  );
+  const inPlaceholders = candidates.map(() => '?').join(', ');
   const dbLedgers = c.env?.DB_LEDGERS;
   if (dbLedgers) {
-    const [cAgg, cRowsRes, gAgg, gRowsRes] = await Promise.all([
+    const [cAgg, cRowsRes, gAgg, gRowsRes, ritcPayments] = await Promise.all([
       dbLedgers
         .prepare(
           `
@@ -364,7 +420,7 @@ searchRouter.get('/procurement/contractor-history', async (c) => {
                  COALESCE(SUM(contract_award_naira), 0) AS awarded,
                  COALESCE(SUM(total_paid_naira), 0) AS paid
           FROM nocopo_contracts
-          WHERE norm_contractor IN (?, ?, ?, ?) AND contract_award_naira > 0
+          WHERE norm_contractor IN (${inPlaceholders}) AND contract_award_naira > 0
           `
         )
         .bind(...candidates)
@@ -376,7 +432,7 @@ searchRouter.get('/procurement/contractor-history', async (c) => {
                  bpp_contractor_id, contract_award_naira, total_paid_naira,
                  award_date, procurement_method, project_code, match_type
           FROM nocopo_contracts
-          WHERE norm_contractor IN (?, ?, ?, ?) AND contract_award_naira > 0
+          WHERE norm_contractor IN (${inPlaceholders}) AND contract_award_naira > 0
           ORDER BY financial_year DESC, contract_award_naira DESC
           LIMIT ?
           `
@@ -388,7 +444,7 @@ searchRouter.get('/procurement/contractor-history', async (c) => {
           `
           SELECT COUNT(*) AS cnt, COALESCE(SUM(amount_naira), 0) AS amt
           FROM govspend_payments
-          WHERE norm_beneficiary IN (?, ?, ?, ?) AND amount_naira > 0
+          WHERE norm_beneficiary IN (${inPlaceholders}) AND amount_naira > 0
           `
         )
         .bind(...candidates)
@@ -399,18 +455,22 @@ searchRouter.get('/procurement/contractor-history', async (c) => {
           SELECT payment_no, payment_date, financial_year, payer_code,
                  organization_name, beneficiary_name, amount_naira, description
           FROM govspend_payments
-          WHERE norm_beneficiary IN (?, ?, ?, ?) AND amount_naira > 0
+          WHERE norm_beneficiary IN (${inPlaceholders}) AND amount_naira > 0
           ORDER BY payment_date DESC, amount_naira DESC
           LIMIT ?
           `
         )
         .bind(...candidates, limit)
         .all<Record<string, unknown>>(),
+      queryContractorRitcPayments(dbLedgers, candidates, key),
     ]);
 
     const cRows = cRowsRes.results || [];
     const gRows = gRowsRes.results || [];
-    if (cRows.length > 0 || gRows.length > 0 || !c.env?.DB_APP) {
+    const totalRitcNgn = ritcPayments.reduce((s, r) => s + (r.currency === 'NGN' ? Number(r.amountLocal || 0) : 0), 0);
+    const totalRitcUsd = ritcPayments.reduce((s, r) => s + Number(r.amountUsd || 0), 0);
+
+    if (cRows.length > 0 || gRows.length > 0 || ritcPayments.length > 0 || !c.env?.DB_APP) {
       return c.json({
         available: true,
         contractorName: name,
@@ -445,16 +505,21 @@ searchRouter.get('/procurement/contractor-history', async (c) => {
           amountNaira: Number(r.amount_naira || 0),
           description: r.description || '',
         })),
+        ritcPayments,
+        totalRitcNgn,
+        totalRitcUsd,
         elapsedMs: Date.now() - t0,
       });
     }
   }
 
   if (c.env?.DB_APP) {
+    const appLookupKeys = [name, name.toUpperCase(), ...candidates];
+    const appInPlaceholders = appLookupKeys.map(() => '?').join(', ');
     let dossier = await c.env.DB_APP.prepare(
-      'SELECT contractor_key, payload_json FROM contractor_dossiers WHERE contractor_key IN (?, ?, ?, ?, ?, ?) LIMIT 1'
+      `SELECT contractor_key, payload_json FROM contractor_dossiers WHERE contractor_key IN (${appInPlaceholders}) LIMIT 1`
     )
-      .bind(name, name.toUpperCase(), ...candidates)
+      .bind(...appLookupKeys)
       .first<{ contractor_key: string; payload_json: string }>();
     if (!dossier) {
       dossier = await c.env.DB_APP.prepare(
@@ -470,6 +535,7 @@ searchRouter.get('/procurement/contractor-history', async (c) => {
       };
       const contracts = (parsed.contracts || []).slice(0, limit);
       const payments = (parsed.payments || []).slice(0, limit);
+      const ritcPayments = await queryContractorRitcPayments(dbLedgers, candidates, key);
       return c.json({
         available: true,
         contractorName: name,
@@ -490,6 +556,9 @@ searchRouter.get('/procurement/contractor-history', async (c) => {
           0
         ),
         payments,
+        ritcPayments,
+        totalRitcNgn: ritcPayments.reduce((s, r) => s + (r.currency === 'NGN' ? Number(r.amountLocal || 0) : 0), 0),
+        totalRitcUsd: ritcPayments.reduce((s, r) => s + Number(r.amountUsd || 0), 0),
         elapsedMs: Date.now() - t0,
       });
     }

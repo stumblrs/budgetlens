@@ -1,6 +1,7 @@
 # Raw & Large Downloaded Archives
 bir_pdfs/
 policy_pdfs/
+cepti-neit/
 NocopoJson/
 govspend_data/
 source_pdfs/
@@ -38,6 +39,7 @@ ingestion/checkpoints_data/
 ingestion/ingestion_registry.json
 ingestion/staging/
 ingestion/oaugf_extracted/
+ingestion/extracted_cepti_neit/
 
 # Environment & Cloudflare Local State / Secrets
 .env

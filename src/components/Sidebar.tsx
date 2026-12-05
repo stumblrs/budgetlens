@@ -127,6 +127,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { id: 'compare', label: '1999–2026 Compare', icon: <GitCompare size={15} /> },
         { id: 'scrutiny', label: 'Presidential Scrutiny', icon: <Scale size={15} /> },
         { id: 'cbn', label: 'CBN & Debt Ledger', icon: <Landmark size={15} />, badge: 'New' },
+        { id: 'extractive', label: 'Extractive & FAAC', icon: <Layers size={15} />, badge: 'New' },
         { id: 'trends', label: 'Spending Trends', icon: <TrendingUp size={15} /> },
         { id: 'execution', label: 'Execution & Contracts', icon: <FileCheck2 size={15} /> },
       ],

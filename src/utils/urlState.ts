@@ -2,6 +2,7 @@ export const VALID_TABS = new Set([
   'overview',
   'citizen',
   'oaugf',
+  'extractive',
   'compare',
   'scrutiny',
   'cbn',

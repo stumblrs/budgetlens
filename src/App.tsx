@@ -71,6 +71,9 @@ const HistoricalPresidentialCompare = lazy(() =>
 const CbnGovernorsAndDebtHub = lazy(() =>
   import('./components/CbnGovernorsAndDebtHub').then((m) => ({ default: m.CbnGovernorsAndDebtHub }))
 );
+const ExtractiveAndFaacExplorer = lazy(() =>
+  import('./components/ExtractiveAndFaacExplorer').then((m) => ({ default: m.ExtractiveAndFaacExplorer }))
+);
 const DuplicateClustersExplorer = lazy(() =>
   import('./components/DuplicateClustersExplorer').then((m) => ({ default: m.DuplicateClustersExplorer }))
 );
@@ -822,6 +825,10 @@ export function App() {
                                       }}
                                       onNavigateTab={(tab) => setActiveTab(tab)}
                                     />
+                                  ) :
+
+                                  activeTab === 'extractive' ? (
+                                    <ExtractiveAndFaacExplorer />
                                   ) :
 
                                   activeTab === 'duplicates' ? (

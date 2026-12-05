@@ -458,45 +458,92 @@ async function handleAiQuery(rawBody: unknown, env: WorkerEnv | undefined) {
   const extraAllowedAmounts: number[] = [];
 
   if (env?.DB_LEDGERS && ftsExpr) {
-    const [oaugfRes, policyRes, nocopoAgg, govAgg] = await Promise.all([
-      env.DB_LEDGERS.prepare(
-        `
-        SELECT o.doc_title, o.primary_year, o.page_number, SUBSTR(o.chunk_text, 1, 240) AS excerpt
-        FROM oaugf_fts f JOIN oaugf_chunks o ON o.id = f.rowid
-        WHERE oaugf_fts MATCH ?
-        LIMIT 3
-        `
-      )
-        .bind(ftsExpr)
-        .all<{ doc_title: string; primary_year: number | null; page_number: number; excerpt: string }>(),
-      env.DB_LEDGERS.prepare(
-        `
-        SELECT p.doc_title, p.fiscal_year_start, p.page_number, SUBSTR(p.chunk_text, 1, 240) AS excerpt
-        FROM policy_fts f JOIN policy_chunks p ON p.id = f.rowid
-        WHERE policy_fts MATCH ?
-        LIMIT 3
-        `
-      )
-        .bind(ftsExpr)
-        .all<{ doc_title: string; fiscal_year_start: number | null; page_number: number; excerpt: string }>(),
-      env.DB_LEDGERS.prepare(
-        `
-        SELECT COUNT(*) AS cnt, COALESCE(SUM(c.contract_award_naira), 0) AS amt
-        FROM nocopo_fts f JOIN nocopo_contracts c ON c.rowid = f.rowid
-        WHERE nocopo_fts MATCH ?
-        `
-      )
-        .bind(ftsExpr)
-        .first<{ cnt: number; amt: number }>(),
-      env.DB_LEDGERS.prepare(
-        `
-        SELECT COUNT(*) AS cnt, COALESCE(SUM(g.amount_naira), 0) AS amt
-        FROM govspend_fts f JOIN govspend_payments g ON g.rowid = f.rowid
-        WHERE govspend_fts MATCH ?
-        `
-      )
-        .bind(ftsExpr)
-        .first<{ cnt: number; amt: number }>(),
+    const safeAll = <T,>(p: Promise<D1Result<T>>) =>
+      p.catch(() => ({ results: [] as T[] }));
+    const safeFirst = <T,>(p: Promise<T | null>) => p.catch(() => null);
+
+    const [oaugfRes, policyRes, nocopoAgg, govAgg, neitiRes, icpcRes, ritcAgg] = await Promise.all([
+      safeAll(
+        env.DB_LEDGERS.prepare(
+          `
+          SELECT o.doc_title, o.primary_year, o.page_number, SUBSTR(o.chunk_text, 1, 240) AS excerpt
+          FROM oaugf_fts f JOIN oaugf_chunks o ON o.id = f.rowid
+          WHERE oaugf_fts MATCH ?
+          LIMIT 3
+          `
+        )
+          .bind(ftsExpr)
+          .all<{ doc_title: string; primary_year: number | null; page_number: number; excerpt: string }>()
+      ),
+      safeAll(
+        env.DB_LEDGERS.prepare(
+          `
+          SELECT p.doc_title, p.fiscal_year_start, p.page_number, SUBSTR(p.chunk_text, 1, 240) AS excerpt
+          FROM policy_fts f JOIN policy_chunks p ON p.id = f.rowid
+          WHERE policy_fts MATCH ?
+          LIMIT 3
+          `
+        )
+          .bind(ftsExpr)
+          .all<{ doc_title: string; fiscal_year_start: number | null; page_number: number; excerpt: string }>()
+      ),
+      safeFirst(
+        env.DB_LEDGERS.prepare(
+          `
+          SELECT COUNT(*) AS cnt, COALESCE(SUM(c.contract_award_naira), 0) AS amt
+          FROM nocopo_fts f JOIN nocopo_contracts c ON c.rowid = f.rowid
+          WHERE nocopo_fts MATCH ?
+          `
+        )
+          .bind(ftsExpr)
+          .first<{ cnt: number; amt: number }>()
+      ),
+      safeFirst(
+        env.DB_LEDGERS.prepare(
+          `
+          SELECT COUNT(*) AS cnt, COALESCE(SUM(g.amount_naira), 0) AS amt
+          FROM govspend_fts f JOIN govspend_payments g ON g.rowid = f.rowid
+          WHERE govspend_fts MATCH ?
+          `
+        )
+          .bind(ftsExpr)
+          .first<{ cnt: number; amt: number }>()
+      ),
+      safeAll(
+        env.DB_LEDGERS.prepare(
+          `
+          SELECT a.doc_title, a.doc_family, a.primary_year, a.page_number, SUBSTR(a.chunk_text, 1, 240) AS excerpt
+          FROM neiti_audit_fts f JOIN neiti_audit_chunks a ON a.id = f.rowid
+          WHERE neiti_audit_fts MATCH ?
+          LIMIT 3
+          `
+        )
+          .bind(ftsExpr)
+          .all<{ doc_title: string; doc_family: string; primary_year: number | null; page_number: number; excerpt: string }>()
+      ),
+      safeAll(
+        env.DB_LEDGERS.prepare(
+          `
+          SELECT c.case_number, c.case_title, c.charge_no, c.pdf_page, c.offence_statute
+          FROM icpc_cases_fts f JOIN icpc_cases c ON c.rowid = f.rowid
+          WHERE icpc_cases_fts MATCH ?
+          LIMIT 3
+          `
+        )
+          .bind(ftsExpr)
+          .all<{ case_number: number; case_title: string; charge_no: string; pdf_page: number; offence_statute: string }>()
+      ),
+      safeFirst(
+        env.DB_LEDGERS.prepare(
+          `
+          SELECT COUNT(*) AS cnt, COALESCE(SUM(amount_local), 0) AS amt_ngn
+          FROM neiti_ritc_payments
+          WHERE UPPER(vendor_name) LIKE ? OR UPPER(road_description) LIKE ?
+          `
+        )
+          .bind(`%${question.slice(0, 60).toUpperCase()}%`, `%${question.slice(0, 60).toUpperCase()}%`)
+          .first<{ cnt: number; amt_ngn: number }>()
+      ),
     ]);
 
     for (const o of oaugfRes.results || []) {
@@ -517,6 +564,24 @@ async function handleAiQuery(rawBody: unknown, env: WorkerEnv | undefined) {
         excerpt: p.excerpt,
       });
     }
+    for (const n of neitiRes.results || []) {
+      policyCitations.push({
+        sourceType: n.doc_family || 'NEITI_AUDIT',
+        title: n.doc_title,
+        page: Number(n.page_number),
+        year: n.primary_year,
+        excerpt: n.excerpt,
+      });
+    }
+    for (const ic of icpcRes.results || []) {
+      policyCitations.push({
+        sourceType: 'ICPC_ONGOING_DOCKET',
+        title: `Case #${ic.case_number}: ${ic.case_title} (${ic.charge_no || 'Ongoing Docket'})`,
+        page: Number(ic.pdf_page),
+        year: null,
+        excerpt: `${ic.offence_statute} [Ongoing matter; defendant presumed innocent until convicted.]`,
+      });
+    }
     if (Number(nocopoAgg?.cnt || 0) > 0) {
       extraAllowedAmounts.push(Number(nocopoAgg!.amt));
       leadLines.push(
@@ -527,6 +592,12 @@ async function handleAiQuery(rawBody: unknown, env: WorkerEnv | undefined) {
       extraAllowedAmounts.push(Number(govAgg!.amt));
       leadLines.push(
         `Federal Treasury Disbursements: ${Number(govAgg!.cnt).toLocaleString()} vouchers totaling ${formatNairaShort(Number(govAgg!.amt))}.`
+      );
+    }
+    if (Number(ritcAgg?.cnt || 0) > 0) {
+      extraAllowedAmounts.push(Number(ritcAgg!.amt_ngn));
+      leadLines.push(
+        `NNPC Road Tax-Credit (RITC) Cross-Check: ${Number(ritcAgg!.cnt).toLocaleString()} tranches totaling ${formatNairaShort(Number(ritcAgg!.amt_ngn))}.`
       );
     }
   }

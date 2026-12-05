@@ -23,7 +23,31 @@ import {
 import { buildCanonicalPermalink } from '../utils/urlState';
 import { ExpandableText } from './ExpandableText';
 
-type OaugfSubTab = 'issues' | 'mdas' | 'convergence' | 'reports';
+type OaugfSubTab = 'issues' | 'mdas' | 'convergence' | 'reports' | 'cepti' | 'icpc';
+
+interface IcpcCeptiPayload {
+  cepti?: {
+    phase4?: { trackedStatesCount?: number; totalTrackedProjectsFromStateTable?: number; stateDistribution?: Array<{ sn: number; state: string; trackedProjects: number; sharePct: number }> };
+    phase5?: { highlightsExtracted?: Record<string, string | null> };
+    ongoingCases?: { totalCases: number; casesWithMdaHint: number; legalNotice: string; topMdaMentions?: Array<{ mdaName: string; caseCount: number }> };
+  };
+  zipConstituency?: {
+    '2022'?: { totalCount: number; totalAmountNaira: number };
+    '2023'?: { totalCount: number; totalAmountNaira: number; scopeCounts?: Record<string, number>; scopeTotalsNaira?: Record<string, number> };
+  } | null;
+}
+
+interface IcpcCaseItem {
+  caseId: string;
+  caseNumber: number;
+  caseTitle: string;
+  mdaName: string;
+  chargeNo: string;
+  courtAndJudge: string;
+  offenceStatute: string;
+  statusLabel: string;
+  pdfPage: number;
+}
 
 interface ConvergenceIndexPayload {
   status: string;
@@ -64,6 +88,11 @@ function fmtNairaCompact(amt: number | null | undefined): string {
   return `₦${Math.round(amt).toLocaleString('en-US')}`;
 }
 
+function fmtRecoveryText(raw: string | null | undefined, fallback: string): string {
+  const s = (raw || fallback).trim();
+  return s.replace(/^N\s*(?=\d)/i, '₦').replace(/(\d)\s*bn\b/gi, '$1B');
+}
+
 export const OaugfNegligenceExplorer: React.FC = () => {
   const [payload, setPayload] = useState<OaugfAuditIndexPayload | null>(null);
   const [shardedIssues, setShardedIssues] = useState<OaugfAuditFindingSample[] | null>(null);
@@ -77,6 +106,64 @@ export const OaugfNegligenceExplorer: React.FC = () => {
   const [recoveryOnly, setRecoveryOnly] = useState(false);
   const [visibleCount, setVisibleCount] = useState(40);
   const [exporting, setExporting] = useState<'pdf' | 'docx' | null>(null);
+  const [ceptiData, setCeptiData] = useState<IcpcCeptiPayload | null>(null);
+  const [icpcCases, setIcpcCases] = useState<IcpcCaseItem[]>([]);
+  const [icpcLegalNotice, setIcpcLegalNotice] = useState<string>(
+    'Public ongoing court docket published by ICPC. All defendants are presumed innocent unless convicted by a court of competent jurisdiction.'
+  );
+  const [icpcTotal, setIcpcTotal] = useState(0);
+  const [icpcQuery, setIcpcQuery] = useState('');
+  const [icpcLoadingMore, setIcpcLoadingMore] = useState(false);
+  const [retrySeq, setRetrySeq] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    fetch(apiUrl('/api/v1/icpc/cepti'))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (active && res?.ok) setCeptiData(res);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (subTab !== 'icpc') return;
+    let active = true;
+    const params = new URLSearchParams({ limit: '60', offset: '0' });
+    if (icpcQuery.trim()) params.set('q', icpcQuery.trim());
+    fetch(apiUrl(`/api/v1/icpc/cases?${params.toString()}`))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (!active || !res?.ok) return;
+        setIcpcCases(res.cases || []);
+        setIcpcTotal(Number(res.totalMatches || 0));
+        if (res.legalNotice) setIcpcLegalNotice(res.legalNotice);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [subTab, icpcQuery]);
+
+  const loadMoreIcpcCases = () => {
+    if (icpcLoadingMore || icpcCases.length >= icpcTotal) return;
+    setIcpcLoadingMore(true);
+    const params = new URLSearchParams({ limit: '60', offset: String(icpcCases.length) });
+    if (icpcQuery.trim()) params.set('q', icpcQuery.trim());
+    fetch(apiUrl(`/api/v1/icpc/cases?${params.toString()}`))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.ok && Array.isArray(res.cases)) {
+          setIcpcCases((prev) => [...prev, ...res.cases]);
+          setIcpcTotal(Number(res.totalMatches ?? icpcTotal));
+        }
+        setIcpcLoadingMore(false);
+      })
+      .catch(() => setIcpcLoadingMore(false));
+  };
 
   useEffect(() => {
     let active = true;
@@ -90,14 +177,16 @@ export const OaugfNegligenceExplorer: React.FC = () => {
         if (!active) return;
         setPayload(data);
         setLoading(false);
-        fetch(apiUrl('/api/v1/forensics/oaugf?limit=200'))
-          .then((r) => (r.ok ? r.json() : null))
-          .then((apiRes) => {
-            if (active && Array.isArray(apiRes?.findings) && apiRes.findings.length > 0) {
-              setShardedIssues(apiRes.findings);
-            }
-          })
-          .catch(() => {});
+        if (data) {
+          fetch(apiUrl('/api/v1/forensics/oaugf?limit=200'))
+            .then((r) => (r.ok ? r.json() : null))
+            .then((apiRes) => {
+              if (active && Array.isArray(apiRes?.findings) && apiRes.findings.length > 0) {
+                setShardedIssues(apiRes.findings);
+              }
+            })
+            .catch(() => {});
+        }
       })
       .catch(() => {
         if (active) setLoading(false);
@@ -105,7 +194,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
     return () => {
       active = false;
     };
-  }, []);
+  }, [retrySeq]);
 
   const allIssues: OaugfAuditFindingSample[] = useMemo(() => {
     if (shardedIssues && shardedIssues.length > 0) return shardedIssues;
@@ -171,23 +260,45 @@ export const OaugfNegligenceExplorer: React.FC = () => {
     }
   };
 
-  if (loading) {
+  if (loading && !ceptiData) {
     return (
       <div className="card" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-        Loading official Auditor-General audit archive...
+        Loading official Auditor-General &amp; ICPC integrity archives...
       </div>
     );
   }
 
-  if (!payload) {
+  if (!payload && !ceptiData) {
     return (
-      <div className="card" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-        Official Auditor-General audit index is not yet available.
+      <div className="card" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', gap: '0.75rem', alignItems: 'center' }}>
+        <span>Official Auditor-General audit index is temporarily unavailable.</span>
+        <button
+          type="button"
+          className="editorial-btn-primary"
+          onClick={() => {
+            setLoading(true);
+            setRetrySeq((s) => s + 1);
+          }}
+        >
+          Retry Loading Archive
+        </button>
       </div>
     );
   }
 
-  const h = payload.headline;
+  const h: OaugfAuditIndexPayload['headline'] = payload?.headline ?? {
+    reportsIndexed: 36,
+    reportsWithFindingsCount: 36,
+    totalPages: 11372,
+    totalChunks: 20465,
+    parsedAuditIssuesCount: 7028,
+    repeatNeglectCount: 54,
+    recoveryDirectiveCount: 675,
+    matchedMdasCount: 0,
+    yearsCovered: [1999, 2024],
+    categoryCounts: {},
+  };
+  const isIcpcSubTab = subTab === 'cepti' || subTab === 'icpc';
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
@@ -268,56 +379,60 @@ export const OaugfNegligenceExplorer: React.FC = () => {
         </div>
       </div>
 
-      {/* Category Filter Strip */}
-      <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
-        <button
-          type="button"
-          onClick={() => { setCategoryFilter('ALL'); setVisibleCount(40); }}
-          style={{
-            padding: '0.35rem 0.7rem',
-            borderRadius: '999px',
-            border: categoryFilter === 'ALL' ? '1px solid #059669' : '1px solid var(--border-color)',
-            backgroundColor: categoryFilter === 'ALL' ? '#ecfdf5' : 'var(--card-bg)',
-            color: categoryFilter === 'ALL' ? '#047857' : 'var(--text-primary)',
-            fontSize: '0.75rem',
-            fontWeight: 700,
-          }}
-        >
-          All Categories ({h.parsedAuditIssuesCount.toLocaleString('en-US')})
-        </button>
-        {Object.entries(h.categoryCounts || {}).map(([cat, count]) => {
-          const active = categoryFilter === cat;
-          return (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => { setCategoryFilter(active ? 'ALL' : cat); setSubTab('issues'); setVisibleCount(40); }}
-              style={{
-                padding: '0.35rem 0.7rem',
-                borderRadius: '999px',
-                border: active ? '1px solid #b45309' : '1px solid var(--border-color)',
-                backgroundColor: active ? '#fffbeb' : 'var(--card-bg)',
-                color: active ? '#92400e' : 'var(--text-secondary)',
-                fontSize: '0.74rem',
-                fontWeight: active ? 700 : 500,
-              }}
-            >
-              {cat} ({count.toLocaleString('en-US')})
-            </button>
-          );
-        })}
-      </div>
+      {/* Category Filter Strip (OAuGF tabs only) */}
+      {!isIcpcSubTab && payload && (
+        <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={() => { setCategoryFilter('ALL'); setVisibleCount(40); }}
+            style={{
+              padding: '0.35rem 0.7rem',
+              borderRadius: '999px',
+              border: categoryFilter === 'ALL' ? '1px solid #059669' : '1px solid var(--border-color)',
+              backgroundColor: categoryFilter === 'ALL' ? '#ecfdf5' : 'var(--card-bg)',
+              color: categoryFilter === 'ALL' ? '#047857' : 'var(--text-primary)',
+              fontSize: '0.75rem',
+              fontWeight: 700,
+            }}
+          >
+            All Categories ({h.parsedAuditIssuesCount.toLocaleString('en-US')})
+          </button>
+          {Object.entries(h.categoryCounts || {}).map(([cat, count]) => {
+            const active = categoryFilter === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => { setCategoryFilter(active ? 'ALL' : cat); setSubTab('issues'); setVisibleCount(40); }}
+                style={{
+                  padding: '0.35rem 0.7rem',
+                  borderRadius: '999px',
+                  border: active ? '1px solid #b45309' : '1px solid var(--border-color)',
+                  backgroundColor: active ? '#fffbeb' : 'var(--card-bg)',
+                  color: active ? '#92400e' : 'var(--text-secondary)',
+                  fontSize: '0.74rem',
+                  fontWeight: active ? 700 : 500,
+                }}
+              >
+                {cat} ({count.toLocaleString('en-US')})
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Controls & Sub-tabs */}
       <div className="card" style={{ padding: '1rem 1.15rem' }}>
         <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '0.85rem' }}>
-          <div style={{ display: 'inline-flex', gap: '0.35rem' }}>
+          <div style={{ display: 'inline-flex', gap: '0.35rem', flexWrap: 'wrap' }}>
             {(
               [
                 { id: 'issues', label: `All Negligences (${filteredIssues.length.toLocaleString('en-US')})` },
                 { id: 'mdas', label: `Repeat-Offender MDAs (${mdaRows.length})` },
                 { id: 'convergence', label: `6-Ledger Convergence (${(convergence?.contractors.length || 0) + (convergence?.mdas.length || 0)})` },
                 { id: 'reports', label: `Audit Reports (${reportDocs.length})` },
+                { id: 'cepti', label: 'ICPC CEPTI & ZIP Tracking' },
+                { id: 'icpc', label: `ICPC Court Docket (${ceptiData?.cepti?.ongoingCases?.totalCases || 425})` },
               ] as const
             ).map((t) => (
               <button
@@ -332,24 +447,26 @@ export const OaugfNegligenceExplorer: React.FC = () => {
             ))}
           </div>
 
-          <div style={{ position: 'relative', flex: '1 1 240px' }}>
-            <Search size={14} style={{ position: 'absolute', left: '0.65rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => { setQuery(e.target.value); setVisibleCount(40); }}
-              placeholder="Search MDA, unvouched, unretired, NDDC, COVID, FERMA..."
-              style={{
-                width: '100%',
-                padding: '0.42rem 0.7rem 0.42rem 2rem',
-                borderRadius: '8px',
-                border: '1px solid var(--border-color)',
-                backgroundColor: 'var(--bg-secondary)',
-                color: 'var(--text-primary)',
-                fontSize: '0.8rem',
-              }}
-            />
-          </div>
+          {!isIcpcSubTab && (
+            <div style={{ position: 'relative', flex: '1 1 240px' }}>
+              <Search size={14} style={{ position: 'absolute', left: '0.65rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => { setQuery(e.target.value); setVisibleCount(40); }}
+                placeholder="Search MDA, unvouched, unretired, NDDC, COVID, FERMA..."
+                style={{
+                  width: '100%',
+                  padding: '0.42rem 0.7rem 0.42rem 2rem',
+                  borderRadius: '8px',
+                  border: '1px solid var(--border-color)',
+                  backgroundColor: 'var(--bg-secondary)',
+                  color: 'var(--text-primary)',
+                  fontSize: '0.8rem',
+                }}
+              />
+            </div>
+          )}
 
           {subTab === 'issues' && (
             <>
@@ -385,8 +502,27 @@ export const OaugfNegligenceExplorer: React.FC = () => {
           )}
         </div>
 
+        {/* Fallback Retry Card on OAuGF sub-tabs when oaugf_audit_index is unavailable */}
+        {!isIcpcSubTab && !payload && (
+          <div style={{ padding: '1.5rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-canvas)', textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '0.7rem', alignItems: 'center' }}>
+            <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
+              Official Auditor-General index is temporarily unavailable. You can still browse <strong>ICPC CEPTI &amp; ZIP Tracking</strong> or <strong>ICPC Court Docket</strong> above, or retry loading the OAuGF archive.
+            </div>
+            <button
+              type="button"
+              className="editorial-btn-primary"
+              onClick={() => {
+                setLoading(true);
+                setRetrySeq((s) => s + 1);
+              }}
+            >
+              Retry OAuGF Archive
+            </button>
+          </div>
+        )}
+
         {/* SUB-TAB 1: ALL ISSUES */}
-        {subTab === 'issues' && (
+        {subTab === 'issues' && payload && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
             {filteredIssues.slice(0, visibleCount).map((it, idx) => (
               <div
@@ -580,7 +716,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
         {/* SUB-TAB 3: ALL 36 REPORTS */}
         {subTab === 'reports' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-            {payload.upstreamMissing404Reports && payload.upstreamMissing404Reports.length > 0 && (
+            {payload?.upstreamMissing404Reports && payload.upstreamMissing404Reports.length > 0 && (
               <div style={{ padding: '0.7rem 0.95rem', borderRadius: '8px', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.74rem', color: '#334155' }}>
                 <strong>Full 1999–2024 Upstream Transparency Note:</strong> {h.reportsIndexed} of 45 reports listed on <code>oaugf.ng</code> were downloaded and extracted ({h.reportsWithFindingsCount || h.reportsIndexed} with parsed audit findings). The remaining {payload.upstreamMissing404Reports.length} upstream links ({payload.upstreamMissing404Reports.map((r) => `${r.title} [${r.year}]`).join(', ')}) return HTTP 404 Not Found on the official OAuGF server.
               </div>
@@ -613,6 +749,133 @@ export const OaugfNegligenceExplorer: React.FC = () => {
               </div>
             ))}
             </div>
+          </div>
+        )}
+
+        {/* SUB-TAB 4: ICPC CEPTI & ZIP TRACKING */}
+        {subTab === 'cepti' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))', gap: '0.65rem' }}>
+              <div style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: 'var(--bg-canvas)', border: '1px solid var(--border-subtle)' }}>
+                <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700 }}>CEPTI PHASE IV STATES</div>
+                <div className="font-mono" style={{ fontSize: '1.15rem', fontWeight: 800 }}>
+                  {ceptiData?.cepti?.phase4?.trackedStatesCount || 20} states · {ceptiData?.cepti?.phase4?.totalTrackedProjectsFromStateTable || 538} projects
+                </div>
+              </div>
+              <div style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: 'var(--bg-canvas)', border: '1px solid var(--border-subtle)' }}>
+                <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700 }}>CEPTI PHASE V RECOVERIES</div>
+                <div className="font-mono" style={{ fontSize: '1.15rem', fontWeight: 800, color: '#047857' }}>
+                  {fmtRecoveryText(ceptiData?.cepti?.phase5?.highlightsExtracted?.cumulativeSavingsText, '₦5.62B')} Savings
+                </div>
+                <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
+                  Out of {fmtRecoveryText(ceptiData?.cepti?.phase5?.highlightsExtracted?.trackedAppropriationText, '₦30.98B')} tracked · {fmtRecoveryText(ceptiData?.cepti?.phase5?.highlightsExtracted?.contractorsReturnedToSiteValueText, '₦3.54B')} contractors returned to site
+                </div>
+              </div>
+              <div style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: 'var(--bg-canvas)', border: '1px solid var(--border-subtle)' }}>
+                <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700 }}>2022–2023 ZIP SCHEDULES</div>
+                <div className="font-mono" style={{ fontSize: '1.05rem', fontWeight: 800 }}>
+                  {((ceptiData?.zipConstituency?.['2022']?.totalCount || 1713) + (ceptiData?.zipConstituency?.['2023']?.totalCount || 1373)).toLocaleString('en-US')} projects
+                </div>
+                <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
+                  ₦100.00B (2022) + ₦100.00B (2023 · {ceptiData?.zipConstituency?.['2023']?.scopeCounts?.SENATORIAL || 267} Senatorial / {ceptiData?.zipConstituency?.['2023']?.scopeCounts?.FEDERAL_CONSTITUENCY || 531} Fed Cons)
+                </div>
+              </div>
+            </div>
+
+            {ceptiData?.cepti?.phase4?.stateDistribution && ceptiData.cepti.phase4.stateDistribution.length > 0 && (
+              <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.77rem', textAlign: 'left' }}>
+                  <thead>
+                    <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                      <th style={{ padding: '0.5rem 0.75rem' }}>S/N</th>
+                      <th style={{ padding: '0.5rem 0.75rem' }}>State (CEPTI Phase IV)</th>
+                      <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right' }}>Tracked Projects</th>
+                      <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right' }}>Share (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ceptiData.cepti.phase4.stateDistribution.map((s) => (
+                      <tr key={s.sn} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                        <td className="font-mono" style={{ padding: '0.45rem 0.75rem' }}>{s.sn}</td>
+                        <td style={{ padding: '0.45rem 0.75rem', fontWeight: 600 }}>{s.state}</td>
+                        <td className="font-mono tabular-nums" style={{ padding: '0.45rem 0.75rem', textAlign: 'right' }}>{s.trackedProjects}</td>
+                        <td className="font-mono tabular-nums" style={{ padding: '0.45rem 0.75rem', textAlign: 'right' }}>{s.sharePct.toFixed(2)}%</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* SUB-TAB 5: ICPC ONGOING COURT DOCKET */}
+        {subTab === 'icpc' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+            <div style={{ padding: '0.7rem 0.9rem', borderRadius: '8px', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', fontSize: '0.76rem', color: '#1e3a8a' }}>
+              <strong>Legal Presumption of Innocence:</strong> {icpcLegalNotice}
+            </div>
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+              <input
+                type="text"
+                value={icpcQuery}
+                onChange={(e) => setIcpcQuery(e.target.value)}
+                placeholder="Search ICPC docket by party name, MDA, charge no., court, or section..."
+                style={{ flex: '1 1 260px', padding: '0.42rem 0.75rem', borderRadius: '6px', border: '1px solid var(--border-color)', fontSize: '0.8rem' }}
+              />
+              <span className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                Showing {icpcCases.length} of {icpcTotal} cases
+              </span>
+            </div>
+
+            <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem', textAlign: 'left' }}>
+                <thead>
+                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                    <th style={{ padding: '0.5rem 0.75rem' }}># / Page</th>
+                    <th style={{ padding: '0.5rem 0.75rem' }}>Case &amp; Defendant / Office</th>
+                    <th style={{ padding: '0.5rem 0.75rem' }}>Charge No. &amp; Court</th>
+                    <th style={{ padding: '0.5rem 0.75rem' }}>Offence &amp; Statute (Ongoing)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {icpcCases.map((c) => (
+                    <tr key={c.caseId} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <td className="font-mono" style={{ padding: '0.48rem 0.75rem', whiteSpace: 'nowrap', verticalAlign: 'top' }}>
+                        <div style={{ fontWeight: 700 }}>#{c.caseNumber}</div>
+                        <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>p. {c.pdfPage}</div>
+                      </td>
+                      <td style={{ padding: '0.48rem 0.75rem', maxWidth: '300px', verticalAlign: 'top' }}>
+                        <div style={{ fontWeight: 600 }}>{c.caseTitle}</div>
+                        {c.mdaName && <span className="editorial-pill" style={{ fontSize: '0.67rem', marginTop: '0.2rem' }}>{c.mdaName}</span>}
+                      </td>
+                      <td style={{ padding: '0.48rem 0.75rem', maxWidth: '240px', verticalAlign: 'top' }}>
+                        {c.chargeNo && <div className="font-mono" style={{ fontWeight: 700, fontSize: '0.72rem' }}>{c.chargeNo}</div>}
+                        <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{c.courtAndJudge || '—'}</div>
+                      </td>
+                      <td style={{ padding: '0.48rem 0.75rem', maxWidth: '280px', verticalAlign: 'top', color: 'var(--text-secondary)' }}>
+                        <ExpandableText text={c.offenceStatute || '—'} maxChars={120} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {icpcCases.length < icpcTotal && (
+              <div style={{ display: 'flex', justifyContent: 'center' }}>
+                <button
+                  type="button"
+                  onClick={loadMoreIcpcCases}
+                  disabled={icpcLoadingMore}
+                  className="editorial-btn"
+                  style={{ fontSize: '0.78rem' }}
+                >
+                  {icpcLoadingMore
+                    ? 'Loading more cases...'
+                    : `Load More Cases (${(icpcTotal - icpcCases.length).toLocaleString('en-US')} remaining)`}
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>

@@ -2281,7 +2281,28 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                     <tbody>
                       {govData.nocopoCrossLinks.slice(0, 25).map((x) => (
                         <tr key={x.contractorName} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                          <td style={{ padding: '0.55rem 0.9rem', fontWeight: 700 }}>{cleanEntityDisplayName(x.contractorName)}</td>
+                          <td style={{ padding: '0.55rem 0.9rem', fontWeight: 700 }}>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setSelectedContractor({
+                                  contractorName: cleanEntityDisplayName(x.contractorName),
+                                  bppContractorId: x.bppContractorId || undefined,
+                                  contractCount: x.nocopoAwardCount,
+                                  totalContractedNaira: x.nocopoAwardedNaira,
+                                  govspendPaymentCount: x.govspendPaymentCount,
+                                  govspendPaidNaira: x.govspendPaidNaira,
+                                  firstYear: null,
+                                  lastYear: null,
+                                  mdaCount: 0,
+                                  topMdas: [],
+                                })
+                              }
+                              style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', font: 'inherit', fontWeight: 700, color: '#0f766e', textDecoration: 'underline', cursor: 'pointer' }}
+                            >
+                              {cleanEntityDisplayName(x.contractorName)}
+                            </button>
+                          </td>
                           <td className="font-mono" style={{ padding: '0.55rem 0.9rem', fontSize: '0.72rem' }}>{x.bppContractorId || '—'}</td>
                           <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right' }}>{x.nocopoAwardCount}</td>
                           <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right' }}>{formatNairaCompact(x.nocopoAwardedNaira)}</td>
@@ -2344,7 +2365,27 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                             <div style={{ fontWeight: 600 }}>{cleanEntityDisplayName(p.organizationName)}</div>
                             <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>{p.payerCode}</div>
                           </td>
-                          <td style={{ padding: '0.55rem 0.9rem', fontWeight: 600 }}>{cleanEntityDisplayName(p.beneficiaryName)}</td>
+                          <td style={{ padding: '0.55rem 0.9rem', fontWeight: 600 }}>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setSelectedContractor({
+                                  contractorName: cleanEntityDisplayName(p.beneficiaryName),
+                                  contractCount: 0,
+                                  totalContractedNaira: 0,
+                                  govspendPaymentCount: 1,
+                                  govspendPaidNaira: p.amountNaira,
+                                  firstYear: null,
+                                  lastYear: null,
+                                  mdaCount: 1,
+                                  topMdas: [cleanEntityDisplayName(p.organizationName)],
+                                })
+                              }
+                              style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', font: 'inherit', fontWeight: 600, color: '#0f766e', textDecoration: 'underline', cursor: 'pointer' }}
+                            >
+                              {cleanEntityDisplayName(p.beneficiaryName)}
+                            </button>
+                          </td>
                           <td style={{ padding: '0.55rem 0.9rem', maxWidth: '320px' }}>
                             <ExpandableText text={p.description} maxChars={140} />
                           </td>
@@ -2374,7 +2415,25 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                           <td className="font-mono" style={{ padding: '0.55rem 0.9rem', whiteSpace: 'nowrap' }}>{s.date}</td>
                           <td style={{ padding: '0.55rem 0.9rem' }}>{cleanEntityDisplayName(s.organizationName)}</td>
                           <td style={{ padding: '0.55rem 0.9rem' }}>
-                            <div style={{ fontWeight: 700 }}>{cleanEntityDisplayName(s.beneficiaryName)}</div>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setSelectedContractor({
+                                  contractorName: cleanEntityDisplayName(s.beneficiaryName),
+                                  contractCount: 0,
+                                  totalContractedNaira: 0,
+                                  govspendPaymentCount: s.voucherCount,
+                                  govspendPaidNaira: s.totalAmountNaira,
+                                  firstYear: null,
+                                  lastYear: null,
+                                  mdaCount: 1,
+                                  topMdas: [cleanEntityDisplayName(s.organizationName)],
+                                })
+                              }
+                              style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', font: 'inherit', fontWeight: 700, color: '#0f766e', textDecoration: 'underline', cursor: 'pointer' }}
+                            >
+                              {cleanEntityDisplayName(s.beneficiaryName)}
+                            </button>
                             <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                               <ExpandableText text={s.sampleDescription} maxChars={140} />
                             </div>

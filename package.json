@@ -13,7 +13,7 @@
     "worker:typecheck": "tsc -p worker/tsconfig.json --noEmit",
     "cf:dev": "node ./node_modules/@cloudflare/vite-plugin/bin/cf-vite dev --local",
     "cf:build": "node ./node_modules/@cloudflare/vite-plugin/bin/cf-vite build",
-    "cf:deploy": "cf deploy",
+    "cf:deploy": "npm run cf:build && cf deploy --prebuilt --mode production",
     "d1:seed:local": "python scripts/seed_cloudflare_d1.py --local",
     "d1:seed:remote-init": "python scripts/seed_cloudflare_d1.py --remote-init"
   },

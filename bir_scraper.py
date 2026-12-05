@@ -18,7 +18,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urlencode, urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -75,19 +75,21 @@ def discover_year_pages(session: requests.Session, timeout: int) -> list[tuple[i
     return sorted(found.items(), reverse=True)
 
 
-def discover_downloads_for_year(
-    session: requests.Session, year: int, year_url: str, timeout: int
+def _extract_download_docs(
+    soup: BeautifulSoup,
+    page_url: str,
+    year: int,
+    seen_urls: set[str],
+    path_prefix: str | None = None,
 ) -> list[dict[str, str | int]]:
-    r = session.get(year_url, timeout=timeout)
-    r.raise_for_status()
-    soup = BeautifulSoup(r.text, "html.parser")
-    seen_urls: set[str] = set()
     docs: list[dict[str, str | int]] = []
     for a in soup.find_all("a", href=True):
         href = a["href"].strip()
         if not href.lower().rstrip("/").endswith("/download"):
             continue
         full_url = urljoin(BASE, href)
+        if path_prefix and not urlparse(full_url).path.rstrip("/").startswith(path_prefix + "/"):
+            continue
         if full_url in seen_urls:
             continue
         seen_urls.add(full_url)
@@ -102,9 +104,76 @@ def discover_downloads_for_year(
                 "title": title,
                 "slug": slug,
                 "downloadUrl": full_url,
-                "sourcePage": year_url,
+                "sourcePage": page_url,
             }
         )
+    return docs
+
+
+def discover_downloads_for_year(
+    session: requests.Session, year: int, year_url: str, timeout: int
+) -> list[dict[str, str | int]]:
+    r = session.get(year_url, timeout=timeout)
+    r.raise_for_status()
+    soup = BeautifulSoup(r.text, "html.parser")
+    return _extract_download_docs(soup, year_url, year, set())
+
+
+def discover_downloads_paginated(
+    session: requests.Session,
+    start_url: str,
+    year: int,
+    timeout: int,
+    delay: float = 0.5,
+    max_pages: int = 50,
+) -> list[dict[str, str | int]]:
+    """Crawl a paginated Budget Office listing via ?start=<offset> links."""
+    parsed_start = urlparse(start_url)
+    base_path = parsed_start.path.rstrip("/")
+    start_qs = parse_qs(parsed_start.query)
+    initial_raw = start_qs.get("start", ["0"])[0]
+    initial_offset = int(initial_raw) if initial_raw.isdigit() else 0
+
+    pending: dict[int, str] = {initial_offset: start_url}
+    visited_offsets: set[int] = set()
+    seen_urls: set[str] = set()
+    docs: list[dict[str, str | int]] = []
+
+    while pending and len(visited_offsets) < max_pages:
+        offset = min(pending)
+        page_url = pending.pop(offset)
+        visited_offsets.add(offset)
+
+        r = session.get(page_url, timeout=timeout)
+        r.raise_for_status()
+        soup = BeautifulSoup(r.text, "html.parser")
+
+        new_docs = _extract_download_docs(soup, page_url, year, seen_urls, path_prefix=base_path)
+        docs.extend(new_docs)
+
+        for a in soup.find_all("a", href=True):
+            cand = urljoin(page_url, a["href"].strip())
+            p = urlparse(cand)
+            if p.path.rstrip("/") != base_path:
+                continue
+            qs = parse_qs(p.query)
+            if "rCH" in qs:
+                continue
+            start_vals = qs.get("start")
+            if start_vals and start_vals[0].isdigit():
+                next_off = int(start_vals[0])
+                if next_off not in visited_offsets and next_off not in pending:
+                    clean_params: dict[str, str] = {}
+                    if "layout" in qs and qs["layout"]:
+                        clean_params["layout"] = qs["layout"][0]
+                    clean_params["start"] = str(next_off)
+                    clean_query = urlencode(clean_params)
+                    pending[next_off] = p._replace(query=clean_query, fragment="").geturl()
+
+        print(f"  Page offset={offset}: +{len(new_docs)} document(s) (total {len(docs)})", flush=True)
+        if pending and delay:
+            time.sleep(delay)
+
     return docs
 
 
@@ -152,22 +221,47 @@ def discover_policy_categories(session: requests.Session, timeout: int) -> list[
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Download Budget Office Quarterly BIR or Policy PDFs.")
-    ap.add_argument("--source", choices=("bir", "policy"), default="policy", help="Which Budget Office archive to scrape (default: policy)")
-    ap.add_argument("--out", default=None, help="Output directory (defaults to bir_pdfs or policy_pdfs)")
-    ap.add_argument("--year", type=int, help="Only fetch a single fiscal year (bir mode)")
+    ap = argparse.ArgumentParser(description="Download Budget Office Quarterly BIR, Policy, or Paginated Sector PDFs.")
+    ap.add_argument("--source", choices=("bir", "policy", "url"), default="policy", help="Which Budget Office archive to scrape (default: policy)")
+    ap.add_argument("--url", default=None, help="Starting listing URL when --source=url")
+    ap.add_argument("--out", default=None, help="Output directory (defaults to bir_pdfs, policy_pdfs, or downloaded_pdfs)")
+    ap.add_argument("--year", type=int, help="Only fetch a single fiscal year (bir mode) or tag URL mode")
     ap.add_argument("--delay", type=float, default=0.5, help="Pause between requests in seconds")
     ap.add_argument("--timeout", type=int, default=90)
     ap.add_argument("--list-only", action="store_true", help="Discover and write manifest.json without downloading")
     ap.add_argument("--insecure", action="store_true", help="Disable TLS verification if needed")
     args = ap.parse_args()
 
-    out = Path(args.out or ("policy_pdfs" if args.source == "policy" else "bir_pdfs"))
+    if args.source == "url" and not args.url:
+        ap.error("--url is required when --source=url")
+
+    default_out = {"policy": "policy_pdfs", "bir": "bir_pdfs", "url": "downloaded_pdfs"}[args.source]
+    out = Path(args.out or default_out)
     out.mkdir(parents=True, exist_ok=True)
     session = make_session(insecure=args.insecure)
 
     manifest_docs: list[dict[str, str | int]] = []
-    if args.source == "policy":
+    if args.source == "url":
+        year_match = re.search(r"\b(1999|20\d{2})\b", args.url)
+        year = args.year if args.year is not None else (int(year_match.group(1)) if year_match else 0)
+        print(f"Discovering paginated documents from {args.url} ...", flush=True)
+        docs = discover_downloads_paginated(session, args.url, year, args.timeout, delay=args.delay)
+        total = len(docs)
+        print(f"Found {total} document(s).", flush=True)
+        for idx, doc in enumerate(docs, 1):
+            dest = out / f"{doc['slug']}.pdf"
+            doc["localPath"] = str(dest)
+            if not args.list_only:
+                ok, status = download_pdf(session, str(doc["downloadUrl"]), dest, args.timeout)
+                doc["status"] = "ok" if ok else f"error: {status}"
+                print(f"  [{idx}/{total}] {dest.name}: {status}", flush=True)
+                if args.delay and not status.startswith("skipped"):
+                    time.sleep(args.delay)
+            else:
+                doc["status"] = "listed"
+            manifest_docs.append(doc)
+        source_url = args.url
+    elif args.source == "policy":
         print(f"Discovering Policy Document categories from {POLICY_URL} ...")
         cats = discover_policy_categories(session, args.timeout)
         print(f"Found {len(cats)} category page(s): {[c for c, _ in cats]}")

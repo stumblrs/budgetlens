@@ -72,12 +72,31 @@ export function fetchDataset<T = unknown>(
     ? `${datasetUrl(key)}?t=${now}`
     : datasetUrl(key);
 
-  const promise = fetch(url, forceRefresh ? { cache: 'no-store' } : { cache: 'no-cache' })
-    .then((res) => (res.ok ? (res.json() as Promise<T>) : null))
-    .catch(() => {
+  const fetchOnce = async (): Promise<Response> =>
+    fetch(url, forceRefresh ? { cache: 'no-store' } : { cache: 'no-cache' });
+
+  const promise = (async () => {
+    try {
+      let res = await fetchOnce();
+      if (res.status >= 500) {
+        await new Promise((r) => setTimeout(r, 250));
+        res = await fetchOnce();
+      }
+      if (!res.ok) {
+        datasetCache.delete(key);
+        return null;
+      }
+      const parsed = (await res.json()) as T;
+      if (parsed === null || parsed === undefined) {
+        datasetCache.delete(key);
+        return null;
+      }
+      return parsed;
+    } catch {
       datasetCache.delete(key);
       return null;
-    });
+    }
+  })();
 
   if (datasetCache.size >= MAX_CACHE_ENTRIES) {
     const oldest = datasetCache.keys().next().value;

@@ -4,6 +4,7 @@ import { WorkerEnv } from './lib/d1Helpers';
 import { aiRouter } from './routes/ai';
 import { civicRouter } from './routes/civic';
 import { debtAndCbnRouter } from './routes/debtAndCbn';
+import { extractiveAndIntegrityRouter } from './routes/extractiveAndIntegrity';
 import { mdasAndForensicsRouter } from './routes/mdasAndForensics';
 import { projectsRouter } from './routes/projects';
 import { searchRouter } from './routes/search';
@@ -171,6 +172,7 @@ apiRoutes.route('/', projectsRouter);
 apiRoutes.route('/', searchRouter);
 apiRoutes.route('/', mdasAndForensicsRouter);
 apiRoutes.route('/', debtAndCbnRouter);
+apiRoutes.route('/', extractiveAndIntegrityRouter);
 apiRoutes.route('/', aiRouter);
 apiRoutes.route('/', civicRouter);
 

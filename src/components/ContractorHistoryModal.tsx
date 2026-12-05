@@ -64,6 +64,19 @@ interface PaymentHistoryRow {
   description: string;
 }
 
+interface RitcPaymentRow {
+  id: string;
+  tranche: string;
+  paymentDate: string;
+  roadDescription: string;
+  fiNumber: string;
+  currency: string;
+  amountLocal: number;
+  fxRate: number;
+  amountUsd: number;
+  matchedBudgetCount: number;
+}
+
 interface ContractorHistoryResponse {
   available: boolean;
   contractorName: string;
@@ -74,6 +87,9 @@ interface ContractorHistoryResponse {
   totalGovspendCount: number;
   totalGovspendNaira: number;
   payments: PaymentHistoryRow[];
+  ritcPayments?: RitcPaymentRow[];
+  totalRitcNgn?: number;
+  totalRitcUsd?: number;
 }
 
 interface ContractorNetworkContext {
@@ -119,7 +135,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
   networkContext = null,
   onClose,
 }) => {
-  const [innerTab, setInnerTab] = useState<'contracts' | 'payments'>('contracts');
+  const [innerTab, setInnerTab] = useState<'contracts' | 'payments' | 'ritc'>('contracts');
   const [filterQuery, setFilterQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [historyData, setHistoryData] = useState<ContractorHistoryResponse | null>(null);
@@ -445,6 +461,15 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
               >
                 Treasury Payments ({totalGovspendCount.toLocaleString()})
               </button>
+              {(historyData?.ritcPayments?.length || 0) > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setInnerTab('ritc')}
+                  className={innerTab === 'ritc' ? 'editorial-btn-primary' : 'editorial-btn'}
+                >
+                  NNPC Road Credits ({historyData?.ritcPayments?.length || 0})
+                </button>
+              )}
             </div>
 
             <div style={{ position: 'relative' }}>
@@ -557,6 +582,44 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
                       </tr>
                     ))
                   )}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {!loading && innerTab === 'ritc' && (
+            <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
+                <thead>
+                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                    <th style={{ padding: '0.55rem 0.85rem', whiteSpace: 'nowrap' }}>Date / Tranche</th>
+                    <th style={{ padding: '0.55rem 0.85rem' }}>Road Description (NEITI RITC)</th>
+                    <th style={{ padding: '0.55rem 0.85rem', textAlign: 'right' }}>Local Amount (₦)</th>
+                    <th style={{ padding: '0.55rem 0.85rem', textAlign: 'right' }}>USD Eq.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(historyData?.ritcPayments || []).map((rp) => (
+                    <tr key={rp.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <td className="font-mono" style={{ padding: '0.52rem 0.85rem', whiteSpace: 'nowrap' }}>
+                        <div style={{ fontWeight: 700 }}>{rp.paymentDate || '—'}</div>
+                        <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>Tranche {rp.tranche || '—'} · FI {rp.fiNumber || '—'}</div>
+                      </td>
+                      <td style={{ padding: '0.52rem 0.85rem', maxWidth: '380px' }}>
+                        <ExpandableText text={rp.roadDescription || '—'} maxChars={150} />
+                        {rp.matchedBudgetCount > 0 && (
+                          <div className="font-mono" style={{ fontSize: '0.67rem', color: '#b45309', marginTop: '0.15rem' }}>
+                            {rp.matchedBudgetCount} Works Budget Corridor Match(es)
+                          </div>
+                        )}
+                      </td>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.52rem 0.85rem', textAlign: 'right', fontWeight: 700 }}>
+                        {formatNairaCompact(rp.amountLocal)}
+                      </td>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.52rem 0.85rem', textAlign: 'right', color: '#047857', fontWeight: 600 }}>
+                        ${Math.round(rp.amountUsd || 0).toLocaleString()}
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>

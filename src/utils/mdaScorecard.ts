@@ -506,9 +506,15 @@ export function loadMacroCredibilityTracker(): Promise<MacroCredibilityTrackerPa
 
 export function loadOaugfAuditIndex(): Promise<OaugfAuditIndexPayload | null> {
   if (!cachedOaugfPromise) {
-    cachedOaugfPromise = fetchDataset<OaugfAuditIndexPayload>(
-      'oaugf_audit_index'
-    ).catch(() => null);
+    cachedOaugfPromise = fetchDataset<OaugfAuditIndexPayload>('oaugf_audit_index')
+      .then((res) => {
+        if (!res) cachedOaugfPromise = null;
+        return res;
+      })
+      .catch(() => {
+        cachedOaugfPromise = null;
+        return null;
+      });
   }
   return cachedOaugfPromise;
 }

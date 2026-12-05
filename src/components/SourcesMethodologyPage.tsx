@@ -464,7 +464,10 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
   );
 
   const birReportsDesc = useMemo(
-    () => [...(birData?.reports || [])].sort((a, b) => b.financialYear - a.financialYear),
+    () =>
+      [...(birData?.reports || (birData as unknown as { years?: ExecutionTrackerReportRow[] })?.years || [])].sort(
+        (a, b) => b.financialYear - a.financialYear
+      ),
     [birData]
   );
 
@@ -763,7 +766,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
               Sources, 6-Ledger Cryptographic Provenance &amp; Methodology
             </h1>
             <p style={{ fontSize: '0.84rem', color: '#cbd5e1', lineHeight: 1.55, margin: 0 }}>
-              Every figure, chart, and red flag on BudgetLens is deterministically traced to byte-verified Federal Appropriation Acts/Bills (`468` PDFs), OAuGF Constitutional Audit Reports (`36` reports / `11,372` pages / `7,028` findings), Budget Office Implementation Reports (`46` BIRs), BPP NOCOPO contracts (`98,866` OCIDs), OAGF Open Treasury vouchers (`467,763` payments / `₦47.53T`), and DMO Sovereign Debt bulletins (`505` releases).
+              Every figure, chart, and red flag on BudgetLens is deterministically traced to byte-verified Federal Appropriation Acts/Bills (468 PDFs), OAuGF Constitutional Audit Reports (36 reports / 11,372 pages / 7,028 findings), Budget Office Implementation Reports (46 BIRs), BPP NOCOPO contracts (98,866 OCIDs), OAGF Open Treasury vouchers (467,763 payments / ₦47.53T), and DMO Sovereign Debt bulletins (505 releases).
             </p>
           </div>
 
@@ -807,7 +810,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
               {ledgerRows.length} Yrs · {provenanceManifest?.totalFiles ?? 468} PDFs
             </div>
             <div style={{ fontSize: '0.68rem', color: '#6ee7b7', marginTop: '0.12rem' }}>
-              {(evidenceV3Data?.summary.totalRecordsScanned ?? 559391).toLocaleString()} items · 7 Bill-vs-Act cycles
+              {(evidenceV3Data?.summary.totalRecordsScanned ?? 559391).toLocaleString()} items · 9 Bill-vs-Act cycles
             </div>
           </div>
 
@@ -1485,10 +1488,10 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
           {/* 6-Stage Accountability Pipeline Cards */}
           <div className="dossier-card" style={{ padding: '1.25rem 1.4rem' }}>
             <h2 className="font-editorial" style={{ fontSize: '1.2rem', fontWeight: 600, margin: '0 0 0.35rem', color: 'var(--text-primary)' }}>
-              The 6-Stage End-to-End Fiscal &amp; Constitutional Accountability Chain
+              The 7-Stage End-to-End Fiscal &amp; Constitutional Accountability Chain
             </h2>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '0 0 1rem', lineHeight: 1.5 }}>
-              BudgetLens links every capital and overhead allocation across 6 distinct statutory stages so investigators can see where macro plans, legislative insertions, procurement awards, daily Treasury cash payouts, and Auditor-General queries converge.
+              BudgetLens links every capital and overhead allocation across 7 distinct statutory stages so investigators can see where macro plans, legislative insertions, procurement awards, daily Treasury cash payouts, Auditor-General queries, and extractive/ICPC oversight converge.
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(265px, 1fr))', gap: '0.85rem' }}>
@@ -1501,8 +1504,8 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                 },
                 {
                   stage: 'Stage 2 · Legislative Bill vs. Act Markup',
-                  source: '7 Full Bill-vs-Act Cycles (2017, 2019–2023, 2025)',
-                  method: 'Matches Executive Proposal line items against Enacted Acts by project code & normalized title, isolating NASS_INSERTION and ALLOCATION_INFLATED items.',
+                  source: '9 Full & Partial Bill-vs-Act Cycles (2017, 2019–2026)',
+                  method: 'Matches Executive Proposal line items against Enacted Acts (including 2023 Sector Schedules, 2024 NADFund Bill, 2026 Act, and 2022–2023 ZIP schedules) by project code & normalized title.',
                   color: '#b45309',
                 },
                 {
@@ -1526,8 +1529,14 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                 {
                   stage: 'Stage 6 · OAuGF Constitutional Audit & Convergence',
                   source: '36 OAuGF Audit Reports (1999–2024 / 7,028 Findings)',
-                  method: 'Parses multi-format Auditor-General queries, 675 recovery orders, and 54 repeat/ignored directives, cross-joining all 6 ledgers to rank Multi-Flag Contractors & MDAs.',
+                  method: 'Parses multi-format Auditor-General queries, 675 recovery orders, and 54 repeat/ignored directives, cross-joining ledgers to rank Multi-Flag Contractors & MDAs.',
                   color: '#b91c1c',
+                },
+                {
+                  stage: 'Stage 7 · Extractive Revenue, FAAC & ICPC Docket',
+                  source: 'NEITI OGA (1999–2023), NEITI FASD (2012–2023), ICPC CEPTI & Court Docket',
+                  method: 'Pairs NEITI Oil & Gas, FIRS/NUPRC corporate arrears, NNPC Road Tax Credits, and FASD statutory transfers with ICPC CEPTI inspections and ongoing court dockets (presumed innocent until convicted).',
+                  color: '#0f766e',
                 },
               ].map((s) => (
                 <div
@@ -1572,7 +1581,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
             <table className="editorial-table">
               <thead>
                 <tr>
-                  <th>Static Dataset Artifact</th>
+                  <th>Verified Ledger Index</th>
                   <th>Forensic Intelligence Scope</th>
                   <th style={{ textAlign: 'right' }}>Payload Size</th>
                   <th>SHA-256 Checksum</th>

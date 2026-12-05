@@ -50,6 +50,19 @@ const MIGRATION_SPECS = [
     path: resolve(process.cwd(), 'worker/migrations/app/0003_evidence_flagged_projects.sql'),
     requiredTables: ['evidence_flagged_projects', 'idx_efp_year_score', 'idx_efp_year_sev'],
   },
+  {
+    name: 'ledgers_0002_extractive_cepti_ledgers',
+    path: resolve(process.cwd(), 'worker/migrations/ledgers/0002_extractive_cepti_ledgers.sql'),
+    requiredTables: [
+      'neiti_audit_chunks',
+      'neiti_audit_fts',
+      'neiti_liabilities',
+      'neiti_ritc_payments',
+      'neiti_pms_cargoes',
+      'icpc_cases',
+      'icpc_cases_fts',
+    ],
+  },
 ];
 
 describe('Cloudflare D1 Migrations & Health Probe (P8-CP-2)', () => {
