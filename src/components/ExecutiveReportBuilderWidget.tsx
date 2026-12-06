@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
-import { apiUrl, datasetUrl } from '../services/apiClient';
+import { apiUrl, fetchDataset } from '../services/apiClient';
 import {
   FileText,
   Printer,
@@ -202,11 +202,11 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
     let active = true;
     setSixLedgerLoading(true);
     Promise.all([
-      fetch(datasetUrl('/datasets/oaugf_audit_index.json'), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch(datasetUrl('/datasets/bill_act_diffs/index.json'), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch(datasetUrl('/datasets/govspend_forensics.json'), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch(datasetUrl('/datasets/vendor_network_index.json'), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch(datasetUrl('/datasets/red_flag_convergence_index.json'), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetchDataset('oaugf_audit_index'),
+      fetchDataset('bill_act_diffs/index'),
+      fetchDataset('govspend_forensics'),
+      fetchDataset('vendor_network_index'),
+      fetchDataset('red_flag_convergence_index'),
     ])
       .then(([oaugf, billDiff, govspend, vendorNetwork, convergence]) => {
         if (!active) return;
@@ -227,8 +227,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
   useEffect(() => {
     let active = true;
 
-    fetch(datasetUrl(`/datasets/${financialYear}/statistics.json`), { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
+    fetchDataset<any>(`${financialYear}/statistics`)
       .then((data) => {
         if (active) setYearStats(data);
       })
@@ -237,8 +236,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
       });
 
     if (financialYear > 1999) {
-      fetch(datasetUrl(`/datasets/${financialYear - 1}/statistics.json`), { cache: 'no-store' })
-        .then((res) => (res.ok ? res.json() : null))
+      fetchDataset<any>(`${financialYear - 1}/statistics`)
         .then((data) => {
           if (active) setPriorYearStats(data);
         })
@@ -249,8 +247,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
       setPriorYearStats(null);
     }
 
-    fetch(datasetUrl(`/datasets/narratives/${financialYear}.json`), { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
+    fetchDataset<any>(`narratives/${financialYear}`)
       .then((data) => {
         if (active) setNarrativeData(data);
       })
@@ -273,8 +270,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
     if (cachedDebtRows) {
       setDebtSnapshot(resolveDebtForYear(cachedDebtRows));
     } else {
-      fetch(datasetUrl('/datasets/debt_profile.json'), { cache: 'no-store' })
-        .then((res) => (res.ok ? res.json() : null))
+      fetchDataset<{ yearlyDebt?: any[] }>('debt_profile')
         .then((data) => {
           if (!active || !data?.yearlyDebt) return;
           cachedDebtRows = data.yearlyDebt;

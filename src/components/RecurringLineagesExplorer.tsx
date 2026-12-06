@@ -234,6 +234,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
   const lineageLinksById = ftmData?.lineageLinksById || {};
 
   const formatNaira = (amt: number) => {
+    if (amt >= 1e12) return `₦${(amt / 1e12).toFixed(2)} Trillion`;
     if (amt >= 1e9) return `₦${(amt / 1e9).toFixed(2)} Billion`;
     if (amt >= 1e6) return `₦${(amt / 1e6).toFixed(2)} Million`;
     return `₦${amt.toLocaleString()}`;

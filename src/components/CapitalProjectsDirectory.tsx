@@ -25,6 +25,7 @@ import {
 } from '../utils/documentExporter';
 import { buildCanonicalPermalink } from '../utils/urlState';
 import { apiUrl } from '../services/apiClient';
+import type { YearEvidencePayload } from '../utils/evidenceEngineV3';
 
 export type ProjectQuickFilter =
   | 'all'
@@ -47,6 +48,7 @@ interface CapitalProjectsDirectoryProps {
   financialYear: number;
   projects: any[];
   compoundProjects: CompoundFlaggedProject[];
+  yearEvidence?: YearEvidencePayload | null;
   isScanningForensics?: boolean;
   searchQuery: string;
   onSearchQueryChange: (query: string) => void;
@@ -102,6 +104,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
   financialYear,
   projects,
   compoundProjects,
+  yearEvidence = null,
   isScanningForensics = false,
   searchQuery,
   onSearchQueryChange,
@@ -448,14 +451,27 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
     }
   };
 
+  const hasFullYearSummary =
+    isServerActive && !debouncedSearch && quickFilter === 'all' && Boolean(yearEvidence);
+  const allPillCount =
+    !debouncedSearch && quickFilter === 'all' && serverTotalMatches !== null
+      ? serverTotalMatches
+      : (yearEvidence?.recordsScanned && !debouncedSearch
+          ? yearEvidence.recordsScanned
+          : filterCounts.all);
+  const flaggedPillCount =
+    !debouncedSearch && yearEvidence?.flaggedProjectsCount
+      ? yearEvidence.flaggedProjectsCount
+      : filterCounts.flagged;
+
   const quickFilterPills: Array<{
     id: ProjectQuickFilter;
     label: string;
     count: number;
     tone?: 'danger' | 'amber' | 'emerald' | 'slate';
   }> = [
-    { id: 'all', label: 'All Projects', count: filterCounts.all, tone: 'slate' },
-    { id: 'flagged', label: 'Flagged Only', count: filterCounts.flagged, tone: 'amber' },
+    { id: 'all', label: 'All Projects', count: allPillCount, tone: 'slate' },
+    { id: 'flagged', label: 'Flagged Only', count: flaggedPillCount, tone: 'amber' },
     {
       id: 'crossLedger',
       label: 'Cross-Ledger Only',
@@ -637,10 +653,10 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
             Matching Schedule Lines
           </div>
           <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', marginTop: '0.15rem' }}>
-            {filteredRows.length.toLocaleString('en-US')}
+            {(isServerActive ? totalMatchingCount : filteredRows.length).toLocaleString('en-US')}
           </div>
           <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b' }}>
-            {formatNairaCompact(filteredSummary.totalAmountNaira)} enacted
+            {formatNairaCompact(isServerActive ? totalDisplayAmountNaira : filteredSummary.totalAmountNaira)} enacted
           </div>
         </div>
 
@@ -649,7 +665,12 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
             Evidence Engine Flagged
           </div>
           <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#b45309', marginTop: '0.15rem' }}>
-            {filteredSummary.flaggedInFilter.toLocaleString('en-US')}
+            {(hasFullYearSummary && yearEvidence
+              ? yearEvidence.flaggedProjectsCount
+              : isServerActive && quickFilter === 'flagged'
+                ? totalMatchingCount
+                : filteredSummary.flaggedInFilter
+            ).toLocaleString('en-US')}
           </div>
           <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b' }}>
             Triggered 1+ rule checks
@@ -661,7 +682,10 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
             Cross-Ledger Hits
           </div>
           <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.15rem' }}>
-            {filteredSummary.crossLedgerInFilter.toLocaleString('en-US')}
+            {(hasFullYearSummary && yearEvidence
+              ? yearEvidence.crossLedgerFindingsCount
+              : filteredSummary.crossLedgerInFilter
+            ).toLocaleString('en-US')}
           </div>
           <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b' }}>
             Linked to external ledgers
@@ -1010,6 +1034,23 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                               </div>
                             )}
                           </div>
+                        ) : Array.isArray(p.forensicEvidenceFlags) && p.forensicEvidenceFlags.length > 0 ? (
+                          <span
+                            className="font-mono tabular-nums"
+                            title={p.forensicEvidenceFlags.map((f: any) => f?.ruleName || f?.ruleId || 'Flag').join('\n')}
+                            style={{
+                              display: 'inline-block',
+                              padding: '0.14rem 0.45rem',
+                              borderRadius: '999px',
+                              fontSize: '0.69rem',
+                              fontWeight: 700,
+                              backgroundColor: '#fffbeb',
+                              color: '#b45309',
+                              border: '1px solid #fde68a',
+                            }}
+                          >
+                            {p.forensicEvidenceFlags.length} flag{p.forensicEvidenceFlags.length > 1 ? 's' : ''}
+                          </span>
                         ) : (
                           <span className="font-mono" style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
                             —

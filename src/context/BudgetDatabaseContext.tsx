@@ -54,7 +54,7 @@ export const BudgetDatabaseProvider: React.FC<{ children: React.ReactNode; initi
   const [summary, setSummary] = useState<HierarchySummary | null>(null);
   const [statisticalForensics, setStatisticalForensics] = useState<PrecomputedStatisticalForensics | null>(null);
 
-  const syncContextFromEngine = useCallback(() => {
+  const syncContextFromEngine = useCallback((markManualSync: boolean = false) => {
     const currentYr = budgetDatabase.getActiveYear();
     setActiveYearState(currentYr);
     setAvailableYears([...budgetDatabase.getAvailableYears()]);
@@ -62,7 +62,9 @@ export const BudgetDatabaseProvider: React.FC<{ children: React.ReactNode; initi
     setRecords([...budgetDatabase.getRecords(currentYr)]);
     setSummary(budgetDatabase.getSummary());
     setStatisticalForensics(budgetDatabase.getStatisticalForensicsDataset());
-    setLastSyncedAt(new Date().toISOString());
+    if (markManualSync) {
+      setLastSyncedAt(new Date().toISOString());
+    }
   }, []);
 
   useEffect(() => {
@@ -71,7 +73,7 @@ export const BudgetDatabaseProvider: React.FC<{ children: React.ReactNode; initi
 
     budgetDatabase.initialize(initialYear).then(() => {
       if (isMounted) {
-        syncContextFromEngine();
+        syncContextFromEngine(false);
         setIsLoading(false);
       }
     });
@@ -79,24 +81,17 @@ export const BudgetDatabaseProvider: React.FC<{ children: React.ReactNode; initi
     return () => { isMounted = false; };
   }, [initialYear, syncContextFromEngine]);
 
-  // Live auto-refresh poll (15s) to pick up ongoing ingestion updates automatically
+  // Explicit manual registry refresh (triggered only by user action)
   const refreshNow = useCallback(async () => {
     try {
       const { updated } = await budgetDatabase.refreshLiveRegistry();
       if (updated) {
-        syncContextFromEngine();
+        syncContextFromEngine(true);
       }
     } catch {
-      // Ignore transient network errors while file is atomically swapping
+      // Ignore transient network errors while dataset is refreshing
     }
   }, [syncContextFromEngine]);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      refreshNow();
-    }, 15000);
-    return () => clearInterval(timer);
-  }, [refreshNow]);
 
   const handleSetActiveYear = async (year: number) => {
     setIsLoading(true);

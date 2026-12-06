@@ -147,6 +147,34 @@ import { runForensicScan } from './services/forensicRunner';
 import { useBudgetDatabase } from './context/BudgetDatabaseContext';
 import { readAppUrlState, syncUrlParams, buildCanonicalPermalink } from './utils/urlState';
 
+const yearSampleProjectsCache = new Map<string, Promise<any[]>>();
+
+function loadSampleProjectsForYear(year: number, forceRefresh: boolean): Promise<any[]> {
+  const key = String(year);
+  if (!forceRefresh && yearSampleProjectsCache.has(key)) {
+    return yearSampleProjectsCache.get(key)!;
+  }
+  const reqInit = forceRefresh ? { cache: 'no-store' as const } : undefined;
+  const p = Promise.all([
+    fetch(apiUrl(`/api/v1/projects?year=${year}&limit=150`), reqInit)
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null),
+    fetch(apiUrl(`/api/v1/projects?year=${year}&flagged_only=1&limit=100`), reqInit)
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null),
+  ]).then(([topRes, flaggedRes]) => {
+    const mergedMap = new Map<string, any>();
+    for (const item of [...(topRes?.items || []), ...(flaggedRes?.items || [])]) {
+      if (item?.id && !mergedMap.has(item.id)) {
+        mergedMap.set(item.id, item);
+      }
+    }
+    return Array.from(mergedMap.values());
+  });
+  yearSampleProjectsCache.set(key, p);
+  return p;
+}
+
 export function App() {
   const initialUrlState = useMemo(() => readAppUrlState(), []);
   const { activeYear: selectedYear, setActiveYear: setSelectedYear, registryDocs, lastSyncedAt } = useBudgetDatabase();
@@ -178,11 +206,10 @@ export function App() {
     year: initialUrlState.year ?? selectedYear,
   });
 
-  const hasLoadedEvidenceRef = useRef(false);
   const lastEvidenceSyncRef = useRef(lastSyncedAt);
-  const hasLoadedLineagesRef = useRef(false);
   const lastLineagesSyncRef = useRef(lastSyncedAt);
-  const lastProjectsLoadKeyRef = useRef('');
+  const prevYearEvidenceSyncRef = useRef(lastSyncedAt);
+  const prevStatsSyncRef = useRef(lastSyncedAt);
 
   const [evidenceItems, setEvidenceItems] = useState<EvidenceItem[]>([]);
   const [compoundProjects, setCompoundProjects] = useState<CompoundFlaggedProject[]>([]);
@@ -206,11 +233,12 @@ export function App() {
 
   // Lazy-load full-year Evidence Engine v3.0 summary & duplicate clusters for selectedYear
   useEffect(() => {
-    if (activeTab === 'record' || activeTab === 'document') return;
+    const force = Boolean(lastSyncedAt) && prevYearEvidenceSyncRef.current !== lastSyncedAt;
     let active = true;
-    loadYearEvidence(selectedYear, Boolean(lastSyncedAt))
+    loadYearEvidence(selectedYear, force)
       .then((data) => {
         if (!active) return;
+        prevYearEvidenceSyncRef.current = lastSyncedAt;
         setYearEvidence(data);
         setYearEvidenceReadyYear(selectedYear);
       })
@@ -222,17 +250,16 @@ export function App() {
     return () => {
       active = false;
     };
-  }, [selectedYear, lastSyncedAt, activeTab]);
+  }, [selectedYear, lastSyncedAt]);
 
   // Lazy-load 28-Year Evidence Engine v3.0 Cross-Ledger Index only for tabs that consume it
   useEffect(() => {
     if (!isForensicTab) return;
-    if (hasLoadedEvidenceRef.current && lastEvidenceSyncRef.current === lastSyncedAt) return;
+    const force = Boolean(lastSyncedAt) && lastEvidenceSyncRef.current !== lastSyncedAt;
     let active = true;
-    lastEvidenceSyncRef.current = lastSyncedAt;
-    loadEvidenceEngineAllYears().then((data) => {
+    loadEvidenceEngineAllYears(force).then((data) => {
       if (active && data) {
-        hasLoadedEvidenceRef.current = true;
+        lastEvidenceSyncRef.current = lastSyncedAt;
         setEvidenceAllYears(data);
       }
     });
@@ -306,27 +333,30 @@ export function App() {
   // Lazy-load recurring lineages only when the Recurring tab is active
   useEffect(() => {
     if (activeTab !== 'recurring') return;
-    if (hasLoadedLineagesRef.current && lastLineagesSyncRef.current === lastSyncedAt) return;
+    const forceLineages = Boolean(lastSyncedAt) && lastLineagesSyncRef.current !== lastSyncedAt;
+    if (!forceLineages && recurringLineages.length > 0) return;
     let active = true;
-    lastLineagesSyncRef.current = lastSyncedAt;
-    fetch(apiUrl('/api/v1/forensics/lineages?limit=100'), lastSyncedAt ? { cache: 'no-store' } : undefined)
+    fetch(apiUrl('/api/v1/forensics/lineages?limit=100'), forceLineages ? { cache: 'no-store' } : undefined)
       .then((res) => (res.ok ? res.json() : null))
       .then((data: any) => {
         if (!active) return;
-        hasLoadedLineagesRef.current = true;
+        lastLineagesSyncRef.current = lastSyncedAt;
         setRecurringLineages(Array.isArray(data) ? data : (data?.lineages || []));
       })
       .catch((err) => console.error('Failed to load recurring lineages:', err));
     return () => {
       active = false;
     };
-  }, [activeTab, lastSyncedAt]);
+  }, [activeTab, lastSyncedAt, recurringLineages.length]);
 
   useEffect(() => {
-    const force = Boolean(lastSyncedAt);
+    const force = Boolean(lastSyncedAt) && prevStatsSyncRef.current !== lastSyncedAt;
+    let active = true;
+
     fetchDataset<any>(`${selectedYear}/statistics`, force)
       .then((data) => {
-        if (!data) return;
+        if (!active || !data) return;
+        prevStatsSyncRef.current = lastSyncedAt;
         setDatasetStats({
           totalProjects: data.totalCapitalProjects || data.totalProjects || 0,
           totalAmount: data.officialTotalBudget || data.totalCapitalAmount || data.totalAmount || 0,
@@ -336,43 +366,30 @@ export function App() {
 
     const priorYear = selectedYear - 1;
     fetchDataset<any>(`${priorYear}/statistics`, force)
-      .then((data) => setPriorAmount(data?.officialTotalBudget || data?.totalCapitalAmount || data?.totalAmount))
-      .catch(() => setPriorAmount(undefined));
-
-    if (activeTab === 'record' || activeTab === 'document') {
-      return;
-    }
-
-    const loadKey = `${selectedYear}|${lastSyncedAt}`;
-    if (lastProjectsLoadKeyRef.current === loadKey) {
-      return;
-    }
-    lastProjectsLoadKeyRef.current = loadKey;
-
-    const reqInit = force ? { cache: 'no-store' as const } : undefined;
-    Promise.all([
-      fetch(apiUrl(`/api/v1/projects?year=${selectedYear}&limit=150`), reqInit)
-        .then((res) => (res.ok ? res.json() : null))
-        .catch(() => null),
-      fetch(apiUrl(`/api/v1/projects?year=${selectedYear}&flagged_only=1&limit=100`), reqInit)
-        .then((res) => (res.ok ? res.json() : null))
-        .catch(() => null),
-    ])
-      .then(([topRes, flaggedRes]) => {
-        const mergedMap = new Map<string, any>();
-        for (const item of [...(topRes?.items || []), ...(flaggedRes?.items || [])]) {
-          if (item?.id && !mergedMap.has(item.id)) {
-            mergedMap.set(item.id, item);
-          }
+      .then((data) => {
+        if (active) {
+          setPriorAmount(data?.officialTotalBudget || data?.totalCapitalAmount || data?.totalAmount);
         }
-        setExtractedProjects(Array.from(mergedMap.values()));
+      })
+      .catch(() => {
+        if (active) setPriorAmount(undefined);
+      });
+
+    loadSampleProjectsForYear(selectedYear, force)
+      .then((merged) => {
+        if (!active) return;
+        setExtractedProjects(merged);
         setExtractedProjectsYear(selectedYear);
       })
       .catch((err) => {
         console.error(`Failed to load ${selectedYear} projects:`, err);
-        setExtractedProjectsYear(selectedYear);
+        if (active) setExtractedProjectsYear(selectedYear);
       });
-  }, [selectedYear, lastSyncedAt, activeTab]);
+
+    return () => {
+      active = false;
+    };
+  }, [selectedYear, lastSyncedAt]);
 
   // Global Ctrl+K / Cmd+K (search) and Ctrl+B / Cmd+B (sidebar) shortcuts
   useEffect(() => {
@@ -705,6 +722,7 @@ export function App() {
                             financialYear={selectedYear}
                             projects={extractedProjects}
                             compoundProjects={effectiveCompoundProjects}
+                            yearEvidence={activeYearEvidence}
                             isScanningForensics={isScanningForensics}
                             searchQuery={projectSearchQuery}
                             onSearchQueryChange={setProjectSearchQuery}

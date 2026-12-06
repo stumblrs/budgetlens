@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { datasetUrl } from '../services/apiClient';
+import { fetchDataset } from '../services/apiClient';
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -148,8 +148,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
   useEffect(() => {
     let active = true;
 
-    fetch(datasetUrl('/datasets/bill_act_diffs/index.json'))
-      .then((r) => (r.ok ? r.json() : null))
+    fetchDataset<any>('bill_act_diffs/index')
       .then((json) => {
         if (!active || !json?.cycles) return;
         const map: Record<number, BillActCycleRow> = {};
@@ -160,8 +159,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
       })
       .catch(() => {});
 
-    fetch(datasetUrl('/datasets/govspend_forensics.json'))
-      .then((r) => (r.ok ? r.json() : null))
+    fetchDataset<any>('govspend_forensics')
       .then((json) => {
         if (!active || !json?.decemberRush?.yearlyRush) return;
         const map: Record<number, GovSpendYearRow> = {};
@@ -172,8 +170,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
       })
       .catch(() => {});
 
-    fetch(datasetUrl('/datasets/macro_credibility_tracker.json'))
-      .then((r) => (r.ok ? r.json() : null))
+    fetchDataset<any>('macro_credibility_tracker')
       .then((json) => {
         if (!active || !json?.yearlySeries) return;
         const map: Record<number, MacroYearRow> = {};
@@ -184,15 +181,13 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
       })
       .catch(() => {});
 
-    fetch(datasetUrl('/datasets/forensic_sweep_1999_2026.json'))
-      .then((r) => (r.ok ? r.json() : null))
-      .then((json: ForensicSweepSummaryMini | null) => {
+    fetchDataset<ForensicSweepSummaryMini>('forensic_sweep_1999_2026')
+      .then((json) => {
         if (active && json) setSweepMini(json);
       })
       .catch(() => {});
 
-    fetch(datasetUrl('/datasets/oaugf_audit_index.json'))
-      .then((r) => (r.ok ? r.json() : null))
+    fetchDataset<any>('oaugf_audit_index')
       .then((json) => {
         if (!active || !json?.documents) return;
         const map: Record<number, { issues: number; docs: number }> = {};

@@ -602,7 +602,9 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
                     <tr key={rp.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
                       <td className="font-mono" style={{ padding: '0.52rem 0.85rem', whiteSpace: 'nowrap' }}>
                         <div style={{ fontWeight: 700 }}>{rp.paymentDate || '—'}</div>
-                        <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>Tranche {rp.tranche || '—'} · FI {rp.fiNumber || '—'}</div>
+                        <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>
+                          Tranche {rp.tranche ? rp.tranche.replace(/^tranche\s+/i, '') : '—'} · FI {rp.fiNumber || '—'}
+                        </div>
                       </td>
                       <td style={{ padding: '0.52rem 0.85rem', maxWidth: '380px' }}>
                         <ExpandableText text={rp.roadDescription || '—'} maxChars={150} />

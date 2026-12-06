@@ -157,13 +157,21 @@ export function resetEvidenceEngineV3Cache(): void {
   cachedYearEvidencePromises.clear();
 }
 
-export function loadEvidenceEngineAllYears(): Promise<EvidenceEngineAllYearsPayload | null> {
-  if (!cachedAllYearsPromise) {
-    cachedAllYearsPromise = fetchDataset<EvidenceEngineAllYearsPayload>(
-      'evidence_engine_all_years'
-    ).catch(() => null);
+export function loadEvidenceEngineAllYears(
+  forceRefresh = false
+): Promise<EvidenceEngineAllYearsPayload | null> {
+  if (!forceRefresh && cachedAllYearsPromise) {
+    return cachedAllYearsPromise;
   }
-  return cachedAllYearsPromise;
+  const promise = fetchDataset<EvidenceEngineAllYearsPayload>(
+    'evidence_engine_all_years',
+    forceRefresh
+  ).catch(() => {
+    cachedAllYearsPromise = null;
+    return null;
+  });
+  cachedAllYearsPromise = promise;
+  return promise;
 }
 
 export function loadYearEvidence(

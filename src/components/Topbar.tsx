@@ -115,7 +115,7 @@ export const Topbar: React.FC<TopbarProps> = ({
     <>
       <header className="app-topbar">
         {/* Left: Drawer Toggle, Institutional Breadcrumb & Command Search */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flex: '1 1 auto', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: '1 1 auto', minWidth: 0 }}>
           <button
             type="button"
             onClick={onMenuToggle}
@@ -179,7 +179,7 @@ export const Topbar: React.FC<TopbarProps> = ({
           >
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               <Search size={15} style={{ flexShrink: 0, color: 'var(--text-muted)' }} />
-              <span className="topbar-hide-sm">Search MDAs, codes, projects...</span>
+              <span className="topbar-hide-sm">Search MDAs &amp; projects...</span>
             </span>
             <kbd
               className="font-mono topbar-hide-sm"
@@ -199,7 +199,7 @@ export const Topbar: React.FC<TopbarProps> = ({
         </div>
 
         {/* Right: Sync / Fiscal Scope Dropdown, Copy Permalink, Guide, Cite View, Administration Chip */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexShrink: 0 }}>
           <div className="topbar-hide-sm" style={{ position: 'relative' }}>
             <button
               type="button"

@@ -234,6 +234,16 @@ export interface ConstitutionalDebtLedger {
  * Reconciles off-budget CBN Ways & Means securitization (₦22.71T under Buhari/securitized May 2023)
  * and FX float revaluation from hard-currency borrowing (`USD` & `External USD`).
  */
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export function formatShortMonthYear(isoDate: string): string {
+  const m = /^(\d{4})-(\d{2})/.exec((isoDate || '').trim());
+  if (!m) return isoDate;
+  const monIdx = Number.parseInt(m[2], 10) - 1;
+  const monLabel = SHORT_MONTHS[monIdx] || m[2];
+  return `${monLabel} ${m[1]}`;
+}
+
 export function computeConstitutionalHandoverDebtLedger(
   yearlyDebt: DmoYearRow[],
   totalDocumentsIndexed = 0
@@ -300,6 +310,7 @@ export function computeConstitutionalHandoverDebtLedger(
       : 1379.1842);
   const batEndYear = tinubuEndRow?.financialYear ?? latestYear;
   const batEndAsAt = tinubuEndRow?.asAt ?? '2026-06-30';
+  const batEndLabel = formatShortMonthYear(batEndAsAt);
   const batYearsElapsed = Math.max(1, Number((2023.42 < batEndYear ? (batEndYear - 2023) + (batEndAsAt.endsWith('06-30') ? 0.08 : 0.58) : 3.08).toFixed(2)));
   const batNetN = batEndN - pmbEndN;
   const batFxReval = Math.round(pmbEndExtUsd * Math.max(0, batEndFx - 770.38));
@@ -464,8 +475,8 @@ export function computeConstitutionalHandoverDebtLedger(
       accentColor: '#f59e0b',
       portraitPath: '/presidents/tinubu.jpg',
       initials: 'BT',
-      tenureSpan: `May 2023 – ${batEndAsAt} (${batYearsElapsed.toFixed(1)} yrs live)`,
-      handoverWindow: `Jun 2023 → ${batEndAsAt}`,
+      tenureSpan: `May 2023 – ${batEndLabel} (${batYearsElapsed.toFixed(1)} yrs live)`,
+      handoverWindow: `Jun 2023 → ${batEndLabel}`,
       yearsInOffice: batYearsElapsed,
       cbnGovernors: ['Mr. Folashodun Shonubi (Acting)', 'Mr. Olayemi Cardoso'],
       startTotalNairaM: pmbEndN,

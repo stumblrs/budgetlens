@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { datasetUrl } from '../services/apiClient';
+import { fetchDataset } from '../services/apiClient';
 import {
   BarChart,
   Bar,
@@ -96,10 +96,9 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
     Record<string, PresidentCrossLedgerSummary>
   >({});
 
-  const loadDebtProfile = React.useCallback(() => {
-    return fetch(datasetUrl('/datasets/debt_profile.json'), { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { totalDocumentsIndexed?: number; yearlyDebt?: DmoYearRow[] } | null) => {
+  const loadDebtProfile = React.useCallback((forceRefresh = false) => {
+    return fetchDataset<{ totalDocumentsIndexed?: number; yearlyDebt?: DmoYearRow[] }>('debt_profile', forceRefresh)
+      .then((data) => {
         if (!data?.yearlyDebt) return;
         const dMap: Record<number, DmoYearRow> = {};
         for (const row of data.yearlyDebt) {
@@ -171,9 +170,9 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
 
   useEffect(() => {
     let active = true;
-    fetch(datasetUrl('/datasets/macro_narratives_summary.json'), { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { narratives?: Array<{ financialYear: number; budgetTheme?: string; macroeconomicFramework?: { benchmarkOilPriceUSD?: number | null; exchangeRateNairaPerUSD?: number | null } }> } | null) => {
+    const force = Boolean(lastSyncedAt);
+    fetchDataset<{ narratives?: Array<{ financialYear: number; budgetTheme?: string; macroeconomicFramework?: { benchmarkOilPriceUSD?: number | null; exchangeRateNairaPerUSD?: number | null } }> }>('macro_narratives_summary', force)
+      .then((data) => {
         if (!active || !data?.narratives) return;
         const map: Record<number, { budgetTheme?: string; benchmarkOilPriceUSD?: number | null; exchangeRateNairaPerUSD?: number | null }> = {};
         for (const item of data.narratives) {
@@ -187,14 +186,13 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
       })
       .catch(() => {});
 
-    loadDebtProfile();
+    loadDebtProfile(force);
     loadMacroCredibilityTracker().then((mc) => {
       if (active && mc) setMacroCredibility(mc);
     });
 
-    fetch(datasetUrl('/datasets/forensic_sweep_1999_2026.json'), { cache: 'no-cache' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { presidents?: Array<{ presidentId: string; crossLedgerProfile?: PresidentCrossLedgerSummary }> } | null) => {
+    fetchDataset<{ presidents?: Array<{ presidentId: string; crossLedgerProfile?: PresidentCrossLedgerSummary }> }>('forensic_sweep_1999_2026', force)
+      .then((data) => {
         if (!active || !Array.isArray(data?.presidents)) return;
         const map: Record<string, PresidentCrossLedgerSummary> = {};
         for (const p of data.presidents) {
@@ -485,7 +483,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
           gap: '1rem',
         }}
       >
-        <div>
+        <div style={{ flex: '1 1 420px', minWidth: 0 }}>
           <div
             style={{
               display: 'flex',
@@ -510,7 +508,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
         </div>
 
         {/* Normalization & Basis Controls */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'flex-end' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'flex-end', marginLeft: 'auto', flexShrink: 0 }}>
           <div style={{ display: 'flex', backgroundColor: '#111827', border: '1px solid #334155', borderRadius: '8px', padding: '0.2rem' }}>
             {(
               [

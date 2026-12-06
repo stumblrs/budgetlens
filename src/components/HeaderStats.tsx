@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { datasetUrl, fetchDataset } from '../services/apiClient';
+import { fetchDataset } from '../services/apiClient';
 import { Building2, Coins, Flag, FolderKanban } from 'lucide-react';
 import { useBudgetDatabase } from '../context/BudgetDatabaseContext';
 import { getPresidentForYear } from '../data/presidentialTerms';
@@ -42,12 +42,31 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
   const yearStats = summary?.yearSummaries[yearKey];
   const priorStats = summary?.yearSummaries[priorYearKey];
 
-  const totalAmount = propAmount || yearStats?.totalAmountNaira || 0;
-  const totalProjects = propProjects || yearStats?.recordCount || records.length || 0;
-  const priorAmount = propPrior || priorStats?.totalAmountNaira;
+  const activeRegDoc = useMemo(
+    () =>
+      registryDocs.find(
+        (d) => (d.financial_year || d.financialYear) === effectiveYear
+      ) || null,
+    [registryDocs, effectiveYear]
+  );
 
   const president = getPresidentForYear(effectiveYear);
   const historicalMacro = getMacroForYear(effectiveYear);
+
+  const totalAmount =
+    propAmount ||
+    yearStats?.totalAmountNaira ||
+    activeRegDoc?.total_budget ||
+    activeRegDoc?.totalBudget ||
+    historicalMacro?.officialTotalBudget ||
+    0;
+  const totalProjects =
+    propProjects ||
+    yearStats?.recordCount ||
+    activeRegDoc?.project_count ||
+    activeRegDoc?.extractedProjectsCount ||
+    0;
+  const priorAmount = propPrior || priorStats?.totalAmountNaira;
   const [narrative, setNarrative] = useState<YearNarrativeDossier | null>(null);
   const [yearDebt, setYearDebt] = useState<{ totalDebtNairaM?: number | null; totalDebtUsdM?: number | null } | null>(null);
   const [coverageAudit, setCoverageAudit] = useState<CoverageAuditIndexPayload | null>(null);
@@ -63,9 +82,8 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
   useEffect(() => {
     let active = true;
     setSpendingBreakdown(null);
-    fetch(datasetUrl(`/datasets/narratives/${effectiveYear}.json`), { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: YearNarrativeDossier | null) => {
+    fetchDataset<YearNarrativeDossier>(`narratives/${effectiveYear}`)
+      .then((data) => {
         if (active) setNarrative(data);
       })
       .catch(() => {
@@ -78,9 +96,8 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
       .catch(() => {
         if (active) setSpendingBreakdown(null);
       });
-    fetch(datasetUrl('/datasets/debt_profile.json'), { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { yearlyDebt?: Array<{ financialYear: number; totalDebtNairaM?: number | null; totalDebtUsdM?: number | null }> } | null) => {
+    fetchDataset<{ yearlyDebt?: Array<{ financialYear: number; totalDebtNairaM?: number | null; totalDebtUsdM?: number | null }> }>('debt_profile')
+      .then((data) => {
         if (!active || !data?.yearlyDebt) return;
         const match = data.yearlyDebt.find((d) => d.financialYear === effectiveYear) || null;
         setYearDebt(match);
@@ -95,14 +112,6 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
       active = false;
     };
   }, [effectiveYear]);
-
-  const activeRegDoc = useMemo(
-    () =>
-      registryDocs.find(
-        (d) => (d.financial_year || d.financialYear) === effectiveYear
-      ) || null,
-    [registryDocs, effectiveYear]
-  );
 
   const mergedCoverage = useMemo<CoverageAuditYearLike>(() => {
     const auditYear = coverageAudit?.years?.[yearKey];
@@ -170,7 +179,7 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
   const adminPct = computedMetrics.recurrentSharePct.toFixed(1);
 
   const formatNairaCompact = (amt?: number) => {
-    if (amt === undefined || amt === null || Number.isNaN(amt) || amt === 0) return '₦0';
+    if (amt === undefined || amt === null || Number.isNaN(amt) || amt === 0) return '—';
     if (amt >= 1e12) return `₦${(amt / 1e12).toFixed(2)}T`;
     if (amt >= 1e9) return `₦${(amt / 1e9).toFixed(2)}B`;
     if (amt >= 1e6) return `₦${(amt / 1e6).toFixed(1)}M`;
@@ -406,7 +415,7 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
               Verified Line Items
             </div>
             <div className="font-mono tabular-nums" style={{ fontSize: '1.45rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0.35rem 0 0.25rem' }}>
-              {totalProjects.toLocaleString('en-US')}
+              {totalProjects > 0 ? totalProjects.toLocaleString('en-US') : '—'}
             </div>
             <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
               Across federal MDAs &amp; schedules
@@ -474,7 +483,7 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
               Forensic Flags (22 Rules)
             </div>
             <div className="font-mono tabular-nums" style={{ fontSize: '1.45rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0.35rem 0 0.25rem' }}>
-              {computedMetrics.evidenceCount.toLocaleString('en-US')}
+              {computedMetrics.evidenceCount === 0 && totalProjects === 0 ? '—' : computedMetrics.evidenceCount.toLocaleString('en-US')}
             </div>
             <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: '#b45309', fontWeight: 600 }}>
               {compoundProjectsCount !== undefined && compoundProjectsCount > 0

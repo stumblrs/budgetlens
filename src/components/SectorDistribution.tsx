@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { datasetUrl } from '../services/apiClient';
+import { fetchDataset } from '../services/apiClient';
 import {
   ResponsiveContainer,
   PieChart,
@@ -147,15 +147,8 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
     setPriorStatsData(null);
     setHoveredSlice(null);
 
-    const loadStats = async (yr: number): Promise<RawYearStats | null> => {
-      try {
-        const res = await fetch(datasetUrl(`/datasets/${yr}/statistics.json`));
-        if (!res.ok) return null;
-        return (await res.json()) as RawYearStats;
-      } catch {
-        return null;
-      }
-    };
+    const loadStats = async (yr: number): Promise<RawYearStats | null> =>
+      fetchDataset<RawYearStats>(`${yr}/statistics`);
 
     Promise.all([loadStats(financialYear), loadStats(financialYear - 1)]).then(([curr, prev]) => {
       if (!active) return;

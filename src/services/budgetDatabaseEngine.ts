@@ -140,7 +140,7 @@ class BudgetDatabaseEngine {
 
   public async initialize(preferredYear?: number): Promise<void> {
     await Promise.all([
-      this.fetchRegistry(),
+      this.fetchRegistry(false),
       this.loadSummary(),
     ]);
     void this.loadStatisticalForensics();
@@ -181,13 +181,13 @@ class BudgetDatabaseEngine {
     return Array.from(set).sort((a, b) => b - a);
   }
 
-  private async fetchRegistry(): Promise<{
+  private async fetchRegistry(forceRefresh: boolean = false): Promise<{
     changed: boolean;
     changedYears: number[];
     generatedAt: string;
   }> {
     try {
-      const raw = await fetchDataset<any>('registry', true);
+      const raw = await fetchDataset<any>('registry', forceRefresh);
       if (!raw) return { changed: false, changedYears: [], generatedAt: this.lastRegistryGeneratedAt };
       const docs: RegistryDocument[] = Array.isArray(raw)
         ? raw.map((d: any) => ({
@@ -247,7 +247,7 @@ class BudgetDatabaseEngine {
   }
 
   public async refreshLiveRegistry(): Promise<{ updated: boolean; changedYears: number[] }> {
-    const { changed, changedYears } = await this.fetchRegistry();
+    const { changed, changedYears } = await this.fetchRegistry(true);
     if (!changed) {
       return { updated: false, changedYears: [] };
     }

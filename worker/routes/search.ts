@@ -10,6 +10,47 @@ import {
 
 export const searchRouter = new Hono<{ Bindings: WorkerEnv }>();
 
+function buildContractorCandidates(name: string): { key: string; candidates: string[] } {
+  const key = canonicalContractorKey(name);
+  const normFull = normalizeEntityName(name);
+  if (!key && !normFull) {
+    return { key: '', candidates: [] };
+  }
+  const seeds = new Set<string>();
+  const addWithHonorifics = (val: string) => {
+    const clean = val.trim();
+    if (!clean) return;
+    seeds.add(clean);
+    seeds.add(`M S ${clean}`);
+    seeds.add(`MS ${clean}`);
+    seeds.add(`MESSRS ${clean}`);
+  };
+  const expandAbbrevVariants = (val: string) => {
+    if (!val) return;
+    addWithHonorifics(val);
+    const nigShort = val.replace(/\bNIGERIA\b/g, 'NIG').replace(/\bLIMITED\b/g, 'LTD').replace(/\bCOMPANY\b/g, 'CO');
+    const nigLong = val.replace(/\bNIG\b/g, 'NIGERIA').replace(/\bLTD\b/g, 'LIMITED').replace(/\bCO\b/g, 'COMPANY');
+    addWithHonorifics(nigShort);
+    addWithHonorifics(nigLong);
+    addWithHonorifics(val.replace(/\bLIMITED\b/g, 'LTD'));
+    addWithHonorifics(val.replace(/\bNIGERIA\b/g, 'NIG'));
+  };
+
+  if (key) {
+    expandAbbrevVariants(key);
+    if (key.length >= 3) {
+      addWithHonorifics(`${key} NIG LTD`);
+      addWithHonorifics(`${key} NIGERIA LTD`);
+      addWithHonorifics(`${key} NIGERIA LIMITED`);
+    }
+  }
+  if (normFull) {
+    expandAbbrevVariants(normFull);
+  }
+
+  return { key: key || normFull, candidates: Array.from(seeds).slice(0, 32) };
+}
+
 async function queryContractorRitcPayments(
   dbLedgers: D1Database | undefined,
   candidates: string[],
@@ -384,8 +425,8 @@ searchRouter.get('/procurement/contractor-history', async (c) => {
     return c.json({ ok: false, error: 'Query parameter "name" (min 2 chars) is required' }, 400);
   }
   const limit = clampInt(c.req.query('limit'), 100, 1, 500);
-  const key = canonicalContractorKey(name);
-  if (!key) {
+  const { key, candidates } = buildContractorCandidates(name);
+  if (!key || candidates.length === 0) {
     return c.json({
       available: false,
       contractorName: name,
@@ -394,21 +435,6 @@ searchRouter.get('/procurement/contractor-history', async (c) => {
       payments: [],
     });
   }
-
-  const normFull = normalizeEntityName(name);
-  const candidates = Array.from(
-    new Set(
-      [
-        key,
-        `M S ${key}`,
-        `MS ${key}`,
-        `MESSRS ${key}`,
-        ...(normFull
-          ? [normFull, `M S ${normFull}`, `MS ${normFull}`, `MESSRS ${normFull}`]
-          : []),
-      ].filter(Boolean)
-    )
-  );
   const inPlaceholders = candidates.map(() => '?').join(', ');
   const dbLedgers = c.env?.DB_LEDGERS;
   if (dbLedgers) {
@@ -682,11 +708,7 @@ searchRouter.get('/expenditures/beneficiary', async (c) => {
     });
   }
 
-  const normFull = normalizeEntityName(name);
-  const normKey = canonicalContractorKey(name) || normFull;
-  const candidates = Array.from(
-    new Set([normKey, normFull, `M S ${normKey}`, `MS ${normKey}`, `MESSRS ${normKey}`].filter(Boolean))
-  );
+  const { key: normKey, candidates } = buildContractorCandidates(name);
   const placeholders = candidates.map(() => '?').join(', ');
 
   const [agg, rowsRes] = await Promise.all([

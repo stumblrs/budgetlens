@@ -73,7 +73,7 @@ export function fetchDataset<T = unknown>(
     : datasetUrl(key);
 
   const fetchOnce = async (): Promise<Response> =>
-    fetch(url, forceRefresh ? { cache: 'no-store' } : { cache: 'no-cache' });
+    fetch(url, forceRefresh ? { cache: 'no-store' } : undefined);
 
   const promise = (async () => {
     try {

@@ -106,6 +106,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
     if (!effectiveCollapsed) setHoveredTip(null);
   }, [effectiveCollapsed]);
 
+  useEffect(() => {
+    setHoveredTip(null);
+  }, [activeTab]);
+
   const activePres = getPresidentForYear(selectedYear);
   const macro = getMacroForYear(selectedYear);
 
@@ -193,6 +197,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         type="button"
         aria-label={item.label}
         onClick={() => {
+          setHoveredTip(null);
           onSelectTab(item.id);
           onClose();
         }}
@@ -237,6 +242,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         style={{
           width: effectiveCollapsed ? 'var(--sidebar-rail-width)' : 'var(--sidebar-width)',
         }}
+        onMouseLeave={() => setHoveredTip(null)}
         onTouchStart={(e) => {
           if (!isMobileViewport || !isOpen || e.touches.length !== 1) return;
           const t = e.touches[0];

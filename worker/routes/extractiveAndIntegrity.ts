@@ -33,14 +33,24 @@ extractiveAndIntegrityRouter.get('/neiti/liabilities', async (c) => {
   const agency = (c.req.query('agency') || '').trim().toUpperCase();
   const currency = (c.req.query('currency') || '').trim().toUpperCase();
   const q = (c.req.query('q') || '').trim().toLowerCase();
+  const nnpcOnly = ['1', 'true', 'yes'].includes((c.req.query('nnpc_only') || '').toLowerCase());
+  const includeNnpcSubsets = ['1', 'true', 'yes'].includes((c.req.query('include_nnpc_subsets') || '').toLowerCase());
   const limit = clampInt(c.req.query('limit'), 50, 1, 100);
   const offset = clampInt(c.req.query('offset'), 0, 0, 50000);
 
-  const clauses: string[] = [];
+  const clauses: string[] = [
+    "UPPER(TRIM(company_name)) NOT IN ('SUB TOTAL', 'SUB-TOTAL', 'SUBTOTAL', 'TOTAL', 'GRAND TOTAL')",
+  ];
   const params: unknown[] = [];
   if (agency === 'FIRS' || agency === 'NUPRC') {
     clauses.push('agency = ?');
     params.push(agency);
+  }
+  if (nnpcOnly) {
+    clauses.push('is_nnpc = 1');
+  } else if (!includeNnpcSubsets) {
+    // Exclude duplicate NNPC-only sheet views that mirror the primary FIRS/NUPRC operator rows
+    clauses.push('is_nnpc = 0');
   }
   if (currency === 'USD' || currency === 'NGN') {
     clauses.push('currency = ?');

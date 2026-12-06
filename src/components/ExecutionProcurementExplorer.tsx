@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { apiUrl, datasetUrl } from '../services/apiClient';
+import { apiUrl, fetchDataset } from '../services/apiClient';
 import {
   AlertTriangle,
   Building2,
@@ -387,28 +387,23 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
   const [exportingFormat, setExportingFormat] = useState<'pdf' | 'docx' | null>(null);
 
   useEffect(() => {
-    fetch(datasetUrl('/datasets/execution_tracker.json'), { cache: 'no-cache' })
-      .then((res) => (res.ok ? res.json() : null))
+    fetchDataset<ExecutionTrackerPayload>('execution_tracker')
       .then((d) => d && setExecData(d))
       .catch(() => { });
 
-    fetch(datasetUrl('/datasets/procurement_links.json'), { cache: 'no-cache' })
-      .then((res) => (res.ok ? res.json() : null))
+    fetchDataset<ProcurementLinksPayload>('procurement_links')
       .then((d) => d && setProcData(d))
       .catch(() => { });
 
-    fetch(datasetUrl('/datasets/govspend_summary.json'), { cache: 'no-cache' })
-      .then((res) => (res.ok ? res.json() : null))
+    fetchDataset<GovspendSummaryPayload>('govspend_summary')
       .then((d) => d && setGovData(d))
       .catch(() => { });
 
-    fetch(datasetUrl('/datasets/contractors_leaderboard.json'), { cache: 'no-cache' })
-      .then((res) => (res.ok ? res.json() : null))
+    fetchDataset<ContractorsLeaderboardPayload>('contractors_leaderboard')
       .then((d) => d && setContractorsData(d))
       .catch(() => { });
 
-    fetch(datasetUrl('/datasets/procurement_risk_index.json'), { cache: 'no-cache' })
-      .then((res) => (res.ok ? res.json() : null))
+    fetchDataset<ProcurementRiskPayload>('procurement_risk_index')
       .then((d) => d && setRiskData(d))
       .catch(() => { });
 
@@ -1055,7 +1050,9 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
               <strong className="font-mono">
                 {execData?.verifiedYears?.length
                   ? execData.verifiedYears.map((yr) => `FY ${yr}`).join(', ')
-                  : 'verified years'}
+                  : execData?.years?.length
+                    ? execData.years.map((y) => `FY ${y.financialYear}`).join(', ')
+                    : 'FY 2009–2025'}
               </strong>
               ).
             </p>

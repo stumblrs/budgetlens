@@ -123,7 +123,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   // Liabilities filters
-  const [liabAgency, setLiabAgency] = useState<'ALL' | 'FIRS' | 'NUPRC'>('ALL');
+  const [liabAgency, setLiabAgency] = useState<'ALL' | 'FIRS' | 'NUPRC' | 'NNPC_SUBSET'>('ALL');
   const [liabCurrency, setLiabCurrency] = useState<'ALL' | 'USD' | 'NGN'>('ALL');
   const [liabQuery, setLiabQuery] = useState('');
   const [liabItems, setLiabItems] = useState<LiabilityItem[]>([]);
@@ -163,13 +163,22 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
     };
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    const params = new URLSearchParams({ limit: '60', offset: '0' });
-    if (liabAgency !== 'ALL') params.set('agency', liabAgency);
+  const buildLiabQuery = (offsetVal: number) => {
+    const params = new URLSearchParams({ limit: '60', offset: String(offsetVal) });
+    if (liabAgency === 'NNPC_SUBSET') {
+      params.set('agency', 'NUPRC');
+      params.set('nnpc_only', '1');
+    } else if (liabAgency !== 'ALL') {
+      params.set('agency', liabAgency);
+    }
     if (liabCurrency !== 'ALL') params.set('currency', liabCurrency);
     if (liabQuery.trim()) params.set('q', liabQuery.trim());
-    fetch(apiUrl(`/api/v1/neiti/liabilities?${params.toString()}`))
+    return params.toString();
+  };
+
+  useEffect(() => {
+    let active = true;
+    fetch(apiUrl(`/api/v1/neiti/liabilities?${buildLiabQuery(0)}`))
       .then((r) => (r.ok ? r.json() : null))
       .then((res) => {
         if (!active || !res?.ok) return;
@@ -185,11 +194,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
   const loadMoreLiabilities = () => {
     if (liabLoadingMore || liabItems.length >= liabTotal) return;
     setLiabLoadingMore(true);
-    const params = new URLSearchParams({ limit: '60', offset: String(liabItems.length) });
-    if (liabAgency !== 'ALL') params.set('agency', liabAgency);
-    if (liabCurrency !== 'ALL') params.set('currency', liabCurrency);
-    if (liabQuery.trim()) params.set('q', liabQuery.trim());
-    fetch(apiUrl(`/api/v1/neiti/liabilities?${params.toString()}`))
+    fetch(apiUrl(`/api/v1/neiti/liabilities?${buildLiabQuery(liabItems.length)}`))
       .then((r) => (r.ok ? r.json() : null))
       .then((res) => {
         if (res?.ok && Array.isArray(res.items)) {
@@ -301,7 +306,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
               {ritcStats ? fmtCurr(ritcStats.totalLocalNgn, 'NGN') : '—'}
             </div>
             <div style={{ fontSize: '0.68rem', color: '#dbeafe' }}>
-              {ritcStats?.totalPaymentsCount || 0} tranches · {ritcStats?.worksOverlapCount || 0} matched Works corridors
+              {ritcStats?.totalPaymentsCount || ritcTotal} tranches · {ritcStats?.worksOverlapCount || 0} matched Works corridors
             </div>
           </div>
 
@@ -321,7 +326,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
           {(
             [
               { id: 'liabilities', label: 'FIRS & NUPRC Arrears', icon: <AlertTriangle size={14} /> },
-              { id: 'ritc', label: `NNPC Road Credits (${ritcStats?.totalPaymentsCount || 0})`, icon: <Route size={14} /> },
+              { id: 'ritc', label: `NNPC Road Credits (${ritcStats?.totalPaymentsCount || ritcTotal})`, icon: <Route size={14} /> },
               { id: 'pms', label: 'PMS Imports & Crude Lifting', icon: <Fuel size={14} /> },
               { id: 'fasd', label: 'FAAC Disbursements & Audit Search', icon: <Landmark size={14} /> },
             ] as const
@@ -348,13 +353,14 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
             <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', alignItems: 'center' }}>
               <select
                 value={liabAgency}
-                onChange={(e) => setLiabAgency(e.target.value as 'ALL' | 'FIRS' | 'NUPRC')}
+                onChange={(e) => setLiabAgency(e.target.value as 'ALL' | 'FIRS' | 'NUPRC' | 'NNPC_SUBSET')}
                 aria-label="Filter liability agency"
                 style={{ padding: '0.4rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)', fontSize: '0.78rem' }}
               >
-                <option value="ALL">All Agencies (FIRS + NUPRC)</option>
+                <option value="ALL">All Agencies (Deduplicated FIRS + NUPRC)</option>
                 <option value="FIRS">FIRS Tax Liabilities</option>
                 <option value="NUPRC">NUPRC Royalties, Flare &amp; Rent</option>
+                <option value="NNPC_SUBSET">NNPC-Flagged NUPRC Subset</option>
               </select>
               <select
                 value={liabCurrency}

@@ -475,7 +475,7 @@ export function buildCitizenFiscalVerdicts(args: {
   const meanCapExec = macroCredibility?.headline?.meanCapitalPerformancePct ?? 53.5;
   const overrunYears = macroCredibility?.headline?.debtServiceOverrunYearsCount ?? 11;
   const paidOnPaperCount = lifecycleIndex?.summary?.paidOnPaperCount ?? 3096;
-  const auditIssues = oaugfIndex?.headline?.parsedAuditIssuesCount ?? 3385;
+  const auditIssues = oaugfIndex?.headline?.parsedAuditIssuesCount ?? 7028;
   const auditReports = oaugfIndex?.headline?.reportsIndexed ?? 36;
 
   return [
