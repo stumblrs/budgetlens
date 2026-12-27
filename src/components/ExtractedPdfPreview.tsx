@@ -224,7 +224,7 @@ export const ExtractedPdfPreview: React.FC<ExtractedPdfPreviewProps> = ({
                 width: '100%',
                 height: minHeight,
                 border: 'none',
-                backgroundColor: '#ffffff',
+                backgroundColor: 'var(--card-bg)',
               }}
             />
           ) : null}

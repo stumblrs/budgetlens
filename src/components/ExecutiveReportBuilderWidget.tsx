@@ -1069,7 +1069,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                   borderRadius: '4px',
                   backgroundColor: 'var(--emerald-bg)',
                   color: 'var(--emerald-primary)',
-                  border: '1px solid #a7f3d0',
+                  border: '1px solid var(--emerald-border)',
                 }}
               >
                 FY{financialYear} Audit Dossier Studio
@@ -1079,7 +1079,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                 style={{
                   fontSize: '0.68rem',
                   color: 'var(--text-muted)',
-                  backgroundColor: '#f8fafc',
+                  backgroundColor: 'var(--bg-secondary)',
                   border: '1px solid var(--card-border)',
                   padding: '0.18rem 0.5rem',
                   borderRadius: '4px',
@@ -1111,9 +1111,9 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                 className="font-mono"
                 style={{
                   fontSize: '0.72rem',
-                  color: '#065f46',
-                  backgroundColor: '#ecfdf5',
-                  border: '1px solid #a7f3d0',
+                  color: 'var(--banner-green-text)',
+                  backgroundColor: 'var(--emerald-bg)',
+                  border: '1px solid var(--emerald-border)',
                   padding: '0.35rem 0.6rem',
                   borderRadius: '6px',
                   fontWeight: 600,
@@ -1141,7 +1141,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                 ...secondaryBtnStyle,
                 opacity: exportingFormat !== null ? 0.65 : 1,
                 borderColor: '#059669',
-                color: '#047857',
+                color: 'var(--banner-green-text)',
               }}
               title="Download editable Microsoft Word dossier (.docx)"
             >
@@ -1297,7 +1297,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
         {/* Left Control Rail (Hidden during Print) */}
         <aside className="dossier-card report-rail no-print" style={{ padding: '1rem 1.05rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0f172a', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
               <SlidersHorizontal size={14} color="#059669" />
               Dossier Configuration
             </span>
@@ -1337,8 +1337,8 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                   fontSize: '0.78rem',
                   borderRadius: '6px',
                   border: '1px solid rgba(15, 23, 42, 0.14)',
-                  backgroundColor: '#ffffff',
-                  color: '#0f172a',
+                  backgroundColor: 'var(--card-bg)',
+                  color: 'var(--text-primary)',
                 }}
               />
             </div>
@@ -1356,8 +1356,8 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                 fontSize: '0.78rem',
                 borderRadius: '6px',
                 border: '1px solid rgba(15, 23, 42, 0.14)',
-                backgroundColor: '#ffffff',
-                color: '#0f172a',
+                backgroundColor: 'var(--card-bg)',
+                color: 'var(--text-primary)',
                 fontWeight: 500,
               }}
             >
@@ -1451,7 +1451,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                 gap: '0.5rem',
                 fontSize: '0.76rem',
                 color: '#1e293b',
-                backgroundColor: '#f8fafc',
+                backgroundColor: 'var(--bg-secondary)',
                 padding: '0.5rem 0.65rem',
                 borderRadius: '6px',
                 border: '1px solid rgba(15, 23, 42, 0.08)',
@@ -1505,8 +1505,8 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                   fontSize: '0.74rem',
                   borderRadius: '6px',
                   border: '1px solid rgba(15, 23, 42, 0.14)',
-                  backgroundColor: '#ffffff',
-                  color: '#0f172a',
+                  backgroundColor: 'var(--card-bg)',
+                  color: 'var(--text-primary)',
                 }}
               >
                 <option value={25}>Top 25 rows</option>
@@ -1533,7 +1533,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
               ).map((opt) => (
                 <label
                   key={opt.key}
-                  style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', color: '#334155', cursor: 'pointer' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', color: 'var(--text-primary)', cursor: 'pointer' }}
                 >
                   <input
                     type="checkbox"
@@ -1584,16 +1584,16 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
           {/* Export Manifest */}
           <div
             style={{
-              backgroundColor: '#f8fafc',
+              backgroundColor: 'var(--bg-secondary)',
               border: '1px solid rgba(15, 23, 42, 0.09)',
               borderRadius: '7px',
               padding: '0.65rem 0.75rem',
               fontSize: '0.71rem',
-              color: '#475569',
+              color: 'var(--text-secondary)',
               lineHeight: 1.5,
             }}
           >
-            <div style={{ fontWeight: 700, color: '#0f172a', marginBottom: '0.2rem' }}>Export Manifest</div>
+            <div style={{ fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.2rem' }}>Export Manifest</div>
             <div>PDF &amp; DOCX scope: up to {tableRowLimit} rows per table (A4 {orientation}).</div>
             <div>Filtered universe: <strong>{exportRowCountText}</strong> eligible for publication.</div>
             <div>Excluded rollups: {excludedRollupsCount.toLocaleString()} MDA summary rows filtered out.</div>
@@ -1626,7 +1626,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                     fontWeight: 700,
                     textTransform: 'uppercase',
                     letterSpacing: '0.08em',
-                    color: '#047857',
+                    color: 'var(--banner-green-text)',
                     marginBottom: '0.35rem',
                   }}
                 >
@@ -1638,13 +1638,13 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                     fontSize: '1.7rem',
                     lineHeight: 1.18,
                     fontWeight: 700,
-                    color: '#0f172a',
+                    color: 'var(--text-primary)',
                     margin: '0 0 0.35rem 0',
                   }}
                 >
                   {resolvedTitle}
                 </h1>
-                <p style={{ fontSize: '0.84rem', color: '#475569', margin: 0, lineHeight: 1.45 }}>
+                <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.45 }}>
                   {TEMPLATE_META[template].label} — {TEMPLATE_META[template].subtitle}
                 </p>
               </div>
@@ -1654,7 +1654,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                 style={{
                   textAlign: 'right',
                   fontSize: '0.73rem',
-                  color: '#334155',
+                  color: 'var(--text-primary)',
                   lineHeight: 1.65,
                 }}
               >
@@ -1679,7 +1679,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
                 gap: '0.75rem',
-                backgroundColor: '#faf9f6',
+                backgroundColor: 'var(--card-subtle)',
                 border: '1px solid rgba(15, 23, 42, 0.09)',
                 borderRadius: '8px',
                 padding: '0.75rem 1rem',
@@ -1749,32 +1749,32 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                   Enacted Macroeconomic Framework & Administration Policy Context
                 </h2>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '0.85rem' }}>
-                  <div style={{ backgroundColor: '#faf9f6', border: '1px solid rgba(15, 23, 42, 0.09)', borderRadius: '8px', padding: '0.85rem 1rem' }}>
-                    <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#047857', marginBottom: '0.25rem' }}>
+                  <div style={{ backgroundColor: 'var(--card-subtle)', border: '1px solid rgba(15, 23, 42, 0.09)', borderRadius: '8px', padding: '0.85rem 1rem' }}>
+                    <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--banner-green-text)', marginBottom: '0.25rem' }}>
                       Appropriation Theme
                     </div>
-                    <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.35rem' }}>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
                       {macroContext.budgetTheme}
                     </div>
-                    <p style={{ fontSize: '0.78rem', color: '#475569', margin: 0, lineHeight: 1.5 }}>
+                    <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
                       {macroContext.executiveSummary || president.economicAgenda}
                     </p>
                   </div>
 
-                  <div style={{ backgroundColor: '#faf9f6', border: '1px solid rgba(15, 23, 42, 0.09)', borderRadius: '8px', padding: '0.85rem 1rem' }}>
-                    <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#0f172a', marginBottom: '0.45rem' }}>
+                  <div style={{ backgroundColor: 'var(--card-subtle)', border: '1px solid rgba(15, 23, 42, 0.09)', borderRadius: '8px', padding: '0.85rem 1rem' }}>
+                    <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-primary)', marginBottom: '0.45rem' }}>
                       Official FY{financialYear} Fiscal Envelope
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '0.28rem 0.75rem', fontSize: '0.78rem' }}>
-                      <span style={{ color: '#475569' }}>Total Enacted Appropriation</span>
+                      <span style={{ color: 'var(--text-secondary)' }}>Total Enacted Appropriation</span>
                       <strong className="font-mono">{formatNairaCompact(macroContext.officialTotalBudget)}</strong>
-                      <span style={{ color: '#475569' }}>Total Capital Budget</span>
+                      <span style={{ color: 'var(--text-secondary)' }}>Total Capital Budget</span>
                       <strong className="font-mono">{formatNairaCompact(macroContext.totalCapitalBudget)}</strong>
-                      <span style={{ color: '#475569' }}>Recurrent Non-Debt</span>
+                      <span style={{ color: 'var(--text-secondary)' }}>Recurrent Non-Debt</span>
                       <strong className="font-mono">{formatNairaCompact(macroContext.recurrentNonDebtTotal)}</strong>
-                      <span style={{ color: '#475569' }}>Debt Service Provision</span>
+                      <span style={{ color: 'var(--text-secondary)' }}>Debt Service Provision</span>
                       <strong className="font-mono">{formatNairaCompact(macroContext.debtService)}</strong>
-                      <span style={{ color: '#475569' }}>Statutory Transfers</span>
+                      <span style={{ color: 'var(--text-secondary)' }}>Statutory Transfers</span>
                       <strong className="font-mono">{formatNairaCompact(macroContext.statutoryTransfers)}</strong>
                     </div>
                   </div>
@@ -1789,11 +1789,11 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                       gap: '1.1rem',
                       marginTop: '0.65rem',
                       padding: '0.55rem 0.85rem',
-                      backgroundColor: '#f8fafc',
+                      backgroundColor: 'var(--bg-secondary)',
                       border: '1px solid rgba(15, 23, 42, 0.08)',
                       borderRadius: '6px',
                       fontSize: '0.73rem',
-                      color: '#334155',
+                      color: 'var(--text-primary)',
                     }}
                   >
                     <span>Oil: <strong>${macroContext.benchmarkOilPriceUSD ?? 'N/A'}/bbl</strong></span>
@@ -1816,7 +1816,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                 <div className="grid-4-cols">
                   <div style={kpiCardStyle}>
                     <div style={kpiLabelStyle}>Total Debt Stock</div>
-                    <div className="font-mono" style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0f172a' }}>
+                    <div className="font-mono" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                       {debtSnapshot.totalDebtNairaM !== null ? formatNairaCompact(debtSnapshot.totalDebtNairaM * 1e6) : 'N/A'}
                     </div>
                     <div style={kpiSubStyle}>
@@ -1825,14 +1825,14 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                   </div>
                   <div style={kpiCardStyle}>
                     <div style={kpiLabelStyle}>Domestic Debt</div>
-                    <div className="font-mono" style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0f172a' }}>
+                    <div className="font-mono" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                       {debtSnapshot.domesticDebtNairaM !== null ? formatNairaCompact(debtSnapshot.domesticDebtNairaM * 1e6) : 'N/A'}
                     </div>
                     <div style={kpiSubStyle}>FGN Bonds & T-Bills</div>
                   </div>
                   <div style={kpiCardStyle}>
                     <div style={kpiLabelStyle}>External Debt</div>
-                    <div className="font-mono" style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0f172a' }}>
+                    <div className="font-mono" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                       {debtSnapshot.externalDebtNairaM !== null ? formatNairaCompact(debtSnapshot.externalDebtNairaM * 1e6) : 'N/A'}
                     </div>
                     <div style={kpiSubStyle}>
@@ -1841,7 +1841,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                   </div>
                   <div style={kpiCardStyle}>
                     <div style={kpiLabelStyle}>DMO Reference</div>
-                    <div className="font-mono" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0f172a' }}>
+                    <div className="font-mono" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                       {debtSnapshot.asAt || `FY${debtSnapshot.financialYear}`}
                     </div>
                     <div style={kpiSubStyle}>{debtSnapshot.primarySource}</div>
@@ -1979,26 +1979,26 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                         {ruleFindings.slice(0, Math.min(15, tableRowLimit)).map((f) => (
                           <tr key={f.id}>
                             {sections.includeCitations && (
-                              <td style={{ ...tdStyle, fontFamily: 'var(--font-mono)', fontSize: '0.73rem', color: '#047857', fontWeight: 600 }}>
+                              <td style={{ ...tdStyle, fontFamily: 'var(--font-mono)', fontSize: '0.73rem', color: 'var(--banner-green-text)', fontWeight: 600 }}>
                                 {f.projectCode || 'N/A'}
                               </td>
                             )}
                             <td style={tdStyle}>
-                              <div style={{ fontWeight: 600, color: '#0f172a' }}>
+                              <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
                                 <ExpandableText text={f.projectName} maxChars={150} />
                               </div>
-                              <div style={{ fontSize: '0.74rem', color: '#475569', marginTop: '0.18rem' }}>
+                              <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', marginTop: '0.18rem' }}>
                                 <strong>{f.ruleName}:</strong> {f.reason}
                               </div>
                               {f.crossLedgerBadges && (f.crossLedgerBadges.paidOnPaper || f.crossLedgerBadges.billInsertedOrInflated || f.crossLedgerBadges.mdaOaugfIssuesCount > 0) && (
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.28rem', marginTop: '0.25rem' }}>
                                   {f.crossLedgerBadges.paidOnPaper && (
-                                    <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.06rem 0.32rem', borderRadius: '4px', backgroundColor: '#fef2f2', color: '#991b1b', border: '1px solid #fecaca' }}>
+                                    <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.06rem 0.32rem', borderRadius: '4px', backgroundColor: 'var(--badge-high-bg)', color: 'var(--badge-high-text)', border: '1px solid var(--rose-border)' }}>
                                       Paid on Paper
                                     </span>
                                   )}
                                   {f.crossLedgerBadges.billInsertedOrInflated && (
-                                    <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.06rem 0.32rem', borderRadius: '4px', backgroundColor: '#fffbeb', color: '#92400e', border: '1px solid #fde68a' }}>
+                                    <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.06rem 0.32rem', borderRadius: '4px', backgroundColor: 'var(--orange-bg)', color: 'var(--badge-medium-text)', border: '1px solid var(--amber-border)' }}>
                                       Bill Insertion
                                     </span>
                                   )}
@@ -2010,17 +2010,17 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                                 </div>
                               )}
                             </td>
-                            <td style={{ ...tdStyle, fontSize: '0.76rem', color: '#475569' }}>{f.agency}</td>
+                            <td style={{ ...tdStyle, fontSize: '0.76rem', color: 'var(--text-secondary)' }}>{f.agency}</td>
                             <td style={tdStyle}>{renderSeverityBadge(f.severity)}</td>
                             <td style={{ ...tdNumStyle, fontWeight: 700 }}>{formatNairaCompact(f.amount)}</td>
                             {sections.includeCitations && (
-                              <td style={{ ...tdNumStyle, color: '#64748b' }}>p.{f.page || '-'}</td>
+                              <td style={{ ...tdNumStyle, color: 'var(--text-muted)' }}>p.{f.page || '-'}</td>
                             )}
                           </tr>
                         ))}
                         {ruleFindings.length === 0 && (
                           <tr>
-                            <td colSpan={sections.includeCitations ? 6 : 4} style={{ ...tdStyle, textAlign: 'center', color: '#64748b', padding: '1.25rem' }}>
+                            <td colSpan={sections.includeCitations ? 6 : 4} style={{ ...tdStyle, textAlign: 'center', color: 'var(--text-muted)', padding: '1.25rem' }}>
                               No Evidence Engine v3.0 exceptions match the current filters.
                             </td>
                           </tr>
@@ -2039,18 +2039,18 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                   <h2 className="font-editorial" style={sectionHeadingStyle}>
                     1. Six Federal Accountability Layers (Distinct Non-Additive Ledgers)
                   </h2>
-                  <p style={{ fontSize: '0.75rem', color: '#475569', margin: '0 0 0.65rem 0', lineHeight: 1.45 }}>
+                  <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', margin: '0 0 0.65rem 0', lineHeight: 1.45 }}>
                     Enacted Appropriations, Legislative Bill-vs-Act Deltas, Open Treasury Cash Vouchers, and OAuGF Constitutional Audit Queries inspect separate fiscal stages and are cross-referenced without double-counting.
                   </p>
                   {sixLedgerLoading ? (
-                    <div style={{ padding: '1.25rem', textAlign: 'center', color: '#64748b', fontSize: '0.82rem' }}>
+                    <div style={{ padding: '1.25rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.82rem' }}>
                       Hydrating 6-ledger OAuGF audit, Bill-vs-Act padding, Treasury personal/opaque cash, and Red-Flag Convergence indices...
                     </div>
                   ) : (
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.75rem' }}>
-                      <div style={{ ...kpiCardStyle, borderColor: '#a7f3d0', backgroundColor: '#ecfdf5' }}>
-                        <div style={{ ...kpiLabelStyle, color: '#047857' }}>Evidence Engine v{sixLedgerSummary.engineVersion}</div>
-                        <div className="font-mono" style={{ fontSize: '1.15rem', fontWeight: 700, color: '#065f46' }}>
+                      <div style={{ ...kpiCardStyle, borderColor: 'var(--emerald-border)', backgroundColor: 'var(--emerald-bg)' }}>
+                        <div style={{ ...kpiLabelStyle, color: 'var(--banner-green-text)' }}>Evidence Engine v{sixLedgerSummary.engineVersion}</div>
+                        <div className="font-mono" style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--banner-green-text)' }}>
                           {sixLedgerSummary.allYearsRuleFindings.toLocaleString()} Findings ({sixLedgerSummary.totalRulesCount} Rules)
                         </div>
                         <div style={kpiSubStyle}>
@@ -2058,8 +2058,8 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                         </div>
                       </div>
 
-                      <div style={{ ...kpiCardStyle, borderColor: '#fecaca', backgroundColor: '#fef2f2' }}>
-                        <div style={{ ...kpiLabelStyle, color: '#991b1b' }}>OAuGF Constitutional Audits</div>
+                      <div style={{ ...kpiCardStyle, borderColor: 'var(--rose-border)', backgroundColor: 'var(--badge-high-bg)' }}>
+                        <div style={{ ...kpiLabelStyle, color: 'var(--badge-high-text)' }}>OAuGF Constitutional Audits</div>
                         <div className="font-mono" style={{ fontSize: '1.15rem', fontWeight: 700, color: '#7f1d1d' }}>
                           {(sixLedgerSummary.oaugf?.parsedAuditIssuesCount ?? 7028).toLocaleString()} Queries ({sixLedgerSummary.oaugf?.reportsIndexed ?? 36} Reports)
                         </div>
@@ -2068,9 +2068,9 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                         </div>
                       </div>
 
-                      <div style={{ ...kpiCardStyle, borderColor: '#fde68a', backgroundColor: '#fffbeb' }}>
-                        <div style={{ ...kpiLabelStyle, color: '#92400e' }}>Legislative Bill-vs-Act Deltas</div>
-                        <div className="font-mono" style={{ fontSize: '1.15rem', fontWeight: 700, color: '#78350f' }}>
+                      <div style={{ ...kpiCardStyle, borderColor: 'var(--amber-border)', backgroundColor: 'var(--orange-bg)' }}>
+                        <div style={{ ...kpiLabelStyle, color: 'var(--badge-medium-text)' }}>Legislative Bill-vs-Act Deltas</div>
+                        <div className="font-mono" style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                           {formatNairaCompact(sixLedgerSummary.billActDiff?.allCyclesInsertionsNaira ?? 0)} Insertions
                         </div>
                         <div style={kpiSubStyle}>
@@ -2113,14 +2113,14 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                       <tbody>
                         {sixLedgerSummary.topCompoundProjects.slice(0, Math.min(25, tableRowLimit)).map((cp, idx) => (
                           <tr key={`${cp.projectCode}-${idx}`}>
-                            <td style={{ ...tdStyle, fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#047857', fontWeight: 600 }}>
+                            <td style={{ ...tdStyle, fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--banner-green-text)', fontWeight: 600 }}>
                               {cp.projectCode || 'ERGP'}
                             </td>
                             <td style={tdStyle}>
-                              <div style={{ fontWeight: 600, color: '#0f172a' }}>
+                              <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
                                 <ExpandableText text={cp.projectName} maxChars={135} />
                               </div>
-                              <div style={{ fontSize: '0.71rem', color: '#475569', marginTop: '0.16rem' }}>
+                              <div style={{ fontSize: '0.71rem', color: 'var(--text-secondary)', marginTop: '0.16rem' }}>
                                 {cp.ruleNames.slice(0, 3).join(' · ')}
                               </div>
                             </td>
@@ -2128,12 +2128,12 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                             <td style={tdStyle}>
                               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.24rem' }}>
                                 {cp.paidOnPaper && (
-                                  <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.08rem 0.34rem', borderRadius: '4px', backgroundColor: '#fef2f2', color: '#991b1b', border: '1px solid #fecaca' }}>
+                                  <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.08rem 0.34rem', borderRadius: '4px', backgroundColor: 'var(--badge-high-bg)', color: 'var(--badge-high-text)', border: '1px solid var(--rose-border)' }}>
                                     Paid on Paper
                                   </span>
                                 )}
                                 {cp.billInserted && (
-                                  <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.08rem 0.34rem', borderRadius: '4px', backgroundColor: '#fffbeb', color: '#92400e', border: '1px solid #fde68a' }}>
+                                  <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.08rem 0.34rem', borderRadius: '4px', backgroundColor: 'var(--orange-bg)', color: 'var(--badge-medium-text)', border: '1px solid var(--amber-border)' }}>
                                     Bill&rarr;Act
                                   </span>
                                 )}
@@ -2143,7 +2143,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                                   </span>
                                 )}
                                 {cp.mdaGrade && cp.mdaGrade !== 'N/A' && (
-                                  <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, color: '#475569' }}>
+                                  <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
                                     Grade {cp.mdaGrade}
                                   </span>
                                 )}
@@ -2158,7 +2158,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                         ))}
                         {sixLedgerSummary.topCompoundProjects.length === 0 && (
                           <tr>
-                            <td colSpan={sections.includeCitations ? 7 : 6} style={{ ...tdStyle, textAlign: 'center', color: '#64748b', padding: '1.1rem' }}>
+                            <td colSpan={sections.includeCitations ? 7 : 6} style={{ ...tdStyle, textAlign: 'center', color: 'var(--text-muted)', padding: '1.1rem' }}>
                               No compound-risk projects matched the active filters in FY{financialYear}.
                             </td>
                           </tr>
@@ -2189,11 +2189,11 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                             <tr key={m.mdaName}>
                               <td style={tdStyle}>
                                 <div style={{ fontWeight: 600 }}>{m.mdaName}</div>
-                                <div style={{ fontSize: '0.68rem', color: '#64748b' }}>
+                                <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
                                   {m.flags.join(' · ').replace(/_/g, ' ')}
                                 </div>
                               </td>
-                              <td style={{ ...tdNumStyle, fontWeight: 700, color: '#b91c1c' }}>{m.flagCount}x</td>
+                              <td style={{ ...tdNumStyle, fontWeight: 700, color: 'var(--badge-high-text)' }}>{m.flagCount}x</td>
                               <td className="font-mono" style={tdStyle}>
                                 {m.grade}{m.compositeScore !== null ? ` (${m.compositeScore.toFixed(1)})` : ''}
                               </td>
@@ -2220,7 +2220,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                             {sixLedgerSummary.oaugf.topCategories.map((c) => (
                               <tr key={c.category}>
                                 <td style={{ ...tdStyle, fontWeight: 600 }}>{c.category}</td>
-                                <td style={{ ...tdNumStyle, fontWeight: 700, color: '#991b1b' }}>{c.count.toLocaleString()}</td>
+                                <td style={{ ...tdNumStyle, fontWeight: 700, color: 'var(--badge-high-text)' }}>{c.count.toLocaleString()}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -2239,7 +2239,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                   Forensic Compliance & Exception Log ({Math.min(tableRowLimit, ruleFindings.length).toLocaleString()} of{' '}
                   {ruleFindings.length.toLocaleString()} Shown)
                 </h2>
-                <p style={{ fontSize: '0.78rem', color: '#475569', margin: '0 0 0.65rem 0' }}>
+                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '0 0 0.65rem 0' }}>
                   Click any row to inspect the verbatim audit explanation across{' '}
                   <strong>{ruleFindings.length.toLocaleString()}</strong> matching exception records (PDF &amp; DOCX export ready).
                 </p>
@@ -2265,36 +2265,36 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                               style={{ cursor: 'pointer', backgroundColor: expanded ? '#f8fafc' : undefined }}
                             >
                               {sections.includeCitations && (
-                                <td style={{ ...tdStyle, fontFamily: 'var(--font-mono)', fontSize: '0.73rem', color: '#047857', fontWeight: 600 }}>
+                                <td style={{ ...tdStyle, fontFamily: 'var(--font-mono)', fontSize: '0.73rem', color: 'var(--banner-green-text)', fontWeight: 600 }}>
                                   {f.projectCode || 'N/A'}
                                 </td>
                               )}
                               <td style={tdStyle}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontWeight: 600, color: '#0f172a' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                                   {expanded ? <ChevronUp size={13} color="#64748b" /> : <ChevronDown size={13} color="#64748b" />}
                                   <span><ExpandableText text={f.projectName} maxChars={150} /></span>
                                 </div>
                               </td>
                               <td style={tdStyle}>
                                 <div style={{ fontWeight: 600, fontSize: '0.76rem' }}>{f.agency}</div>
-                                <div style={{ fontSize: '0.7rem', color: '#64748b' }}>{f.sector}</div>
+                                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{f.sector}</div>
                               </td>
                               <td style={tdStyle}>
                                 {renderSeverityBadge(f.severity)}
-                                <div style={{ fontSize: '0.7rem', color: '#475569', marginTop: '0.2rem' }}>{f.ruleName}</div>
+                                <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>{f.ruleName}</div>
                               </td>
                               <td style={{ ...tdNumStyle, fontWeight: 700 }} title={formatNairaExact(f.amount)}>
                                 {formatNairaCompact(f.amount)}
                               </td>
                               {sections.includeCitations && (
-                                <td style={{ ...tdNumStyle, color: '#64748b' }}>p.{f.page || '-'}</td>
+                                <td style={{ ...tdNumStyle, color: 'var(--text-muted)' }}>p.{f.page || '-'}</td>
                               )}
                             </tr>
                             {expanded && (
-                              <tr style={{ backgroundColor: '#f8fafc' }}>
-                                <td colSpan={sections.includeCitations ? 6 : 4} style={{ ...tdStyle, paddingLeft: '1.5rem', fontSize: '0.76rem', color: '#334155' }}>
+                              <tr style={{ backgroundColor: 'var(--bg-secondary)' }}>
+                                <td colSpan={sections.includeCitations ? 6 : 4} style={{ ...tdStyle, paddingLeft: '1.5rem', fontSize: '0.76rem', color: 'var(--text-primary)' }}>
                                   <strong>Rule Rationale ({f.ruleId} · {Math.round(f.confidence * 100)}% confidence):</strong> {f.reason}
-                                  <span className="font-mono" style={{ marginLeft: '0.75rem', color: '#64748b' }}>
+                                  <span className="font-mono" style={{ marginLeft: '0.75rem', color: 'var(--text-muted)' }}>
                                     Exact: {formatNairaExact(f.amount)}
                                   </span>
                                 </td>
@@ -2305,7 +2305,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                       })}
                       {ruleFindings.length === 0 && (
                         <tr>
-                          <td colSpan={sections.includeCitations ? 6 : 4} style={{ ...tdStyle, textAlign: 'center', color: '#64748b', padding: '1.25rem' }}>
+                          <td colSpan={sections.includeCitations ? 6 : 4} style={{ ...tdStyle, textAlign: 'center', color: 'var(--text-muted)', padding: '1.25rem' }}>
                             No exceptions matched for the active filter scope.
                           </td>
                         </tr>
@@ -2324,7 +2324,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                   {Math.min(tableRowLimit, effectiveDuplicateClusters.length).toLocaleString()} of{' '}
                   {effectiveDuplicateClusters.length.toLocaleString()} Clusters)
                 </h2>
-                <p style={{ fontSize: '0.78rem', color: '#475569', margin: '0 0 0.65rem 0' }}>
+                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '0 0 0.65rem 0' }}>
                   Detected deterministically via O(N) token-synonym normalization with MDA rollup and COA 21xx/22xx exclusions.
                 </p>
                 <div style={{ overflowX: 'auto' }}>
@@ -2342,15 +2342,15 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                     <tbody>
                       {effectiveDuplicateClusters.slice(0, tableRowLimit).map((c) => (
                         <tr key={c.id}>
-                          <td style={{ ...tdStyle, fontFamily: 'var(--font-mono)', fontSize: '0.73rem', color: '#047857', fontWeight: 600 }}>
+                          <td style={{ ...tdStyle, fontFamily: 'var(--font-mono)', fontSize: '0.73rem', color: 'var(--banner-green-text)', fontWeight: 600 }}>
                             {c.id}
                           </td>
                           <td style={tdStyle}>
-                            <div style={{ fontWeight: 600, color: '#0f172a' }}>
+                            <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
                               <ExpandableText text={c.canonicalTitle} maxChars={150} />
                             </div>
                             {sections.includeCitations && (
-                              <div className="font-mono" style={{ fontSize: '0.7rem', color: '#64748b', marginTop: '0.2rem' }}>
+                              <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
                                 {c.projects
                                   .slice(0, 4)
                                   .map((p) => `${p.projectCode || 'ERGP'} (p.${p.page || '?'})`)
@@ -2383,7 +2383,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                       ))}
                       {effectiveDuplicateClusters.length === 0 && (
                         <tr>
-                          <td colSpan={6} style={{ ...tdStyle, textAlign: 'center', color: '#64748b', padding: '1.25rem' }}>
+                          <td colSpan={6} style={{ ...tdStyle, textAlign: 'center', color: 'var(--text-muted)', padding: '1.25rem' }}>
                             No duplicate or split-allocation clusters detected within the active filter scope.
                           </td>
                         </tr>
@@ -2401,11 +2401,11 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                   Multi-Year Recurring Lineages Active in FY{financialYear}
                 </h2>
                 {lineagesLoading ? (
-                  <div style={{ padding: '1.5rem', textAlign: 'center', color: '#64748b', fontSize: '0.82rem' }}>
+                  <div style={{ padding: '1.5rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.82rem' }}>
                     Loading historical recurring lineages across FY2009–FY2026...
                   </div>
                 ) : lineagesError ? (
-                  <div style={{ padding: '1rem', backgroundColor: '#fef2f2', border: '1px solid #fecaca', borderRadius: '6px', color: '#b91c1c', fontSize: '0.8rem' }}>
+                  <div style={{ padding: '1rem', backgroundColor: 'var(--badge-high-bg)', border: '1px solid var(--rose-border)', borderRadius: '6px', color: 'var(--badge-high-text)', fontSize: '0.8rem' }}>
                     {lineagesError}
                   </div>
                 ) : (
@@ -2427,30 +2427,30 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                           const fyInst = lin.instances.find((i) => (i.financialYear ?? i.year) === financialYear);
                           return (
                             <tr key={lin.lineageId}>
-                              <td style={{ ...tdStyle, fontFamily: 'var(--font-mono)', fontSize: '0.73rem', color: '#047857', fontWeight: 600 }}>
+                              <td style={{ ...tdStyle, fontFamily: 'var(--font-mono)', fontSize: '0.73rem', color: 'var(--banner-green-text)', fontWeight: 600 }}>
                                 {lin.projectCode || lin.lineageId}
                               </td>
                               <td style={tdStyle}>
-                                <div style={{ fontWeight: 600, color: '#0f172a' }}>
+                                <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
                                   <ExpandableText text={lin.canonicalTitle} maxChars={150} />
                                 </div>
-                                <div className="font-mono" style={{ fontSize: '0.7rem', color: '#64748b', marginTop: '0.18rem' }}>
+                                <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.18rem' }}>
                                   Years: {lin.yearsAppeared.join(', ')}
                                 </div>
                               </td>
-                              <td style={{ ...tdStyle, fontSize: '0.76rem', color: '#475569' }}>{lin.agency}</td>
+                              <td style={{ ...tdStyle, fontSize: '0.76rem', color: 'var(--text-secondary)' }}>{lin.agency}</td>
                               <td style={tdNumStyle}>{lin.appearanceCount} yrs</td>
                               <td style={tdNumStyle}>{formatNairaCompact(fyInst?.amount || 0)}</td>
                               <td style={{ ...tdNumStyle, fontWeight: 700 }}>{formatNairaCompact(lin.cumulativeAllocation)}</td>
                               {sections.includeCitations && (
-                                <td style={{ ...tdNumStyle, color: '#64748b' }}>p.{fyInst?.page || '-'}</td>
+                                <td style={{ ...tdNumStyle, color: 'var(--text-muted)' }}>p.{fyInst?.page || '-'}</td>
                               )}
                             </tr>
                           );
                         })}
                         {filteredLineages.length === 0 && (
                           <tr>
-                            <td colSpan={sections.includeCitations ? 7 : 6} style={{ ...tdStyle, textAlign: 'center', color: '#64748b', padding: '1.25rem' }}>
+                            <td colSpan={sections.includeCitations ? 7 : 6} style={{ ...tdStyle, textAlign: 'center', color: 'var(--text-muted)', padding: '1.25rem' }}>
                               No recurring lineages match the active filters in FY{financialYear}.
                             </td>
                           </tr>
@@ -2529,22 +2529,22 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                         {filteredProjects.slice(0, tableRowLimit).map((p) => (
                           <tr key={p.id}>
                             {sections.includeCitations && (
-                              <td style={{ ...tdStyle, fontFamily: 'var(--font-mono)', fontSize: '0.73rem', color: '#047857', fontWeight: 600 }}>
+                              <td style={{ ...tdStyle, fontFamily: 'var(--font-mono)', fontSize: '0.73rem', color: 'var(--banner-green-text)', fontWeight: 600 }}>
                                 {p.projectCode || 'ERGP'}
                               </td>
                             )}
-                            <td style={{ ...tdStyle, fontWeight: 500, color: '#0f172a' }}>
+                            <td style={{ ...tdStyle, fontWeight: 500, color: 'var(--text-primary)' }}>
                               <ExpandableText text={p.projectName} maxChars={150} />
                             </td>
                             <td style={tdStyle}>
                               <div style={{ fontSize: '0.76rem', fontWeight: 600 }}>{p.agency}</div>
-                              <div style={{ fontSize: '0.7rem', color: '#64748b' }}>{p.sector}</div>
+                              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{p.sector}</div>
                             </td>
                             <td style={{ ...tdNumStyle, fontWeight: 700 }} title={formatNairaExact(p.amount)}>
                               {formatNairaCompact(p.amount)}
                             </td>
                             {sections.includeCitations && (
-                              <td style={{ ...tdNumStyle, color: '#64748b' }}>p.{p.page || '-'}</td>
+                              <td style={{ ...tdNumStyle, color: 'var(--text-muted)' }}>p.{p.page || '-'}</td>
                             )}
                           </tr>
                         ))}
@@ -2561,41 +2561,41 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                 <h2 className="font-editorial" style={sectionHeadingStyle}>
                   Civic Infrastructure Equivalents ({formatNairaCompact(stats.totalAllocated)} Scope Basis)
                 </h2>
-                <p style={{ fontSize: '0.75rem', color: '#64748b', margin: '0 0 0.6rem 0' }}>
+                <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: '0 0 0.6rem 0' }}>
                   Unit benchmarks scaled to FY{financialYear} macro price index ({civicEquivalents.inflationFactor.toFixed(2)}x vs 2023 baseline). Illustrates physical capacity parity.
                 </p>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: '0.75rem' }}>
                   <div style={kpiCardStyle}>
                     <div style={kpiLabelStyle}>Equipped PHCs</div>
-                    <div className="font-mono" style={{ fontSize: '1.08rem', fontWeight: 700, color: '#0f172a' }}>
+                    <div className="font-mono" style={{ fontSize: '1.08rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                       {civicEquivalents.equivalents.phcs.toLocaleString()}
                     </div>
                     <div style={kpiSubStyle}>@ {formatNairaCompact(civicEquivalents.unitCosts.phc)}</div>
                   </div>
                   <div style={kpiCardStyle}>
                     <div style={kpiLabelStyle}>3-Classroom Blocks</div>
-                    <div className="font-mono" style={{ fontSize: '1.08rem', fontWeight: 700, color: '#0f172a' }}>
+                    <div className="font-mono" style={{ fontSize: '1.08rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                       {civicEquivalents.equivalents.classroomBlocks.toLocaleString()}
                     </div>
                     <div style={kpiSubStyle}>@ {formatNairaCompact(civicEquivalents.unitCosts.classroomBlock)}</div>
                   </div>
                   <div style={kpiCardStyle}>
                     <div style={kpiLabelStyle}>Solar Boreholes</div>
-                    <div className="font-mono" style={{ fontSize: '1.08rem', fontWeight: 700, color: '#0f172a' }}>
+                    <div className="font-mono" style={{ fontSize: '1.08rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                       {civicEquivalents.equivalents.solarBoreholes.toLocaleString()}
                     </div>
                     <div style={kpiSubStyle}>@ {formatNairaCompact(civicEquivalents.unitCosts.solarBorehole)}</div>
                   </div>
                   <div style={kpiCardStyle}>
                     <div style={kpiLabelStyle}>Annual School Meals</div>
-                    <div className="font-mono" style={{ fontSize: '1.08rem', fontWeight: 700, color: '#0f172a' }}>
+                    <div className="font-mono" style={{ fontSize: '1.08rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                       {civicEquivalents.equivalents.schoolMealsFed.toLocaleString()}
                     </div>
                     <div style={kpiSubStyle}>@ {formatNairaCompact(civicEquivalents.unitCosts.annualSchoolMeal)}</div>
                   </div>
                   <div style={kpiCardStyle}>
                     <div style={kpiLabelStyle}>Annual Min. Wages</div>
-                    <div className="font-mono" style={{ fontSize: '1.08rem', fontWeight: 700, color: '#0f172a' }}>
+                    <div className="font-mono" style={{ fontSize: '1.08rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                       {civicEquivalents.equivalents.annualMinWages.toLocaleString()}
                     </div>
                     <div style={kpiSubStyle}>@ {formatNairaCompact(civicEquivalents.unitCosts.annualMinWage)}</div>
@@ -2613,7 +2613,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                 <div
                   style={{
                     borderLeft: '3px solid #059669',
-                    backgroundColor: '#f8fafc',
+                    backgroundColor: 'var(--bg-secondary)',
                     padding: '0.8rem 1rem',
                     borderRadius: '0 6px 6px 0',
                     fontSize: '0.82rem',
@@ -2638,7 +2638,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                 gap: '0.75rem',
                 flexWrap: 'wrap',
                 fontSize: '0.72rem',
-                color: '#64748b',
+                color: 'var(--text-muted)',
               }}
             >
               <span>
@@ -2682,8 +2682,8 @@ function renderSeverityBadge(severity: 'high' | 'medium' | 'low') {
 }
 
 const secondaryBtnStyle: React.CSSProperties = {
-  backgroundColor: '#ffffff',
-  color: '#0f172a',
+  backgroundColor: 'var(--card-bg)',
+  color: 'var(--text-primary)',
   border: '1px solid rgba(15, 23, 42, 0.15)',
   borderRadius: '7px',
   padding: '0.45rem 0.72rem',
@@ -2700,7 +2700,7 @@ const railLabelStyle: React.CSSProperties = {
   fontWeight: 700,
   textTransform: 'uppercase',
   letterSpacing: '0.05em',
-  color: '#475569',
+  color: 'var(--text-secondary)',
   marginBottom: '0.35rem',
 };
 
@@ -2710,8 +2710,8 @@ const railInputStyle: React.CSSProperties = {
   fontSize: '0.77rem',
   borderRadius: '6px',
   border: '1px solid rgba(15, 23, 42, 0.14)',
-  backgroundColor: '#ffffff',
-  color: '#0f172a',
+  backgroundColor: 'var(--card-bg)',
+  color: 'var(--text-primary)',
 };
 
 const metaCellLabel: React.CSSProperties = {
@@ -2719,18 +2719,18 @@ const metaCellLabel: React.CSSProperties = {
   fontWeight: 700,
   textTransform: 'uppercase',
   letterSpacing: '0.06em',
-  color: '#64748b',
+  color: 'var(--text-muted)',
   marginBottom: '0.15rem',
 };
 
 const metaCellValue: React.CSSProperties = {
   fontSize: '0.79rem',
   fontWeight: 600,
-  color: '#0f172a',
+  color: 'var(--text-primary)',
 };
 
 const kpiCardStyle: React.CSSProperties = {
-  backgroundColor: '#ffffff',
+  backgroundColor: 'var(--card-bg)',
   border: '1px solid rgba(15, 23, 42, 0.1)',
   borderRadius: '8px',
   padding: '0.75rem 0.9rem',
@@ -2741,19 +2741,19 @@ const kpiLabelStyle: React.CSSProperties = {
   fontWeight: 700,
   textTransform: 'uppercase',
   letterSpacing: '0.05em',
-  color: '#64748b',
+  color: 'var(--text-muted)',
   marginBottom: '0.2rem',
 };
 
 const kpiValStyle: React.CSSProperties = {
   fontSize: '1.25rem',
   fontWeight: 700,
-  color: '#0f172a',
+  color: 'var(--text-primary)',
 };
 
 const kpiSubStyle: React.CSSProperties = {
   fontSize: '0.71rem',
-  color: '#64748b',
+  color: 'var(--text-muted)',
   marginTop: '0.15rem',
 };
 
@@ -2766,7 +2766,7 @@ const sectionBlockStyle: React.CSSProperties = {
 const sectionHeadingStyle: React.CSSProperties = {
   fontSize: '1.08rem',
   fontWeight: 700,
-  color: '#0f172a',
+  color: 'var(--text-primary)',
   borderBottom: '1px solid rgba(15, 23, 42, 0.12)',
   paddingBottom: '0.35rem',
   margin: '0 0 0.3rem 0',
@@ -2781,20 +2781,20 @@ const tableStyle: React.CSSProperties = {
 const thStyle: React.CSSProperties = {
   textAlign: 'left',
   padding: '0.52rem 0.6rem',
-  backgroundColor: '#f1f5f9',
-  color: '#334155',
+  backgroundColor: 'var(--bg-primary)',
+  color: 'var(--text-primary)',
   fontSize: '0.69rem',
   fontWeight: 700,
   textTransform: 'uppercase',
   letterSpacing: '0.04em',
-  borderTop: '1px solid #cbd5e1',
+  borderTop: '1px solid var(--border-strong)',
   borderBottom: '1.5px solid #94a3b8',
   whiteSpace: 'nowrap',
 };
 
 const tdStyle: React.CSSProperties = {
   padding: '0.52rem 0.6rem',
-  borderBottom: '1px solid #e2e8f0',
+  borderBottom: '1px solid var(--border-color)',
   verticalAlign: 'top',
   color: '#1e293b',
 };

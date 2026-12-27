@@ -645,22 +645,22 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
           {/* 28-Year Timeline Chart */}
           <div
             style={{
-              backgroundColor: '#ffffff',
-              border: '1px solid #e2e8f0',
+              backgroundColor: 'var(--card-bg)',
+              border: '1px solid var(--border-color)',
               borderRadius: '10px',
               padding: '1.25rem',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem', flexWrap: 'wrap', gap: '0.5rem' }}>
               <div>
-                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a' }}>
+                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                   Annual Budget Trajectory by Presidential Era (1999–2026) — {currencySuffix}
                 </h3>
-                <p style={{ fontSize: '0.725rem', color: '#64748b' }}>
+                <p style={{ fontSize: '0.725rem', color: 'var(--text-muted)' }}>
                   Colored by administration; switch between Nominal ₦, Real 2026 ₦, and USD $ above to compare purchasing power fairly across decades.
                 </p>
               </div>
-              <span style={{ fontSize: '0.7rem', backgroundColor: '#f0fdf4', color: '#047857', border: '1px solid #a7f3d0', padding: '0.2rem 0.55rem', borderRadius: '6px', fontWeight: 700 }}>
+              <span style={{ fontSize: '0.7rem', backgroundColor: '#f0fdf4', color: 'var(--banner-green-text)', border: '1px solid var(--emerald-border)', padding: '0.2rem 0.55rem', borderRadius: '6px', fontWeight: 700 }}>
                 <ShieldCheck size={12} style={{ verticalAlign: 'middle', marginRight: '0.2rem' }} />
                 {allYears.length} Years Indexed
               </span>
@@ -712,8 +712,8 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
               <div
                 key={term.id}
                 style={{
-                  backgroundColor: '#ffffff',
-                  border: '1px solid #e2e8f0',
+                  backgroundColor: 'var(--card-bg)',
+                  border: '1px solid var(--border-color)',
                   borderTop: `4px solid ${term.accentColor}`,
                   borderRadius: '10px',
                   padding: '1.25rem',
@@ -747,14 +747,14 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                       >
                         {term.party}
                       </span>
-                      <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 600 }}>
+                      <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                         {term.subtitle}
                       </span>
                     </div>
-                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', marginTop: '0.15rem' }}>
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.15rem' }}>
                       {term.title}
                     </h3>
-                    <div style={{ fontSize: '0.68rem', color: '#64748b' }}>
+                    <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
                       Budget Years: {term.years.join(', ')}
                     </div>
                   </div>
@@ -763,8 +763,8 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 {/* Primary Cumulative Figures */}
                 <div
                   style={{
-                    backgroundColor: '#f8fafc',
-                    border: '1px solid #e2e8f0',
+                    backgroundColor: 'var(--bg-secondary)',
+                    border: '1px solid var(--border-color)',
                     borderRadius: '8px',
                     padding: '0.75rem',
                     display: 'grid',
@@ -773,44 +773,44 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                   }}
                 >
                   <div>
-                    <div style={{ fontSize: '0.65rem', color: '#64748b' }}>
+                    <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
                       {term.years.length}-Yr Cumulative ({currencyMode === 'nominal' ? 'Nominal' : currencyMode === 'real2026' ? 'Real 2026' : 'USD'})
                     </div>
-                    <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>
+                    <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                       {formatMetric(term.cumulative)}
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontSize: '0.65rem', color: '#64748b' }}>Avg Annual Budget</div>
+                    <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>Avg Annual Budget</div>
                     <div style={{ fontSize: '1.05rem', fontWeight: 700, color: term.accentColor }}>
                       {formatMetric(term.avgAnnual)}/yr
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontSize: '0.65rem', color: '#64748b' }}>Term Growth (Yr1→Yr{term.years.length})</div>
+                    <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>Term Growth (Yr1→Yr{term.years.length})</div>
                     <div style={{ fontSize: '0.85rem', fontWeight: 700, color: term.termGrowthPct >= 0 ? '#10b981' : '#ef4444' }}>
                       {term.termGrowthPct >= 0 ? `+${term.termGrowthPct.toFixed(1)}%` : `${term.termGrowthPct.toFixed(1)}%`}
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontSize: '0.65rem', color: '#64748b' }}>Extracted Line-Items</div>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0f172a' }}>
+                    <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>Extracted Line-Items</div>
+                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                       {term.totalProjects.toLocaleString()} ({term.ingestedCount}/{term.years.length} yrs)
                     </div>
                   </div>
                   {term.endDebtNairaM ? (
                     <div style={{ gridColumn: '1 / -1', paddingTop: '0.45rem', borderTop: '1px dashed #cbd5e1', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                       <div>
-                        <div style={{ fontSize: '0.63rem', color: '#92400e', fontWeight: 700, textTransform: 'uppercase' }}>
+                        <div style={{ fontSize: '0.63rem', color: 'var(--badge-medium-text)', fontWeight: 700, textTransform: 'uppercase' }}>
                           DMO Public Debt (End of Term)
                         </div>
-                        <div className="font-mono tabular-nums" style={{ fontSize: '0.85rem', fontWeight: 700, color: '#78350f' }}>
+                        <div className="font-mono tabular-nums" style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                           ₦{(term.endDebtNairaM / 1e6).toFixed(2)}T{term.endDebtUsdM ? ` ($${(term.endDebtUsdM / 1e3).toFixed(1)}B)` : ''}
                         </div>
                       </div>
                       {term.netDebtAddedNairaM !== null ? (
                         <div style={{ textAlign: 'right' }}>
-                          <div style={{ fontSize: '0.63rem', color: '#64748b' }}>Term Debt Delta</div>
+                          <div style={{ fontSize: '0.63rem', color: 'var(--text-muted)' }}>Term Debt Delta</div>
                           <div className="font-mono tabular-nums" style={{ fontSize: '0.8rem', fontWeight: 700, color: term.netDebtAddedNairaM >= 0 ? '#b45309' : '#059669' }}>
                             {term.netDebtAddedNairaM >= 0 ? '+' : ''}₦{(term.netDebtAddedNairaM / 1e6).toFixed(2)}T
                           </div>
@@ -821,33 +821,33 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
 
                   {term.crossLedger && (
                     <div style={{ gridColumn: '1 / -1', paddingTop: '0.5rem', borderTop: '1px dashed #cbd5e1', display: 'flex', flexDirection: 'column', gap: '0.38rem' }}>
-                      <div style={{ fontSize: '0.62rem', fontWeight: 700, textTransform: 'uppercase', color: '#475569', display: 'flex', alignItems: 'center', gap: '0.28rem' }}>
+                      <div style={{ fontSize: '0.62rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.28rem' }}>
                         <ShieldAlert size={11} color="#991b1b" />
                         6-Ledger Accountability{term.isSingleTermSlice ? ' (Full Presidency)' : ''}
                       </div>
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.4rem', fontSize: '0.68rem' }}>
-                        <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '5px', padding: '0.32rem 0.45rem' }}>
-                          <div style={{ color: '#64748b', fontSize: '0.61rem' }}>OAuGF Audit Queries</div>
-                          <div className="font-mono tabular-nums" style={{ fontWeight: 700, color: '#991b1b' }}>
+                        <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '5px', padding: '0.32rem 0.45rem' }}>
+                          <div style={{ color: 'var(--text-muted)', fontSize: '0.61rem' }}>OAuGF Audit Queries</div>
+                          <div className="font-mono tabular-nums" style={{ fontWeight: 700, color: 'var(--badge-high-text)' }}>
                             {term.crossLedger.oaugf.reportsCount > 0
                               ? `${term.crossLedger.oaugf.issuesCount.toLocaleString()} (${term.crossLedger.oaugf.recoveryDirectiveCount} rec)`
                               : 'N/A'}
                           </div>
                         </div>
-                        <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '5px', padding: '0.32rem 0.45rem' }}>
-                          <div style={{ color: '#64748b', fontSize: '0.61rem' }}>Evidence Engine v3.0</div>
-                          <div className="font-mono tabular-nums" style={{ fontWeight: 700, color: '#0f172a' }}>
+                        <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '5px', padding: '0.32rem 0.45rem' }}>
+                          <div style={{ color: 'var(--text-muted)', fontSize: '0.61rem' }}>Evidence Engine v3.0</div>
+                          <div className="font-mono tabular-nums" style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
                             {term.crossLedger.evidenceEngineV3.totalRuleFindingsCount.toLocaleString()} hits ({term.crossLedger.evidenceEngineV3.crossLedgerFindingsCount.toLocaleString()} XL)
                           </div>
                         </div>
-                        <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '5px', padding: '0.32rem 0.45rem' }}>
-                          <div style={{ color: '#64748b', fontSize: '0.61rem' }}>Bill &rarr; Act Insertions</div>
+                        <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '5px', padding: '0.32rem 0.45rem' }}>
+                          <div style={{ color: 'var(--text-muted)', fontSize: '0.61rem' }}>Bill &rarr; Act Insertions</div>
                           <div className="font-mono tabular-nums" style={{ fontWeight: 700, color: term.crossLedger.legislativePadding.cyclesCount > 0 ? '#b45309' : '#94a3b8' }}>
                             {formatPresidentialBillPadding(term.crossLedger)}
                           </div>
                         </div>
-                        <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '5px', padding: '0.32rem 0.45rem' }}>
-                          <div style={{ color: '#64748b', fontSize: '0.61rem' }}>Open Treasury Cash</div>
+                        <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '5px', padding: '0.32rem 0.45rem' }}>
+                          <div style={{ color: 'var(--text-muted)', fontSize: '0.61rem' }}>Open Treasury Cash</div>
                           <div className="font-mono tabular-nums" style={{ fontWeight: 700, color: term.crossLedger.openTreasury.yearsCovered.length > 0 ? '#991b1b' : '#94a3b8' }}>
                             {formatPresidentialOpenTreasury(term.crossLedger)}
                           </div>
@@ -880,7 +880,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                         minWidth: 0,
                         maxWidth: '100%',
                         overflow: 'hidden',
-                        backgroundColor: '#ffffff',
+                        backgroundColor: 'var(--card-bg)',
                         border: '1px solid var(--border-subtle)',
                         borderRadius: '6px',
                         padding: '0.38rem 0.6rem',
@@ -918,7 +918,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 </div>
 
                 {term.note && (
-                  <div style={{ fontSize: '0.75rem', color: '#475569', lineHeight: 1.48, display: 'flex', gap: '0.35rem', alignItems: 'flex-start', borderTop: '1px solid #f1f5f9', paddingTop: '0.55rem' }}>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.48, display: 'flex', gap: '0.35rem', alignItems: 'flex-start', borderTop: '1px solid #f1f5f9', paddingTop: '0.55rem' }}>
                     <Info size={13} style={{ flexShrink: 0, marginTop: '3px' }} />
                     <span>{term.note}</span>
                   </div>
@@ -1024,7 +1024,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                       type="button"
                       onClick={() => onNavigateTab('cbn')}
                       className="editorial-btn"
-                      style={{ padding: '0.34rem 0.65rem', fontSize: '0.73rem', fontWeight: 700, borderColor: '#059669', color: '#047857' }}
+                      style={{ padding: '0.34rem 0.65rem', fontSize: '0.73rem', fontWeight: 700, borderColor: '#059669', color: 'var(--banner-green-text)' }}
                     >
                       Open CBN Governors &amp; Debt Ledger <ExternalLink size={11} />
                     </button>
@@ -1037,11 +1037,11 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 {(debtBasisMode === 'handover' ? handoverDebtLedger.topUsdTotalBorrower : adminDebtProjection.topUsdBorrower) && (() => {
                   const topU = debtBasisMode === 'handover' ? handoverDebtLedger.topUsdTotalBorrower! : adminDebtProjection.topUsdBorrower!;
                   return (
-                    <div style={{ padding: '0.8rem 0.95rem', borderRadius: '8px', backgroundColor: '#ecfdf5', border: '1px solid #a7f3d0' }}>
-                      <div className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase' }}>
+                    <div style={{ padding: '0.8rem 0.95rem', borderRadius: '8px', backgroundColor: 'var(--emerald-bg)', border: '1px solid var(--emerald-border)' }}>
+                      <div className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: 'var(--banner-green-text)', textTransform: 'uppercase' }}>
                         Largest Net USD Addition ({'handoverWindow' in topU ? topU.handoverWindow : `${topU.baselineYear}–${topU.endYear}`})
                       </div>
-                      <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0f172a', marginTop: '0.15rem' }}>
+                      <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.15rem' }}>
                         {topU.presidentName}
                       </div>
                       <div className="font-mono tabular-nums" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#059669' }}>
@@ -1056,11 +1056,11 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 {(debtBasisMode === 'handover' ? handoverDebtLedger.topNairaIncrease : adminDebtProjection.topNairaJump) && (() => {
                   const topN = debtBasisMode === 'handover' ? handoverDebtLedger.topNairaIncrease! : adminDebtProjection.topNairaJump!;
                   return (
-                    <div style={{ padding: '0.8rem 0.95rem', borderRadius: '8px', backgroundColor: '#fffbeb', border: '1px solid #fde68a' }}>
-                      <div className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: '#b45309', textTransform: 'uppercase' }}>
+                    <div style={{ padding: '0.8rem 0.95rem', borderRadius: '8px', backgroundColor: 'var(--orange-bg)', border: '1px solid var(--amber-border)' }}>
+                      <div className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: 'var(--badge-medium-text)', textTransform: 'uppercase' }}>
                         Largest Nominal Naira Jump ({'handoverWindow' in topN ? topN.handoverWindow : `${topN.baselineYear}–${topN.endYear}`})
                       </div>
-                      <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0f172a', marginTop: '0.15rem' }}>
+                      <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.15rem' }}>
                         {topN.presidentName}
                       </div>
                       <div className="font-mono tabular-nums" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#d97706' }}>
@@ -1113,7 +1113,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
                   <table style={{ width: '100%', minWidth: '720px', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
                     <thead>
-                      <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', textAlign: 'left' }}>
+                      <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', textAlign: 'left' }}>
                         <th style={{ padding: '0.55rem 0.7rem', minWidth: '200px' }}>Administration</th>
                         <th style={{ padding: '0.55rem 0.7rem' }}>DMO Window</th>
                         <th style={{ padding: '0.55rem 0.7rem', textAlign: 'right' }}>Start → End (USD)</th>
@@ -1188,7 +1188,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     fontSize: '0.73rem',
                     fontWeight: 800,
                     textTransform: 'uppercase',
-                    color: '#475569',
+                    color: 'var(--text-secondary)',
                     marginBottom: '0.55rem',
                     letterSpacing: '0.02em',
                   }}
@@ -1206,7 +1206,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     <div
                       key={`${row.presidentId}-note`}
                       style={{
-                        backgroundColor: '#f8fafc',
+                        backgroundColor: 'var(--bg-secondary)',
                         border: '1px solid var(--border-subtle)',
                         borderLeft: `3px solid ${row.accentColor}`,
                         borderRadius: '8px',
@@ -1226,11 +1226,11 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                             accentColor={row.accentColor}
                             size={22}
                           />
-                          <span style={{ fontSize: '0.81rem', fontWeight: 700, color: '#0f172a' }}>
+                          <span style={{ fontSize: '0.81rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                             {row.presidentName}
                           </span>
                         </div>
-                        <span className="font-mono" style={{ fontSize: '0.69rem', color: '#64748b' }}>
+                        <span className="font-mono" style={{ fontSize: '0.69rem', color: 'var(--text-muted)' }}>
                           {row.windowLabel}
                         </span>
                       </div>
@@ -1239,7 +1239,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                           {row.keyDriverHeadline}
                         </div>
                       )}
-                      <p style={{ fontSize: '0.78rem', lineHeight: 1.55, color: '#334155', margin: 0 }}>
+                      <p style={{ fontSize: '0.78rem', lineHeight: 1.55, color: 'var(--text-primary)', margin: 0 }}>
                         {row.note}
                       </p>
                     </div>
@@ -1260,8 +1260,8 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
           <div
             className="mobile-head-to-head-grid"
             style={{
-              backgroundColor: '#ffffff',
-              border: '1px solid #e2e8f0',
+              backgroundColor: 'var(--card-bg)',
+              border: '1px solid var(--border-color)',
               borderRadius: '10px',
               padding: '1.25rem',
             }}
@@ -1276,7 +1276,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 size={64}
               />
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+                <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                   Administration A
                 </div>
                 <select
@@ -1287,10 +1287,10 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     marginTop: '0.25rem',
                     padding: '0.45rem',
                     borderRadius: '6px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid var(--border-strong)',
                     fontSize: '0.85rem',
                     fontWeight: 700,
-                    color: '#0f172a',
+                    color: 'var(--text-primary)',
                   }}
                 >
                   {aggregatedTerms.map((t) => (
@@ -1299,7 +1299,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     </option>
                   ))}
                 </select>
-                <div style={{ fontSize: '0.725rem', color: '#64748b', marginTop: '0.25rem' }}>
+                <div style={{ fontSize: '0.725rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
                   Years: {leftTerm.years.join(', ')} • {leftTerm.party}
                 </div>
               </div>
@@ -1328,7 +1328,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 size={64}
               />
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+                <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                   Administration B
                 </div>
                 <select
@@ -1339,10 +1339,10 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     marginTop: '0.25rem',
                     padding: '0.45rem',
                     borderRadius: '6px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid var(--border-strong)',
                     fontSize: '0.85rem',
                     fontWeight: 700,
-                    color: '#0f172a',
+                    color: 'var(--text-primary)',
                   }}
                 >
                   {aggregatedTerms.map((t) => (
@@ -1351,7 +1351,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     </option>
                   ))}
                 </select>
-                <div style={{ fontSize: '0.725rem', color: '#64748b', marginTop: '0.25rem' }}>
+                <div style={{ fontSize: '0.725rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
                   Years: {rightTerm.years.join(', ')} • {rightTerm.party}
                 </div>
               </div>
@@ -1360,66 +1360,66 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
 
           {/* Delta Comparison KPIs */}
           <div className="grid-3-cols">
-            <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1.15rem' }}>
-              <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Cumulative Spend ({currencySuffix})</div>
+            <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.15rem' }}>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Cumulative Spend ({currencySuffix})</div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: '0.4rem' }}>
                 <span style={{ fontWeight: 800, fontSize: '1.1rem', color: leftTerm.accentColor }}>
                   {formatMetric(leftTerm.cumulative)}
                 </span>
-                <span style={{ fontSize: '0.75rem', color: '#64748b' }}>vs</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>vs</span>
                 <span style={{ fontWeight: 800, fontSize: '1.1rem', color: rightTerm.accentColor }}>
                   {formatMetric(rightTerm.cumulative)}
                 </span>
               </div>
-              <div style={{ fontSize: '0.725rem', color: '#0f172a', fontWeight: 700, marginTop: '0.35rem' }}>
+              <div style={{ fontSize: '0.725rem', color: 'var(--text-primary)', fontWeight: 700, marginTop: '0.35rem' }}>
                 {leftTerm.cumulative > 0
                   ? `B vs A: ${(((rightTerm.cumulative - leftTerm.cumulative) / leftTerm.cumulative) * 100).toFixed(1)}%`
                   : 'N/A'}
               </div>
             </div>
 
-            <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1.15rem' }}>
-              <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Average Annual Allocation</div>
+            <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.15rem' }}>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Average Annual Allocation</div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: '0.4rem' }}>
                 <span style={{ fontWeight: 800, fontSize: '1.1rem', color: leftTerm.accentColor }}>
                   {formatMetric(leftTerm.avgAnnual)}/yr
                 </span>
-                <span style={{ fontSize: '0.75rem', color: '#64748b' }}>vs</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>vs</span>
                 <span style={{ fontWeight: 800, fontSize: '1.1rem', color: rightTerm.accentColor }}>
                   {formatMetric(rightTerm.avgAnnual)}/yr
                 </span>
               </div>
-              <div style={{ fontSize: '0.725rem', color: '#64748b', marginTop: '0.35rem' }}>
+              <div style={{ fontSize: '0.725rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}>
                 Avg Capital Share: {leftTerm.avgCapRatio.toFixed(1)}% vs {rightTerm.avgCapRatio.toFixed(1)}%
               </div>
             </div>
 
-            <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1.15rem' }}>
-              <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Extracted Line-Item Projects</div>
+            <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.15rem' }}>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Extracted Line-Item Projects</div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: '0.4rem' }}>
                 <span style={{ fontWeight: 800, fontSize: '1.1rem', color: leftTerm.accentColor }}>
                   {leftTerm.totalProjects.toLocaleString()}
                 </span>
-                <span style={{ fontSize: '0.75rem', color: '#64748b' }}>vs</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>vs</span>
                 <span style={{ fontWeight: 800, fontSize: '1.1rem', color: rightTerm.accentColor }}>
                   {rightTerm.totalProjects.toLocaleString()}
                 </span>
               </div>
-              <div style={{ fontSize: '0.725rem', color: '#64748b', marginTop: '0.35rem' }}>
+              <div style={{ fontSize: '0.725rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}>
                 Term Growth: {leftTerm.termGrowthPct.toFixed(1)}% vs {rightTerm.termGrowthPct.toFixed(1)}%
               </div>
             </div>
           </div>
 
           {/* 6-Ledger Accountability Head-to-Head Matrix */}
-          <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1.25rem', overflow: 'hidden' }}>
+          <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.25rem', overflow: 'hidden' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
               <div>
-                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                   <Scale size={16} color="#059669" />
                   6-Ledger Accountability Comparison: {leftTerm.title} vs. {rightTerm.title}
                 </h3>
-                <p style={{ fontSize: '0.73rem', color: '#64748b', margin: '0.2rem 0 0' }}>
+                <p style={{ fontSize: '0.73rem', color: 'var(--text-muted)', margin: '0.2rem 0 0' }}>
                   {(leftTerm.isSingleTermSlice || rightTerm.isSingleTermSlice)
                     ? 'Note: Audit queries, Legislative Bill->Act deltas, Open Treasury cash, and Evidence Engine v3 totals reflect each President\'s full constitutional tenure across indexed years.'
                     : 'Side-by-side multi-ledger accountability metrics across Official Audit, Legislative Padding, Open Treasury Cash, Evidence Engine v3.0, and Sovereign Debt.'}
@@ -1429,7 +1429,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.55rem 0.7rem' }}>6-Ledger Accountability Dimension</th>
                     <th style={{ padding: '0.55rem 0.7rem', color: leftTerm.accentColor }}>{leftTerm.title} ({leftTerm.subtitle})</th>
                     <th style={{ padding: '0.55rem 0.7rem', color: rightTerm.accentColor }}>{rightTerm.title} ({rightTerm.subtitle})</th>
@@ -1451,7 +1451,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                         ? `${rightTerm.crossLedger.oaugf.issuesCount.toLocaleString()} queries · ${rightTerm.crossLedger.oaugf.recoveryDirectiveCount} rec · ${rightTerm.crossLedger.oaugf.repeatNeglectCount} repeat`
                         : 'Loading...'}
                     </td>
-                    <td style={{ padding: '0.55rem 0.7rem', fontSize: '0.7rem', color: '#64748b' }}>
+                    <td style={{ padding: '0.55rem 0.7rem', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                       36 OAuGF Reports (1999–2024)
                     </td>
                   </tr>
@@ -1465,7 +1465,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.7rem', fontWeight: 700, color: rightTerm.crossLedger?.legislativePadding.cyclesCount ? '#b45309' : '#94a3b8' }}>
                       {formatPresidentialBillPadding(rightTerm.crossLedger)}
                     </td>
-                    <td style={{ padding: '0.55rem 0.7rem', fontSize: '0.7rem', color: '#64748b' }}>
+                    <td style={{ padding: '0.55rem 0.7rem', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                       Bill-vs-Act archive starts FY 2017
                     </td>
                   </tr>
@@ -1479,7 +1479,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.7rem', fontWeight: 700, color: rightTerm.crossLedger?.openTreasury.yearsCovered.length ? '#991b1b' : '#94a3b8' }}>
                       {formatPresidentialOpenTreasury(rightTerm.crossLedger)}
                     </td>
-                    <td style={{ padding: '0.55rem 0.7rem', fontSize: '0.7rem', color: '#64748b' }}>
+                    <td style={{ padding: '0.55rem 0.7rem', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                       Open Treasury portal starts Sep 2018
                     </td>
                   </tr>
@@ -1497,7 +1497,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                         ? `${rightTerm.crossLedger.evidenceEngineV3.totalRuleFindingsCount.toLocaleString()} hits (${rightTerm.crossLedger.evidenceEngineV3.crossLedgerFindingsCount.toLocaleString()} XL · ${rightTerm.crossLedger.evidenceEngineV3.flaggedProjectsCount.toLocaleString()} proj)`
                         : 'Loading...'}
                     </td>
-                    <td style={{ padding: '0.55rem 0.7rem', fontSize: '0.7rem', color: '#64748b' }}>
+                    <td style={{ padding: '0.55rem 0.7rem', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                       559,391 records (1999–2026)
                     </td>
                   </tr>
@@ -1515,7 +1515,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                         ? `₦${(rightTerm.endDebtNairaM / 1e6).toFixed(2)}T ($${((rightTerm.endDebtUsdM || 0) / 1e3).toFixed(1)}B)`
                         : 'N/A (Pre-2005)'}
                     </td>
-                    <td style={{ padding: '0.55rem 0.7rem', fontSize: '0.7rem', color: '#64748b' }}>
+                    <td style={{ padding: '0.55rem 0.7rem', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                       505 DMO Bulletins (2005–2026)
                     </td>
                   </tr>
@@ -1525,8 +1525,8 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
           </div>
 
           {/* Year 1..4 Overlaid Bar Chart */}
-          <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1.25rem' }}>
-            <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.75rem' }}>
+          <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.25rem' }}>
+            <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
               Year-by-Year Term Trajectory ({leftTerm.title} vs {rightTerm.title})
             </h3>
             <div style={{ width: '100%', height: '260px' }}>
@@ -1564,7 +1564,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
       {/* ================================================================== */}
       {subView === 'years' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1.15rem' }}>
+          <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.15rem' }}>
             <div
               style={{
                 display: 'flex',
@@ -1575,7 +1575,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 marginBottom: '0.65rem',
               }}
             >
-              <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0f172a' }}>
+              <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                 Select 2 to 6 Years to Compare Side-by-Side (1999–2026):
               </div>
               <button
@@ -1587,9 +1587,9 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                   gap: '0.35rem',
                   padding: '0.3rem 0.7rem',
                   borderRadius: '6px',
-                  border: '1px solid #cbd5e1',
-                  backgroundColor: '#f8fafc',
-                  color: '#0f172a',
+                  border: '1px solid var(--border-strong)',
+                  backgroundColor: 'var(--bg-secondary)',
+                  color: 'var(--text-primary)',
                   fontSize: '0.72rem',
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -1608,8 +1608,8 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 marginBottom: '0.75rem',
                 padding: '0.45rem 0.65rem',
                 borderRadius: '7px',
-                backgroundColor: '#f8fafc',
-                border: '1px solid #e2e8f0',
+                backgroundColor: 'var(--bg-secondary)',
+                border: '1px solid var(--border-color)',
               }}
             >
               {PRESIDENTS_AGGREGATE.map((p) => {
@@ -1623,7 +1623,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                       alignItems: 'center',
                       gap: '0.35rem',
                       fontSize: '0.72rem',
-                      color: '#334155',
+                      color: 'var(--text-primary)',
                       fontWeight: 600,
                     }}
                   >
@@ -1687,8 +1687,8 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 <div
                   key={yr}
                   style={{
-                    backgroundColor: '#ffffff',
-                    border: '1px solid #e2e8f0',
+                    backgroundColor: 'var(--card-bg)',
+                    border: '1px solid var(--border-color)',
                     borderTop: `4px solid ${m.president.accentColor}`,
                     borderRadius: '10px',
                     padding: '1.15rem',
@@ -1709,8 +1709,8 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                         size={42}
                       />
                       <div>
-                        <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>{yr} Budget</div>
-                        <div style={{ fontSize: '0.725rem', color: '#64748b', fontWeight: 600 }}>
+                        <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>{yr} Budget</div>
+                        <div style={{ fontSize: '0.725rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                           {m.president.presidentName} ({m.president.party})
                         </div>
                       </div>
@@ -1719,53 +1719,53 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     <button
                       onClick={() => handleInspectYear(yr)}
                       style={{
-                        backgroundColor: '#f1f5f9',
-                        border: '1px solid #cbd5e1',
+                        backgroundColor: 'var(--bg-primary)',
+                        border: '1px solid var(--border-strong)',
                         borderRadius: '6px',
                         padding: '0.25rem 0.55rem',
                         fontSize: '0.7rem',
                         fontWeight: 700,
-                        color: '#0f172a',
+                        color: 'var(--text-primary)',
                       }}
                     >
                       Open Year
                     </button>
                   </div>
 
-                  <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.775rem' }}>
+                  <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.775rem' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ color: '#64748b' }}>Selected Metric ({currencyMode}):</span>
+                      <span style={{ color: 'var(--text-muted)' }}>Selected Metric ({currencyMode}):</span>
                       <strong style={{ color: m.president.accentColor }}>{formatMetricLong(displayVal)}</strong>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ color: '#64748b' }}>Official Enacted Envelope:</span>
+                      <span style={{ color: 'var(--text-muted)' }}>Official Enacted Envelope:</span>
                       <strong>₦{(macro.officialTotalBudget / 1e12).toFixed(2)}T</strong>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ color: '#64748b' }}>Extracted PDF Line-Items:</span>
+                      <span style={{ color: 'var(--text-muted)' }}>Extracted PDF Line-Items:</span>
                       <strong>{m.extractedNaira > 0 ? `₦${(m.extractedNaira / 1e12).toFixed(2)}T` : 'Scanned / Pending'}</strong>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ color: '#64748b' }}>USD Equivalent (@₦{macro.fxNairaPerUsd}/$):</span>
+                      <span style={{ color: 'var(--text-muted)' }}>USD Equivalent (@₦{macro.fxNairaPerUsd}/$):</span>
                       <strong>${(macro.officialTotalBudget / macro.fxNairaPerUsd / 1e9).toFixed(2)}B</strong>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ color: '#64748b' }}>Constant 2026 Value:</span>
+                      <span style={{ color: 'var(--text-muted)' }}>Constant 2026 Value:</span>
                       <strong>₦{((macro.officialTotalBudget * macro.cpiDeflatorTo2026) / 1e12).toFixed(2)}T</strong>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ color: '#64748b' }}>Capital Line Items:</span>
+                      <span style={{ color: 'var(--text-muted)' }}>Capital Line Items:</span>
                       <strong>{m.projectCount.toLocaleString()} items</strong>
                     </div>
                     {avgProjectSize > 0 && (
                       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <span style={{ color: '#64748b' }}>Avg Item Allocation:</span>
+                        <span style={{ color: 'var(--text-muted)' }}>Avg Item Allocation:</span>
                         <strong>₦{(avgProjectSize / 1e6).toFixed(1)}M</strong>
                       </div>
                     )}
                     {yearRecs.length > 0 && (
                       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <span style={{ color: '#64748b' }}>Loaded Forensic Records:</span>
+                        <span style={{ color: 'var(--text-muted)' }}>Loaded Forensic Records:</span>
                         <strong>{yearRecs.length.toLocaleString()}</strong>
                       </div>
                     )}
@@ -1783,27 +1783,27 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
       {subView === 'credibility' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
           {!macroCredibility ? (
-            <div className="dossier-card" style={{ padding: '1.25rem', fontSize: '0.82rem', color: '#64748b' }}>
+            <div className="dossier-card" style={{ padding: '1.25rem', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
               Loading 2009–2026 Promise vs. Reality macro credibility series...
             </div>
           ) : (
             <>
               {/* 4-Metric Headline Strip */}
               <div className="grid-4-cols">
-                <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.9rem 1.05rem' }}>
-                  <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+                <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '0.9rem 1.05rem' }}>
+                  <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                     Verified BIR Window
                   </div>
-                  <div className="font-mono tabular-nums" style={{ fontSize: '1.3rem', fontWeight: 700, color: '#0f172a', marginTop: '0.15rem' }}>
+                  <div className="font-mono tabular-nums" style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.15rem' }}>
                     {macroCredibility.headline.birYearsCount} Fiscal Yrs
                   </div>
-                  <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b' }}>
+                  <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
                     {macroCredibility.headline.yearRange} · Obasanjo pre-BIR era marked N/A
                   </div>
                 </div>
 
-                <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.9rem 1.05rem' }}>
-                  <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+                <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '0.9rem 1.05rem' }}>
+                  <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                     Mean Capital Execution
                   </div>
                   <div className="font-mono tabular-nums" style={{ fontSize: '1.3rem', fontWeight: 700, color: '#059669', marginTop: '0.15rem' }}>
@@ -1811,33 +1811,33 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                       ? `${macroCredibility.headline.meanCapitalPerformancePct.toFixed(1)}%`
                       : 'N/A'}
                   </div>
-                  <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b' }}>
+                  <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
                     Mean Revenue {macroCredibility.headline.meanRevenuePerformancePct?.toFixed(1) ?? 'N/A'}% of MTEF target
                   </div>
                 </div>
 
-                <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.9rem 1.05rem' }}>
-                  <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+                <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '0.9rem 1.05rem' }}>
+                  <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                     Mean Debt-Service Execution
                   </div>
-                  <div className="font-mono tabular-nums" style={{ fontSize: '1.3rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.15rem' }}>
+                  <div className="font-mono tabular-nums" style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.15rem' }}>
                     {macroCredibility.headline.meanDebtServicePerformancePct !== null
                       ? `${macroCredibility.headline.meanDebtServicePerformancePct.toFixed(1)}%`
                       : 'N/A'}
                   </div>
-                  <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b' }}>
+                  <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
                     Overrun (&gt;100%) in {macroCredibility.headline.debtServiceOverrunYearsCount} of {macroCredibility.headline.birYearsCount} yrs
                   </div>
                 </div>
 
-                <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.9rem 1.05rem' }}>
-                  <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+                <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '0.9rem 1.05rem' }}>
+                  <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                     Cumulative Debt Overrun
                   </div>
-                  <div className="font-mono tabular-nums" style={{ fontSize: '1.3rem', fontWeight: 700, color: '#b45309', marginTop: '0.15rem' }}>
+                  <div className="font-mono tabular-nums" style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--badge-medium-text)', marginTop: '0.15rem' }}>
                     ₦{(macroCredibility.headline.cumulativeDebtServiceOverrunNaira / 1e12).toFixed(2)}T
                   </div>
-                  <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b' }}>
+                  <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
                     Exceeding Appropriation Act debt ceilings
                   </div>
                 </div>
@@ -1852,8 +1852,8 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     <div
                       key={adm.presidentId}
                       style={{
-                        backgroundColor: '#ffffff',
-                        border: '1px solid #e2e8f0',
+                        backgroundColor: 'var(--card-bg)',
+                        border: '1px solid var(--border-color)',
                         borderTop: `4px solid ${presMeta?.accentColor || '#059669'}`,
                         borderRadius: '10px',
                         padding: '0.95rem 1rem',
@@ -1864,10 +1864,10 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <div>
-                          <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#0f172a' }}>
+                          <div style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
                             {adm.presidentName}
                           </div>
-                          <div className="font-mono" style={{ fontSize: '0.67rem', color: '#64748b' }}>
+                          <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>
                             {adm.party} · {adm.tenureLabel}
                           </div>
                         </div>
@@ -1887,46 +1887,46 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                       </div>
 
                       {isPreBir ? (
-                        <div style={{ fontSize: '0.73rem', color: '#64748b', backgroundColor: '#f8fafc', padding: '0.55rem 0.65rem', borderRadius: '6px' }}>
+                        <div style={{ fontSize: '0.73rem', color: 'var(--text-muted)', backgroundColor: 'var(--bg-secondary)', padding: '0.55rem 0.65rem', borderRadius: '6px' }}>
                           OAGF/Budget Office BIR series starts in FY 2009 — no verified BIR execution scores fabricated for 1999–2006.
                           {adm.dmoEndDebtNairaM && (
-                            <div className="font-mono" style={{ marginTop: '0.25rem', color: '#0f172a', fontWeight: 600 }}>
+                            <div className="font-mono" style={{ marginTop: '0.25rem', color: 'var(--text-primary)', fontWeight: 600 }}>
                               2006 Paris-Exit Debt: ₦{(adm.dmoEndDebtNairaM / 1e6).toFixed(2)}T (${((adm.dmoEndDebtUsdM || 0) / 1e3).toFixed(2)}B)
                             </div>
                           )}
                         </div>
                       ) : (
-                        <div className="font-mono tabular-nums" style={{ display: 'flex', flexDirection: 'column', gap: '0.26rem', fontSize: '0.72rem', backgroundColor: '#f8fafc', padding: '0.55rem 0.65rem', borderRadius: '6px' }}>
+                        <div className="font-mono tabular-nums" style={{ display: 'flex', flexDirection: 'column', gap: '0.26rem', fontSize: '0.72rem', backgroundColor: 'var(--bg-secondary)', padding: '0.55rem 0.65rem', borderRadius: '6px' }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                            <span style={{ color: '#64748b' }}>Avg BIR Capital Exec:</span>
+                            <span style={{ color: 'var(--text-muted)' }}>Avg BIR Capital Exec:</span>
                             <strong style={{ color: '#059669' }}>
                               {adm.avgCapitalPerformancePct !== null ? `${adm.avgCapitalPerformancePct.toFixed(1)}%` : 'N/A'} ({adm.birCapitalYearsCount}y)
                             </strong>
                           </div>
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                            <span style={{ color: '#64748b' }}>Avg BIR Revenue:</span>
-                            <strong style={{ color: '#0f172a' }}>
+                            <span style={{ color: 'var(--text-muted)' }}>Avg BIR Revenue:</span>
+                            <strong style={{ color: 'var(--text-primary)' }}>
                               {adm.avgRevenuePerformancePct !== null ? `${adm.avgRevenuePerformancePct.toFixed(1)}%` : 'N/A'} ({adm.birRevenueYearsCount}y)
                             </strong>
                           </div>
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                            <span style={{ color: '#64748b' }}>Avg Debt Svc Exec:</span>
+                            <span style={{ color: 'var(--text-muted)' }}>Avg Debt Svc Exec:</span>
                             <strong style={{ color: (adm.avgDebtServicePerformancePct || 0) > 100 ? '#b91c1c' : '#0f172a' }}>
                               {adm.avgDebtServicePerformancePct !== null ? `${adm.avgDebtServicePerformancePct.toFixed(1)}%` : 'N/A'} ({adm.debtServiceOverrunYears} overruns)
                             </strong>
                           </div>
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                            <span style={{ color: '#64748b' }}>Debt Svc / Revenue:</span>
+                            <span style={{ color: 'var(--text-muted)' }}>Debt Svc / Revenue:</span>
                             <strong>{adm.avgDebtServiceToRevenuePct !== null ? `${adm.avgDebtServiceToRevenuePct.toFixed(1)}%` : 'N/A'}</strong>
                           </div>
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                            <span style={{ color: '#64748b' }}>Mean FX Slippage:</span>
+                            <span style={{ color: 'var(--text-muted)' }}>Mean FX Slippage:</span>
                             <strong style={{ color: (adm.avgFxSlippagePct || 0) > 25 ? '#b45309' : '#0f172a' }}>
                               {adm.avgFxSlippagePct !== null ? `${adm.avgFxSlippagePct > 0 ? '+' : ''}${adm.avgFxSlippagePct.toFixed(1)}%` : 'N/A'}
                             </strong>
                           </div>
                           {adm.partialYearNotes.length > 0 && (
-                            <div style={{ fontSize: '0.64rem', color: '#b45309', marginTop: '0.15rem' }}>
+                            <div style={{ fontSize: '0.64rem', color: 'var(--badge-medium-text)', marginTop: '0.15rem' }}>
                               Includes YTD interim: {adm.partialYearNotes.join(', ')}
                             </div>
                           )}
@@ -1938,12 +1938,12 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
               </div>
 
               {/* Capital vs Debt Service Chart (2009–2026) */}
-              <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1.2rem' }}>
+              <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.2rem' }}>
                 <div style={{ marginBottom: '0.75rem' }}>
-                  <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#0f172a' }}>
+                  <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                     BIR Execution Reality (2009–2026): Capital Expenditure vs. Debt Service (% of Approved Budget)
                   </h3>
-                  <p style={{ margin: '0.15rem 0 0', fontSize: '0.75rem', color: '#64748b' }}>
+                  <p style={{ margin: '0.15rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                     Dashed line marks 100% Enacted Budget ceiling. Debt Service repeatedly breaches 100% while Capital releases lag (missing BIR rows omitted cleanly).
                   </p>
                 </div>
@@ -1982,15 +1982,15 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
               </div>
 
               {/* Year-by-Year Audit Table */}
-              <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1.15rem', overflowX: 'auto' }}>
+              <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.15rem', overflowX: 'auto' }}>
                 <div style={{ marginBottom: '0.65rem' }}>
-                  <h4 style={{ margin: 0, fontSize: '0.94rem', fontWeight: 700, color: '#0f172a' }}>
+                  <h4 style={{ margin: 0, fontSize: '0.94rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                     Year-by-Year MTEF Promise vs. BIR / CBN / DMO Reality Ledger (2009–2026)
                   </h4>
                 </div>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.74rem' }}>
                   <thead>
-                    <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569', textAlign: 'left' }}>
+                    <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)', textAlign: 'left' }}>
                       <th style={{ padding: '0.5rem 0.55rem' }}>FY &amp; Scope</th>
                       <th style={{ padding: '0.5rem 0.55rem' }}>President</th>
                       <th style={{ padding: '0.5rem 0.55rem', textAlign: 'right' }}>MTEF Oil / FX</th>
@@ -2006,12 +2006,12 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     {macroCredibility.yearlySeries.map((r) => (
                       <tr key={r.financialYear} style={{ borderBottom: '1px solid #f1f5f9' }}>
                         <td className="font-mono" style={{ padding: '0.48rem 0.55rem', whiteSpace: 'nowrap' }}>
-                          <strong style={{ color: '#0f172a' }}>{r.financialYear}</strong>{' '}
+                          <strong style={{ color: 'var(--text-primary)' }}>{r.financialYear}</strong>{' '}
                           <span style={{ fontSize: '0.65rem', color: r.isPartialYearReport ? '#b45309' : '#64748b' }}>
                             ({r.quarterCovered || 'Q4'})
                           </span>
                         </td>
-                        <td style={{ padding: '0.48rem 0.55rem', fontWeight: 600, color: '#334155' }}>
+                        <td style={{ padding: '0.48rem 0.55rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                           {r.shortName}
                         </td>
                         <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.55rem', textAlign: 'right' }}>
@@ -2028,7 +2028,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                         <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.55rem', textAlign: 'right' }}>
                           {r.bir.revenuePerformancePct !== null ? `${r.bir.revenuePerformancePct.toFixed(1)}%` : 'N/A'}
                         </td>
-                        <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.55rem', textAlign: 'right', color: '#047857', fontWeight: 700 }}>
+                        <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.55rem', textAlign: 'right', color: 'var(--banner-green-text)', fontWeight: 700 }}>
                           {r.bir.capitalPerformancePct !== null ? `${r.bir.capitalPerformancePct.toFixed(1)}%` : 'N/A'}
                         </td>
                         <td
@@ -2047,7 +2047,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                         <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.55rem', textAlign: 'right' }}>
                           {r.bir.debtServiceToRevenuePct !== null ? `${r.bir.debtServiceToRevenuePct.toFixed(1)}%` : 'N/A'}
                         </td>
-                        <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.55rem', textAlign: 'right', color: '#475569' }}>
+                        <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.55rem', textAlign: 'right', color: 'var(--text-secondary)' }}>
                           {r.realized.totalDebtNairaM
                             ? `₦${(r.realized.totalDebtNairaM / 1e6).toFixed(2)}T / $${((r.realized.totalDebtUsdM || 0) / 1e3).toFixed(1)}B`
                             : 'N/A'}
@@ -2056,7 +2056,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     ))}
                   </tbody>
                 </table>
-                <div className="font-mono" style={{ fontSize: '0.66rem', color: '#64748b', marginTop: '0.5rem' }}>
+                <div className="font-mono" style={{ fontSize: '0.66rem', color: 'var(--text-muted)', marginTop: '0.5rem' }}>
                   * FY 2009 &amp; FY 2015 Debt Service % derived from verified Domestic + Foreign Debt Service components.
                 </div>
               </div>

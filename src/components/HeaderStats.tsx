@@ -357,17 +357,17 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
               style={{
                 padding: '0.5rem 0.85rem',
                 borderRadius: '8px',
-                backgroundColor: '#fffbeb',
-                border: '1px solid #fde68a',
+                backgroundColor: 'var(--orange-bg)',
+                border: '1px solid var(--amber-border)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '0.15rem',
               }}
             >
-              <span style={{ fontSize: '0.66rem', color: '#92400e', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>
+              <span style={{ fontSize: '0.66rem', color: 'var(--badge-medium-text)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>
                 DMO Public Debt
               </span>
-              <span className="font-mono tabular-nums" style={{ fontSize: '0.95rem', fontWeight: 700, color: '#78350f' }}>
+              <span className="font-mono tabular-nums" style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                 ₦{(yearDebt.totalDebtNairaM / 1e6).toFixed(2)}T
                 {yearDebt.totalDebtUsdM ? ` ($${(yearDebt.totalDebtUsdM / 1e3).toFixed(1)}B)` : ''}
               </span>
@@ -391,7 +391,7 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
               {yoy ? yoy.text : `FY ${effectiveYear} appropriation`}
             </div>
           </div>
-          <div style={{ width: '36px', height: '36px', borderRadius: '8px', backgroundColor: '#ecfdf5', color: 'var(--accent-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <div style={{ width: '36px', height: '36px', borderRadius: '8px', backgroundColor: 'var(--emerald-bg)', color: 'var(--accent-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <Coins size={18} />
           </div>
         </div>
@@ -421,7 +421,7 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
               Across federal MDAs &amp; schedules
             </div>
           </div>
-          <div style={{ width: '36px', height: '36px', borderRadius: '8px', backgroundColor: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <div style={{ width: '36px', height: '36px', borderRadius: '8px', backgroundColor: 'var(--blue-bg)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <FolderKanban size={18} />
           </div>
         </div>
@@ -459,7 +459,7 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
               {formatNairaCompact(computedMetrics.capitalAmountNaira)} cap · {formatNairaCompact(computedMetrics.recurrentAmountNaira)} rec
             </div>
           </div>
-          <div style={{ width: '36px', height: '36px', borderRadius: '8px', backgroundColor: '#f5f3ff', color: '#6d28d9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <div style={{ width: '36px', height: '36px', borderRadius: '8px', backgroundColor: 'var(--purple-bg)', color: 'var(--purple-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <Building2 size={18} />
           </div>
         </div>
@@ -485,13 +485,13 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
             <div className="font-mono tabular-nums" style={{ fontSize: '1.45rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0.35rem 0 0.25rem' }}>
               {computedMetrics.evidenceCount === 0 && totalProjects === 0 ? '—' : computedMetrics.evidenceCount.toLocaleString('en-US')}
             </div>
-            <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: '#b45309', fontWeight: 600 }}>
+            <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: 'var(--badge-medium-text)', fontWeight: 600 }}>
               {compoundProjectsCount !== undefined && compoundProjectsCount > 0
                 ? `${compoundProjectsCount.toLocaleString('en-US')} flagged projects · ${(crossLedgerFindingsCount ?? 0).toLocaleString('en-US')} cross-ledger`
                 : `${evidencePct}% match audit rules`}
             </div>
           </div>
-          <div style={{ width: '36px', height: '36px', borderRadius: '8px', backgroundColor: '#fffbeb', color: 'var(--accent-amber)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <div style={{ width: '36px', height: '36px', borderRadius: '8px', backgroundColor: 'var(--orange-bg)', color: 'var(--accent-amber)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <Flag size={18} />
           </div>
         </div>

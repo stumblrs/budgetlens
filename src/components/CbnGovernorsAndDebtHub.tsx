@@ -64,14 +64,14 @@ function getEfccBadgeStyle(status: EfccInvestigationStatus): {
 } {
   switch (status) {
     case 'CHARGED_TRIAL_ONGOING':
-      return { bg: '#fef2f2', color: '#991b1b', border: '#fecaca', headingColor: '#7f1d1d' };
+      return { bg: '#fef2f2', color: 'var(--badge-high-text)', border: '#fecaca', headingColor: '#7f1d1d' };
     case 'INVESTIGATED_CLEARED':
-      return { bg: '#ecfdf5', color: '#047857', border: '#a7f3d0', headingColor: '#064e3b' };
+      return { bg: '#ecfdf5', color: 'var(--banner-green-text)', border: '#a7f3d0', headingColor: '#064e3b' };
     case 'SCRUTINIZED_NO_EFCC_CHARGE':
-      return { bg: '#fffbeb', color: '#b45309', border: '#fde68a', headingColor: '#78350f' };
+      return { bg: '#fffbeb', color: 'var(--badge-medium-text)', border: '#fde68a', headingColor: '#78350f' };
     case 'NO_EFCC_INVESTIGATION':
     default:
-      return { bg: '#f8fafc', color: '#475569', border: '#cbd5e1', headingColor: '#334155' };
+      return { bg: '#f8fafc', color: 'var(--text-secondary)', border: '#cbd5e1', headingColor: '#334155' };
   }
 }
 
@@ -560,12 +560,12 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
           {/* Separation Guardrail Box (Ways & Means + FX Revaluation) */}
           <div
             style={{
-              backgroundColor: '#fffbeb',
-              border: '1px solid #fde68a',
+              backgroundColor: 'var(--orange-bg)',
+              border: '1px solid var(--amber-border)',
               borderRadius: '10px',
               padding: '0.8rem 0.95rem',
               fontSize: '0.76rem',
-              color: '#78350f',
+              color: 'var(--badge-medium-text)',
               display: 'flex',
               gap: '0.6rem',
               alignItems: 'flex-start',
@@ -673,7 +673,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                 <article
                   key={rec.presidentId}
                   style={{
-                    backgroundColor: '#ffffff',
+                    backgroundColor: 'var(--card-bg)',
                     border: '1px solid var(--card-border)',
                     borderTop: `4px solid ${rec.accentColor}`,
                     borderRadius: '11px',
@@ -734,7 +734,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                       </div>
                     </div>
 
-                    <div style={{ backgroundColor: '#f8fafc', border: '1px solid var(--border-subtle)', borderRadius: '8px', padding: '0.55rem 0.65rem' }}>
+                    <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)', borderRadius: '8px', padding: '0.55rem 0.65rem' }}>
                       <div className="font-mono" style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                         Net Naira Jump
                       </div>
@@ -746,7 +746,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                       </div>
                     </div>
 
-                    <div style={{ backgroundColor: '#f8fafc', border: '1px solid var(--border-subtle)', borderRadius: '8px', padding: '0.5rem 0.65rem' }}>
+                    <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)', borderRadius: '8px', padding: '0.5rem 0.65rem' }}>
                       <div className="font-mono" style={{ fontSize: '0.61rem', color: 'var(--text-muted)' }}>
                         External USD Delta
                       </div>
@@ -755,7 +755,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                       </div>
                     </div>
 
-                    <div style={{ backgroundColor: '#f8fafc', border: '1px solid var(--border-subtle)', borderRadius: '8px', padding: '0.5rem 0.65rem' }}>
+                    <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)', borderRadius: '8px', padding: '0.5rem 0.65rem' }}>
                       <div className="font-mono" style={{ fontSize: '0.61rem', color: 'var(--text-muted)' }}>
                         Domestic Naira Delta
                       </div>
@@ -777,7 +777,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                       </div>
                     )}
                     {rec.estimatedFxRevalNairaM > 1_000_000 && rec.presidentId === 'tinubu' && (
-                      <div className="font-mono" style={{ marginTop: '0.35rem', fontSize: '0.68rem', color: '#b45309', fontWeight: 700 }}>
+                      <div className="font-mono" style={{ marginTop: '0.35rem', fontSize: '0.68rem', color: 'var(--badge-medium-text)', fontWeight: 700 }}>
                         • Est. FX Float Revaluation on inherited external debt: +{fmtNairaT(rec.estimatedFxRevalNairaM).replace('+', '')}
                       </div>
                     )}
@@ -813,7 +813,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
             <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
               <table style={{ width: '100%', minWidth: '680px', borderCollapse: 'collapse', fontSize: '0.76rem' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', textAlign: 'left' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', textAlign: 'left' }}>
                     <th style={{ padding: '0.55rem 0.65rem' }}>Administration</th>
                     <th style={{ padding: '0.55rem 0.65rem' }}>Window</th>
                     <th style={{ padding: '0.55rem 0.65rem', textAlign: 'right' }}>Start → End (USD)</th>
@@ -1018,8 +1018,8 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                     padding: '0.32rem 0.65rem',
                     borderRadius: '999px',
                     border: '1px solid #f59e0b',
-                    backgroundColor: '#fffbeb',
-                    color: '#b45309',
+                    backgroundColor: 'var(--orange-bg)',
+                    color: 'var(--badge-medium-text)',
                     fontSize: '0.72rem',
                     fontWeight: 700,
                   }}
@@ -1044,7 +1044,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                   border: '1px solid var(--border-color)',
                   fontSize: '0.78rem',
                   color: 'var(--text-primary)',
-                  backgroundColor: '#ffffff',
+                  backgroundColor: 'var(--card-bg)',
                 }}
               />
             </div>
@@ -1059,7 +1059,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
               <article
                 key={gov.id}
                 style={{
-                  backgroundColor: '#ffffff',
+                  backgroundColor: 'var(--card-bg)',
                   border: '1px solid var(--card-border)',
                   borderLeft: `4px solid ${gov.accentColor}`,
                   borderRadius: '11px',
@@ -1144,19 +1144,19 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                     gap: '0.5rem',
                   }}
                 >
-                  <div style={{ backgroundColor: '#f8fafc', border: '1px solid var(--border-subtle)', borderRadius: '7px', padding: '0.5rem 0.65rem' }}>
+                  <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)', borderRadius: '7px', padding: '0.5rem 0.65rem' }}>
                     <div className="font-mono" style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>FX Trajectory</div>
                     <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.12rem' }}>{gov.macroIndicators.fxStartToEnd}</div>
                   </div>
-                  <div style={{ backgroundColor: '#f8fafc', border: '1px solid var(--border-subtle)', borderRadius: '7px', padding: '0.5rem 0.65rem' }}>
+                  <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)', borderRadius: '7px', padding: '0.5rem 0.65rem' }}>
                     <div className="font-mono" style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>CPI Inflation Range</div>
                     <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.12rem' }}>{gov.macroIndicators.inflationRange}</div>
                   </div>
-                  <div style={{ backgroundColor: '#f8fafc', border: '1px solid var(--border-subtle)', borderRadius: '7px', padding: '0.5rem 0.65rem' }}>
+                  <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)', borderRadius: '7px', padding: '0.5rem 0.65rem' }}>
                     <div className="font-mono" style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Policy Rate / MPR</div>
                     <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.12rem' }}>{gov.macroIndicators.policyRateHighlight}</div>
                   </div>
-                  <div style={{ backgroundColor: '#f8fafc', border: '1px solid var(--border-subtle)', borderRadius: '7px', padding: '0.5rem 0.65rem' }}>
+                  <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)', borderRadius: '7px', padding: '0.5rem 0.65rem' }}>
                     <div className="font-mono" style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Reserves &amp; Deficit Financing</div>
                     <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.12rem' }}>
                       {gov.macroIndicators.reservesHighlight} · {gov.macroIndicators.waysAndMeansNote}
@@ -1168,8 +1168,8 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                 <div className="grid-2-cols">
                   <div
                     style={{
-                      backgroundColor: '#ecfdf5',
-                      border: '1px solid #a7f3d0',
+                      backgroundColor: 'var(--emerald-bg)',
+                      border: '1px solid var(--emerald-border)',
                       borderRadius: '9px',
                       padding: '0.8rem 0.9rem',
                     }}
@@ -1181,7 +1181,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                         gap: '0.4rem',
                         fontSize: '0.74rem',
                         fontWeight: 800,
-                        color: '#047857',
+                        color: 'var(--banner-green-text)',
                         textTransform: 'uppercase',
                         marginBottom: '0.45rem',
                       }}
@@ -1197,8 +1197,8 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
 
                   <div
                     style={{
-                      backgroundColor: '#fef2f2',
-                      border: '1px solid #fecaca',
+                      backgroundColor: 'var(--badge-high-bg)',
+                      border: '1px solid var(--rose-border)',
                       borderRadius: '9px',
                       padding: '0.8rem 0.9rem',
                     }}
@@ -1210,7 +1210,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                         gap: '0.4rem',
                         fontSize: '0.74rem',
                         fontWeight: 800,
-                        color: '#991b1b',
+                        color: 'var(--badge-high-text)',
                         textTransform: 'uppercase',
                         marginBottom: '0.45rem',
                       }}
@@ -1263,7 +1263,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                           style={{
                             fontSize: '0.66rem',
                             fontWeight: 700,
-                            backgroundColor: '#ffffff',
+                            backgroundColor: 'var(--card-bg)',
                             color: efccStyle.color,
                             borderColor: efccStyle.border,
                           }}
@@ -1297,7 +1297,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                 ) : (
                   <div
                     style={{
-                      backgroundColor: '#f8fafc',
+                      backgroundColor: 'var(--bg-secondary)',
                       border: '1px solid var(--border-subtle)',
                       borderRadius: '8px',
                       padding: '0.55rem 0.8rem',
@@ -1311,7 +1311,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                   >
                     <Scale size={14} color="#64748b" style={{ flexShrink: 0, marginTop: '0.15rem' }} />
                     <div>
-                      <strong style={{ color: '#334155' }}>{gov.efccRecord.badgeLabel}:</strong>{' '}
+                      <strong style={{ color: 'var(--text-primary)' }}>{gov.efccRecord.badgeLabel}:</strong>{' '}
                       {gov.efccRecord.legalStatusNote}
                     </div>
                   </div>
@@ -1342,13 +1342,13 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
           </div>
 
           {/* Acting Governor Interregnums */}
-          <div style={{ backgroundColor: '#f8fafc', border: '1px solid var(--border-subtle)', borderRadius: '10px', padding: '0.95rem' }}>
+          <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)', borderRadius: '10px', padding: '0.95rem' }}>
             <div className="font-mono" style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.55rem' }}>
               Acting CBN Governor Interregnums (Substantive Transition Bridges)
             </div>
             <div className="grid-2-cols">
               {CBN_ACTING_GOVERNORS.map((act) => (
-                <div key={act.id} style={{ backgroundColor: '#ffffff', border: '1px solid var(--border-subtle)', borderRadius: '8px', padding: '0.7rem 0.85rem' }}>
+                <div key={act.id} style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-subtle)', borderRadius: '8px', padding: '0.7rem 0.85rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
                     <span style={{ fontWeight: 700, fontSize: '0.84rem', color: 'var(--text-primary)' }}>{act.name}</span>
                     <span className="font-mono" style={{ fontSize: '0.68rem', color: '#059669', fontWeight: 700 }}>{act.tenureLabel}</span>
@@ -1356,7 +1356,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                   <p style={{ fontSize: '0.73rem', color: 'var(--text-secondary)', margin: '0.3rem 0 0.25rem' }}>{act.context}</p>
                   <p style={{ fontSize: '0.73rem', color: 'var(--text-primary)', margin: 0 }}><strong>Key Action:</strong> {act.keyAction}</p>
                   {act.efccOrScrutinyNote && (
-                    <p style={{ fontSize: '0.71rem', color: '#475569', margin: '0.3rem 0 0' }}>
+                    <p style={{ fontSize: '0.71rem', color: 'var(--text-secondary)', margin: '0.3rem 0 0' }}>
                       <strong>Anti-Graft / Review Note:</strong> {act.efccOrScrutinyNote}
                     </p>
                   )}

@@ -201,9 +201,9 @@ export function getCoverageCaveatMeta(
       birPartialNote,
       treasuryPartialNote,
       tone: 'slate',
-      bg: '#f1f5f9',
-      color: '#334155',
-      border: '#cbd5e1',
+      bg: 'var(--bg-primary)',
+      color: 'var(--text-primary)',
+      border: 'var(--border-strong)',
     };
   }
 
@@ -241,9 +241,9 @@ export function getCoverageCaveatMeta(
       birPartialNote,
       treasuryPartialNote,
       tone: 'amber',
-      bg: '#fffbeb',
-      color: '#92400e',
-      border: '#fde68a',
+      bg: 'var(--orange-bg)',
+      color: 'var(--badge-medium-text)',
+      border: 'var(--amber-border)',
     };
   }
 
@@ -288,9 +288,9 @@ export function getCoverageCaveatMeta(
     birPartialNote,
     treasuryPartialNote,
     tone: 'emerald',
-    bg: '#ecfdf5',
-    color: '#065f46',
-    border: '#a7f3d0',
+    bg: 'var(--emerald-bg)',
+    color: 'var(--banner-green-text)',
+    border: 'var(--emerald-border)',
   };
 }
 

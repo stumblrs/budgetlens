@@ -378,8 +378,8 @@ export const PdfDocumentViewerPage: React.FC<PdfDocumentViewerPageProps> = ({
             style={{
               width: '100%',
               maxWidth: '880px',
-              backgroundColor: '#ffffff',
-              color: '#334155',
+              backgroundColor: 'var(--card-bg)',
+              color: 'var(--text-primary)',
               padding: '3rem 2rem',
               borderRadius: '4px',
               textAlign: 'center',
@@ -446,8 +446,8 @@ export const PdfDocumentViewerPage: React.FC<PdfDocumentViewerPageProps> = ({
                       key={pageNo}
                       style={{
                         width: '100%',
-                        backgroundColor: '#ffffff',
-                        color: '#0f172a',
+                        backgroundColor: 'var(--card-bg)',
+                        color: 'var(--text-primary)',
                         borderRadius: '3px',
                         boxShadow: '0 12px 28px rgba(0, 0, 0, 0.38)',
                         padding: '2rem 2.25rem',
@@ -474,16 +474,16 @@ export const PdfDocumentViewerPage: React.FC<PdfDocumentViewerPageProps> = ({
                               fontWeight: 700,
                               letterSpacing: '0.08em',
                               textTransform: 'uppercase',
-                              color: '#475569',
+                              color: 'var(--text-secondary)',
                             }}
                           >
                             Federal Republic of Nigeria · Budget Office Schedule
                           </div>
-                          <div className="font-editorial" style={{ fontSize: '1.08rem', fontWeight: 700, color: '#0f172a' }}>
+                          <div className="font-editorial" style={{ fontSize: '1.08rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                             {docYear} Appropriation Act — Schedule of Projects
                           </div>
                         </div>
-                        <div className="font-mono" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#047857' }}>
+                        <div className="font-mono" style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--banner-green-text)' }}>
                           VERIFIED EXTRACT · PAGE {pageNo}
                         </div>
                       </div>
@@ -491,7 +491,7 @@ export const PdfDocumentViewerPage: React.FC<PdfDocumentViewerPageProps> = ({
                       {/* Page Line-Item Table */}
                       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
                         <thead>
-                          <tr style={{ borderBottom: '1px solid #cbd5e1', textAlign: 'left', color: '#475569' }}>
+                          <tr style={{ borderBottom: '1px solid var(--border-strong)', textAlign: 'left', color: 'var(--text-secondary)' }}>
                             <th style={{ padding: '0.45rem 0.4rem', fontWeight: 700, width: '110px' }}>Code</th>
                             <th style={{ padding: '0.45rem 0.4rem', fontWeight: 700 }}>Project / Line Item Description</th>
                             <th style={{ padding: '0.45rem 0.4rem', fontWeight: 700, width: '175px' }}>MDA / Agency</th>
@@ -508,12 +508,12 @@ export const PdfDocumentViewerPage: React.FC<PdfDocumentViewerPageProps> = ({
                                 key={`${r.id}-${idx}`}
                                 ref={hit ? highlightedRef : undefined}
                                 style={{
-                                  borderBottom: '1px solid #e2e8f0',
+                                  borderBottom: '1px solid var(--border-color)',
                                   backgroundColor: hit ? '#ecfdf5' : undefined,
                                   outline: hit ? '2px solid #10b981' : undefined,
                                 }}
                               >
-                                <td className="font-mono" style={{ padding: '0.5rem 0.4rem', verticalAlign: 'top', fontWeight: 600, color: '#334155' }}>
+                                <td className="font-mono" style={{ padding: '0.5rem 0.4rem', verticalAlign: 'top', fontWeight: 600, color: 'var(--text-primary)' }}>
                                   <div>{r.projectCode || r.budgetCode || '—'}</div>
                                   {hit && (
                                     <span
@@ -532,20 +532,20 @@ export const PdfDocumentViewerPage: React.FC<PdfDocumentViewerPageProps> = ({
                                     </span>
                                   )}
                                 </td>
-                                <td style={{ padding: '0.5rem 0.4rem', verticalAlign: 'top', color: '#0f172a', lineHeight: 1.45 }}>
+                                <td style={{ padding: '0.5rem 0.4rem', verticalAlign: 'top', color: 'var(--text-primary)', lineHeight: 1.45 }}>
                                   <div style={{ fontWeight: hit ? 700 : 500 }}>
                                     <ExpandableText text={r.projectName} maxChars={180} />
                                   </div>
-                                  <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b', marginTop: '0.15rem' }}>
+                                  <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>
                                     {r.id} · {r.spendingType || 'CAPITAL'} · {r.sector || 'Federal'}
                                   </div>
                                 </td>
-                                <td style={{ padding: '0.5rem 0.4rem', verticalAlign: 'top', color: '#475569', fontSize: '0.73rem' }}>
+                                <td style={{ padding: '0.5rem 0.4rem', verticalAlign: 'top', color: 'var(--text-secondary)', fontSize: '0.73rem' }}>
                                   {r.agency || 'Federal MDA'}
                                 </td>
                                 <td
                                   className="font-mono tabular-nums"
-                                  style={{ padding: '0.5rem 0.4rem', verticalAlign: 'top', textAlign: 'right', fontWeight: 700, color: '#0f172a', whiteSpace: 'nowrap' }}
+                                  style={{ padding: '0.5rem 0.4rem', verticalAlign: 'top', textAlign: 'right', fontWeight: 700, color: 'var(--text-primary)', whiteSpace: 'nowrap' }}
                                 >
                                   {formatNairaExact(r.amount)}
                                 </td>
@@ -559,12 +559,12 @@ export const PdfDocumentViewerPage: React.FC<PdfDocumentViewerPageProps> = ({
                       <div
                         className="font-mono"
                         style={{
-                          borderTop: '1px solid #e2e8f0',
+                          borderTop: '1px solid var(--border-color)',
                           paddingTop: '0.55rem',
                           display: 'flex',
                           justifyContent: 'space-between',
                           fontSize: '0.68rem',
-                          color: '#64748b',
+                          color: 'var(--text-muted)',
                         }}
                       >
                         <span>Source: Budget Office of the Federation · FY {docYear}</span>

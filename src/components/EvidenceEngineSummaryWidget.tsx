@@ -129,9 +129,9 @@ export const EvidenceEngineSummaryWidget: React.FC<EvidenceSummaryProps> = ({
                 style={{
                   fontSize: '0.62rem',
                   fontWeight: 700,
-                  backgroundColor: '#ecfdf5',
-                  color: '#047857',
-                  border: '1px solid #a7f3d0',
+                  backgroundColor: 'var(--emerald-bg)',
+                  color: 'var(--banner-green-text)',
+                  border: '1px solid var(--emerald-border)',
                   padding: '0.1rem 0.42rem',
                   borderRadius: '4px',
                 }}
@@ -247,9 +247,9 @@ export const EvidenceEngineSummaryWidget: React.FC<EvidenceSummaryProps> = ({
                         fontWeight: 700,
                         padding: '0.08rem 0.34rem',
                         borderRadius: '4px',
-                        backgroundColor: '#eff6ff',
-                        color: '#1d4ed8',
-                        border: '1px solid #bfdbfe',
+                        backgroundColor: 'var(--blue-bg)',
+                        color: 'var(--blue-primary)',
+                        border: '1px solid var(--blue-border)',
                         flexShrink: 0,
                       }}
                     >
@@ -340,7 +340,7 @@ export const EvidenceEngineSummaryWidget: React.FC<EvidenceSummaryProps> = ({
             style={{
               width: '100%',
               maxWidth: '800px',
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--card-bg)',
               borderRadius: '12px',
               boxShadow: '0 25px 50px -12px rgba(0,0,0,0.3)',
               border: '1px solid var(--border-subtle)',
@@ -427,7 +427,7 @@ export const EvidenceEngineSummaryWidget: React.FC<EvidenceSummaryProps> = ({
                           style={{
                             fontSize: '0.65rem',
                             backgroundColor: '#e2e8f0',
-                            color: '#0f172a',
+                            color: 'var(--text-primary)',
                             fontWeight: 700,
                             padding: '0.1rem 0.4rem',
                             borderRadius: '4px',

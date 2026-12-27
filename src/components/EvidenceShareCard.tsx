@@ -199,9 +199,9 @@ export const EvidenceShareCard: React.FC<Props> = ({ project, financialYear }) =
                 style={{
                   fontSize: '0.7rem',
                   fontWeight: 700,
-                  color: '#047857',
+                  color: 'var(--banner-green-text)',
                   backgroundColor: 'var(--emerald-bg)',
-                  border: '1px solid #a7f3d0',
+                  border: '1px solid var(--emerald-border)',
                   padding: '0.12rem 0.45rem',
                   borderRadius: '4px',
                 }}
@@ -239,7 +239,7 @@ export const EvidenceShareCard: React.FC<Props> = ({ project, financialYear }) =
               <div style={{ fontSize: '0.65rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                 As-Enacted Naira (₦)
               </div>
-              <div className="font-mono tabular-nums" style={{ fontSize: '1.02rem', fontWeight: 700, color: '#047857', marginTop: '0.15rem' }}>
+              <div className="font-mono tabular-nums" style={{ fontSize: '1.02rem', fontWeight: 700, color: 'var(--banner-green-text)', marginTop: '0.15rem' }}>
                 {formatNairaCompact(amountNaira)}
               </div>
               <div className="font-mono tabular-nums" style={{ fontSize: '0.67rem', color: 'var(--text-secondary)' }}>
@@ -333,8 +333,8 @@ export const EvidenceShareCard: React.FC<Props> = ({ project, financialYear }) =
                   className="editorial-pill"
                   style={{
                     backgroundColor: 'var(--emerald-bg)',
-                    border: '1px solid #a7f3d0',
-                    color: '#065f46',
+                    border: '1px solid var(--emerald-border)',
+                    color: 'var(--banner-green-text)',
                     fontSize: '0.72rem',
                     padding: '0.28rem 0.65rem',
                   }}

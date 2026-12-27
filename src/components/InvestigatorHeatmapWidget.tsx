@@ -230,7 +230,7 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
             <h3 className="font-editorial" style={{ fontSize: '1.15rem', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
               Sub-National Anomaly &amp; Allocation Heatmap (FY {activeYear})
             </h3>
-            <span className="font-mono" style={{ fontSize: '0.67rem', backgroundColor: '#ecfdf5', color: '#065f46', border: '1px solid #a7f3d0', fontWeight: 700, padding: '0.12rem 0.48rem', borderRadius: '4px', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+            <span className="font-mono" style={{ fontSize: '0.67rem', backgroundColor: 'var(--emerald-bg)', color: 'var(--banner-green-text)', border: '1px solid var(--emerald-border)', fontWeight: 700, padding: '0.12rem 0.48rem', borderRadius: '4px', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
               <ShieldCheck size={11} /> 37 States · 774 LGAs Word-Boundary Indexed
             </span>
           </div>
@@ -398,11 +398,13 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
               position: 'absolute',
               right: '12px',
               bottom: '12px',
-              backgroundColor: 'rgba(255,255,255,0.95)',
-              border: '1px solid var(--border-subtle)',
+              backgroundColor: 'var(--card-bg)',
+              color: 'var(--text-primary)',
+              border: '1px solid var(--border-color)',
               borderRadius: '6px',
               padding: '0.38rem 0.6rem',
               fontSize: '0.67rem',
+              boxShadow: 'var(--shadow-xs)',
             }}
           >
             {colorMode === 'risk' ? (
@@ -487,7 +489,7 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
         {activeState && (
           <div
             style={{
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--card-bg)',
               border: '1px solid var(--border-subtle)',
               borderRadius: '8px',
               padding: '1rem',
@@ -510,7 +512,7 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
                     const cp = getStateConstituencyProfile(activeState.displayName || activeState.name);
                     if (!cp) return null;
                     return (
-                      <div className="font-mono" style={{ fontSize: '0.64rem', color: '#475569', marginTop: '0.15rem' }}>
+                      <div className="font-mono" style={{ fontSize: '0.64rem', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>
                         {cp.senatorialDistricts.join(' · ')} ({cp.federalConstituencies.length} Fed. Constituencies)
                       </div>
                     );
@@ -566,8 +568,8 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
                   marginBottom: '0.85rem',
                 }}
               >
-                <div style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '6px', padding: '0.5rem 0.65rem' }}>
-                  <div style={{ fontSize: '0.63rem', color: '#1d4ed8', fontWeight: 700 }}>
+                <div style={{ backgroundColor: 'var(--blue-bg)', border: '1px solid var(--blue-border)', borderRadius: '6px', padding: '0.5rem 0.65rem' }}>
+                  <div style={{ fontSize: '0.63rem', color: 'var(--blue-primary)', fontWeight: 700 }}>
                     Contracted (NOCOPO · FY {activeYear})
                   </div>
                   <div className="font-mono tabular-nums" style={{ fontSize: '0.88rem', fontWeight: 700, color: '#1e3a8a' }}>
@@ -578,8 +580,8 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
                     2018–26: {fmtNaira(execSummary?.cumulativeByState?.[activeState.name]?.contractedNaira || 0)}
                   </div>
                 </div>
-                <div style={{ backgroundColor: '#f5f3ff', border: '1px solid #ddd6fe', borderRadius: '6px', padding: '0.5rem 0.65rem' }}>
-                  <div style={{ fontSize: '0.63rem', color: '#6d28d9', fontWeight: 700 }}>
+                <div style={{ backgroundColor: 'var(--purple-bg)', border: '1px solid #ddd6fe', borderRadius: '6px', padding: '0.5rem 0.65rem' }}>
+                  <div style={{ fontSize: '0.63rem', color: 'var(--purple-primary)', fontWeight: 700 }}>
                     Disbursed (GovSpend · FY {activeYear})
                   </div>
                   <div className="font-mono tabular-nums" style={{ fontSize: '0.88rem', fontWeight: 700, color: '#4c1d95' }}>
@@ -607,7 +609,7 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
                     <span>
                       MDA: <strong>{activeState.topMinistry}</strong> ({fmtNaira(activeState.topMinistryAmountNaira)})
                     </span>
-                    <span className="font-mono tabular-nums" style={{ fontWeight: 700, color: '#b91c1c', flexShrink: 0 }}>
+                    <span className="font-mono tabular-nums" style={{ fontWeight: 700, color: 'var(--badge-high-text)', flexShrink: 0 }}>
                       {fmtNaira(activeState.primaryItem.amount)} · p.{activeState.primaryItem.page}
                     </span>
                   </div>
@@ -679,16 +681,16 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
                         gap: '0.5rem',
                         padding: '0.32rem 0.5rem',
                         borderRadius: '5px',
-                        backgroundColor: '#eff6ff',
+                        backgroundColor: 'var(--blue-bg)',
                         border: '1px solid #dbeafe',
                         cursor: 'pointer',
                         textAlign: 'left',
                       }}
                     >
-                      <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0f172a', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {tc.name}
                       </span>
-                      <span className="font-mono tabular-nums" style={{ fontSize: '0.7rem', fontWeight: 700, color: '#1d4ed8', flexShrink: 0 }}>
+                      <span className="font-mono tabular-nums" style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--blue-primary)', flexShrink: 0 }}>
                         {fmtNaira(tc.awardedNaira)} ({tc.count}×)
                       </span>
                     </button>
@@ -834,7 +836,7 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
                     <td style={{ padding: '0.45rem 0.65rem', fontWeight: 700, color: 'var(--text-primary)' }}>{st.displayName}</td>
                     <td style={{ padding: '0.45rem 0.65rem', color: 'var(--text-muted)' }}>{st.zone}</td>
                     <td className="font-mono tabular-nums" style={{ padding: '0.45rem 0.65rem', textAlign: 'right', fontWeight: 600 }}>{fmtNaira(st.amountNaira)}</td>
-                    <td className="font-mono tabular-nums" style={{ padding: '0.45rem 0.65rem', textAlign: 'right', fontWeight: 700, color: '#b91c1c' }}>{fmtNaira(st.flaggedAmountNaira)}</td>
+                    <td className="font-mono tabular-nums" style={{ padding: '0.45rem 0.65rem', textAlign: 'right', fontWeight: 700, color: 'var(--badge-high-text)' }}>{fmtNaira(st.flaggedAmountNaira)}</td>
                     <td className="font-mono tabular-nums" style={{ padding: '0.45rem 0.65rem', textAlign: 'center' }}>{st.flaggedCount} / {st.projectCount}</td>
                     <td style={{ padding: '0.45rem 0.65rem', color: 'var(--text-secondary)' }}>{st.topMinistry}</td>
                   </tr>
@@ -865,7 +867,7 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
             style={{
               width: '100%',
               maxWidth: '750px',
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--card-bg)',
               borderRadius: '12px',
               border: '1px solid var(--border-subtle)',
               boxShadow: '0 25px 50px -12px rgba(0,0,0,0.3)',

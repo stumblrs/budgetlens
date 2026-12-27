@@ -1192,7 +1192,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                                       <span className="font-mono" style={{ color: 'var(--text-muted)' }}>
                                         {f.totalRecords.toLocaleString()} records
                                       </span>
-                                      <span className="font-mono" style={{ color: '#047857', wordBreak: 'break-all' }}>
+                                      <span className="font-mono" style={{ color: 'var(--banner-green-text)', wordBreak: 'break-all' }}>
                                         {f.sha256}
                                       </span>
                                       <button
@@ -1231,7 +1231,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                     {oaugfData?.headline.reportsIndexed ?? 36} readable reports extracted &amp; OCR&apos;d ({(oaugfData?.headline.totalPages ?? 11372).toLocaleString()} pages · {(oaugfData?.headline.totalChunks ?? 20465).toLocaleString()} FTS5 passages · {(oaugfData?.headline.parsedAuditIssuesCount ?? 7028).toLocaleString()} structured findings). Raw PDFs were deleted post-OCR to save 3.90 GB while preserving SHA-256 digests and verbatim page text.
                   </p>
                 </div>
-                <span className="editorial-pill" style={{ backgroundColor: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca', fontWeight: 700 }}>
+                <span className="editorial-pill" style={{ backgroundColor: 'var(--badge-high-bg)', color: 'var(--badge-high-text)', border: '1px solid var(--rose-border)', fontWeight: 700 }}>
                   {(oaugfData?.headline.parsedAuditIssuesCount ?? 7028).toLocaleString()} Extracted Audit Findings
                 </span>
               </div>
@@ -1270,7 +1270,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
               </table>
 
               {(oaugfData?.upstreamMissing404Reports?.length || 0) > 0 && (
-                <div style={{ padding: '0.85rem 1.25rem', backgroundColor: '#fffbeb', borderTop: '1px solid #fde68a', fontSize: '0.75rem', color: '#92400e', display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
+                <div style={{ padding: '0.85rem 1.25rem', backgroundColor: 'var(--orange-bg)', borderTop: '1px solid var(--amber-border)', fontSize: '0.75rem', color: 'var(--badge-medium-text)', display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
                   <AlertTriangle size={15} color="#b45309" style={{ marginTop: '2px', flexShrink: 0 }} />
                   <div>
                     <strong>Upstream OAuGF Portal Disclosure:</strong> {oaugfData?.upstreamMissing404Reports?.length} older catalog links on <code>oaugf.ng</code> return HTTP 404 upstream ({oaugfData?.upstreamMissing404Reports?.map((m) => `${m.title}`).join('; ')}). Zero synthetic findings are fabricated for broken upstream links.
@@ -1293,7 +1293,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                       46 official quarterly/fourth-quarter Budget Office implementation reports reconciling Appropriated vs. Released vs. Utilized capital expenditure.
                     </p>
                   </div>
-                  <span className="editorial-pill" style={{ backgroundColor: 'var(--emerald-bg)', color: '#047857', border: '1px solid #a7f3d0' }}>
+                  <span className="editorial-pill" style={{ backgroundColor: 'var(--emerald-bg)', color: 'var(--banner-green-text)', border: '1px solid var(--emerald-border)' }}>
                     {birReportsDesc.length} Covered Fiscal Years
                   </span>
                 </div>
@@ -1323,7 +1323,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                         <td className="font-mono tabular-nums" style={{ textAlign: 'right', fontWeight: 600 }}>
                           {formatNairaCompact(rep.totalReleasedNaira)}
                         </td>
-                        <td className="font-mono tabular-nums" style={{ textAlign: 'right', fontWeight: 700, color: '#047857' }}>
+                        <td className="font-mono tabular-nums" style={{ textAlign: 'right', fontWeight: 700, color: 'var(--banner-green-text)' }}>
                           {rep.overallReleasePct}%
                         </td>
                         <td className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
@@ -1347,7 +1347,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                         {policyData.textIndexedCount ?? 0} native text + {policyData.ocrIndexedCount ?? 0} OCR-indexed ({(policyData.totalChunksIndexed ?? 0).toLocaleString()} indexed passages).
                       </p>
                     </div>
-                    <span className="editorial-pill" style={{ backgroundColor: 'var(--emerald-bg)', color: '#047857', border: '1px solid #a7f3d0' }}>
+                    <span className="editorial-pill" style={{ backgroundColor: 'var(--emerald-bg)', color: 'var(--banner-green-text)', border: '1px solid var(--emerald-border)' }}>
                       {policyData.totalManifestEntries ?? policyData.documents?.length ?? 0} Manifest Entries
                     </span>
                   </div>
@@ -1437,7 +1437,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                     Source: {debtData?.source || 'Debt Management Office (DMO) Nigeria — dmo.gov.ng'} · {(debtData?.totalDocumentsIndexed ?? 505).toLocaleString()} official debt PDFs indexed.
                   </p>
                 </div>
-                <span className="editorial-pill" style={{ backgroundColor: 'var(--emerald-bg)', color: '#047857', border: '1px solid #a7f3d0' }}>
+                <span className="editorial-pill" style={{ backgroundColor: 'var(--emerald-bg)', color: 'var(--banner-green-text)', border: '1px solid var(--emerald-border)' }}>
                   {debtRowsDesc.length} Covered Years
                 </span>
               </div>
@@ -1500,19 +1500,19 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                   stage: 'Stage 1 · Macro & Policy Benchmark',
                   source: '22 MTEF/FSP & Finance Act PDFs (2,272 chunks)',
                   method: 'Extracts statutory crude oil price ($/bbl), production (MBPD), CBN exchange rate (₦/$), and GDP growth assumptions to measure optimism bias.',
-                  color: '#047857',
+                  color: 'var(--banner-green-text)',
                 },
                 {
                   stage: 'Stage 2 · Legislative Bill vs. Act Markup',
                   source: '9 Full & Partial Bill-vs-Act Cycles (2017, 2019–2026)',
                   method: 'Matches Executive Proposal line items against Enacted Acts (including 2023 Sector Schedules, 2024 NADFund Bill, 2026 Act, and 2022–2023 ZIP schedules) by project code & normalized title.',
-                  color: '#b45309',
+                  color: 'var(--badge-medium-text)',
                 },
                 {
                   stage: 'Stage 3 · Budget Implementation Releases (BIR)',
                   source: '46 Official Budget Office BIR PDFs (2009–2026)',
                   method: 'Reconciles MDA-level and national capital appropriation against cash released and utilized (plus 1,247 OCR-indexed scanned narrative passages).',
-                  color: '#1d4ed8',
+                  color: 'var(--blue-primary)',
                 },
                 {
                   stage: 'Stage 4 · BPP Open Contracting (NOCOPO)',
@@ -1530,7 +1530,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                   stage: 'Stage 6 · OAuGF Constitutional Audit & Convergence',
                   source: '36 OAuGF Audit Reports (1999–2024 / 7,028 Findings)',
                   method: 'Parses multi-format Auditor-General queries, 675 recovery orders, and 54 repeat/ignored directives, cross-joining ledgers to rank Multi-Flag Contractors & MDAs.',
-                  color: '#b91c1c',
+                  color: 'var(--badge-high-text)',
                 },
                 {
                   stage: 'Stage 7 · Extractive Revenue, FAAC & ICPC Docket',
@@ -1574,7 +1574,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                   Precomputed fiscal cross-checks served from verified official audit, procurement, and treasury ledgers.
                 </p>
               </div>
-              <span className="editorial-pill" style={{ backgroundColor: 'var(--emerald-bg)', color: '#047857', border: '1px solid #a7f3d0' }}>
+              <span className="editorial-pill" style={{ backgroundColor: 'var(--emerald-bg)', color: 'var(--banner-green-text)', border: '1px solid var(--emerald-border)' }}>
                 {phase3DatasetsEntries.length} Cross-Ledger Indices + 71 Shards
               </span>
             </div>
@@ -1877,14 +1877,14 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
             style={{
               padding: '1rem 1.25rem',
               backgroundColor: 'var(--accent-amber-glow)',
-              borderColor: '#fde68a',
+              borderColor: 'var(--amber-border)',
               display: 'flex',
               gap: '0.75rem',
               alignItems: 'flex-start',
             }}
           >
             <ShieldCheck size={18} color="#b45309" style={{ flexShrink: 0, marginTop: '0.15rem' }} />
-            <div style={{ fontSize: '0.79rem', color: '#78350f', lineHeight: 1.55 }}>
+            <div style={{ fontSize: '0.79rem', color: 'var(--badge-medium-text)', lineHeight: 1.55 }}>
               <strong>Methodological Limitations &amp; Evidentiary Scope:</strong> Federal Appropriation Acts and Budget Bills document <strong>enacted legislative authority</strong>, while BIR, NOCOPO, Open Treasury, and OAuGF reports document releases, contracts, cash vouchers, and constitutional audit queries. A BudgetLens audit flag highlights a verified public-record pattern requiring civic, journalistic, legislative, or FOI follow-up — it does not constitute a judicial conviction.
             </div>
           </div>
@@ -1906,7 +1906,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                   Journalists, researchers, and civil society monitors may freely cite and republish BudgetLens findings under Creative Commons Attribution 4.0.
                 </p>
               </div>
-              <span className="editorial-pill" style={{ backgroundColor: 'var(--emerald-bg)', color: '#047857', border: '1px solid #a7f3d0', fontWeight: 700 }}>
+              <span className="editorial-pill" style={{ backgroundColor: 'var(--emerald-bg)', color: 'var(--banner-green-text)', border: '1px solid var(--emerald-border)', fontWeight: 700 }}>
                 <FileCheck2 size={13} /> CC BY 4.0 International
               </span>
             </div>

@@ -130,7 +130,7 @@ export const PlainEnglishGuideModal: React.FC<PlainEnglishGuideModalProps> = ({ 
           width: '100%',
           maxWidth: '780px',
           maxHeight: '88dvh',
-          backgroundColor: '#ffffff',
+          backgroundColor: 'var(--card-bg)',
           borderRadius: '12px',
           border: '1px solid var(--border-color)',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.3)',
@@ -197,7 +197,7 @@ export const PlainEnglishGuideModal: React.FC<PlainEnglishGuideModalProps> = ({ 
                 borderRadius: '6px',
                 border: '1px solid var(--border-color)',
                 fontSize: '0.78rem',
-                backgroundColor: '#ffffff',
+                backgroundColor: 'var(--card-bg)',
               }}
             />
           </div>
@@ -234,14 +234,14 @@ export const PlainEnglishGuideModal: React.FC<PlainEnglishGuideModalProps> = ({ 
                 <h3 style={{ margin: 0, fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                   {entry.term}
                 </h3>
-                <span className="editorial-pill font-mono" style={{ fontSize: '0.64rem', backgroundColor: 'var(--emerald-bg)', color: '#047857', borderColor: '#a7f3d0' }}>
+                <span className="editorial-pill font-mono" style={{ fontSize: '0.64rem', backgroundColor: 'var(--emerald-bg)', color: 'var(--banner-green-text)', borderColor: 'var(--emerald-border)' }}>
                   {entry.category}
                 </span>
               </div>
               <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 {entry.plainMeaning}
               </p>
-              <div style={{ fontSize: '0.75rem', color: '#065f46', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '6px', padding: '0.4rem 0.6rem', marginTop: '0.15rem' }}>
+              <div style={{ fontSize: '0.75rem', color: 'var(--banner-green-text)', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '6px', padding: '0.4rem 0.6rem', marginTop: '0.15rem' }}>
                 <strong>What to look for:</strong> {entry.whatToLookFor}
               </div>
             </div>

@@ -46,7 +46,7 @@ export const TransparencyCard: React.FC<TransparencyCardProps> = ({ onOpenMethod
         display: 'flex',
         flexDirection: 'column',
         gap: '0.9rem',
-        background: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
+        background: 'linear-gradient(180deg, var(--card-bg) 0%, var(--bg-secondary) 100%)',
       }}
     >
       <div
@@ -64,8 +64,8 @@ export const TransparencyCard: React.FC<TransparencyCardProps> = ({ onOpenMethod
               width: '32px',
               height: '32px',
               borderRadius: '8px',
-              backgroundColor: '#ecfdf5',
-              border: '1px solid #a7f3d0',
+              backgroundColor: 'var(--emerald-bg)',
+              border: '1px solid var(--emerald-border)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -96,9 +96,9 @@ export const TransparencyCard: React.FC<TransparencyCardProps> = ({ onOpenMethod
             className="font-mono"
             style={{
               fontSize: '0.66rem',
-              backgroundColor: '#ecfdf5',
-              color: '#047857',
-              border: '1px solid #a7f3d0',
+              backgroundColor: 'var(--emerald-bg)',
+              color: 'var(--banner-green-text)',
+              border: '1px solid var(--emerald-border)',
               padding: '0.2rem 0.55rem',
               borderRadius: '999px',
               fontWeight: 700,
@@ -140,7 +140,7 @@ export const TransparencyCard: React.FC<TransparencyCardProps> = ({ onOpenMethod
             style={{
               padding: '0.7rem 0.85rem',
               borderRadius: '8px',
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--card-bg)',
               border: '1px solid var(--border-subtle)',
               display: 'flex',
               flexDirection: 'column',

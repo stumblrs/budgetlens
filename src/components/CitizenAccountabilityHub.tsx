@@ -407,31 +407,31 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
 
           {/* Summary KPI Strip */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '0.65rem', marginBottom: '1rem' }}>
-            <div style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: '#f8fafc', border: '1px solid #e2e8f0' }}>
-              <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 600 }}>EST. ANNUAL PAYE</div>
-              <div className="font-mono tabular-nums" style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a' }}>
+            <div style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>EST. ANNUAL PAYE</div>
+              <div className="font-mono tabular-nums" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                 {fmtNairaExact(receipt.estimatedAnnualPayeNaira)}
               </div>
             </div>
-            <div style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: '#f8fafc', border: '1px solid #e2e8f0' }}>
-              <div style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 600 }}>EST. ANNUAL VAT (7.5%)</div>
-              <div className="font-mono tabular-nums" style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a' }}>
+            <div style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>EST. ANNUAL VAT (7.5%)</div>
+              <div className="font-mono tabular-nums" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                 {fmtNairaExact(receipt.estimatedAnnualVatNaira)}
               </div>
             </div>
-            <div style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: '#ecfdf5', border: '1px solid #a7f3d0' }}>
-              <div style={{ fontSize: '0.7rem', color: '#047857', fontWeight: 700 }}>TOTAL EST. ANNUAL TAX</div>
-              <div className="font-mono tabular-nums" style={{ fontSize: '1.1rem', fontWeight: 700, color: '#065f46' }}>
+            <div style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: 'var(--emerald-bg)', border: '1px solid var(--emerald-border)' }}>
+              <div style={{ fontSize: '0.7rem', color: 'var(--banner-green-text)', fontWeight: 700 }}>TOTAL EST. ANNUAL TAX</div>
+              <div className="font-mono tabular-nums" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--banner-green-text)' }}>
                 {fmtNairaExact(receipt.estimatedTotalAnnualTaxNaira)}
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#047857' }}>{receipt.effectiveTaxRatePct}% of gross income</div>
+              <div style={{ fontSize: '0.68rem', color: 'var(--banner-green-text)' }}>{receipt.effectiveTaxRatePct}% of gross income</div>
             </div>
-            <div style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: '#fffbeb', border: '1px solid #fde68a' }}>
-              <div style={{ fontSize: '0.7rem', color: '#b45309', fontWeight: 700 }}>CAPITAL EXECUTION RATE</div>
-              <div className="font-mono tabular-nums" style={{ fontSize: '1.1rem', fontWeight: 700, color: '#92400e' }}>
+            <div style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: 'var(--orange-bg)', border: '1px solid var(--amber-border)' }}>
+              <div style={{ fontSize: '0.7rem', color: 'var(--badge-medium-text)', fontWeight: 700 }}>CAPITAL EXECUTION RATE</div>
+              <div className="font-mono tabular-nums" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                 {receipt.capitalExecutionRatePct !== null ? `${receipt.capitalExecutionRatePct.toFixed(1)}%` : 'N/A'}
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#b45309' }}>Historical BIR release ratio</div>
+              <div style={{ fontSize: '0.68rem', color: 'var(--badge-medium-text)' }}>Historical BIR release ratio</div>
             </div>
           </div>
 
@@ -458,7 +458,7 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
                 <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
                   {s.plainMeaning}
                   {s.deliveredNaira !== undefined && (
-                    <span style={{ fontWeight: 600, color: '#b45309', marginLeft: '0.4rem' }}>
+                    <span style={{ fontWeight: 600, color: 'var(--badge-medium-text)', marginLeft: '0.4rem' }}>
                       · Est. delivered on historical execution rate: {fmtNairaExact(s.deliveredNaira)} (gap {fmtNairaExact(s.unexecutedGapNaira || 0)})
                     </span>
                   )}
@@ -544,7 +544,7 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
               ))}
             </select>
 
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.78rem', fontWeight: 600, color: '#991b1b', cursor: 'pointer' }}>
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.78rem', fontWeight: 600, color: 'var(--badge-high-text)', cursor: 'pointer' }}>
               <input
                 type="checkbox"
                 checked={paidOnly}
@@ -559,66 +559,66 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
             style={{
               padding: '0.9rem 1.05rem',
               borderRadius: '10px',
-              backgroundColor: '#f8fafc',
-              border: '1px solid #cbd5e1',
+              backgroundColor: 'var(--bg-secondary)',
+              border: '1px solid var(--border-strong)',
               marginBottom: '0.85rem',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.6rem' }}>
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
                 <ShieldAlert size={14} color="#059669" />
                 Local Accountability Summary — {stateFilter === 'ALL' ? 'Nationwide Matching Area' : stateFilter} (FY {activeYear})
               </span>
-              <span className="font-mono" style={{ fontSize: '0.68rem', color: '#475569' }}>
+              <span className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
                 {localSummary.totalMatchedCount.toLocaleString('en-US')} items · {fmtNairaCompact(localSummary.totalBudgetedNaira)} enacted
               </span>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.55rem' }}>
-              <div style={{ padding: '0.55rem 0.7rem', borderRadius: '7px', backgroundColor: '#ffffff', border: '1px solid #fecaca' }}>
-                <div style={{ fontSize: '0.64rem', fontWeight: 700, color: '#991b1b', textTransform: 'uppercase' }}>
+              <div style={{ padding: '0.55rem 0.7rem', borderRadius: '7px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--rose-border)' }}>
+                <div style={{ fontSize: '0.64rem', fontWeight: 700, color: 'var(--badge-high-text)', textTransform: 'uppercase' }}>
                   Paid on Paper Locally
                 </div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '0.98rem', fontWeight: 700, color: '#b91c1c' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                   {localSummary.paidOnPaperCount.toLocaleString('en-US')} projects
                 </div>
-                <div className="font-mono" style={{ fontSize: '0.65rem', color: '#64748b' }}>
+                <div className="font-mono" style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
                   {fmtNairaCompact(localSummary.paidOnPaperDisbursedNaira)} cash recorded
                 </div>
               </div>
 
-              <div style={{ padding: '0.55rem 0.7rem', borderRadius: '7px', backgroundColor: '#ffffff', border: '1px solid #fde68a' }}>
-                <div style={{ fontSize: '0.64rem', fontWeight: 700, color: '#92400e', textTransform: 'uppercase' }}>
+              <div style={{ padding: '0.55rem 0.7rem', borderRadius: '7px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--amber-border)' }}>
+                <div style={{ fontSize: '0.64rem', fontWeight: 700, color: 'var(--badge-medium-text)', textTransform: 'uppercase' }}>
                   NASS Bill→Act Insertions
                 </div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '0.98rem', fontWeight: 700, color: '#b45309' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                   {localSummary.billInsertedCount.toLocaleString('en-US')} matched
                 </div>
-                <div className="font-mono" style={{ fontSize: '0.65rem', color: '#64748b' }}>
+                <div className="font-mono" style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
                   Added or inflated in Act
                 </div>
               </div>
 
-              <div style={{ padding: '0.55rem 0.7rem', borderRadius: '7px', backgroundColor: '#ffffff', border: '1px solid #cbd5e1' }}>
-                <div style={{ fontSize: '0.64rem', fontWeight: 700, color: '#334155', textTransform: 'uppercase' }}>
+              <div style={{ padding: '0.55rem 0.7rem', borderRadius: '7px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-strong)' }}>
+                <div style={{ fontSize: '0.64rem', fontWeight: 700, color: 'var(--text-primary)', textTransform: 'uppercase' }}>
                   EE v3.0 Compound Risk
                 </div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '0.98rem', fontWeight: 700, color: '#0f172a' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                   {localSummary.flaggedCompoundCount.toLocaleString('en-US')} flagged
                 </div>
-                <div className="font-mono" style={{ fontSize: '0.65rem', color: '#64748b' }}>
+                <div className="font-mono" style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
                   {localSummary.highRiskCount.toLocaleString('en-US')} high-risk (60+/100)
                 </div>
               </div>
 
-              <div style={{ padding: '0.55rem 0.7rem', borderRadius: '7px', backgroundColor: '#ffffff', border: '1px solid #fed7aa' }}>
+              <div style={{ padding: '0.55rem 0.7rem', borderRadius: '7px', backgroundColor: 'var(--card-bg)', border: '1px solid #fed7aa' }}>
                 <div style={{ fontSize: '0.64rem', fontWeight: 700, color: '#c2410c', textTransform: 'uppercase' }}>
                   OAuGF-Indicted MDAs Here
                 </div>
                 <div className="font-mono tabular-nums" style={{ fontSize: '0.98rem', fontWeight: 700, color: '#c2410c' }}>
                   {localSummary.oaugfIndictedMdaCount.toLocaleString('en-US')} agencies
                 </div>
-                <div className="font-mono" style={{ fontSize: '0.65rem', color: '#64748b' }}>
+                <div className="font-mono" style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
                   {localSummary.oaugfTotalMdaQueries.toLocaleString('en-US')} audit queries indexed
                 </div>
               </div>
@@ -626,7 +626,7 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
 
             {localSummary.topOaugfMdas.length > 0 && (
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.55rem', alignItems: 'center' }}>
-                <span className="font-mono" style={{ fontSize: '0.65rem', fontWeight: 700, color: '#475569' }}>
+                <span className="font-mono" style={{ fontSize: '0.65rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
                   Top Queried MDAs in Area:
                 </span>
                 {localSummary.topOaugfMdas.slice(0, 3).map((m) => (
@@ -637,9 +637,9 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
                       fontSize: '0.64rem',
                       padding: '0.1rem 0.42rem',
                       borderRadius: '4px',
-                      backgroundColor: '#fffbeb',
-                      color: '#92400e',
-                      border: '1px solid #fde68a',
+                      backgroundColor: 'var(--orange-bg)',
+                      color: 'var(--badge-medium-text)',
+                      border: '1px solid var(--amber-border)',
                       fontWeight: 600,
                     }}
                   >
@@ -668,7 +668,7 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap' }}>
                   <div style={{ flex: 1, minWidth: '240px' }}>
                     <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '0.25rem' }}>
-                      <span className="font-mono" style={{ fontSize: '0.7rem', color: '#475569', fontWeight: 700 }}>
+                      <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 700 }}>
                         {h.projectCode}
                       </span>
                       <span style={{ fontSize: '0.7rem', padding: '0.1rem 0.42rem', borderRadius: '999px', backgroundColor: '#e2e8f0', color: '#1e293b', fontWeight: 600 }}>
@@ -708,8 +708,8 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
                             padding: '0.1rem 0.42rem',
                             borderRadius: '999px',
                             backgroundColor: '#fef3c7',
-                            color: '#92400e',
-                            border: '1px solid #fde68a',
+                            color: 'var(--badge-medium-text)',
+                            border: '1px solid var(--amber-border)',
                             fontWeight: 700,
                           }}
                         >
@@ -753,7 +753,7 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
                       {fmtNairaCompact(h.amountNaira)}
                     </div>
                     {h.disbursedNaira > 0 && (
-                      <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#b91c1c' }}>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                         Paid: {fmtNairaCompact(h.disbursedNaira)}
                       </div>
                     )}
@@ -797,19 +797,19 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
       {subTab === 'brief' && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.85rem' }}>
           {verdicts.map((v) => {
-            const border = v.tone === 'danger' ? '#fca5a5' : v.tone === 'warning' ? '#fcd34d' : '#93c5fd';
-            const bg = v.tone === 'danger' ? '#fef2f2' : v.tone === 'warning' ? '#fffbeb' : '#eff6ff';
-            const accent = v.tone === 'danger' ? '#991b1b' : v.tone === 'warning' ? '#92400e' : '#1e40af';
+            const border = v.tone === 'danger' ? 'var(--rose-border)' : v.tone === 'warning' ? 'var(--amber-border)' : 'var(--blue-border)';
+            const bg = v.tone === 'danger' ? 'var(--badge-high-bg)' : v.tone === 'warning' ? 'var(--orange-bg)' : 'var(--blue-bg)';
+            const accent = v.tone === 'danger' ? 'var(--badge-high-text)' : v.tone === 'warning' ? 'var(--badge-medium-text)' : 'var(--blue-primary)';
             return (
               <div key={v.id} className="card" style={{ padding: '1rem 1.15rem', border: `1px solid ${border}`, backgroundColor: bg }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.84rem', fontWeight: 700, color: accent }}>
                   <AlertTriangle size={15} />
                   {v.title}
                 </div>
-                <div className="font-mono" style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', margin: '0.4rem 0' }}>
+                <div className="font-mono" style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0.4rem 0' }}>
                   {v.headlineMetric}
                 </div>
-                <p style={{ margin: 0, fontSize: '0.8rem', color: '#334155', lineHeight: 1.5 }}>{v.plainSummary}</p>
+                <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>{v.plainSummary}</p>
               </div>
             );
           })}

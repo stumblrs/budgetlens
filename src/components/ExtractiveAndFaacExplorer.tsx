@@ -346,7 +346,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
         {/* SUB-TAB 1: LIABILITIES */}
         {subTab === 'liabilities' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-            <div style={{ padding: '0.65rem 0.85rem', borderRadius: '8px', backgroundColor: '#fffbeb', border: '1px solid #fde68a', fontSize: '0.75rem', color: '#92400e' }}>
+            <div style={{ padding: '0.65rem 0.85rem', borderRadius: '8px', backgroundColor: 'var(--orange-bg)', border: '1px solid var(--amber-border)', fontSize: '0.75rem', color: 'var(--badge-medium-text)' }}>
               <strong>Official Snapshot Attribution:</strong> Figures reflect official reconciliations reported in NEITI 2022–2023 Oil &amp; Gas Audit Appendix 11 — FIRS balances are reported as at <strong>{firs?.asAtDate || '2024-06-30'}</strong> and NUPRC balances as at <strong>{nuprc?.asAtDate || '2024-08-31'}</strong>. Negative NUPRC closing balances indicate operator overpayment/credit positions.
             </div>
 
@@ -390,7 +390,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
             <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.77rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.55rem 0.75rem' }}>Agency / Snapshot</th>
                     <th style={{ padding: '0.55rem 0.75rem' }}>Company / Entity</th>
                     <th style={{ padding: '0.55rem 0.75rem' }}>Category / Tax Head</th>
@@ -457,7 +457,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
                   style={{ width: '100%', padding: '0.4rem 0.7rem 0.4rem 2rem', borderRadius: '6px', border: '1px solid var(--border-color)', fontSize: '0.78rem' }}
                 />
               </div>
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.77rem', fontWeight: 600, color: '#b45309', cursor: 'pointer' }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.77rem', fontWeight: 600, color: 'var(--badge-medium-text)', cursor: 'pointer' }}>
                 <input type="checkbox" checked={dualFundedOnly} onChange={(e) => setDualFundedOnly(e.target.checked)} />
                 Potential Works Budget Overlaps Only ({ritcStats?.worksOverlapCount || 0})
               </label>
@@ -467,7 +467,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
             <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.77rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.55rem 0.75rem' }}>Date / Tranche</th>
                     <th style={{ padding: '0.55rem 0.75rem' }}>Contractor / Vendor</th>
                     <th style={{ padding: '0.55rem 0.75rem' }}>Road Description &amp; Works Cross-Check</th>
@@ -519,7 +519,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
                       <td style={{ padding: '0.5rem 0.75rem', maxWidth: '390px', verticalAlign: 'top' }}>
                         <div>{r.roadDescription}</div>
                         {r.matchedBudgetCount > 0 && (
-                          <div style={{ marginTop: '0.35rem', padding: '0.35rem 0.5rem', borderRadius: '6px', backgroundColor: '#fffbeb', border: '1px solid #fde68a', fontSize: '0.71rem', color: '#92400e' }}>
+                          <div style={{ marginTop: '0.35rem', padding: '0.35rem 0.5rem', borderRadius: '6px', backgroundColor: 'var(--orange-bg)', border: '1px solid var(--amber-border)', fontSize: '0.71rem', color: 'var(--badge-medium-text)' }}>
                             <strong>{r.matchedBudgetCount} Federal Works Budget Corridor Match(es):</strong>{' '}
                             {r.matchedBudgetItems.slice(0, 2).map((b) => `FY ${b.financialYear} ${b.projectCode}: ${b.projectName} (${fmtCurr(b.amountNaira, 'NGN')})`).join(' · ')}
                           </div>
@@ -528,7 +528,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
                       <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 700, verticalAlign: 'top' }}>
                         {fmtCurr(r.amountLocal, 'NGN')}
                       </td>
-                      <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', color: '#047857', fontWeight: 600, verticalAlign: 'top' }}>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', color: 'var(--banner-green-text)', fontWeight: 600, verticalAlign: 'top' }}>
                         {fmtCurr(r.amountUsd, 'USD')}
                       </td>
                     </tr>
@@ -563,7 +563,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
               </h3>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem' }}>
                 <thead>
-                  <tr style={{ borderBottom: '1px solid #e2e8f0', color: '#475569', textAlign: 'left' }}>
+                  <tr style={{ borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)', textAlign: 'left' }}>
                     <th style={{ padding: '0.45rem 0.55rem' }}>Schedule Window</th>
                     <th style={{ padding: '0.45rem 0.55rem', textAlign: 'right' }}>Cargos</th>
                     <th style={{ padding: '0.45rem 0.55rem', textAlign: 'right' }}>Outturn MT</th>
@@ -589,7 +589,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
               </h3>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem' }}>
                 <thead>
-                  <tr style={{ borderBottom: '1px solid #e2e8f0', color: '#475569', textAlign: 'left' }}>
+                  <tr style={{ borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)', textAlign: 'left' }}>
                     <th style={{ padding: '0.45rem 0.55rem' }}>Entity / Operator</th>
                     <th style={{ padding: '0.45rem 0.55rem', textAlign: 'right' }}>Net Barrels (bbl)</th>
                   </tr>
@@ -613,7 +613,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
               </h3>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.45rem 0.6rem' }}>JV Partnership</th>
                     <th style={{ padding: '0.45rem 0.6rem' }}>Assets / Terminal</th>
                     <th style={{ padding: '0.45rem 0.6rem', textAlign: 'right' }}>Approved Budget</th>
@@ -658,7 +658,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.7rem' }}>
               {(fasd?.reports || []).map((rep) => (
                 <div key={rep.period} style={{ padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-canvas)' }}>
-                  <div className="font-mono" style={{ fontSize: '0.7rem', fontWeight: 700, color: '#047857' }}>FASD CYCLE {rep.period}</div>
+                  <div className="font-mono" style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--banner-green-text)' }}>FASD CYCLE {rep.period}</div>
                   <div style={{ fontWeight: 700, fontSize: '0.86rem', margin: '0.2rem 0' }}>{rep.title}</div>
                   <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                     {rep.pages} pages · {rep.chunkCount.toLocaleString()} searchable audit sections

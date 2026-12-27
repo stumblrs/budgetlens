@@ -187,7 +187,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
                 <ShieldAlert size={12} /> Paid on Paper — Field Verification Priority
               </span>
               {resolved.paidOnPaperTier === 'VENDOR_MDA_PAID' && (
-                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 600, color: '#92400e' }}>
+                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 600, color: 'var(--badge-medium-text)' }}>
                   MDA-Vendor Treasury Context
                 </span>
               )}
@@ -210,7 +210,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               className="editorial-btn"
               style={{
                 flexShrink: 0,
-                backgroundColor: '#ffffff',
+                backgroundColor: 'var(--card-bg)',
                 borderColor: resolved.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? '#fca5a5' : '#fcd34d',
                 color: resolved.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? '#991b1b' : '#92400e',
                 fontWeight: 700,
@@ -295,7 +295,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               gap: '0.35rem',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.68rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.68rem', fontWeight: 700, color: 'var(--banner-green-text)', textTransform: 'uppercase' }}>
               <TrendingUp size={13} /> 1 · MTEF Macro
             </div>
             {mtef.status === 'EXACT_YEAR_MTEF' ? (
@@ -318,7 +318,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               </>
             ) : (
               <>
-                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 700, color: '#64748b' }}>
+                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--text-muted)' }}>
                   NO_MTEF_BENCHMARK
                 </span>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
@@ -342,7 +342,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               gap: '0.35rem',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.68rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.68rem', fontWeight: 700, color: 'var(--banner-green-text)', textTransform: 'uppercase' }}>
               <GitCompareArrows size={13} /> 2 · Bill &rarr; Act
             </div>
             {billDiff.cycleAvailable && !['NO_BILL_DIFF_CYCLE', 'NOT_IN_ALTERED_DIFF'].includes(billDiff.status) ? (
@@ -372,7 +372,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
                     {formatBillDiffLabel(billDiff.status)}
                   </span>
                   {billDiff.isZonalIntervention && (
-                    <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, color: '#6d28d9' }}>
+                    <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--purple-primary)' }}>
                       ZIP
                     </span>
                   )}
@@ -389,7 +389,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               </>
             ) : (
               <>
-                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 700, color: '#64748b' }}>
+                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--text-muted)' }}>
                   {billDiff.cycleAvailable ? 'NOT_IN_ALTERED_DIFF' : 'NO_BILL_DIFF_CYCLE'}
                 </span>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
@@ -413,7 +413,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               gap: '0.35rem',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.68rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.68rem', fontWeight: 700, color: 'var(--banner-green-text)', textTransform: 'uppercase' }}>
               <Building2 size={13} /> 3 · BIR MDA Release
             </div>
             {bir.status === 'MATCHED_MDA' ? (
@@ -439,7 +439,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               </>
             ) : bir.status === 'NO_MDA_BREAKDOWN' ? (
               <>
-                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 700, color: '#92400e' }}>
+                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                   NO_MDA_BREAKDOWN
                 </span>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
@@ -451,7 +451,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               </>
             ) : (
               <>
-                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 700, color: '#64748b' }}>
+                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--text-muted)' }}>
                   NO_BIR_REPORT
                 </span>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
@@ -473,7 +473,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               gap: '0.35rem',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.68rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.68rem', fontWeight: 700, color: 'var(--banner-green-text)', textTransform: 'uppercase' }}>
               <FileSpreadsheet size={13} /> 4 · NOCOPO Award
             </div>
             {nocopo.awardedContractCount > 0 ? (
@@ -502,9 +502,9 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
                           fontSize: '0.65rem',
                           padding: '0.12rem 0.38rem',
                           borderRadius: '4px',
-                          border: '1px solid #bfdbfe',
-                          backgroundColor: '#eff6ff',
-                          color: '#1d4ed8',
+                          border: '1px solid var(--blue-border)',
+                          backgroundColor: 'var(--blue-bg)',
+                          color: 'var(--blue-primary)',
                           fontWeight: 600,
                           cursor: 'pointer',
                           textAlign: 'left',
@@ -520,14 +520,14 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
                     ))}
                   </div>
                 ) : (
-                  <span style={{ fontSize: '0.65rem', color: '#64748b' }}>
+                  <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
                     Vendor undisclosed in award release
                   </span>
                 )}
               </>
             ) : nocopo.planningCount > 0 ? (
               <>
-                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 700, color: '#475569' }}>
+                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
                   PLANNING / TENDER ONLY ({nocopo.planningCount})
                 </span>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
@@ -536,7 +536,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               </>
             ) : (
               <>
-                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 700, color: '#64748b' }}>
+                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--text-muted)' }}>
                   NO_PUBLIC_CONTRACT
                 </span>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
@@ -558,12 +558,12 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               gap: '0.35rem',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.68rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.68rem', fontWeight: 700, color: 'var(--banner-green-text)', textTransform: 'uppercase' }}>
               <Landmark size={13} /> 5 · Treasury Cash
             </div>
             {govspend.status === 'DIRECT_TREASURY_VOUCHERS' ? (
               <>
-                <div className="font-mono tabular-nums" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#047857' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--banner-green-text)' }}>
                   {formatNairaCompact(govspend.directPaidNaira)} Paid
                 </div>
                 <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>
@@ -577,7 +577,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               </>
             ) : govspend.status === 'VENDOR_MDA_PAYOUTS_RECORDED' ? (
               <>
-                <div className="font-mono tabular-nums" style={{ fontSize: '0.74rem', fontWeight: 700, color: '#92400e' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                   {formatNairaCompact(govspend.vendorMdaPaidNaira)} MDA-Vendor Context
                 </div>
                 <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
@@ -586,7 +586,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               </>
             ) : (
               <>
-                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 700, color: '#64748b' }}>
+                <span className="font-mono" style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--text-muted)' }}>
                   NO_TREASURY_VOUCHER
                 </span>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
@@ -618,15 +618,15 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
                     <div
                       key={c.ocid}
                       style={{
-                        backgroundColor: '#f8fafc',
-                        border: '1px solid #e2e8f0',
+                        backgroundColor: 'var(--bg-secondary)',
+                        border: '1px solid var(--border-color)',
                         borderRadius: '6px',
                         padding: '0.55rem 0.7rem',
                         fontSize: '0.74rem',
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem', fontWeight: 700 }}>
-                        <span className="font-mono" style={{ color: '#047857' }}>
+                        <span className="font-mono" style={{ color: 'var(--banner-green-text)' }}>
                           {c.ocid} · {c.stage.toUpperCase()} {c.financialYear ? `(FY ${c.financialYear})` : ''}
                         </span>
                         <span className="font-mono tabular-nums">
@@ -659,18 +659,18 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
                     <div
                       key={`${v.paymentNo}-${v.beneficiaryName}-${v.amountNaira}`}
                       style={{
-                        backgroundColor: '#f8fafc',
-                        border: '1px solid #e2e8f0',
+                        backgroundColor: 'var(--bg-secondary)',
+                        border: '1px solid var(--border-color)',
                         borderRadius: '6px',
                         padding: '0.55rem 0.7rem',
                         fontSize: '0.74rem',
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem', fontWeight: 700 }}>
-                        <span className="font-mono" style={{ color: '#0f172a' }}>
+                        <span className="font-mono" style={{ color: 'var(--text-primary)' }}>
                           {v.paymentDate || `FY ${v.financialYear}`} · #{v.paymentNo || 'Voucher'} · {v.beneficiaryName}
                         </span>
-                        <span className="font-mono tabular-nums" style={{ color: '#047857' }}>
+                        <span className="font-mono tabular-nums" style={{ color: 'var(--banner-green-text)' }}>
                           {formatNairaCompact(v.amountNaira)}
                         </span>
                       </div>

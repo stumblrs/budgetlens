@@ -1154,7 +1154,7 @@ export const GroundedAiAssistantWidget: React.FC<Props> = ({ onSelectProject }) 
                     fontSize: '0.74rem',
                     fontWeight: 600,
                     backgroundColor: 'var(--emerald-bg)',
-                    color: '#047857',
+                    color: 'var(--banner-green-text)',
                     padding: '0.18rem 0.5rem',
                     borderRadius: '999px',
                   }}
@@ -1169,7 +1169,7 @@ export const GroundedAiAssistantWidget: React.FC<Props> = ({ onSelectProject }) 
                       background: 'transparent',
                       border: 'none',
                       padding: 0,
-                      color: '#047857',
+                      color: 'var(--banner-green-text)',
                       display: 'inline-flex',
                       alignItems: 'center',
                     }}
@@ -1208,46 +1208,6 @@ export const GroundedAiAssistantWidget: React.FC<Props> = ({ onSelectProject }) 
                 Hey, How Can I Assist?
               </h1>
               {renderComposerBox(true)}
-              <div
-                style={{
-                  marginTop: '1.1rem',
-                  maxWidth: '640px',
-                  width: '100%',
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  justifyContent: 'center',
-                  gap: '0.45rem',
-                }}
-              >
-                {[
-                  'Compare Buhari and Tinubu across Fourth Republic scrutiny, Auditor-General queries, and sovereign debt',
-                  'Which federal ministries and contractors appear in Red-Flag Convergence with 3+ flags?',
-                  'Summarize 28-year Evidence Engine v3.0 findings and top compound-risk projects',
-                  'Which ministries have the most OAuGF audit queries on unvouched payments?',
-                ].map((promptText, pIdx) => {
-                  const cleanPrompt = sanitizeAiPublicText(promptText);
-                  return (
-                    <button
-                      key={pIdx}
-                      type="button"
-                      disabled={loading}
-                      onClick={() => handleSend(cleanPrompt)}
-                      style={{
-                        fontSize: '0.75rem',
-                        padding: '0.35rem 0.7rem',
-                        borderRadius: '999px',
-                        border: '1px solid var(--border-color)',
-                        backgroundColor: 'var(--bg-secondary)',
-                        color: 'var(--text-secondary)',
-                        cursor: 'pointer',
-                        textAlign: 'left',
-                      }}
-                    >
-                      {cleanPrompt}
-                    </button>
-                  );
-                })}
-              </div>
             </div>
           ) : (
             <>

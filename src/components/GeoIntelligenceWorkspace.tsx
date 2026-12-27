@@ -433,7 +433,7 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
               {fmtNairaCompact(hqSplit.stateMatchedNaira)} across 36 States + local FCT
             </span>
             <span>
-              <strong style={{ color: '#334155' }}>
+              <strong style={{ color: 'var(--text-primary)' }}>
                 Nationwide / Abuja HQ Isolated ({hqSplit.hqPct}%):
               </strong>{' '}
               {fmtNairaCompact(hqSplit.hqNationwideNaira)} excluded from FCT infrastructure totals
@@ -550,7 +550,7 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
                     border: '1px solid var(--border-subtle)',
                     fontSize: '0.73rem',
                     fontWeight: 600,
-                    backgroundColor: '#ffffff',
+                    backgroundColor: 'var(--card-bg)',
                   }}
                 >
                   <option value="contracted">Sort: NOCOPO Contracted</option>
@@ -569,7 +569,7 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem' }}>
               <thead>
-                <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569', textAlign: 'left' }}>
+                <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)', textAlign: 'left' }}>
                   <th style={{ padding: '0.52rem 0.55rem' }}>State / FCT</th>
                   <th style={{ padding: '0.52rem 0.55rem', textAlign: 'right' }}>FY Budgeted</th>
                   <th style={{ padding: '0.52rem 0.55rem', textAlign: 'right' }}>Flagged</th>
@@ -597,13 +597,13 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
                           padding: 0,
                           textAlign: 'left',
                           cursor: 'pointer',
-                          color: '#0f172a',
+                          color: 'var(--text-primary)',
                           fontWeight: 700,
                         }}
                       >
                         {row.displayName}
                       </button>
-                      <div className="font-mono" style={{ fontSize: '0.64rem', color: '#64748b' }}>
+                      <div className="font-mono" style={{ fontSize: '0.64rem', color: 'var(--text-muted)' }}>
                         {row.zone} · {row.lgaTotalCount} LGAs
                       </div>
                     </td>
@@ -615,13 +615,13 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
                     </td>
                     <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.55rem', textAlign: 'right', color: '#1e3a8a', fontWeight: 700 }}>
                       {fmtNairaCompact(row.contractedNaira)}
-                      <div style={{ fontSize: '0.63rem', color: '#64748b', fontWeight: 500 }}>
+                      <div style={{ fontSize: '0.63rem', color: 'var(--text-muted)', fontWeight: 500 }}>
                         {row.contractedCount.toLocaleString()} awards
                       </div>
                     </td>
                     <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.55rem', textAlign: 'right', color: '#5b21b6', fontWeight: 700 }}>
                       {fmtNairaCompact(row.disbursedNaira)}
-                      <div style={{ fontSize: '0.63rem', color: '#64748b', fontWeight: 500 }}>
+                      <div style={{ fontSize: '0.63rem', color: 'var(--text-muted)', fontWeight: 500 }}>
                         {row.govspendVoucherCount.toLocaleString()} vouchers
                       </div>
                     </td>
@@ -654,8 +654,8 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
                               padding: '0.08rem 0.36rem',
                               borderRadius: '4px',
                               backgroundColor: '#fef3c7',
-                              color: '#92400e',
-                              border: '1px solid #fde68a',
+                              color: 'var(--badge-medium-text)',
+                              border: '1px solid var(--amber-border)',
                               whiteSpace: 'nowrap',
                             }}
                           >
@@ -696,13 +696,13 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
                         {row.deliveryGapLabel}
                       </span>
                     </td>
-                    <td style={{ padding: '0.5rem 0.55rem', fontSize: '0.7rem', color: '#334155', maxWidth: '210px' }}>
+                    <td style={{ padding: '0.5rem 0.55rem', fontSize: '0.7rem', color: 'var(--text-primary)', maxWidth: '210px' }}>
                       {row.topContractor ? (
                         <div>
                           <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                             {row.topContractor.name}
                           </div>
-                          <div className="font-mono" style={{ fontSize: '0.62rem', color: '#64748b' }}>
+                          <div className="font-mono" style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>
                             {fmtNairaCompact(row.topContractor.awardedNaira)} ({row.topContractor.count}×)
                           </div>
                         </div>

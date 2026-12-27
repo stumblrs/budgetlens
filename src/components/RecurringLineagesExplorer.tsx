@@ -102,7 +102,7 @@ const CLASSIFICATION_META: Record<
     label: 'Vendor-Switched Repeat',
     shortLabel: 'Vendor-Switched',
     bg: '#fef2f2',
-    color: '#b91c1c',
+    color: 'var(--badge-high-text)',
     border: '#fecaca',
     note: 'Repeated across budget cycles with multiple different contractors winning awards — high priority for completion & duplication review.',
   },
@@ -110,7 +110,7 @@ const CLASSIFICATION_META: Record<
     label: 'Active Phased Build',
     shortLabel: 'Active Phased',
     bg: '#ecfdf5',
-    color: '#047857',
+    color: 'var(--banner-green-text)',
     border: '#a7f3d0',
     note: 'Consistent contractor award with verified NOCOPO disbursement or MDA Treasury cash payouts.',
   },
@@ -118,7 +118,7 @@ const CLASSIFICATION_META: Record<
     label: 'Awarded · ₦0 Paid',
     shortLabel: 'Awarded Unpaid',
     bg: '#fffbeb',
-    color: '#b45309',
+    color: 'var(--badge-medium-text)',
     border: '#fde68a',
     note: 'Public contract award recorded without matching recorded disbursement in NOCOPO or MDA GovSpend.',
   },
@@ -126,7 +126,7 @@ const CLASSIFICATION_META: Record<
     label: 'Planned / Tender Only',
     shortLabel: 'Planned Only',
     bg: '#eff6ff',
-    color: '#1d4ed8',
+    color: 'var(--blue-primary)',
     border: '#bfdbfe',
     note: 'Procurement planning or tender entries exist without a recorded contract award.',
   },
@@ -134,7 +134,7 @@ const CLASSIFICATION_META: Record<
     label: 'Budget-Only Repeat',
     shortLabel: 'Budget Only',
     bg: '#f1f5f9',
-    color: '#475569',
+    color: 'var(--text-secondary)',
     border: '#cbd5e1',
     note: 'Repeated in annual Appropriation Acts with no matching public NOCOPO tender or contract award.',
   },
@@ -382,20 +382,20 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
   };
 
   return (
-    <div style={{ padding: '1.5rem', backgroundColor: '#f8fafc', minHeight: '85vh' }}>
+    <div style={{ padding: '1.5rem', backgroundColor: 'var(--bg-secondary)', minHeight: '85vh' }}>
       {/* Header */}
       <div style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
-            <span style={{ fontSize: '0.75rem', backgroundColor: '#e6f7f0', color: '#047857', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: '4px' }}>
+            <span style={{ fontSize: '0.75rem', backgroundColor: '#e6f7f0', color: 'var(--banner-green-text)', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: '4px' }}>
               Section 9.5 · Evidence Engine
             </span>
-            <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Multi-Year Lineage Tracker</span>
+            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Multi-Year Lineage Tracker</span>
           </div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 700, color: '#0f172a', letterSpacing: '-0.5px', margin: 0 }}>
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.5px', margin: 0 }}>
             Cross-Year Recurring Project Explorer
           </h1>
-          <p style={{ fontSize: '0.875rem', color: '#64748b', marginTop: '0.2rem' }}>
+          <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
             Forensic multi-year lineage tracking across <strong>{lineages.length.toLocaleString()} recurring project lineages</strong> (1999–2026) cross-checked against public NOCOPO contracts, Open Treasury payouts &amp; OAuGF MDA queries.
           </p>
         </div>
@@ -461,7 +461,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                 <div style={{ fontSize: '0.68rem', fontWeight: 700, color: meta.color, textTransform: 'uppercase' }}>
                   {meta.label}
                 </div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', marginTop: '0.15rem' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.15rem' }}>
                   {cnt.toLocaleString()}
                 </div>
               </button>
@@ -473,17 +473,17 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
       {/* Main Workbench Grid */}
       <div style={{ display: 'grid', gridTemplateColumns: '380px 1fr', gap: '1.5rem' }}>
         {/* Left Column: Filterable Lineage List */}
-        <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1.25rem', display: 'flex', flexDirection: 'column', height: '75vh' }}>
+        <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.25rem', display: 'flex', flexDirection: 'column', height: '75vh' }}>
           {/* Search & Filter bar */}
           <div style={{ marginBottom: '1rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '6px', padding: '0.45rem 0.75rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-strong)', borderRadius: '6px', padding: '0.45rem 0.75rem' }}>
               <Search size={16} color="#64748b" />
               <input
                 type="text"
                 placeholder="Search code, title, agency, or contractor..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                style={{ flex: 1, border: 'none', background: 'transparent', outline: 'none', fontSize: '0.8rem', color: '#0f172a' }}
+                style={{ flex: 1, border: 'none', background: 'transparent', outline: 'none', fontSize: '0.8rem', color: 'var(--text-primary)' }}
               />
             </div>
 
@@ -498,7 +498,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                     fontSize: '0.7rem',
                     fontWeight: 600,
                     borderRadius: '4px',
-                    border: '1px solid #e2e8f0',
+                    border: '1px solid var(--border-color)',
                     backgroundColor: severityFilter === sev ? '#0f172a' : '#ffffff',
                     color: severityFilter === sev ? '#ffffff' : '#475569',
                     cursor: 'pointer',
@@ -519,7 +519,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                   fontSize: '0.66rem',
                   fontWeight: 600,
                   borderRadius: '4px',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid var(--border-strong)',
                   backgroundColor: classificationFilter === 'all' ? '#047857' : '#ffffff',
                   color: classificationFilter === 'all' ? '#ffffff' : '#475569',
                   cursor: 'pointer',
@@ -636,11 +636,11 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                     </span>
                   </div>
 
-                  <div style={{ fontSize: '0.825rem', fontWeight: 600, color: '#0f172a', lineHeight: 1.35 }}>
+                  <div style={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.35 }}>
                     <ExpandableText text={lin.canonical_title} maxChars={110} />
                   </div>
 
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem', fontSize: '0.725rem', color: '#64748b' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem', fontSize: '0.725rem', color: 'var(--text-muted)' }}>
                     <span>
                       Cumul. {formatNaira(lin.cumulative_allocation)}
                       {link && link.awardedContractCount > 0 ? ` · ${link.awardedContractCount} Award(s)` : ''}
@@ -655,7 +655,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
 
         {/* Right Column: Selected Lineage Forensic Timeline */}
         {selectedLineage ? (
-          <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             {/* Header Details */}
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
@@ -670,32 +670,32 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                 </span>
               </div>
 
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#0f172a', lineHeight: 1.35 }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.35 }}>
                 <ExpandableText text={selectedLineage.canonical_title} maxChars={180} />
               </h2>
-              <p style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '0.25rem' }}>
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
                 Executing Agency: <strong>{selectedLineage.agency}</strong>
               </p>
             </div>
 
             {/* Metrics Overview Cards */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))', gap: '1rem', backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))', gap: '1rem', backgroundColor: 'var(--bg-secondary)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
               <div>
-                <div style={{ fontSize: '0.725rem', color: '#64748b' }}>Cumulative Allocation</div>
-                <div style={{ fontSize: '1.35rem', fontWeight: 700, color: '#0f172a', fontFamily: 'var(--font-family)' }}>
+                <div style={{ fontSize: '0.725rem', color: 'var(--text-muted)' }}>Cumulative Allocation</div>
+                <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-family)' }}>
                   {formatNaira(selectedLineage.cumulative_allocation)}
                 </div>
               </div>
 
               <div>
-                <div style={{ fontSize: '0.725rem', color: '#64748b' }}>Years Appeared</div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                <div style={{ fontSize: '0.725rem', color: 'var(--text-muted)' }}>Years Appeared</div>
+                <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                   <Calendar size={16} color="#10b981" /> {selectedLineage.years_appeared.length} Consecutive Budgets
                 </div>
               </div>
 
               <div>
-                <div style={{ fontSize: '0.725rem', color: '#64748b' }}>Evidence Engine Rule</div>
+                <div style={{ fontSize: '0.725rem', color: 'var(--text-muted)' }}>Evidence Engine Rule</div>
                 <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#ef4444', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                   <AlertTriangle size={15} /> RECURRING_ALLOCATION
                 </div>
@@ -711,7 +711,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                     Procurement &amp; Treasury Reality Check: {selectedClassMeta.label}
                   </span>
                 </div>
-                <span className="font-mono" style={{ fontSize: '0.68rem', color: '#475569', backgroundColor: '#ffffff', padding: '0.15rem 0.45rem', borderRadius: '4px', border: '1px solid #cbd5e1' }}>
+                <span className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', backgroundColor: 'var(--card-bg)', padding: '0.15rem 0.45rem', borderRadius: '4px', border: '1px solid var(--border-strong)' }}>
                   {selectedLink
                     ? selectedLink.matchMethod === 'EXACT_PROJECT_CODE'
                       ? 'Exact Project Code Match'
@@ -720,34 +720,34 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                 </span>
               </div>
 
-              <p style={{ fontSize: '0.76rem', color: '#334155', marginTop: '0.35rem', marginBottom: '0.75rem', lineHeight: 1.45 }}>
+              <p style={{ fontSize: '0.76rem', color: 'var(--text-primary)', marginTop: '0.35rem', marginBottom: '0.75rem', lineHeight: 1.45 }}>
                 {selectedClassMeta.note}
               </p>
 
               {selectedLink && (
                 <>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.65rem', backgroundColor: '#ffffff', padding: '0.75rem', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.65rem', backgroundColor: 'var(--card-bg)', padding: '0.75rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
                     <div>
-                      <div style={{ fontSize: '0.66rem', color: '#64748b' }}>Awarded Contracts</div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a' }}>
+                      <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>Awarded Contracts</div>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                         {selectedLink.awardedContractCount} ({selectedLink.distinctContractorCount} vendor{selectedLink.distinctContractorCount === 1 ? '' : 's'})
                       </div>
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.66rem', color: '#64748b' }}>NOCOPO Awarded</div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a' }}>
+                      <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>NOCOPO Awarded</div>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                         {formatNaira(selectedLink.totalAwardedNaira)}
                       </div>
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.66rem', color: '#64748b' }}>NOCOPO Disbursed</div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 700, color: '#047857' }}>
+                      <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>NOCOPO Disbursed</div>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--banner-green-text)' }}>
                         {formatNaira(selectedLink.totalNocopoDisbursedNaira)}
                       </div>
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.66rem', color: '#64748b' }}>MDA-Matched GovSpend Cash</div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 700, color: '#1d4ed8' }}>
+                      <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>MDA-Matched GovSpend Cash</div>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--blue-primary)' }}>
                         {formatNaira(selectedLink.matchedMdaGovspendPaidNaira)}
                       </div>
                     </div>
@@ -755,7 +755,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
 
                   {selectedLink.contractors.length > 0 && (
                     <div style={{ marginTop: '0.75rem' }}>
-                      <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                      <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
                         Linked Contractors (Click to inspect full award &amp; Treasury history):
                       </div>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
@@ -769,8 +769,8 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                               padding: '0.3rem 0.6rem',
                               borderRadius: '6px',
                               border: '1px solid #93c5fd',
-                              backgroundColor: '#ffffff',
-                              color: '#1d4ed8',
+                              backgroundColor: 'var(--card-bg)',
+                              color: 'var(--blue-primary)',
                               fontWeight: 600,
                               cursor: 'pointer',
                               display: 'inline-flex',
@@ -779,7 +779,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                             }}
                           >
                             <span>{c.contractorName}</span>
-                            <span className="font-mono" style={{ fontSize: '0.65rem', color: '#475569' }}>
+                            <span className="font-mono" style={{ fontSize: '0.65rem', color: 'var(--text-secondary)' }}>
                               ({c.awardCount} · {formatNaira(c.awardedNaira)}
                               {c.nonCompetitiveCount > 0 ? ` · ${c.nonCompetitiveCount} Non-Open` : ''})
                             </span>
@@ -790,7 +790,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                   )}
 
                   {ftmData?.govspendScopeNote && (
-                    <div style={{ fontSize: '0.68rem', color: '#64748b', marginTop: '0.55rem' }}>
+                    <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '0.55rem' }}>
                       {ftmData.govspendScopeNote}
                     </div>
                   )}
@@ -800,7 +800,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
 
             {/* Timeline Breakdown */}
             <div>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <TrendingUp size={18} color="#10b981" /> Multi-Year Historical Timeline ({selectedLineage.years_appeared[0]}–{selectedLineage.years_appeared[selectedLineage.years_appeared.length - 1]})
               </h3>
 
@@ -808,16 +808,16 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                 {selectedLineage.instances.map((inst, idx) => (
                   <div key={idx} style={{ borderLeft: '3px solid #10b981', paddingLeft: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.5rem', paddingBottom: '0.5rem' }}>
                     <div>
-                      <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0f172a' }}>
+                      <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                         {inst.financialYear} Appropriation Act
                       </div>
-                      <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                         Page {inst.page} · Code: {inst.projectCode}
                       </div>
                     </div>
 
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a', fontFamily: 'var(--font-family)' }}>
+                      <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-family)' }}>
                         {formatNaira(inst.amount)}
                       </div>
                       <a
@@ -842,17 +842,17 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
 
             {/* Neutrality Citation Card + OAuGF MDA Negligence Summary */}
             {selectedOaugf && selectedOaugf.findingCount > 0 && (
-              <div style={{ backgroundColor: '#fffbeb', border: '1px solid #fde68a', borderRadius: '8px', padding: '0.85rem 1rem' }}>
+              <div style={{ backgroundColor: 'var(--orange-bg)', border: '1px solid var(--amber-border)', borderRadius: '8px', padding: '0.85rem 1rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem' }}>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#92400e' }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                     OAuGF MDA Negligence Context: {selectedOaugf.mdaName}
                   </span>
-                  <span className="font-mono" style={{ fontSize: '0.7rem', fontWeight: 700, color: '#b45309' }}>
+                  <span className="font-mono" style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                     {selectedOaugf.findingCount} Queries · {selectedOaugf.repeatNeglectCount || 0} Repeat · {selectedOaugf.recoveryDirectiveCount || 0} Recovery Orders
                   </span>
                 </div>
                 {selectedOaugf.sampleFindings[0] && (
-                  <p style={{ fontSize: '0.74rem', color: '#78350f', margin: '0.35rem 0 0', lineHeight: 1.45 }}>
+                  <p style={{ fontSize: '0.74rem', color: 'var(--badge-medium-text)', margin: '0.35rem 0 0', lineHeight: 1.45 }}>
                     Sample citation ({selectedOaugf.sampleFindings[0].docTitle} p.{selectedOaugf.sampleFindings[0].page}):{' '}
                     {selectedOaugf.sampleFindings[0].heading}
                   </p>
@@ -860,11 +860,11 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
               </div>
             )}
 
-            <div style={{ backgroundColor: '#e6f7f0', border: '1px solid #a7f3d0', borderRadius: '8px', padding: '1rem', marginTop: 'auto' }}>
-              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            <div style={{ backgroundColor: '#e6f7f0', border: '1px solid var(--emerald-border)', borderRadius: '8px', padding: '1rem', marginTop: 'auto' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--banner-green-text)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <ShieldCheck size={16} /> Verifiable Citable Evidence
               </div>
-              <p style={{ fontSize: '0.75rem', color: '#065f46', marginTop: '0.25rem', lineHeight: 1.4 }}>
+              <p style={{ fontSize: '0.75rem', color: 'var(--banner-green-text)', marginTop: '0.25rem', lineHeight: 1.4 }}>
                 This project lineage has been indexed across {selectedLineage.years_appeared.length} official federal budget PDFs. Every allocation line is byte-traceable to the Budget Office of the Federation records.
               </p>
             </div>

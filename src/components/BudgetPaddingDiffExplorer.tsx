@@ -60,31 +60,31 @@ const STATUS_BADGE: Record<
   NASS_INSERTION: {
     label: 'NASS Insertion',
     bg: '#fef2f2',
-    color: '#b91c1c',
+    color: 'var(--badge-high-text)',
     border: '#fecaca',
   },
   ALLOCATION_INFLATED: {
     label: 'Inflated',
     bg: '#fffbeb',
-    color: '#b45309',
+    color: 'var(--badge-medium-text)',
     border: '#fde68a',
   },
   ALLOCATION_CUT: {
     label: 'Cut',
     bg: '#eff6ff',
-    color: '#1d4ed8',
+    color: 'var(--blue-primary)',
     border: '#bfdbfe',
   },
   REMOVED_BY_NASS: {
     label: 'Removed',
     bg: '#f1f5f9',
-    color: '#475569',
+    color: 'var(--text-secondary)',
     border: '#cbd5e1',
   },
   UNCHANGED: {
     label: 'Unchanged',
     bg: '#ecfdf5',
-    color: '#047857',
+    color: 'var(--banner-green-text)',
     border: '#a7f3d0',
   },
 };
@@ -518,15 +518,15 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
               className="dossier-card"
               style={{
                 padding: '0.9rem 1.15rem',
-                backgroundColor: '#fffbeb',
-                borderColor: '#fde68a',
+                backgroundColor: 'var(--orange-bg)',
+                borderColor: 'var(--amber-border)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.7rem',
               }}
             >
               <Info size={18} color="#b45309" style={{ flexShrink: 0 }} />
-              <div style={{ fontSize: '0.8rem', color: '#78350f' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--badge-medium-text)' }}>
                 <strong>Summary-Level Granularity Notice (FY {yearDataset.financialYear}):</strong>{' '}
                 {yearDataset.comparisonNote}
               </div>
@@ -563,7 +563,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
               <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>
                 NASS Insertions
               </div>
-              <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.22rem' }}>
+              <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.22rem' }}>
                 {formatNairaCompact(yearDataset.insertionsTotalNaira)}
               </div>
               <div className="font-mono" style={{ fontSize: '0.71rem', color: 'var(--text-muted)' }}>
@@ -599,8 +599,8 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
               className="dossier-card"
               style={{
                 padding: '0.95rem 1.2rem',
-                backgroundColor: '#f8fafc',
-                borderColor: '#cbd5e1',
+                backgroundColor: 'var(--bg-secondary)',
+                borderColor: 'var(--border-strong)',
                 display: 'flex',
                 flexWrap: 'wrap',
                 justifyContent: 'space-between',
@@ -609,7 +609,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
               }}
             >
               <div style={{ minWidth: '220px' }}>
-                <div className="font-mono" style={{ fontSize: '0.68rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase' }}>
+                <div className="font-mono" style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--banner-green-text)', textTransform: 'uppercase' }}>
                   Padded-to-Paid Cross-Link (FY {yearDataset.financialYear} &middot; NOCOPO + GovSpend)
                 </div>
                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>
@@ -622,7 +622,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                   <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>
                     Contracted Diff Lines
                   </div>
-                  <div className="font-mono tabular-nums" style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0f172a' }}>
+                  <div className="font-mono tabular-nums" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                     {(activeCycleFtm?.awardedCount ?? cycleContractedIds.size).toLocaleString()} ({formatNairaCompact(activeCycleFtm?.totalAwardedNaira ?? 0)})
                   </div>
                 </div>
@@ -630,7 +630,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                   <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>
                     Inserted / Inflated Won
                   </div>
-                  <div className="font-mono tabular-nums" style={{ fontSize: '1.05rem', fontWeight: 700, color: '#b91c1c' }}>
+                  <div className="font-mono tabular-nums" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                     {(activeCycleFtm?.positivePaddingAwardedCount ?? 0).toLocaleString()} ({formatNairaCompact(activeCycleFtm?.positivePaddingAwardedNaira ?? 0)})
                   </div>
                 </div>
@@ -638,7 +638,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                   <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>
                     Non-Competitive Awards
                   </div>
-                  <div className="font-mono tabular-nums" style={{ fontSize: '1.05rem', fontWeight: 700, color: '#b45309' }}>
+                  <div className="font-mono tabular-nums" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                     {(activeCycleFtm?.nonCompetitiveAwardCount ?? 0).toLocaleString()}
                   </div>
                 </div>
@@ -654,7 +654,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                   <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>
                     All Cycles Contracted
                   </div>
-                  <div className="font-mono tabular-nums" style={{ fontSize: '0.92rem', fontWeight: 700, color: '#047857' }}>
+                  <div className="font-mono tabular-nums" style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--banner-green-text)' }}>
                     {ftmData.summary.diffMatchedAwardedCount.toLocaleString()} lines · {formatNairaCompact(ftmData.summary.diffTotalAwardedNaira)}
                   </div>
                 </div>
@@ -759,7 +759,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.65rem 1rem' }}>Status &amp; Flags</th>
                     <th style={{ padding: '0.65rem 1rem' }}>Code &amp; Line Item</th>
                     <th style={{ padding: '0.65rem 1rem' }}>Executing MDA</th>
@@ -811,8 +811,8 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                                 <span
                                   className="editorial-pill font-mono"
                                   style={{
-                                    backgroundColor: '#f5f3ff',
-                                    color: '#6d28d9',
+                                    backgroundColor: 'var(--purple-bg)',
+                                    color: 'var(--purple-primary)',
                                     borderColor: '#ddd6fe',
                                     fontSize: '0.63rem',
                                   }}
@@ -939,9 +939,9 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                                           fontSize: '0.66rem',
                                           padding: '0.12rem 0.4rem',
                                           borderRadius: '4px',
-                                          border: '1px solid #bfdbfe',
-                                          backgroundColor: '#eff6ff',
-                                          color: '#1d4ed8',
+                                          border: '1px solid var(--blue-border)',
+                                          backgroundColor: 'var(--blue-bg)',
+                                          color: 'var(--blue-primary)',
                                           fontWeight: 600,
                                           cursor: 'pointer',
                                           textAlign: 'left',
@@ -960,7 +960,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                                     )}
                                   </div>
                                 ) : ftm.awardedContractCount > 0 ? (
-                                  <span style={{ fontSize: '0.66rem', color: '#64748b' }}>
+                                  <span style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>
                                     Vendor undisclosed in award release
                                   </span>
                                 ) : null}
@@ -993,7 +993,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                                 }}
                                 style={{
                                   background: 'none',
-                                  border: '1px solid #cbd5e1',
+                                  border: '1px solid var(--border-strong)',
                                   borderRadius: '4px',
                                   padding: '0.16rem 0.3rem',
                                   color: isPinned(`padding_diff:${item.financialYear}:${item.id}`) ? '#059669' : '#64748b',
@@ -1014,7 +1014,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
             </div>
 
             {totalPages > 1 && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 1rem', backgroundColor: '#f8fafc', borderTop: '1px solid #e2e8f0', fontSize: '0.78rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 1rem', backgroundColor: 'var(--bg-secondary)', borderTop: '1px solid var(--border-color)', fontSize: '0.78rem' }}>
                 <span style={{ color: 'var(--text-muted)' }}>
                   Showing {(safePage - 1) * ITEMS_PER_PAGE + 1}–{Math.min(safePage * ITEMS_PER_PAGE, filteredItems.length)} of {filteredItems.length.toLocaleString()} indexed diff items
                 </span>

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Briefcase, Calendar, Check, ChevronDown, ChevronRight, HelpCircle, Layers, Link2, Menu, PanelLeftClose, PanelLeftOpen, Quote, Search, X } from 'lucide-react';
+import { Briefcase, Calendar, Check, ChevronDown, ChevronRight, HelpCircle, Layers, Link2, Menu, Moon, PanelLeftClose, PanelLeftOpen, Quote, Search, Sun, X } from 'lucide-react';
 import { computeCasebookMetrics, useCasebook } from '../context/CasebookContext';
 import { useBudgetDatabase } from '../context/BudgetDatabaseContext';
 import type { RegistryDocument } from '../services/budgetDatabaseEngine';
@@ -71,6 +71,26 @@ export const Topbar: React.FC<TopbarProps> = ({
   const [guideOpen, setGuideOpen] = useState(false);
   const [scopeOpen, setScopeOpen] = useState(false);
   const [selectedTenureId, setSelectedTenureId] = useState<string | null>(null);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      return localStorage.getItem('budgetlens_theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      localStorage.setItem('budgetlens_theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
 
   useEffect(() => {
     if (!scopeOpen) return;
@@ -188,7 +208,7 @@ export const Topbar: React.FC<TopbarProps> = ({
                 padding: '0.08rem 0.34rem',
                 borderRadius: '4px',
                 border: '1px solid var(--border-color)',
-                backgroundColor: '#ffffff',
+                backgroundColor: 'var(--card-bg)',
                 color: 'var(--text-secondary)',
                 flexShrink: 0,
               }}
@@ -214,8 +234,8 @@ export const Topbar: React.FC<TopbarProps> = ({
                 padding: '0.3rem 0.62rem',
                 borderRadius: '9999px',
                 backgroundColor: 'var(--emerald-bg)',
-                border: '1px solid #a7f3d0',
-                color: '#065f46',
+                border: '1px solid var(--emerald-border)',
+                color: 'var(--banner-green-text)',
                 fontSize: '0.71rem',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -293,6 +313,17 @@ export const Topbar: React.FC<TopbarProps> = ({
 
           <button
             type="button"
+            onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+            className="editorial-btn"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            style={{ padding: '0.36rem 0.52rem', minHeight: '36px' }}
+          >
+            {theme === 'dark' ? <Sun size={14} color="#fbbf24" /> : <Moon size={14} color="var(--text-secondary)" />}
+          </button>
+
+          <button
+            type="button"
             onClick={() => {
               if (typeof window !== 'undefined' && window.innerWidth <= 640) {
                 setScopeOpen((prev) => !prev);
@@ -309,7 +340,7 @@ export const Topbar: React.FC<TopbarProps> = ({
               padding: '0.24rem 0.55rem 0.24rem 0.28rem',
               borderRadius: '9999px',
               border: '1px solid var(--border-color)',
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--card-bg)',
               minHeight: '36px',
             }}
           >
@@ -345,7 +376,7 @@ export const Topbar: React.FC<TopbarProps> = ({
           >
             <div className="mobile-sheet-handle" />
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '0.25rem' }}>
-              <span className="font-mono" style={{ fontSize: '0.68rem', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase' }}>
+              <span className="font-mono" style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-primary)', textTransform: 'uppercase' }}>
                 Select Fiscal Dataset ({availableYears.length} Years)
               </span>
               <button
@@ -355,8 +386,8 @@ export const Topbar: React.FC<TopbarProps> = ({
                 style={{
                   border: '1px solid var(--border-subtle)',
                   borderRadius: '6px',
-                  backgroundColor: '#f8fafc',
-                  color: '#475569',
+                  backgroundColor: 'var(--bg-secondary)',
+                  color: 'var(--text-secondary)',
                   width: '30px',
                   height: '30px',
                   display: 'inline-flex',

@@ -488,7 +488,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
               <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                 All-Time Rule Findings
               </div>
-              <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.2rem' }}>
+              <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.2rem' }}>
                 {allYearsData.summary.totalRuleFindings.toLocaleString()}
               </div>
               <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
@@ -512,7 +512,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
               <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                 28-Year Duplicate Clusters
               </div>
-              <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#b45309', marginTop: '0.2rem' }}>
+              <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--badge-medium-text)', marginTop: '0.2rem' }}>
                 {allYearsData.summary.totalDuplicateClusters.toLocaleString()}
               </div>
               <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
@@ -529,7 +529,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
             <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.77rem' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', textAlign: 'left' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', textAlign: 'left' }}>
                     <th style={{ padding: '0.55rem 0.75rem' }}>Executing Ministry / Agency</th>
                     <th style={{ padding: '0.55rem 0.75rem', textAlign: 'right' }}>Flagged Projects</th>
                     <th style={{ padding: '0.55rem 0.75rem', textAlign: 'right' }}>Total Rule Hits</th>
@@ -555,12 +555,12 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                       <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right' }}>
                         {m.totalRuleFindings.toLocaleString()}
                       </td>
-                      <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 700, color: '#1d4ed8' }}>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 700, color: 'var(--blue-primary)' }}>
                         {m.crossLedgerFindings.toLocaleString()}
                       </td>
                       <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'center' }}>
                         {m.oaugfIssues > 0 ? (
-                          <span style={{ backgroundColor: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca', padding: '0.1rem 0.4rem', borderRadius: '4px', fontWeight: 700, fontSize: '0.68rem' }}>
+                          <span style={{ backgroundColor: 'var(--badge-high-bg)', color: 'var(--badge-high-text)', border: '1px solid var(--rose-border)', padding: '0.1rem 0.4rem', borderRadius: '4px', fontWeight: 700, fontSize: '0.68rem' }}>
                             {m.oaugfIssues} ({m.oaugfRepeat} rep)
                           </span>
                         ) : (
@@ -579,7 +579,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                           {m.grade}
                         </span>
                       </td>
-                      <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 700, color: '#b91c1c' }}>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                         {formatNaira(m.flaggedAmountNaira)}
                       </td>
                     </tr>
@@ -608,7 +608,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                     padding: '0.65rem 0.85rem',
                     borderRadius: '8px',
                     border: '1px solid var(--border-subtle)',
-                    backgroundColor: '#ffffff',
+                    backgroundColor: 'var(--card-bg)',
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
@@ -621,7 +621,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                       <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, backgroundColor: '#091017', color: '#ffffff', padding: '0.1rem 0.42rem', borderRadius: '4px' }}>
                         FY {p.financialYear}
                       </span>
-                      <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, backgroundColor: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca', padding: '0.1rem 0.42rem', borderRadius: '4px' }}>
+                      <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, backgroundColor: 'var(--badge-high-bg)', color: 'var(--badge-high-text)', border: '1px solid var(--rose-border)', padding: '0.1rem 0.42rem', borderRadius: '4px' }}>
                         {p.ruleCount} Rules ({p.crossLedgerCount} Cross-Ledger) · Risk {p.compoundRiskScore}/100
                       </span>
                       {p.paidOnPaper && (
@@ -630,12 +630,12 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                         </span>
                       )}
                       {p.billInsertionStatus && (
-                        <span className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, backgroundColor: '#fffbeb', color: '#b45309', border: '1px solid #fde68a', padding: '0.1rem 0.42rem', borderRadius: '4px' }}>
+                        <span className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, backgroundColor: 'var(--orange-bg)', color: 'var(--badge-medium-text)', border: '1px solid var(--amber-border)', padding: '0.1rem 0.42rem', borderRadius: '4px' }}>
                           NASS {p.billInsertionStatus}
                         </span>
                       )}
                       {p.mdaOaugfIssues > 0 && (
-                        <span className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, backgroundColor: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', padding: '0.1rem 0.42rem', borderRadius: '4px' }}>
+                        <span className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, backgroundColor: 'var(--blue-bg)', color: 'var(--blue-primary)', border: '1px solid var(--blue-border)', padding: '0.1rem 0.42rem', borderRadius: '4px' }}>
                           MDA OAuGF: {p.mdaOaugfIssues} Queries
                         </span>
                       )}
@@ -648,7 +648,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                     </div>
                   </div>
                   <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                    <div className="font-mono tabular-nums" style={{ fontSize: '0.9rem', fontWeight: 700, color: '#b91c1c' }}>
+                    <div className="font-mono tabular-nums" style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                       {formatNaira(p.amount)}
                     </div>
                     <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
@@ -685,9 +685,9 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                   style={{
                     padding: '0.28rem 0.6rem',
                     borderRadius: '5px',
-                    border: '1px solid #a7f3d0',
-                    backgroundColor: '#ecfdf5',
-                    color: '#065f46',
+                    border: '1px solid var(--emerald-border)',
+                    backgroundColor: 'var(--emerald-bg)',
+                    color: 'var(--banner-green-text)',
                     fontSize: '0.72rem',
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -828,7 +828,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                           cp.ruleCount >= 3 || b.paidOnPaper
                             ? '1px solid #fecaca'
                             : '1px solid var(--border-subtle)',
-                        backgroundColor: '#ffffff',
+                        backgroundColor: 'var(--card-bg)',
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.7rem', flex: 1, minWidth: 0 }}>
@@ -846,7 +846,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                           >
                             {cp.ruleCount} {cp.ruleCount === 1 ? 'RULE' : 'RULES'}
                           </span>
-                          <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, color: '#64748b' }}>
+                          <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)' }}>
                             Risk {cp.compoundRiskScore}
                           </span>
                         </div>
@@ -875,9 +875,9 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                                 style={{
                                   fontSize: '0.62rem',
                                   fontWeight: 700,
-                                  backgroundColor: '#fffbeb',
-                                  color: '#b45309',
-                                  border: '1px solid #fde68a',
+                                  backgroundColor: 'var(--orange-bg)',
+                                  color: 'var(--badge-medium-text)',
+                                  border: '1px solid var(--amber-border)',
                                   padding: '0.08rem 0.4rem',
                                   borderRadius: '4px',
                                 }}
@@ -907,9 +907,9 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                                 style={{
                                   fontSize: '0.62rem',
                                   fontWeight: 700,
-                                  backgroundColor: '#fef2f2',
-                                  color: '#991b1b',
-                                  border: '1px solid #fecaca',
+                                  backgroundColor: 'var(--badge-high-bg)',
+                                  color: 'var(--badge-high-text)',
+                                  border: '1px solid var(--rose-border)',
                                   padding: '0.08rem 0.4rem',
                                   borderRadius: '4px',
                                 }}
@@ -924,9 +924,9 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                                 style={{
                                   fontSize: '0.62rem',
                                   fontWeight: 700,
-                                  backgroundColor: '#eff6ff',
+                                  backgroundColor: 'var(--blue-bg)',
                                   color: '#1e40af',
-                                  border: '1px solid #bfdbfe',
+                                  border: '1px solid var(--blue-border)',
                                   padding: '0.08rem 0.4rem',
                                   borderRadius: '4px',
                                 }}
@@ -961,9 +961,9 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                                 style={{
                                   fontSize: '0.62rem',
                                   fontWeight: 700,
-                                  backgroundColor: '#ecfdf5',
-                                  color: '#047857',
-                                  border: '1px solid #a7f3d0',
+                                  backgroundColor: 'var(--emerald-bg)',
+                                  color: 'var(--banner-green-text)',
+                                  border: '1px solid var(--emerald-border)',
                                   padding: '0.08rem 0.38rem',
                                   borderRadius: '4px',
                                   display: 'inline-flex',
@@ -1078,7 +1078,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                       padding: '0.65rem 0.75rem',
                       borderRadius: '8px',
                       border: '1px solid var(--border-subtle)',
-                      backgroundColor: '#ffffff',
+                      backgroundColor: 'var(--card-bg)',
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.7rem', flex: 1, minWidth: 0 }}>
@@ -1111,9 +1111,9 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                               style={{
                                 fontSize: '0.63rem',
                                 fontWeight: 700,
-                                backgroundColor: '#ecfdf5',
-                                color: '#047857',
-                                border: '1px solid #a7f3d0',
+                                backgroundColor: 'var(--emerald-bg)',
+                                color: 'var(--banner-green-text)',
+                                border: '1px solid var(--emerald-border)',
                                 padding: '0.08rem 0.38rem',
                                 borderRadius: '4px',
                                 display: 'inline-flex',
@@ -1131,7 +1131,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                           {item.projectCode && <span className="font-mono">· {item.projectCode}</span>}
                         </div>
                         {item.reason && (
-                          <div style={{ fontSize: '0.71rem', color: '#475569', marginTop: '0.15rem' }}>
+                          <div style={{ fontSize: '0.71rem', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>
                             {item.reason}
                           </div>
                         )}
@@ -1163,7 +1163,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                 type="button"
                 disabled={safePage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                style={{ padding: '0.28rem 0.6rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: '#ffffff', color: safePage <= 1 ? 'var(--text-muted)' : 'var(--text-primary)', fontWeight: 600, cursor: safePage <= 1 ? 'default' : 'pointer' }}
+                style={{ padding: '0.28rem 0.6rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--card-bg)', color: safePage <= 1 ? 'var(--text-muted)' : 'var(--text-primary)', fontWeight: 600, cursor: safePage <= 1 ? 'default' : 'pointer' }}
               >
                 Prev
               </button>
@@ -1174,7 +1174,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
                 type="button"
                 disabled={safePage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                style={{ padding: '0.28rem 0.6rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: '#ffffff', color: safePage >= totalPages ? 'var(--text-muted)' : 'var(--text-primary)', fontWeight: 600, cursor: safePage >= totalPages ? 'default' : 'pointer' }}
+                style={{ padding: '0.28rem 0.6rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--card-bg)', color: safePage >= totalPages ? 'var(--text-muted)' : 'var(--text-primary)', fontWeight: 600, cursor: safePage >= totalPages ? 'default' : 'pointer' }}
               >
                 Next
               </button>

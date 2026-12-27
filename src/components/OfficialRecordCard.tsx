@@ -185,7 +185,7 @@ export const OfficialRecordCard: React.FC<OfficialRecordCardProps> = ({
         style={{
           overflow: 'hidden',
           border: '1px solid var(--border-color)',
-          backgroundColor: '#ffffff',
+          backgroundColor: 'var(--card-bg)',
         }}
       >
         <div
@@ -370,14 +370,14 @@ export const OfficialRecordCard: React.FC<OfficialRecordCardProps> = ({
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(165px, 1fr))',
             borderBottom: '1px solid var(--border-subtle)',
-            backgroundColor: '#faf9f6',
+            backgroundColor: 'var(--card-subtle)',
           }}
         >
           <div style={{ padding: '0.85rem 1.1rem', borderRight: '1px solid var(--border-subtle)' }}>
             <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
               As-Enacted Allocation
             </div>
-            <div className="font-mono tabular-nums" style={{ fontSize: '1.1rem', fontWeight: 700, color: '#047857', marginTop: '0.18rem' }}>
+            <div className="font-mono tabular-nums" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--banner-green-text)', marginTop: '0.18rem' }}>
               {formatNairaExact(econ.nominalNaira)}
             </div>
             <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>FY {effectiveYear} Nominal Naira</div>
@@ -454,8 +454,8 @@ export const OfficialRecordCard: React.FC<OfficialRecordCardProps> = ({
           {equivalents.length > 0 && (
             <div
               style={{
-                backgroundColor: '#f8fafc',
-                border: '1px solid #e2e8f0',
+                backgroundColor: 'var(--bg-secondary)',
+                border: '1px solid var(--border-color)',
                 borderRadius: '8px',
                 padding: '0.75rem 0.95rem',
               }}
@@ -465,7 +465,7 @@ export const OfficialRecordCard: React.FC<OfficialRecordCardProps> = ({
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
                 {equivalents.map((eq, idx) => (
-                  <span key={idx} className="editorial-pill" style={{ backgroundColor: '#ffffff' }}>
+                  <span key={idx} className="editorial-pill" style={{ backgroundColor: 'var(--card-bg)' }}>
                     <ShieldCheck size={12} color="#059669" /> {eq.emoji} {eq.count.toLocaleString()} {eq.unit} ({eq.source})
                   </span>
                 ))}
@@ -476,13 +476,13 @@ export const OfficialRecordCard: React.FC<OfficialRecordCardProps> = ({
           {gemmaReview && (
             <div
               style={{
-                backgroundColor: '#ecfdf5',
-                border: '1px solid #a7f3d0',
+                backgroundColor: 'var(--emerald-bg)',
+                border: '1px solid var(--emerald-border)',
                 borderRadius: '8px',
                 padding: '0.85rem 1rem',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.74rem', fontWeight: 700, color: '#047857', marginBottom: '0.3rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.74rem', fontWeight: 700, color: 'var(--banner-green-text)', marginBottom: '0.3rem' }}>
                 <Sparkles size={13} /> Stage-2 AI Citizen Impact Audit ({gemmaReview.gemmaModelVersion})
               </div>
               {gemmaReview.impact?.auditQuestion && (
@@ -491,7 +491,7 @@ export const OfficialRecordCard: React.FC<OfficialRecordCardProps> = ({
                 </div>
               )}
               {gemmaReview.rationale && (
-                <div style={{ fontSize: '0.76rem', color: '#065f46', marginTop: '0.25rem', lineHeight: 1.45 }}>
+                <div style={{ fontSize: '0.76rem', color: 'var(--banner-green-text)', marginTop: '0.25rem', lineHeight: 1.45 }}>
                   {gemmaReview.rationale}
                 </div>
               )}
@@ -507,7 +507,7 @@ export const OfficialRecordCard: React.FC<OfficialRecordCardProps> = ({
             style={{
               padding: '0.8rem 1.15rem',
               borderBottom: '1px solid var(--border-subtle)',
-              backgroundColor: '#faf9f6',
+              backgroundColor: 'var(--card-subtle)',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
@@ -569,7 +569,7 @@ export const OfficialRecordCard: React.FC<OfficialRecordCardProps> = ({
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                   <thead>
-                    <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                    <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                       <th style={{ padding: '0.55rem 0.95rem' }}>Code</th>
                       <th style={{ padding: '0.55rem 0.95rem' }}>Schedule Line Item</th>
                       <th style={{ padding: '0.55rem 0.95rem' }}>Executing MDA</th>

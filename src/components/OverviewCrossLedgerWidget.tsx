@@ -305,9 +305,9 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
                 fontWeight: 700,
                 padding: '0.12rem 0.48rem',
                 borderRadius: '4px',
-                backgroundColor: '#ecfdf5',
-                color: '#065f46',
-                border: '1px solid #a7f3d0',
+                backgroundColor: 'var(--emerald-bg)',
+                color: 'var(--banner-green-text)',
+                border: '1px solid var(--emerald-border)',
               }}
             >
               22 Forensic Rules · 1999–2026 Indexed
@@ -376,7 +376,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
           style={{
             padding: '0.85rem 1rem',
             borderRadius: '9px',
-            backgroundColor: '#f8fafc',
+            backgroundColor: 'var(--bg-secondary)',
             border: '1px solid var(--border-subtle)',
             cursor: 'pointer',
             display: 'flex',
@@ -386,7 +386,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase' }}>
+            <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: 'var(--banner-green-text)', textTransform: 'uppercase' }}>
               1. Evidence Engine v3.0 (FY {financialYear})
             </span>
             <ArrowUpRight size={14} color="#047857" />
@@ -395,7 +395,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
             <div className="font-mono tabular-nums" style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-primary)' }}>
               {ruleFindingsCountInYear.toLocaleString()} Rule Hits
             </div>
-            <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: '#047857', fontWeight: 600 }}>
+            <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: 'var(--banner-green-text)', fontWeight: 600 }}>
               {crossLedgerCountInYear.toLocaleString()} cross-ledger · {flaggedProjectsCountInYear.toLocaleString()} flagged projects
             </div>
           </div>
@@ -411,8 +411,8 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
           style={{
             padding: '0.85rem 1rem',
             borderRadius: '9px',
-            backgroundColor: '#fffbeb',
-            border: '1px solid #fde68a',
+            backgroundColor: 'var(--orange-bg)',
+            border: '1px solid var(--amber-border)',
             cursor: 'pointer',
             display: 'flex',
             flexDirection: 'column',
@@ -421,24 +421,24 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: '#b45309', textTransform: 'uppercase' }}>
+            <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: 'var(--badge-medium-text)', textTransform: 'uppercase' }}>
               2. OAuGF Constitutional Audits
             </span>
             <ArrowUpRight size={14} color="#b45309" />
           </div>
           <div>
-            <div className="font-mono tabular-nums" style={{ fontSize: '1.15rem', fontWeight: 700, color: '#92400e' }}>
+            <div className="font-mono tabular-nums" style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
               {oaugfYear
                 ? `FY ${financialYear}: ${oaugfYear.issues.toLocaleString()} Queries`
                 : `${president.shortName}: ${(sweepPresRow?.crossLedgerProfile?.oaugf.issuesCount ?? 0).toLocaleString()} Queries`}
             </div>
-            <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: '#b45309', fontWeight: 600 }}>
+            <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: 'var(--badge-medium-text)', fontWeight: 600 }}>
               {sweepPresRow?.crossLedgerProfile?.oaugf
                 ? `${sweepPresRow.crossLedgerProfile.oaugf.recoveryDirectiveCount} recovery orders · ${sweepPresRow.crossLedgerProfile.oaugf.repeatNeglectCount} repeat neglected`
                 : '675 recovery orders · 54 repeat neglected'}
             </div>
           </div>
-          <div style={{ fontSize: '0.68rem', color: '#78350f' }}>
+          <div style={{ fontSize: '0.68rem', color: 'var(--badge-medium-text)' }}>
             1999–2024 Total: <strong>{(crossTotals?.oaugfParsedIssuesCount ?? 7028).toLocaleString()}</strong> constitutional audit findings across{' '}
             <strong>{crossTotals?.oaugfReportsIndexed ?? 36}</strong> reports.
           </div>
@@ -450,7 +450,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
           style={{
             padding: '0.85rem 1rem',
             borderRadius: '9px',
-            backgroundColor: '#f5f3ff',
+            backgroundColor: 'var(--purple-bg)',
             border: '1px solid #ddd6fe',
             cursor: 'pointer',
             display: 'flex',
@@ -460,7 +460,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: '#6d28d9', textTransform: 'uppercase' }}>
+            <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: 'var(--purple-primary)', textTransform: 'uppercase' }}>
               3. Legislative Bill&rarr;Act Padding
             </span>
             <ArrowUpRight size={14} color="#6d28d9" />
@@ -471,7 +471,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
                 ? `+${fmtNaira(billCycle.insertionsTotalNaira)} Inserted`
                 : '7 Diff Cycles (2017–2025)'}
             </div>
-            <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: '#6d28d9', fontWeight: 600 }}>
+            <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: 'var(--purple-primary)', fontWeight: 600 }}>
               {billCycle
                 ? `FY ${financialYear}: ${billCycle.insertionsCount.toLocaleString()} insertions · ${billCycle.inflatedCount.toLocaleString()} markups`
                 : `${(crossTotals?.billActInsertionsCount ?? 115658).toLocaleString()} inserted lines (+${fmtNaira(crossTotals?.billActInsertionsNaira ?? 52710000000000)})`}
@@ -488,8 +488,8 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
           style={{
             padding: '0.85rem 1rem',
             borderRadius: '9px',
-            backgroundColor: '#fef2f2',
-            border: '1px solid #fecaca',
+            backgroundColor: 'var(--badge-high-bg)',
+            border: '1px solid var(--rose-border)',
             cursor: 'pointer',
             display: 'flex',
             flexDirection: 'column',
@@ -498,7 +498,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: '#b91c1c', textTransform: 'uppercase' }}>
+            <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: 'var(--badge-high-text)', textTransform: 'uppercase' }}>
               4. Open Treasury Cash Forensics
             </span>
             <ArrowUpRight size={14} color="#b91c1c" />
@@ -509,13 +509,13 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
                 ? `FY ${financialYear}: ${fmtNaira(gsYear.totalNaira)} Cash`
                 : '₦1.49T Personal · ₦2.44T Opaque'}
             </div>
-            <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: '#b91c1c', fontWeight: 600 }}>
+            <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: 'var(--badge-high-text)', fontWeight: 600 }}>
               {gsYear
                 ? `Dec Rush: ${fmtNaira(gsYear.decemberNaira)} (${gsYear.decemberRushRatio ? `${gsYear.decemberRushRatio}x Jan-Nov` : `${gsYear.decemberSharePct}%`})`
                 : '10,851 personal bank payees · 33,366 opaque vouchers'}
             </div>
           </div>
-          <div style={{ fontSize: '0.68rem', color: '#991b1b' }}>
+          <div style={{ fontSize: '0.68rem', color: 'var(--badge-high-text)' }}>
             2018–2026 Ledger: <strong>467,763</strong> daily treasury vouchers (<strong>₦47.53T</strong>) &amp; <strong>₦1.49T</strong> to personal accounts.
           </div>
         </div>
@@ -526,8 +526,8 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
           style={{
             padding: '0.85rem 1rem',
             borderRadius: '9px',
-            backgroundColor: '#eff6ff',
-            border: '1px solid #bfdbfe',
+            backgroundColor: 'var(--blue-bg)',
+            border: '1px solid var(--blue-border)',
             cursor: 'pointer',
             display: 'flex',
             flexDirection: 'column',
@@ -536,7 +536,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: '#1d4ed8', textTransform: 'uppercase' }}>
+            <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: 'var(--blue-primary)', textTransform: 'uppercase' }}>
               5. Procurement &amp; Paid-on-Paper
             </span>
             <ArrowUpRight size={14} color="#1d4ed8" />
@@ -545,7 +545,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
             <div className="font-mono tabular-nums" style={{ fontSize: '1.15rem', fontWeight: 700, color: '#1e3a8a' }}>
               ₦4.38T Awarded (16,726 Contracts)
             </div>
-            <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: '#1d4ed8', fontWeight: 600 }}>
+            <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: 'var(--blue-primary)', fontWeight: 600 }}>
               ₦1.31T non-competitive · +₦939.85B variation overruns
             </div>
           </div>
@@ -560,7 +560,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
           style={{
             padding: '0.85rem 1rem',
             borderRadius: '9px',
-            backgroundColor: '#f8fafc',
+            backgroundColor: 'var(--bg-secondary)',
             border: '1px solid var(--border-subtle)',
             cursor: 'pointer',
             display: 'flex',
@@ -570,7 +570,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase' }}>
+            <span className="font-mono" style={{ fontSize: '0.66rem', fontWeight: 700, color: 'var(--text-primary)', textTransform: 'uppercase' }}>
               6. BIR Execution &amp; DMO Debt
             </span>
             <ArrowUpRight size={14} color="#0f172a" />

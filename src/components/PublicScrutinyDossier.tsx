@@ -1190,8 +1190,8 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                           gap: '0.32rem',
                           fontSize: '0.72rem',
                           fontWeight: 600,
-                          color: '#0f172a',
-                          backgroundColor: '#f8fafc',
+                          color: 'var(--text-primary)',
+                          backgroundColor: 'var(--bg-secondary)',
                           border: '1px solid rgba(15, 23, 42, 0.1)',
                           padding: '0.12rem 0.42rem',
                           borderRadius: '4px',
@@ -1241,9 +1241,9 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                                   fontWeight: 600,
                                   padding: '0.08rem 0.36rem',
                                   borderRadius: '4px',
-                                  backgroundColor: '#ecfdf5',
-                                  color: '#047857',
-                                  border: '1px solid #a7f3d0',
+                                  backgroundColor: 'var(--emerald-bg)',
+                                  color: 'var(--banner-green-text)',
+                                  border: '1px solid var(--emerald-border)',
                                 }}
                               >
                                 Contracted {fmtNaira(lc.awardedNaira)}
@@ -1258,9 +1258,9 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                                   fontWeight: 600,
                                   padding: '0.08rem 0.36rem',
                                   borderRadius: '4px',
-                                  backgroundColor: '#eff6ff',
-                                  color: '#1d4ed8',
-                                  border: '1px solid #bfdbfe',
+                                  backgroundColor: 'var(--blue-bg)',
+                                  color: 'var(--blue-primary)',
+                                  border: '1px solid var(--blue-border)',
                                 }}
                               >
                                 BIR Release {lc.birReleasePct.toFixed(0)}%
@@ -1274,9 +1274,9 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                                   fontWeight: 600,
                                   padding: '0.08rem 0.36rem',
                                   borderRadius: '4px',
-                                  backgroundColor: '#fffbeb',
-                                  color: '#b45309',
-                                  border: '1px solid #fde68a',
+                                  backgroundColor: 'var(--orange-bg)',
+                                  color: 'var(--badge-medium-text)',
+                                  border: '1px solid var(--amber-border)',
                                 }}
                               >
                                 Bill&rarr;Act {lc.billDiffStatus.replace(/_/g, ' ')}
@@ -1286,12 +1286,12 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                         );
                       })()}
                       {it.insertedCategory && (
-                        <span style={{ fontSize: '0.68rem', color: '#b45309', fontWeight: 600 }}>
+                        <span style={{ fontSize: '0.68rem', color: 'var(--badge-medium-text)', fontWeight: 600 }}>
                           Category: {it.insertedCategory}
                         </span>
                       )}
                       {it.ambiguityReason && (
-                        <span style={{ fontSize: '0.68rem', color: '#b45309', fontWeight: 600 }}>
+                        <span style={{ fontSize: '0.68rem', color: 'var(--badge-medium-text)', fontWeight: 600 }}>
                           Signal: {it.ambiguityReason}
                         </span>
                       )}
@@ -1364,9 +1364,9 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                   style={{
                     fontSize: '0.7rem',
                     fontWeight: 600,
-                    color: '#047857',
+                    color: 'var(--banner-green-text)',
                     backgroundColor: 'var(--emerald-bg)',
-                    border: '1px solid #a7f3d0',
+                    border: '1px solid var(--emerald-border)',
                     padding: '0.3rem 0.55rem',
                     borderRadius: '6px',
                   }}
@@ -1402,7 +1402,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                 border: '1px solid rgba(15, 23, 42, 0.14)',
                 borderRadius: '7px',
                 overflow: 'hidden',
-                backgroundColor: '#f8fafc',
+                backgroundColor: 'var(--bg-secondary)',
               }}
             >
               {(
@@ -1559,7 +1559,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
           className="dossier-card"
           style={{
             padding: '0.9rem 1.15rem',
-            backgroundColor: '#f8fafc',
+            backgroundColor: 'var(--bg-secondary)',
             border: '1px solid rgba(15, 23, 42, 0.12)',
             display: 'flex',
             flexDirection: 'column',
@@ -1569,7 +1569,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
               <Layers size={15} color="#059669" />
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                 Verified Decomposition of the Fourth Republic Enacted Budget Scrutiny Total ({fmtNaira(headlineMetrics.combinedScrutinyExposure)} / {fmtUsd(headlineMetrics.combinedScrutinyUsd)} · up from ₦23.98T / $36.29B after plural mandate-mismatch &amp; 1999/2007 schedule recovery)
               </span>
             </div>
@@ -1599,8 +1599,8 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
               gap: '0.6rem',
             }}
           >
-            <div style={{ padding: '0.6rem 0.75rem', borderRadius: '7px', backgroundColor: '#ffffff', border: '1px solid var(--card-border)' }}>
-              <div className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, color: '#047857', textTransform: 'uppercase' }}>
+            <div style={{ padding: '0.6rem 0.75rem', borderRadius: '7px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
+              <div className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, color: 'var(--banner-green-text)', textTransform: 'uppercase' }}>
                 Component A · Enacted Capital Flags (Deduplicated)
               </div>
               <div className="font-mono tabular-nums" style={{ fontSize: '0.96rem', fontWeight: 700, color: 'var(--text-dark)', marginTop: '0.15rem' }}>
@@ -1611,8 +1611,8 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
               </div>
             </div>
 
-            <div style={{ padding: '0.6rem 0.75rem', borderRadius: '7px', backgroundColor: '#ffffff', border: '1px solid var(--card-border)' }}>
-              <div className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, color: '#b45309', textTransform: 'uppercase' }}>
+            <div style={{ padding: '0.6rem 0.75rem', borderRadius: '7px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
+              <div className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, color: 'var(--badge-medium-text)', textTransform: 'uppercase' }}>
                 Component B · Discretionary Overhead (COA 2202xxxx)
               </div>
               <div className="font-mono tabular-nums" style={{ fontSize: '0.96rem', fontWeight: 700, color: 'var(--text-dark)', marginTop: '0.15rem' }}>
@@ -1623,23 +1623,23 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
               </div>
             </div>
 
-            <div style={{ padding: '0.6rem 0.75rem', borderRadius: '7px', backgroundColor: '#fffbeb', border: '1px solid #fde68a' }}>
-              <div className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, color: '#b45309', textTransform: 'uppercase' }}>
+            <div style={{ padding: '0.6rem 0.75rem', borderRadius: '7px', backgroundColor: 'var(--orange-bg)', border: '1px solid var(--amber-border)' }}>
+              <div className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, color: 'var(--badge-medium-text)', textTransform: 'uppercase' }}>
                 Separate Ledger · OAuGF Constitutional Audits (1999–2024)
               </div>
-              <div className="font-mono tabular-nums" style={{ fontSize: '0.96rem', fontWeight: 700, color: '#92400e', marginTop: '0.15rem' }}>
+              <div className="font-mono tabular-nums" style={{ fontSize: '0.96rem', fontWeight: 700, color: 'var(--badge-medium-text)', marginTop: '0.15rem' }}>
                 {(crossTotals?.oaugfParsedIssuesCount ?? 7028).toLocaleString()} Audit Queries · {(crossTotals?.oaugfRecoveryDirectiveCount ?? 675).toLocaleString()} Recovery Orders
               </div>
-              <div style={{ fontSize: '0.69rem', color: '#78350f', marginTop: '0.1rem' }}>
+              <div style={{ fontSize: '0.69rem', color: 'var(--badge-medium-text)', marginTop: '0.1rem' }}>
                 <strong>{crossTotals?.oaugfRepeatNeglectCount ?? 54}</strong> repeat/ignored audit directives across <strong>{crossTotals?.oaugfReportsIndexed ?? 36}</strong> Auditor-General reports (tracked separately to prevent double-adding).
               </div>
             </div>
 
-            <div style={{ padding: '0.6rem 0.75rem', borderRadius: '7px', backgroundColor: '#fef2f2', border: '1px solid #fecaca' }}>
-              <div className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, color: '#b91c1c', textTransform: 'uppercase' }}>
+            <div style={{ padding: '0.6rem 0.75rem', borderRadius: '7px', backgroundColor: 'var(--badge-high-bg)', border: '1px solid var(--rose-border)' }}>
+              <div className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, color: 'var(--badge-high-text)', textTransform: 'uppercase' }}>
                 Separate Ledgers · Treasury Cash, Bill Padding &amp; Contracts
               </div>
-              <div className="font-mono tabular-nums" style={{ fontSize: '0.96rem', fontWeight: 700, color: '#991b1b', marginTop: '0.15rem' }}>
+              <div className="font-mono tabular-nums" style={{ fontSize: '0.96rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.15rem' }}>
                 ₦1.49T Personal Accts · ₦2.44T Opaque Cash
               </div>
               <div style={{ fontSize: '0.69rem', color: '#7f1d1d', marginTop: '0.1rem' }}>
@@ -1658,7 +1658,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
               gap: '0.4rem',
               padding: '0.7rem 0.95rem',
               borderRadius: '8px',
-              backgroundColor: '#faf9f6',
+              backgroundColor: 'var(--card-subtle)',
               border: '1px solid rgba(15, 23, 42, 0.1)',
               fontSize: '0.76rem',
               color: 'var(--text-muted)',
@@ -1702,7 +1702,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                   paddingTop: selectedPresProfile ? '0.4rem' : 0,
                   borderTop: selectedPresProfile ? '1px solid rgba(15, 23, 42, 0.08)' : 'none',
                   fontSize: '0.71rem',
-                  color: '#0f172a',
+                  color: 'var(--text-primary)',
                 }}
               >
                 <span><strong>FY{selectedYearRow.financialYear} Cutoffs:</strong></span>
@@ -1736,7 +1736,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
           <div style={{ fontSize: '0.69rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
             Combined Scrutiny ({currencyView === 'usd' ? 'Historical US$' : 'Nominal ₦'})
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#b45309', marginTop: '0.2rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--badge-medium-text)', marginTop: '0.2rem' }}>
             {fmtPrimary(scopedKpis.combinedNominal, scopedKpis.combinedUsd)}
           </div>
           <div className="font-mono tabular-nums" style={{ fontSize: '0.71rem', color: 'var(--text-muted)' }}>
@@ -1760,7 +1760,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
           <div style={{ fontSize: '0.69rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
             Discretionary Overhead (7 Codes)
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.2rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.2rem' }}>
             {fmtPrimary(scopedKpis.overheadNominal, scopedKpis.overheadUsd)}
           </div>
           <div className="font-mono tabular-nums" style={{ fontSize: '0.71rem', color: 'var(--text-muted)' }}>
@@ -1785,7 +1785,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
             </p>
           </div>
 
-          <div style={{ display: 'inline-flex', border: '1px solid var(--card-border)', borderRadius: '6px', overflow: 'hidden', backgroundColor: '#f8fafc' }}>
+          <div style={{ display: 'inline-flex', border: '1px solid var(--card-border)', borderRadius: '6px', overflow: 'hidden', backgroundColor: 'var(--bg-secondary)' }}>
             {(
               [
                 { id: 'usd', label: 'US$ (Year FX)' },
@@ -1929,13 +1929,13 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                     <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'right' }}>
                       {fmtPrimary(p.overheadNominal, p.overheadUsd)}
                     </td>
-                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'right', fontWeight: 700, color: '#0f172a' }}>
+                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'right', fontWeight: 700, color: 'var(--text-primary)' }}>
                       {fmtPrimary(p.combinedNominal, p.combinedUsd)}
                     </td>
-                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'right', color: '#047857', fontWeight: 700 }}>
+                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'right', color: 'var(--banner-green-text)', fontWeight: 700 }}>
                       {p.combinedBudgetSharePct.toFixed(2)}%
                     </td>
-                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'right', fontSize: '0.71rem', color: '#b45309', fontWeight: 700 }}>
+                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'right', fontSize: '0.71rem', color: 'var(--badge-medium-text)', fontWeight: 700 }}>
                       {oa ? `${oa.issuesCount.toLocaleString()} (${oa.recoveryDirectiveCount} recov)` : '—'}
                     </td>
                     <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'right', fontSize: '0.71rem', color: lp && lp.cyclesCount > 0 ? '#7e22ce' : '#94a3b8', fontWeight: lp && lp.cyclesCount > 0 ? 700 : 500 }}>
@@ -2151,9 +2151,9 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                       gap: '0.3rem',
                       padding: '0.38rem 0.68rem',
                       borderRadius: '6px',
-                      backgroundColor: '#fffbeb',
-                      color: '#b45309',
-                      border: '1px solid #fde68a',
+                      backgroundColor: 'var(--orange-bg)',
+                      color: 'var(--badge-medium-text)',
+                      border: '1px solid var(--amber-border)',
                       fontSize: '0.7rem',
                       fontWeight: 700,
                       textDecoration: 'none',
@@ -2170,8 +2170,8 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                       gap: '0.3rem',
                       padding: '0.38rem 0.68rem',
                       borderRadius: '6px',
-                      backgroundColor: '#f5f3ff',
-                      color: '#6d28d9',
+                      backgroundColor: 'var(--purple-bg)',
+                      color: 'var(--purple-primary)',
                       border: '1px solid #ddd6fe',
                       fontSize: '0.7rem',
                       fontWeight: 700,
@@ -2189,9 +2189,9 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                       gap: '0.3rem',
                       padding: '0.38rem 0.68rem',
                       borderRadius: '6px',
-                      backgroundColor: '#fef2f2',
-                      color: '#b91c1c',
-                      border: '1px solid #fecaca',
+                      backgroundColor: 'var(--badge-high-bg)',
+                      color: 'var(--badge-high-text)',
+                      border: '1px solid var(--rose-border)',
                       fontSize: '0.7rem',
                       fontWeight: 700,
                       textDecoration: 'none',
@@ -2238,13 +2238,13 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                             </div>
                           </td>
                           <td className="font-mono tabular-nums" style={{ padding: '0.6rem 0.65rem', textAlign: 'right' }}>
-                            <div style={{ fontWeight: 700, color: '#0f172a' }}>{fmtPrimary(p.combinedNominal, p.combinedUsd)}</div>
-                            <div style={{ fontSize: '0.66rem', color: '#047857', fontWeight: 600 }}>
+                            <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{fmtPrimary(p.combinedNominal, p.combinedUsd)}</div>
+                            <div style={{ fontSize: '0.66rem', color: 'var(--banner-green-text)', fontWeight: 600 }}>
                               {p.combinedBudgetSharePct.toFixed(2)}% of scheduled ({p.uniqueFlaggedCapitalLines.toLocaleString()} flags)
                             </div>
                           </td>
                           <td className="font-mono tabular-nums" style={{ padding: '0.6rem 0.65rem', textAlign: 'right' }}>
-                            <div style={{ fontWeight: 700, color: '#b45309' }}>
+                            <div style={{ fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                               {oa ? `${oa.issuesCount.toLocaleString()} findings` : '0'}
                             </div>
                             <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>
@@ -2255,14 +2255,14 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                             <div style={{ fontWeight: 700, color: (oa?.repeatNeglectCount || 0) > 0 ? '#b91c1c' : 'var(--text-dark)' }}>
                               {oa ? `${oa.repeatNeglectCount} repeat neglected` : '0'}
                             </div>
-                            <div style={{ fontSize: '0.66rem', color: '#047857', fontWeight: 600 }}>
+                            <div style={{ fontSize: '0.66rem', color: 'var(--banner-green-text)', fontWeight: 600 }}>
                               {oa ? `${oa.recoveryDirectiveCount} recovery directives` : '—'}
                             </div>
                           </td>
                           <td className="font-mono tabular-nums" style={{ padding: '0.6rem 0.65rem', textAlign: 'right' }}>
                             {lp && lp.cyclesCount > 0 ? (
                               <>
-                                <div style={{ fontWeight: 700, color: '#6d28d9' }}>
+                                <div style={{ fontWeight: 700, color: 'var(--purple-primary)' }}>
                                   +{fmtNaira(lp.insertionsTotalNaira)} ({lp.insertionsCount.toLocaleString()} ins)
                                 </div>
                                 <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>
@@ -2276,7 +2276,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                           <td className="font-mono tabular-nums" style={{ padding: '0.6rem 0.65rem', textAlign: 'right' }}>
                             {ot && ot.totalDisbursedNaira > 0 ? (
                               <>
-                                <div style={{ fontWeight: 700, color: '#0f172a' }}>{fmtNaira(ot.totalDisbursedNaira)}</div>
+                                <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{fmtNaira(ot.totalDisbursedNaira)}</div>
                                 <div style={{ fontSize: '0.66rem', color: (ot.avgDecemberRushRatio || 0) >= 2.5 ? '#b91c1c' : 'var(--text-muted)', fontWeight: 600 }}>
                                   Dec: {fmtNaira(ot.decemberNaira)} ({ot.avgDecemberRushRatio ? `${ot.avgDecemberRushRatio}x rush` : 'N/A'})
                                 </div>
@@ -2301,7 +2301,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                             )}
                           </td>
                           <td className="font-mono tabular-nums" style={{ padding: '0.6rem 0.65rem', textAlign: 'right' }}>
-                            <div style={{ fontWeight: 700, color: '#047857' }}>
+                            <div style={{ fontWeight: 700, color: 'var(--banner-green-text)' }}>
                               {(ee?.totalRuleFindingsCount ?? 0).toLocaleString()} rule hits
                             </div>
                             <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>
@@ -2354,7 +2354,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                                 fontWeight: 600,
                                 padding: '0.12rem 0.42rem',
                                 borderRadius: '4px',
-                                backgroundColor: '#f8fafc',
+                                backgroundColor: 'var(--bg-secondary)',
                                 border: '1px solid rgba(15, 23, 42, 0.1)',
                               }}
                             >
@@ -2374,8 +2374,8 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                                   fontWeight: 700,
                                   padding: '0.06rem 0.36rem',
                                   borderRadius: '4px',
-                                  backgroundColor: '#f1f5f9',
-                                  color: '#334155',
+                                  backgroundColor: 'var(--bg-primary)',
+                                  color: 'var(--text-primary)',
                                 }}
                               >
                                 {f.category}
@@ -2388,9 +2388,9 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                                     fontWeight: 700,
                                     padding: '0.06rem 0.36rem',
                                     borderRadius: '4px',
-                                    backgroundColor: '#fef2f2',
-                                    color: '#b91c1c',
-                                    border: '1px solid #fecaca',
+                                    backgroundColor: 'var(--badge-high-bg)',
+                                    color: 'var(--badge-high-text)',
+                                    border: '1px solid var(--rose-border)',
                                   }}
                                 >
                                   REPEAT / IGNORED DIRECTIVE
@@ -2404,9 +2404,9 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                                     fontWeight: 700,
                                     padding: '0.06rem 0.36rem',
                                     borderRadius: '4px',
-                                    backgroundColor: '#ecfdf5',
-                                    color: '#047857',
-                                    border: '1px solid #a7f3d0',
+                                    backgroundColor: 'var(--emerald-bg)',
+                                    color: 'var(--banner-green-text)',
+                                    border: '1px solid var(--emerald-border)',
                                   }}
                                 >
                                   TREASURY RECOVERY ORDERED
@@ -2459,7 +2459,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                     <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-dark)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={m.agency}>
                       {m.agency}
                     </div>
-                    <div className="font-mono tabular-nums" style={{ fontSize: '0.78rem', fontWeight: 700, color: '#b45309', marginTop: '0.2rem' }}>
+                    <div className="font-mono tabular-nums" style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--badge-medium-text)', marginTop: '0.2rem' }}>
                       {m.count} non-core lines · {fmtPrimary(m.totalAmount, m.totalUsd)}
                     </div>
                   </div>
@@ -2594,9 +2594,9 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                                   textTransform: 'uppercase',
                                   padding: '0.1rem 0.38rem',
                                   borderRadius: '4px',
-                                  backgroundColor: '#fef2f2',
-                                  color: '#b91c1c',
-                                  border: '1px solid #fecaca',
+                                  backgroundColor: 'var(--badge-high-bg)',
+                                  color: 'var(--badge-high-text)',
+                                  border: '1px solid var(--rose-border)',
                                 }}
                               >
                                 Cross-Presidency ({cl.presidentsSpanned?.length} Admins)
@@ -2615,7 +2615,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
 
                     {open && (
                       <div style={{ padding: '0.5rem 1rem 0.9rem 2.2rem', backgroundColor: 'var(--card-subtle)', overflowX: 'auto' }}>
-                        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem', backgroundColor: '#ffffff', border: '1px solid var(--card-border)' }}>
+                        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem', backgroundColor: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
                           <tbody>
                             {cl.items.map((it, j) => (
                               <tr key={`${it.financialYear}-${it.id}-${j}`} onClick={() => openModal(it)} style={{ borderBottom: '1px solid var(--card-border)', cursor: 'pointer' }}>
@@ -2682,7 +2682,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                           <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-dark)' }}>
                             FY {cl.financialYear} ({cl.presidentName}) · {cl.agency}
                           </div>
-                          <div className="font-mono tabular-nums" style={{ fontSize: '0.73rem', color: '#b45309', fontWeight: 600 }}>
+                          <div className="font-mono tabular-nums" style={{ fontSize: '0.73rem', color: 'var(--badge-medium-text)', fontWeight: 600 }}>
                             {cl.itemCount} identical lines × {fmtPrimary(cl.unitAmount, cl.unitAmountUsd)} each
                           </div>
                         </div>

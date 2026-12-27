@@ -545,7 +545,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                   fontWeight: 600,
                   padding: '0.12rem 0.42rem',
                   borderRadius: '999px',
-                  border: '1px solid #cbd5e1',
+                  border: '1px solid var(--border-strong)',
                   backgroundColor: showExplainer ? '#eff6ff' : '#f8fafc',
                   color: showExplainer ? '#1d4ed8' : '#475569',
                   cursor: 'pointer',
@@ -645,15 +645,15 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
             style={{
               marginTop: '0.65rem',
               padding: '0.65rem 0.8rem',
-              backgroundColor: '#f8fafc',
+              backgroundColor: 'var(--bg-secondary)',
               borderRadius: '7px',
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--border-color)',
               fontSize: '0.74rem',
-              color: '#334155',
+              color: 'var(--text-primary)',
               lineHeight: 1.48,
             }}
           >
-            <strong style={{ color: '#0f172a' }}>Reconciled Methodology (Zero Tail Truncation):</strong>{' '}
+            <strong style={{ color: 'var(--text-primary)' }}>Reconciled Methodology (Zero Tail Truncation):</strong>{' '}
             Every pie angle sums to 100.0% of the FY {financialYear} extracted capital schedule (
             {formatNairaCompact(activeSummary.totalAmount)}), with the “Other” slice capturing all remaining
             ranked entities beyond the top slices. Official macro enacted spending ({formatNairaCompact(macro.officialTotalBudget)}
@@ -671,7 +671,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
             textAlign: 'center',
             fontSize: '0.8rem',
             color: 'var(--text-muted)',
-            backgroundColor: '#f8fafc',
+            backgroundColor: 'var(--bg-secondary)',
             borderRadius: '8px',
             border: '1px dashed var(--border-subtle)',
           }}
@@ -1067,7 +1067,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
               fontSize: '0.69rem',
               fontWeight: 700,
               borderRadius: '6px',
-              border: '1px solid #cbd5e1',
+              border: '1px solid var(--border-strong)',
               backgroundColor: '#0f172a',
               color: '#ffffff',
               cursor: exportingFormat ? 'wait' : 'pointer',
@@ -1084,9 +1084,9 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
               fontSize: '0.69rem',
               fontWeight: 700,
               borderRadius: '6px',
-              border: '1px solid #cbd5e1',
-              backgroundColor: '#ffffff',
-              color: '#0f172a',
+              border: '1px solid var(--border-strong)',
+              backgroundColor: 'var(--card-bg)',
+              color: 'var(--text-primary)',
               cursor: exportingFormat ? 'wait' : 'pointer',
             }}
           >
@@ -1121,7 +1121,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
               width: '100%',
               maxWidth: '940px',
               maxHeight: '90dvh',
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--card-bg)',
               borderRadius: '12px',
               boxShadow: '0 24px 60px rgba(15, 23, 42, 0.35)',
               display: 'flex',
@@ -1134,7 +1134,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
             <div
               style={{
                 padding: '1rem 1.25rem',
-                borderBottom: '1px solid #e2e8f0',
+                borderBottom: '1px solid var(--border-color)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -1160,9 +1160,9 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                         fontWeight: 600,
                         padding: '0.2rem 0.5rem',
                         borderRadius: '5px',
-                        border: '1px solid #cbd5e1',
-                        backgroundColor: '#f8fafc',
-                        color: '#0f172a',
+                        border: '1px solid var(--border-strong)',
+                        backgroundColor: 'var(--bg-secondary)',
+                        color: 'var(--text-primary)',
                         cursor: 'pointer',
                       }}
                     >
@@ -1170,13 +1170,13 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                       All {dimension === 'sector' ? 'Sectors' : 'MDAs'}
                     </button>
                   )}
-                  <h4 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 700, color: '#0f172a' }}>
+                  <h4 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                     {focusedSlice
                       ? `${focusedSlice.fullName} — FY ${financialYear}`
                       : `Complete ${dimension === 'sector' ? 'Sector' : 'MDA'} Breakdown — FY ${financialYear}`}
                   </h4>
                 </div>
-                <p style={{ margin: '0.2rem 0 0', fontSize: '0.74rem', color: '#64748b' }}>
+                <p style={{ margin: '0.2rem 0 0', fontSize: '0.74rem', color: 'var(--text-muted)' }}>
                   {focusedSlice
                     ? `Drill-down across extracted budget line items (${formatNairaExact(focusedSlice.amount)} · ${focusedSlice.sharePct.toFixed(2)}% share)`
                     : `Showing ${activeSummary.allRankedEntries.length.toLocaleString('en-US')} entities reconciled to ${formatNairaExact(activeSummary.totalAmount)}`}
@@ -1185,7 +1185,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 {!focusedSlice && (
-                  <div style={{ display: 'inline-flex', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '0.15rem', gap: '0.15rem' }}>
+                  <div style={{ display: 'inline-flex', border: '1px solid var(--border-color)', borderRadius: '6px', padding: '0.15rem', gap: '0.15rem' }}>
                     <button
                       type="button"
                       onClick={() => setDimension('sector')}
@@ -1246,9 +1246,9 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                     fontWeight: 700,
                     padding: '0.32rem 0.6rem',
                     borderRadius: '6px',
-                    border: '1px solid #cbd5e1',
-                    backgroundColor: '#ffffff',
-                    color: '#0f172a',
+                    border: '1px solid var(--border-strong)',
+                    backgroundColor: 'var(--card-bg)',
+                    color: 'var(--text-primary)',
                     cursor: 'pointer',
                   }}
                 >
@@ -1261,9 +1261,9 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                   style={{
                     padding: '0.32rem',
                     borderRadius: '6px',
-                    border: '1px solid #e2e8f0',
-                    backgroundColor: '#f8fafc',
-                    color: '#334155',
+                    border: '1px solid var(--border-color)',
+                    backgroundColor: 'var(--bg-secondary)',
+                    color: 'var(--text-primary)',
                     cursor: 'pointer',
                   }}
                 >
@@ -1273,7 +1273,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
             </div>
 
             {/* Modal Search Bar */}
-            <div style={{ padding: '0.75rem 1.25rem', borderBottom: '1px solid #f1f5f9', backgroundColor: '#f8fafc' }}>
+            <div style={{ padding: '0.75rem 1.25rem', borderBottom: '1px solid #f1f5f9', backgroundColor: 'var(--bg-secondary)' }}>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
                 <Search size={14} color="#64748b" style={{ position: 'absolute', left: '0.7rem' }} />
                 <input
@@ -1289,10 +1289,10 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                     width: '100%',
                     padding: '0.45rem 0.75rem 0.45rem 2.1rem',
                     borderRadius: '7px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid var(--border-strong)',
                     fontSize: '0.78rem',
-                    color: '#0f172a',
-                    backgroundColor: '#ffffff',
+                    color: 'var(--text-primary)',
+                    backgroundColor: 'var(--card-bg)',
                   }}
                 />
               </div>
@@ -1311,20 +1311,20 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                       marginBottom: '0.9rem',
                     }}
                   >
-                    <div style={{ padding: '0.65rem', borderRadius: '8px', border: '1px solid #e2e8f0', backgroundColor: '#f8fafc' }}>
-                      <div style={{ fontSize: '0.66rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+                    <div style={{ padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-secondary)' }}>
+                      <div style={{ fontSize: '0.66rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                         Extracted Allocation
                       </div>
-                      <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#0f172a', marginTop: '0.15rem' }}>
+                      <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.15rem' }}>
                         {formatNairaCompact(focusedSlice.amount)}
                       </div>
-                      <div style={{ fontSize: '0.68rem', color: '#475569' }}>
+                      <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
                         {focusedSlice.sharePct.toFixed(2)}% of schedule
                       </div>
                     </div>
 
-                    <div style={{ padding: '0.65rem', borderRadius: '8px', border: '1px solid #e2e8f0', backgroundColor: '#f8fafc' }}>
-                      <div style={{ fontSize: '0.66rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+                    <div style={{ padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-secondary)' }}>
+                      <div style={{ fontSize: '0.66rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                         YoY vs FY {financialYear - 1}
                       </div>
                       <div
@@ -1348,15 +1348,15 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                         )}
                         {formatYoyBadge(focusedSlice.yoyDeltaPct) || 'Baseline / Unmatched'}
                       </div>
-                      <div style={{ fontSize: '0.68rem', color: '#475569' }}>
+                      <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
                         {focusedSlice.priorAmount !== null
                           ? `Prior: ${formatNairaCompact(focusedSlice.priorAmount)}`
                           : 'No prior year baseline'}
                       </div>
                     </div>
 
-                    <div style={{ padding: '0.65rem', borderRadius: '8px', border: '1px solid #e2e8f0', backgroundColor: '#f8fafc' }}>
-                      <div style={{ fontSize: '0.66rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+                    <div style={{ padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-secondary)' }}>
+                      <div style={{ fontSize: '0.66rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                         Flagged Risk Share
                       </div>
                       <div
@@ -1369,14 +1369,14 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                       >
                         {focusedSlice.flaggedSharePct !== null ? `${focusedSlice.flaggedSharePct.toFixed(1)}%` : 'N/A'}
                       </div>
-                      <div style={{ fontSize: '0.68rem', color: '#475569' }}>
+                      <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
                         {focusedSlice.flaggedCount.toLocaleString('en-US')} flagged items ({formatNairaCompact(focusedSlice.flaggedAmount)})
                       </div>
                     </div>
 
                     {focusedSlice.mdaAudit && (
-                      <div style={{ padding: '0.65rem', borderRadius: '8px', border: '1px solid #e2e8f0', backgroundColor: '#f8fafc' }}>
-                        <div style={{ fontSize: '0.66rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+                      <div style={{ padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-secondary)' }}>
+                        <div style={{ fontSize: '0.66rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                           6-Ledger MDA Profile
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '0.15rem' }}>
@@ -1393,11 +1393,11 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                           >
                             Grade {focusedSlice.mdaAudit.grade}
                           </span>
-                          <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#0f172a' }}>
+                          <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                             {focusedSlice.mdaAudit.oaugfQueries} OAuGF queries
                           </span>
                         </div>
-                        <div style={{ fontSize: '0.67rem', color: '#475569', marginTop: '0.15rem' }}>
+                        <div style={{ fontSize: '0.67rem', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>
                           {focusedSlice.mdaAudit.convergenceLabels.length > 0
                             ? focusedSlice.mdaAudit.convergenceLabels.slice(0, 2).join(' · ')
                             : 'No cross-ledger convergence alert'}
@@ -1412,22 +1412,22 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                       style={{
                         padding: '1.25rem',
                         borderRadius: '8px',
-                        backgroundColor: '#f8fafc',
+                        backgroundColor: 'var(--bg-secondary)',
                         border: '1px dashed #cbd5e1',
                         fontSize: '0.8rem',
-                        color: '#475569',
+                        color: 'var(--text-secondary)',
                       }}
                     >
                       Line-item project records are not loaded for FY {financialYear} (summary-only year). Export the
                       PDF or DOCX dossier above for full statistical provenance.
                     </div>
                   ) : focusedProjects.length === 0 ? (
-                    <div style={{ padding: '1.25rem', textAlign: 'center', fontSize: '0.8rem', color: '#64748b' }}>
+                    <div style={{ padding: '1.25rem', textAlign: 'center', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                       No matching projects found inside {focusedSlice.fullName}.
                     </div>
                   ) : (
                     <>
-                      <div style={{ fontSize: '0.72rem', color: '#64748b', marginBottom: '0.45rem' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.45rem' }}>
                         Showing top {Math.min(100, focusedProjects.length).toLocaleString('en-US')} of{' '}
                         {focusedProjects.length.toLocaleString('en-US')} line items
                         {onSelectProject ? ' (click any row to inspect provenance & evidence)' : ''}
@@ -1435,7 +1435,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                       <div style={{ overflowX: 'auto' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem' }}>
                           <thead>
-                            <tr style={{ borderBottom: '2px solid #e2e8f0', textAlign: 'left', color: '#475569' }}>
+                            <tr style={{ borderBottom: '2px solid #e2e8f0', textAlign: 'left', color: 'var(--text-secondary)' }}>
                               <th style={{ padding: '0.45rem 0.5rem' }}>Code</th>
                               <th style={{ padding: '0.45rem 0.5rem' }}>Project Description</th>
                               <th style={{ padding: '0.45rem 0.5rem' }}>{dimension === 'sector' ? 'Agency / MDA' : 'Sector'}</th>
@@ -1467,13 +1467,13 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                                     cursor: onSelectProject ? 'pointer' : 'default',
                                   }}
                                 >
-                                  <td style={{ padding: '0.45rem 0.5rem', fontFamily: 'monospace', fontSize: '0.71rem', color: '#334155', whiteSpace: 'nowrap' }}>
+                                  <td style={{ padding: '0.45rem 0.5rem', fontFamily: 'monospace', fontSize: '0.71rem', color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>
                                     {r.recordIdentity.projectCode || 'LINE-ITEM'}
                                   </td>
-                                  <td style={{ padding: '0.45rem 0.5rem', color: '#0f172a', fontWeight: 500 }}>
+                                  <td style={{ padding: '0.45rem 0.5rem', color: 'var(--text-primary)', fontWeight: 500 }}>
                                     {r.recordIdentity.verbatimProjectName}
                                   </td>
-                                  <td style={{ padding: '0.45rem 0.5rem', color: '#475569' }}>
+                                  <td style={{ padding: '0.45rem 0.5rem', color: 'var(--text-secondary)' }}>
                                     {dimension === 'sector' ? resolveMdaGroupKey(r) : resolveSectorGroupKey(r)}
                                   </td>
                                   <td style={{ padding: '0.45rem 0.5rem', textAlign: 'right', fontWeight: 700, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
@@ -1481,7 +1481,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                                   </td>
                                   <td style={{ padding: '0.45rem 0.5rem', textAlign: 'center' }}>
                                     {flagged ? (
-                                      <span style={{ fontSize: '0.64rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '4px', backgroundColor: '#fef3c7', color: '#b45309' }}>
+                                      <span style={{ fontSize: '0.64rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '4px', backgroundColor: '#fef3c7', color: 'var(--badge-medium-text)' }}>
                                         Flagged
                                       </span>
                                     ) : (
@@ -1501,7 +1501,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem' }}>
                     <thead>
-                      <tr style={{ borderBottom: '2px solid #e2e8f0', textAlign: 'left', color: '#475569' }}>
+                      <tr style={{ borderBottom: '2px solid #e2e8f0', textAlign: 'left', color: 'var(--text-secondary)' }}>
                         <th style={{ padding: '0.45rem 0.5rem' }}>#</th>
                         <th style={{ padding: '0.45rem 0.5rem' }}>{dimension === 'sector' ? 'Sector' : 'Ministry / Agency'}</th>
                         <th style={{ padding: '0.45rem 0.5rem', textAlign: 'right' }}>Allocation</th>
@@ -1525,8 +1525,8 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                             }}
                             style={{ borderBottom: '1px solid #f1f5f9', cursor: 'pointer' }}
                           >
-                            <td style={{ padding: '0.45rem 0.5rem', fontWeight: 700, color: '#64748b' }}>{entry.rank}</td>
-                            <td style={{ padding: '0.45rem 0.5rem', fontWeight: 600, color: '#0f172a' }}>{entry.fullName}</td>
+                            <td style={{ padding: '0.45rem 0.5rem', fontWeight: 700, color: 'var(--text-muted)' }}>{entry.rank}</td>
+                            <td style={{ padding: '0.45rem 0.5rem', fontWeight: 600, color: 'var(--text-primary)' }}>{entry.fullName}</td>
                             <td style={{ padding: '0.45rem 0.5rem', textAlign: 'right', fontWeight: 700, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                               {formatNairaCompact(entry.amount)}
                             </td>
@@ -1550,7 +1550,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                             </td>
                             <td style={{ padding: '0.45rem 0.5rem', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
                               {entry.flaggedSharePct !== null && entry.flaggedCount > 0 ? (
-                                <span style={{ color: '#b45309', fontWeight: 600 }}>
+                                <span style={{ color: 'var(--badge-medium-text)', fontWeight: 600 }}>
                                   {entry.flaggedSharePct.toFixed(1)}%
                                 </span>
                               ) : (
@@ -1575,7 +1575,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                                       {entry.mdaAudit.grade}
                                     </span>
                                     {entry.mdaAudit.oaugfQueries > 0 && (
-                                      <span style={{ fontSize: '0.67rem', color: '#475569' }}>
+                                      <span style={{ fontSize: '0.67rem', color: 'var(--text-secondary)' }}>
                                         {entry.mdaAudit.oaugfQueries} Qs
                                       </span>
                                     )}
@@ -1601,13 +1601,13 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
             <div
               style={{
                 padding: '0.75rem 1.25rem',
-                borderTop: '1px solid #e2e8f0',
+                borderTop: '1px solid var(--border-color)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                backgroundColor: '#f8fafc',
+                backgroundColor: 'var(--bg-secondary)',
                 fontSize: '0.72rem',
-                color: '#64748b',
+                color: 'var(--text-muted)',
               }}
             >
               <span>

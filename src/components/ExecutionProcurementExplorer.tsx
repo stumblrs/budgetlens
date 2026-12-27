@@ -334,13 +334,13 @@ function getQuarantineAnomalyMeta(anomalyType: string): {
 } {
   switch (anomalyType) {
     case 'PORTAL_TEST_RECORD':
-      return { label: 'Portal Test Entry', bg: '#f1f5f9', color: '#334155', border: '#cbd5e1' };
+      return { label: 'Portal Test Entry', bg: '#f1f5f9', color: 'var(--text-primary)', border: '#cbd5e1' };
     case 'KOBO_SHIFT_100X':
-      return { label: '100x Kobo Shift', bg: '#fffbeb', color: '#92400e', border: '#fde68a' };
+      return { label: '100x Kobo Shift', bg: '#fffbeb', color: 'var(--badge-medium-text)', border: '#fde68a' };
     case 'DECIMAL_SHIFT_1000X':
       return { label: '1,000x Decimal Shift', bg: '#fff7ed', color: '#9a3412', border: '#fed7aa' };
     case 'DECIMAL_SHIFT_10000X':
-      return { label: '10,000x Decimal Shift', bg: '#fef2f2', color: '#991b1b', border: '#fecaca' };
+      return { label: '10,000x Decimal Shift', bg: '#fef2f2', color: 'var(--badge-high-text)', border: '#fecaca' };
     default:
       return { label: 'Unit Scale Typo', bg: '#fdf4ff', color: '#86198f', border: '#f5d0fe' };
   }
@@ -780,7 +780,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                   Source Provenance
                 </div>
                 <div style={{ marginTop: '0.3rem', display: 'flex', gap: '0.35rem', flexWrap: 'wrap', alignItems: 'center' }}>
-                  <span className="editorial-pill font-mono" style={{ backgroundColor: '#ecfdf5', color: '#047857', borderColor: '#a7f3d0' }}>
+                  <span className="editorial-pill font-mono" style={{ backgroundColor: 'var(--emerald-bg)', color: 'var(--banner-green-text)', borderColor: 'var(--emerald-border)' }}>
                     {activeReport.status}
                   </span>
                   {(activeReport.reportPeriodLabel || activeReport.quarterCovered) && (
@@ -800,7 +800,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                       className="editorial-pill font-mono"
                       style={{
                         backgroundColor: '#fef3c7',
-                        color: '#92400e',
+                        color: 'var(--badge-medium-text)',
                         borderColor: '#f59e0b',
                         fontWeight: 700,
                       }}
@@ -827,7 +827,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>
                   Released / Actual Performance
                 </div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: '#047857', marginTop: '0.2rem' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--banner-green-text)', marginTop: '0.2rem' }}>
                   {formatNairaCompact(activeReport.totalReleasedNaira)}
                 </div>
               </div>
@@ -836,7 +836,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>
                   Execution Rate
                 </div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: '#b45309', marginTop: '0.2rem' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--badge-medium-text)', marginTop: '0.2rem' }}>
                   {activeReport.overallReleasePct.toFixed(1)}%
                 </div>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
@@ -857,10 +857,10 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 className="dossier-card"
                 style={{
                   padding: '0.78rem 1.1rem',
-                  backgroundColor: '#fffbeb',
-                  borderColor: '#fde68a',
+                  backgroundColor: 'var(--orange-bg)',
+                  borderColor: 'var(--amber-border)',
                   fontSize: '0.78rem',
-                  color: '#78350f',
+                  color: 'var(--badge-medium-text)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.55rem',
@@ -918,7 +918,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem', textAlign: 'left' }}>
                     <thead>
-                      <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                      <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                         <th style={{ padding: '0.65rem 1rem' }}>Executing MDA</th>
                         <th style={{ padding: '0.65rem 1rem', textAlign: 'right' }}>Appropriated</th>
                         <th style={{ padding: '0.65rem 1rem', textAlign: 'right' }}>Released (Warrant + AIE)</th>
@@ -936,7 +936,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                           <td className="font-mono tabular-nums" style={{ padding: '0.6rem 1rem', textAlign: 'right' }}>
                             {m.appropriatedNaira > 0 ? formatNairaCompact(m.appropriatedNaira) : '—'}
                           </td>
-                          <td className="font-mono tabular-nums" style={{ padding: '0.6rem 1rem', textAlign: 'right', fontWeight: 700, color: '#047857' }}>
+                          <td className="font-mono tabular-nums" style={{ padding: '0.6rem 1rem', textAlign: 'right', fontWeight: 700, color: 'var(--banner-green-text)' }}>
                             {formatNairaCompact(m.releasedNaira)}
                           </td>
                           <td className="font-mono tabular-nums" style={{ padding: '0.6rem 1rem', textAlign: 'right' }}>
@@ -951,7 +951,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                           )}
                           <td style={{ padding: '0.6rem 1rem' }}>
                             {m.overspendVirement ? (
-                              <span className="editorial-pill" style={{ backgroundColor: '#fef2f2', color: '#b91c1c', borderColor: '#fecaca' }}>
+                              <span className="editorial-pill" style={{ backgroundColor: 'var(--badge-high-bg)', color: 'var(--badge-high-text)', borderColor: 'var(--rose-border)' }}>
                                 <AlertTriangle size={11} /> OVERSPEND_VIREMENT
                               </span>
                             ) : (
@@ -976,7 +976,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem', textAlign: 'left' }}>
                     <thead>
-                      <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                      <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                         <th style={{ padding: '0.65rem 1rem' }}>Fiscal Line</th>
                         <th style={{ padding: '0.65rem 1rem', textAlign: 'right' }}>Budget Benchmark</th>
                         <th style={{ padding: '0.65rem 1rem', textAlign: 'right' }}>Actual Outturn</th>
@@ -997,9 +997,9 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                                   fontWeight: 700,
                                   padding: '0.08rem 0.35rem',
                                   borderRadius: '4px',
-                                  backgroundColor: '#fffbeb',
-                                  color: '#92400e',
-                                  border: '1px solid #fde68a',
+                                  backgroundColor: 'var(--orange-bg)',
+                                  color: 'var(--badge-medium-text)',
+                                  border: '1px solid var(--amber-border)',
                                 }}
                               >
                                 Derived from components
@@ -1018,10 +1018,10 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                   <div
                     style={{
                       padding: '0.7rem 1.05rem',
-                      borderTop: '1px solid #fde68a',
-                      backgroundColor: '#fffbeb',
+                      borderTop: '1px solid var(--amber-border)',
+                      backgroundColor: 'var(--orange-bg)',
                       fontSize: '0.74rem',
-                      color: '#78350f',
+                      color: 'var(--badge-medium-text)',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '0.25rem',
@@ -1042,7 +1042,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
           </div>
         ) : (
           <div className="dossier-card" style={{ padding: '1.6rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: '#b45309', fontWeight: 700 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: 'var(--badge-medium-text)', fontWeight: 700 }}>
               <Info size={18} /> Official Public Execution Dataset Not Yet Ingested for FY {selectedYear}
             </div>
             <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.55 }}>
@@ -1085,7 +1085,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
               </div>
               <div className="dossier-card" style={{ padding: '1rem 1.2rem' }}>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Total Awarded Value</div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: '#047857' }}>{formatNairaCompact(procData.totalAwardNaira)}</div>
+                <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--banner-green-text)' }}>{formatNairaCompact(procData.totalAwardNaira)}</div>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                   Disbursed (Impl. Tx): {formatNairaCompact(procData.totalDisbursedNaira || 0)}
                 </div>
@@ -1106,7 +1106,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem', textAlign: 'left' }}>
                   <thead>
-                    <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                    <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                       <th style={{ padding: '0.65rem 1rem' }}>Contractor</th>
                       <th style={{ padding: '0.65rem 1rem' }}>BPP ID</th>
                       <th style={{ padding: '0.65rem 1rem' }}>CAC RC</th>
@@ -1123,7 +1123,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                         <td className="font-mono" style={{ padding: '0.6rem 1rem', color: 'var(--text-muted)' }}>{c.cacRcNumber || 'Pending CAC'}</td>
                         <td className="font-mono tabular-nums" style={{ padding: '0.6rem 1rem', textAlign: 'right' }}>{c.awardCount}</td>
                         <td className="font-mono tabular-nums" style={{ padding: '0.6rem 1rem', textAlign: 'right', fontWeight: 700 }}>{formatNairaCompact(c.totalAwardNaira)}</td>
-                        <td className="font-mono tabular-nums" style={{ padding: '0.6rem 1rem', textAlign: 'right', color: '#047857' }}>
+                        <td className="font-mono tabular-nums" style={{ padding: '0.6rem 1rem', textAlign: 'right', color: 'var(--banner-green-text)' }}>
                           {c.totalPaidNaira ? formatNairaCompact(c.totalPaidNaira) : '—'}
                         </td>
                       </tr>
@@ -1159,7 +1159,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                   <thead>
-                    <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                    <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                       <th style={{ padding: '0.6rem 0.9rem' }}>Project / Contract</th>
                       <th style={{ padding: '0.6rem 0.9rem' }}>MDA</th>
                       <th style={{ padding: '0.6rem 0.9rem' }}>Contractor</th>
@@ -1197,7 +1197,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                         <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right', fontWeight: 700 }}>
                           {l.contractAwardNaira ? formatNairaCompact(l.contractAwardNaira) : '—'}
                         </td>
-                        <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right', color: '#047857' }}>
+                        <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right', color: 'var(--banner-green-text)' }}>
                           {l.totalPaidNaira ? formatNairaCompact(l.totalPaidNaira) : '—'}
                         </td>
                       </tr>
@@ -1209,7 +1209,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
           </div>
         ) : (
           <div className="dossier-card" style={{ padding: '1.6rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: '#b45309', fontWeight: 700 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: 'var(--badge-medium-text)', fontWeight: 700 }}>
               <Info size={18} /> Official NOCOPO (OCDS) / BPP Contract Dataset Not Yet Ingested
             </div>
             <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.55 }}>
@@ -1228,7 +1228,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                   Non-Competitive Share
                 </div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#b45309', marginTop: '0.25rem' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--badge-medium-text)', marginTop: '0.25rem' }}>
                   {formatNairaCompact(riskData.headline.nonCompetitiveAwardedNaira)}
                 </div>
                 <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.18rem' }}>
@@ -1240,7 +1240,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                   Payment Overruns (Paid &gt; Award)
                 </div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.25rem' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.25rem' }}>
                   +{formatNairaCompact(riskData.headline.overrunDeltaNaira)}
                 </div>
                 <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.18rem' }}>
@@ -1252,7 +1252,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                   Zero-Paid Awarded Contracts
                 </div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#0f172a', marginTop: '0.25rem' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.25rem' }}>
                   {formatNairaCompact(riskData.headline.zeroPaidAwardedNaira)}
                 </div>
                 <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.18rem' }}>
@@ -1264,7 +1264,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                   Stage Hygiene Guard
                 </div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#047857', marginTop: '0.25rem' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--banner-green-text)', marginTop: '0.25rem' }}>
                   {riskData.headline.totalAwardedRows.toLocaleString()} Awarded
                 </div>
                 <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.18rem' }}>
@@ -1280,8 +1280,8 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 className="dossier-card"
                 style={{
                   padding: '0.9rem 1.15rem',
-                  backgroundColor: '#fffbeb',
-                  borderColor: '#fde68a',
+                  backgroundColor: 'var(--orange-bg)',
+                  borderColor: 'var(--amber-border)',
                 }}
               >
                 <div
@@ -1299,21 +1299,21 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                         className="editorial-pill font-mono"
                         style={{
                           backgroundColor: '#fef3c7',
-                          color: '#92400e',
+                          color: 'var(--badge-medium-text)',
                           borderColor: '#f59e0b',
                           fontWeight: 700,
                         }}
                       >
                         <AlertTriangle size={12} /> Quarantined Portal Test / Kobo-Shift Entries
                       </span>
-                      <span className="font-mono" style={{ fontSize: '0.72rem', color: '#78350f', fontWeight: 700 }}>
+                      <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--badge-medium-text)', fontWeight: 700 }}>
                         {(riskData.headline.excludedTestRecordsCount || 0).toLocaleString()} sandbox test rows
                         {' · '}
                         {(riskData.headline.koboShiftAnomalyCount || 0).toLocaleString()} exact 100x/1,000x portal decimal typos (
                         {formatNairaCompact(riskData.headline.koboShiftAnomalyDeltaNaira || 0)} isolated)
                       </span>
                     </div>
-                    <p style={{ margin: 0, fontSize: '0.78rem', color: '#78350f', lineHeight: 1.45 }}>
+                    <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--badge-medium-text)', lineHeight: 1.45 }}>
                       Excluded from MDA risk rankings and genuine overrun totals without deletion so portal test records and kobo-vs-Naira data entry errors remain auditable.
                     </p>
                   </div>
@@ -1326,8 +1326,8 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                       fontSize: '0.73rem',
                       padding: '0.34rem 0.72rem',
                       borderColor: '#f59e0b',
-                      color: '#78350f',
-                      backgroundColor: '#ffffff',
+                      color: 'var(--badge-medium-text)',
+                      backgroundColor: 'var(--card-bg)',
                     }}
                   >
                     {showQuarantinedAnomalies
@@ -1341,11 +1341,11 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 </div>
 
                 {showQuarantinedAnomalies && (riskData.portalDataEntryAnomalies?.length || 0) > 0 && (
-                  <div style={{ marginTop: '0.85rem', borderTop: '1px solid #fde68a', paddingTop: '0.75rem' }}>
-                    <div style={{ overflowX: 'auto', backgroundColor: '#ffffff', borderRadius: '6px', border: '1px solid #fde68a' }}>
+                  <div style={{ marginTop: '0.85rem', borderTop: '1px solid var(--amber-border)', paddingTop: '0.75rem' }}>
+                    <div style={{ overflowX: 'auto', backgroundColor: 'var(--card-bg)', borderRadius: '6px', border: '1px solid var(--amber-border)' }}>
                       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem', textAlign: 'left' }}>
                         <thead>
-                          <tr style={{ backgroundColor: '#fefce8', borderBottom: '1px solid #fde68a', color: '#78350f' }}>
+                          <tr style={{ backgroundColor: '#fefce8', borderBottom: '1px solid var(--amber-border)', color: 'var(--badge-medium-text)' }}>
                             <th style={{ padding: '0.55rem 0.8rem' }}>Class</th>
                             <th style={{ padding: '0.55rem 0.8rem' }}>FY / OCID</th>
                             <th style={{ padding: '0.55rem 0.8rem' }}>Executing MDA</th>
@@ -1404,7 +1404,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                       </table>
                     </div>
                     {(riskData.portalDataEntryAnomalies?.length || 0) > 50 && (
-                      <div className="font-mono" style={{ marginTop: '0.4rem', fontSize: '0.68rem', color: '#78350f' }}>
+                      <div className="font-mono" style={{ marginTop: '0.4rem', fontSize: '0.68rem', color: 'var(--badge-medium-text)' }}>
                         Showing top 50 of {riskData.portalDataEntryAnomalies!.length.toLocaleString()} logged portal anomalies sorted by outlier magnitude.
                       </div>
                     )}
@@ -1599,7 +1599,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                     <thead>
-                      <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                      <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                         <th style={{ padding: '0.6rem 0.9rem' }}>Executing MDA</th>
                         <th style={{ padding: '0.6rem 0.9rem' }}>6-Ledger &amp; OAuGF</th>
                         <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>Awards</th>
@@ -1679,7 +1679,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                             <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right' }}>
                               {formatNairaCompact(m.totalAwardedNaira)}
                             </td>
-                            <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', color: '#b45309', fontWeight: 600 }}>
+                            <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', color: 'var(--badge-medium-text)', fontWeight: 600 }}>
                               {formatNairaCompact(m.nonCompetitiveAwardedNaira)} ({m.nonCompetitiveCount})
                             </td>
                             <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', fontWeight: 700 }}>
@@ -1715,7 +1715,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                     <thead>
-                      <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                      <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                         <th style={{ padding: '0.6rem 0.9rem' }}>FY / OCID</th>
                         <th style={{ padding: '0.6rem 0.9rem' }}>MDA &amp; Method</th>
                         <th style={{ padding: '0.6rem 0.9rem' }}>Contract Title</th>
@@ -1777,9 +1777,9 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                                     fontWeight: 700,
                                     padding: '0.08rem 0.36rem',
                                     borderRadius: '4px',
-                                    backgroundColor: '#fffbeb',
-                                    color: '#92400e',
-                                    border: '1px solid #fde68a',
+                                    backgroundColor: 'var(--orange-bg)',
+                                    color: 'var(--badge-medium-text)',
+                                    border: '1px solid var(--amber-border)',
                                   }}
                                 >
                                   {c.procurementMethod}
@@ -1848,9 +1848,9 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                                       fontSize: '0.73rem',
                                       padding: '0.18rem 0.48rem',
                                       borderRadius: '5px',
-                                      border: '1px solid #bfdbfe',
-                                      backgroundColor: '#eff6ff',
-                                      color: '#1d4ed8',
+                                      border: '1px solid var(--blue-border)',
+                                      backgroundColor: 'var(--blue-bg)',
+                                      color: 'var(--blue-primary)',
                                       fontWeight: 700,
                                       cursor: 'pointer',
                                       textAlign: 'left',
@@ -1877,7 +1877,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                                   )}
                                 </div>
                               ) : (
-                                <span style={{ fontSize: '0.72rem', color: '#64748b' }}>
+                                <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                                   Vendor undisclosed in award release
                                 </span>
                               )}
@@ -1888,8 +1888,8 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                             <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right' }}>
                               {riskView === 'overruns' ? (
                                 <>
-                                  <div style={{ fontWeight: 700, color: '#b91c1c' }}>{formatNairaCompact(c.paidNaira)}</div>
-                                  <div style={{ fontSize: '0.67rem', color: '#b91c1c' }}>
+                                  <div style={{ fontWeight: 700, color: 'var(--badge-high-text)' }}>{formatNairaCompact(c.paidNaira)}</div>
+                                  <div style={{ fontSize: '0.67rem', color: 'var(--badge-high-text)' }}>
                                     +{formatNairaCompact(c.overrunDeltaNaira || 0)}
                                     {c.overrunPct ? ` (+${c.overrunPct}%)` : ''}
                                   </div>
@@ -1922,7 +1922,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
       {subTab === 'contractors' && (
         contractorsData && contractorsData.status === 'VERIFIED_CONTRACTORS_LEADERBOARD' ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
-            <div className="dossier-card" style={{ padding: '0.85rem 1.15rem', backgroundColor: '#f8fafc', fontSize: '0.78rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div className="dossier-card" style={{ padding: '0.85rem 1.15rem', backgroundColor: 'var(--bg-secondary)', fontSize: '0.78rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Info size={16} color="#059669" style={{ flexShrink: 0 }} />
               <span>{contractorsData.coverageNote}</span>
             </div>
@@ -1944,14 +1944,14 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
               </div>
               <div className="dossier-card" style={{ padding: '1rem 1.2rem' }}>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Total Contracted Value</div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: '#047857' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--banner-green-text)' }}>
                   {formatNairaCompact(contractorsData.totalContractedNaira)}
                 </div>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Cumulative awarded amount</div>
               </div>
               <div className="dossier-card" style={{ padding: '1rem 1.2rem' }}>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Repeat Contractors</div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: '#b45309' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                   {contractorsData.repeatContractorsCount.toLocaleString()}
                 </div>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Contracted 2 or more times</div>
@@ -1985,7 +1985,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                     aria-label="Sort contractors by"
                     value={contractorSort}
                     onChange={(e) => setContractorSort(e.target.value as 'amount' | 'count' | 'govspend' | 'mdas' | 'convergence')}
-                    style={{ padding: '0.4rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)', fontSize: '0.78rem', backgroundColor: '#ffffff' }}
+                    style={{ padding: '0.4rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)', fontSize: '0.78rem', backgroundColor: 'var(--card-bg)' }}
                   >
                     <option value="amount">Highest Total Contracted (₦)</option>
                     <option value="convergence">Most Convergent Flags (6-Ledger)</option>
@@ -2026,7 +2026,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                   <thead>
-                    <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                    <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                       <th style={{ padding: '0.6rem 0.9rem', width: '52px' }}>#</th>
                       <th style={{ padding: '0.6rem 0.9rem' }}>Contractor &amp; BPP ID</th>
                       <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>Times Contracted</th>
@@ -2095,9 +2095,9 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                                       fontWeight: 600,
                                       padding: '0.06rem 0.32rem',
                                       borderRadius: '4px',
-                                      backgroundColor: '#f8fafc',
-                                      color: '#475569',
-                                      border: '1px solid #cbd5e1',
+                                      backgroundColor: 'var(--bg-secondary)',
+                                      color: 'var(--text-secondary)',
+                                      border: '1px solid var(--border-strong)',
                                     }}
                                   >
                                     {formatConvergenceFlagLabel(fl)}
@@ -2123,7 +2123,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                           <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right', fontWeight: 700 }}>
                             {formatNairaCompact(c.totalContractedNaira)}
                           </td>
-                          <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right', color: '#047857' }}>
+                          <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right', color: 'var(--banner-green-text)' }}>
                             {c.govspendPaidNaira ? (
                               <div>
                                 <div style={{ fontWeight: 700 }}>{formatNairaCompact(c.govspendPaidNaira)}</div>
@@ -2205,14 +2205,14 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
               </div>
               <div className="dossier-card" style={{ padding: '1rem 1.2rem' }}>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Total Cash Disbursed</div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: '#047857' }}>{formatNairaCompact(govData.totalDisbursedNaira)}</div>
+                <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--banner-green-text)' }}>{formatNairaCompact(govData.totalDisbursedNaira)}</div>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                   {govData.uniqueOrganizationsCount.toLocaleString()} MDAs · {govData.uniqueBeneficiariesCount.toLocaleString()} beneficiaries
                 </div>
               </div>
               <div className="dossier-card" style={{ padding: '1rem 1.2rem' }}>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Same-Day Split Clusters</div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: '#b45309' }}>{govData.splitAlertTotalClusters.toLocaleString()}</div>
+                <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>{govData.splitAlertTotalClusters.toLocaleString()}</div>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>3+ vouchers same MDA + beneficiary + day</div>
               </div>
               <div className="dossier-card" style={{ padding: '1rem 1.2rem' }}>
@@ -2232,9 +2232,9 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                     className="editorial-pill font-mono"
                     title={`${getCoverageCaveatMeta(2018).treasuryPartialNote} ${getCoverageCaveatMeta(2026).treasuryPartialNote}`}
                     style={{
-                      backgroundColor: '#fffbeb',
-                      color: '#92400e',
-                      borderColor: '#fde68a',
+                      backgroundColor: 'var(--orange-bg)',
+                      color: 'var(--badge-medium-text)',
+                      borderColor: 'var(--amber-border)',
                       fontSize: '0.67rem',
                       fontWeight: 700,
                     }}
@@ -2266,7 +2266,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                     <thead>
-                      <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                      <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                         <th style={{ padding: '0.6rem 0.9rem' }}>Contractor / Beneficiary</th>
                         <th style={{ padding: '0.6rem 0.9rem' }}>BPP ID</th>
                         <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>NOCOPO Awards</th>
@@ -2304,7 +2304,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                           <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right' }}>{x.nocopoAwardCount}</td>
                           <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right' }}>{formatNairaCompact(x.nocopoAwardedNaira)}</td>
                           <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right' }}>{x.govspendPaymentCount.toLocaleString()}</td>
-                          <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right', fontWeight: 700, color: '#047857' }}>
+                          <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right', fontWeight: 700, color: 'var(--banner-green-text)' }}>
                             {formatNairaCompact(x.govspendPaidNaira)}
                           </td>
                         </tr>
@@ -2343,7 +2343,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                     <thead>
-                      <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                      <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                         <th style={{ padding: '0.6rem 0.9rem' }}>Date / Voucher</th>
                         <th style={{ padding: '0.6rem 0.9rem' }}>MDA (Payer Code)</th>
                         <th style={{ padding: '0.6rem 0.9rem' }}>Beneficiary</th>
@@ -2386,7 +2386,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                           <td style={{ padding: '0.55rem 0.9rem', maxWidth: '320px' }}>
                             <ExpandableText text={p.description} maxChars={140} />
                           </td>
-                          <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right', fontWeight: 700, color: '#047857' }}>
+                          <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right', fontWeight: 700, color: 'var(--banner-green-text)' }}>
                             {formatNairaCompact(p.amountNaira)}
                           </td>
                         </tr>
@@ -2398,7 +2398,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                     <thead>
-                      <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                      <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                         <th style={{ padding: '0.6rem 0.9rem' }}>Date</th>
                         <th style={{ padding: '0.6rem 0.9rem' }}>Paying MDA</th>
                         <th style={{ padding: '0.6rem 0.9rem' }}>Beneficiary (Split Cluster)</th>
@@ -2436,7 +2436,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                             </div>
                           </td>
                           <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right' }}>{s.voucherCount}</td>
-                          <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right', fontWeight: 700, color: '#b45309' }}>
+                          <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', textAlign: 'right', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                             {formatNairaCompact(s.totalAmountNaira)}
                           </td>
                         </tr>
@@ -2449,7 +2449,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
           </div>
         ) : (
           <div className="dossier-card" style={{ padding: '1.6rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: '#b45309', fontWeight: 700 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: 'var(--badge-medium-text)', fontWeight: 700 }}>
               <Info size={18} /> GovSpend Open Treasury Summary Not Yet Indexed
             </div>
             <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.55 }}>

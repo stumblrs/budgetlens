@@ -180,7 +180,7 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
       case 'classrooms':
         return <GraduationCap size={20} style={{ color: '#059669' }} />;
       default:
-        return <Box size={20} style={{ color: '#475569' }} />;
+        return <Box size={20} style={{ color: 'var(--text-secondary)' }} />;
     }
   };
 
@@ -508,20 +508,20 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
           <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
             MDA Repeat-Buy Cycles
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.25rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.25rem' }}>
             {filteredAlerts.length.toLocaleString()} Alerts
           </div>
           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Same MDA re-procuring inside asset lifespan</div>
         </div>
 
-        <div className="dossier-card" style={{ padding: '1rem 1.2rem', borderColor: '#fde68a', backgroundColor: '#fffbeb' }}>
-          <div style={{ fontSize: '0.7rem', color: '#92400e', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>
+        <div className="dossier-card" style={{ padding: '1rem 1.2rem', borderColor: 'var(--amber-border)', backgroundColor: 'var(--orange-bg)' }}>
+          <div style={{ fontSize: '0.7rem', color: 'var(--badge-medium-text)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>
             EE v3.0 Lifespan &amp; OAuGF Link
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#b45309', marginTop: '0.25rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--badge-medium-text)', marginTop: '0.25rem' }}>
             {(repeatAssetRule?.allYearsCount ?? 6606).toLocaleString('en-US')} Hits
           </div>
-          <div className="font-mono" style={{ fontSize: '0.69rem', color: '#78350f' }}>
+          <div className="font-mono" style={{ fontSize: '0.69rem', color: 'var(--badge-medium-text)' }}>
             {fmtNaira(repeatAssetRule?.allYearsAmountNaira ?? 1735641428700)} · {(oaugfIndex?.headline?.categoryCounts?.['Internal Control & Asset Management'] ?? 0).toLocaleString('en-US')} OAuGF Asset / {(oaugfIndex?.headline?.categoryCounts?.['Unvouched / Missing Payment Vouchers'] ?? 0).toLocaleString('en-US')} Unvouched
           </div>
         </div>
@@ -688,7 +688,7 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                         <h3 className="font-editorial" style={{ fontSize: '1.08rem', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
                           {item.label}
                         </h3>
-                        <span style={{ fontSize: '0.68rem', padding: '0.1rem 0.45rem', borderRadius: '4px', backgroundColor: '#f1f5f9', color: '#475569', fontWeight: 600 }}>
+                        <span style={{ fontSize: '0.68rem', padding: '0.1rem 0.45rem', borderRadius: '4px', backgroundColor: 'var(--bg-primary)', color: 'var(--text-secondary)', fontWeight: 600 }}>
                           {item.categoryGroup}
                         </span>
                       </div>
@@ -723,7 +723,7 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                 </div>
 
                 {isExpanded && (
-                  <div style={{ padding: '1.1rem 1.25rem', borderTop: '1px solid var(--border-subtle)', backgroundColor: '#ffffff', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                  <div style={{ padding: '1.1rem 1.25rem', borderTop: '1px solid var(--border-subtle)', backgroundColor: 'var(--card-bg)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                     {/* Year-by-year antiquity chips */}
                     <div>
                       <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.45rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
@@ -770,7 +770,7 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                               <td style={{ padding: '0.48rem 0.65rem', color: 'var(--text-primary)' }}>
                                 <div><ExpandableText text={rec.projectName} maxChars={150} /></div>
                                 {rec.impliedUnitCostNaira ? (
-                                  <span className="font-mono tabular-nums" style={{ fontSize: '0.68rem', color: '#b45309', fontWeight: 600 }}>
+                                  <span className="font-mono tabular-nums" style={{ fontSize: '0.68rem', color: 'var(--badge-medium-text)', fontWeight: 600 }}>
                                     Implied unit cost: {fmtNaira(rec.impliedUnitCostNaira)}
                                   </span>
                                 ) : null}
@@ -822,7 +822,7 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                         {mdaProf && mdaProf.ra.length > 0 && (
                           <span
                             className="font-mono"
-                            style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: '4px', backgroundColor: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca' }}
+                            style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: '4px', backgroundColor: 'var(--badge-high-bg)', color: 'var(--badge-high-text)', border: '1px solid var(--rose-border)' }}
                           >
                             EE v3.0 Repeat Lifespan Rule
                           </span>
@@ -848,7 +848,7 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                       <div style={{ textAlign: 'right' }}>
-                        <div className="font-mono tabular-nums" style={{ fontSize: '1.1rem', fontWeight: 700, color: '#b91c1c' }}>
+                        <div className="font-mono tabular-nums" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                           {fmtNaira(alert.totalSpendNaira)}
                         </div>
                         <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>Cumulative Spend</div>

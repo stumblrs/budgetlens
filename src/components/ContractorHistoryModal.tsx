@@ -349,7 +349,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
               {networkContext?.captiveMdaLabel && (
                 <span
                   className="editorial-pill font-mono"
-                  style={{ backgroundColor: '#fef2f2', color: '#b91c1c', borderColor: '#fecaca' }}
+                  style={{ backgroundColor: 'var(--badge-high-bg)', color: 'var(--badge-high-text)', borderColor: 'var(--rose-border)' }}
                 >
                   Captive MDA: {networkContext.captiveMdaLabel}
                 </span>
@@ -357,7 +357,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
               {networkContext?.multiMdaCount && networkContext.multiMdaCount >= 5 && (
                 <span
                   className="editorial-pill font-mono"
-                  style={{ backgroundColor: '#eff6ff', color: '#1d4ed8', borderColor: '#bfdbfe' }}
+                  style={{ backgroundColor: 'var(--blue-bg)', color: 'var(--blue-primary)', borderColor: 'var(--blue-border)' }}
                 >
                   Multi-MDA ({networkContext.multiMdaCount} MDAs)
                 </span>
@@ -365,7 +365,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
               {networkContext?.payoutDiscrepancyPct && networkContext.payoutDiscrepancyPct > 125 && (
                 <span
                   className="editorial-pill font-mono"
-                  style={{ backgroundColor: '#fffbeb', color: '#b45309', borderColor: '#fde68a' }}
+                  style={{ backgroundColor: 'var(--orange-bg)', color: 'var(--badge-medium-text)', borderColor: 'var(--amber-border)' }}
                 >
                   Treasury {networkContext.payoutDiscrepancyPct.toFixed(0)}% of NOCOPO
                 </span>
@@ -421,7 +421,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
             </div>
             <div style={{ padding: '0.85rem 1rem', borderRadius: '8px', backgroundColor: 'var(--bg-canvas)', border: '1px solid var(--border-subtle)' }}>
               <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Total Contracted</div>
-              <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#047857' }}>
+              <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--banner-green-text)' }}>
                 {formatNairaCompact(totalContractedNaira)}
               </div>
             </div>
@@ -492,7 +492,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
             <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.55rem 0.85rem', whiteSpace: 'nowrap' }}>FY / Award Date</th>
                     <th style={{ padding: '0.55rem 0.85rem' }}>Project / Contract Title</th>
                     <th style={{ padding: '0.55rem 0.85rem' }}>Ministry / Agency</th>
@@ -535,7 +535,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
                         <td className="font-mono tabular-nums" style={{ padding: '0.52rem 0.85rem', textAlign: 'right', fontWeight: 700, verticalAlign: 'top' }}>
                           {formatNairaCompact(row.contractAwardNaira)}
                         </td>
-                        <td className="font-mono tabular-nums" style={{ padding: '0.52rem 0.85rem', textAlign: 'right', color: '#047857', fontWeight: 600, verticalAlign: 'top' }}>
+                        <td className="font-mono tabular-nums" style={{ padding: '0.52rem 0.85rem', textAlign: 'right', color: 'var(--banner-green-text)', fontWeight: 600, verticalAlign: 'top' }}>
                           {row.totalPaidNaira > 0 ? formatNairaCompact(row.totalPaidNaira) : '—'}
                         </td>
                       </tr>
@@ -548,7 +548,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
             <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.55rem 0.85rem', whiteSpace: 'nowrap' }}>Date / Voucher</th>
                     <th style={{ padding: '0.55rem 0.85rem' }}>Paying MDA</th>
                     <th style={{ padding: '0.55rem 0.85rem' }}>Description</th>
@@ -576,7 +576,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
                         <td style={{ padding: '0.52rem 0.85rem', maxWidth: '360px', verticalAlign: 'top' }}>
                           <ExpandableText text={p.description || '—'} maxChars={150} />
                         </td>
-                        <td className="font-mono tabular-nums" style={{ padding: '0.52rem 0.85rem', textAlign: 'right', fontWeight: 700, color: '#047857', verticalAlign: 'top' }}>
+                        <td className="font-mono tabular-nums" style={{ padding: '0.52rem 0.85rem', textAlign: 'right', fontWeight: 700, color: 'var(--banner-green-text)', verticalAlign: 'top' }}>
                           {formatNairaCompact(p.amountNaira)}
                         </td>
                       </tr>
@@ -590,7 +590,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
             <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.55rem 0.85rem', whiteSpace: 'nowrap' }}>Date / Tranche</th>
                     <th style={{ padding: '0.55rem 0.85rem' }}>Road Description (NEITI RITC)</th>
                     <th style={{ padding: '0.55rem 0.85rem', textAlign: 'right' }}>Local Amount (₦)</th>
@@ -609,7 +609,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
                       <td style={{ padding: '0.52rem 0.85rem', maxWidth: '380px' }}>
                         <ExpandableText text={rp.roadDescription || '—'} maxChars={150} />
                         {rp.matchedBudgetCount > 0 && (
-                          <div className="font-mono" style={{ fontSize: '0.67rem', color: '#b45309', marginTop: '0.15rem' }}>
+                          <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--badge-medium-text)', marginTop: '0.15rem' }}>
                             {rp.matchedBudgetCount} Works Budget Corridor Match(es)
                           </div>
                         )}
@@ -617,7 +617,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
                       <td className="font-mono tabular-nums" style={{ padding: '0.52rem 0.85rem', textAlign: 'right', fontWeight: 700 }}>
                         {formatNairaCompact(rp.amountLocal)}
                       </td>
-                      <td className="font-mono tabular-nums" style={{ padding: '0.52rem 0.85rem', textAlign: 'right', color: '#047857', fontWeight: 600 }}>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.52rem 0.85rem', textAlign: 'right', color: 'var(--banner-green-text)', fontWeight: 600 }}>
                         ${Math.round(rp.amountUsd || 0).toLocaleString()}
                       </td>
                     </tr>

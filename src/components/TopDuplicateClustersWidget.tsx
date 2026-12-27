@@ -45,9 +45,9 @@ export const TopDuplicateClustersWidget: React.FC<Props> = ({
             className="font-mono tabular-nums"
             style={{
               fontSize: '0.7rem',
-              backgroundColor: '#fffbeb',
-              color: '#b45309',
-              border: '1px solid #fde68a',
+              backgroundColor: 'var(--orange-bg)',
+              color: 'var(--badge-medium-text)',
+              border: '1px solid var(--amber-border)',
               fontWeight: 700,
               padding: '0.18rem 0.5rem',
               borderRadius: '4px',

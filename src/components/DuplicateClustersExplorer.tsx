@@ -227,12 +227,12 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
       return { bg: '#faf5ff', color: '#7e22ce', border: '#e9d5ff' };
     }
     if (pattern === 'Cross-MDA Duplicate') {
-      return { bg: '#fef2f2', color: '#b91c1c', border: '#fecaca' };
+      return { bg: '#fef2f2', color: 'var(--badge-high-text)', border: '#fecaca' };
     }
     if (pattern === 'Same-MDA Split') {
-      return { bg: '#fffbeb', color: '#b45309', border: '#fde68a' };
+      return { bg: '#fffbeb', color: 'var(--badge-medium-text)', border: '#fde68a' };
     }
-    return { bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe' };
+    return { bg: '#eff6ff', color: 'var(--blue-primary)', border: '#bfdbfe' };
   };
 
   const handleExport = async (fmt: 'pdf' | 'docx') => {
@@ -340,7 +340,7 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
             Clustered Exposure
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: '#b45309', marginTop: '0.25rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--badge-medium-text)', marginTop: '0.25rem' }}>
             {formatNairaCompact(stats.totalValue)}
           </div>
           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Combined value in clusters</div>
@@ -350,7 +350,7 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
             Paid-on-Paper / NASS Inserted
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.25rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.25rem' }}>
             {stats.paidOnPaperClusterCount} / {stats.billInsertedClusterCount}
           </div>
           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
@@ -432,7 +432,7 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
                 padding: '0.38rem 0.65rem',
                 borderRadius: '6px',
                 border: '1px solid var(--border-subtle)',
-                backgroundColor: '#ffffff',
+                backgroundColor: 'var(--card-bg)',
                 fontSize: '0.76rem',
                 fontWeight: 600,
                 color: 'var(--text-primary)',
@@ -567,9 +567,9 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
                               style={{
                                 fontSize: '0.62rem',
                                 fontWeight: 700,
-                                backgroundColor: '#fffbeb',
-                                color: '#b45309',
-                                border: '1px solid #fde68a',
+                                backgroundColor: 'var(--orange-bg)',
+                                color: 'var(--badge-medium-text)',
+                                border: '1px solid var(--amber-border)',
                                 padding: '0.08rem 0.4rem',
                                 borderRadius: '4px',
                               }}
@@ -583,9 +583,9 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
                               style={{
                                 fontSize: '0.62rem',
                                 fontWeight: 700,
-                                backgroundColor: '#fef2f2',
-                                color: '#991b1b',
-                                border: '1px solid #fecaca',
+                                backgroundColor: 'var(--badge-high-bg)',
+                                color: 'var(--badge-high-text)',
+                                border: '1px solid var(--rose-border)',
                                 padding: '0.08rem 0.4rem',
                                 borderRadius: '4px',
                               }}
@@ -599,9 +599,9 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
                               style={{
                                 fontSize: '0.62rem',
                                 fontWeight: 700,
-                                backgroundColor: '#eff6ff',
+                                backgroundColor: 'var(--blue-bg)',
                                 color: '#1e40af',
-                                border: '1px solid #bfdbfe',
+                                border: '1px solid var(--blue-border)',
                                 padding: '0.08rem 0.4rem',
                                 borderRadius: '4px',
                               }}
@@ -676,9 +676,9 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
                           {isPinned(`duplicate_cluster:${financialYear}:${cluster.id}`) ? 'Pinned to Casebook' : 'Pin Cluster to Casebook'}
                         </button>
                       </div>
-                      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', backgroundColor: '#ffffff', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--border-subtle)' }}>
+                      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', backgroundColor: 'var(--card-bg)', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--border-subtle)' }}>
                         <thead>
-                          <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', textAlign: 'left' }}>
+                          <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', textAlign: 'left' }}>
                             <th style={{ padding: '0.55rem 0.75rem' }}>Code</th>
                             <th style={{ padding: '0.55rem 0.75rem' }}>Line Item</th>
                             <th style={{ padding: '0.55rem 0.75rem' }}>MDA</th>
@@ -723,12 +723,12 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
                                       </span>
                                     )}
                                     {ib?.billInserted && (
-                                      <span className="font-mono" style={{ fontSize: '0.6rem', fontWeight: 700, backgroundColor: '#fffbeb', color: '#b45309', border: '1px solid #fde68a', padding: '0.06rem 0.34rem', borderRadius: '4px' }}>
+                                      <span className="font-mono" style={{ fontSize: '0.6rem', fontWeight: 700, backgroundColor: 'var(--orange-bg)', color: 'var(--badge-medium-text)', border: '1px solid var(--amber-border)', padding: '0.06rem 0.34rem', borderRadius: '4px' }}>
                                         NASS INSERTED
                                       </span>
                                     )}
                                     {ib?.mdaOaugfIssues > 0 && (
-                                      <span className="font-mono" style={{ fontSize: '0.6rem', fontWeight: 700, backgroundColor: '#fef2f2', color: '#991b1b', border: '1px solid #fecaca', padding: '0.06rem 0.34rem', borderRadius: '4px' }}>
+                                      <span className="font-mono" style={{ fontSize: '0.6rem', fontWeight: 700, backgroundColor: 'var(--badge-high-bg)', color: 'var(--badge-high-text)', border: '1px solid var(--rose-border)', padding: '0.06rem 0.34rem', borderRadius: '4px' }}>
                                         OAuGF:{ib.mdaOaugfIssues}
                                       </span>
                                     )}
@@ -769,7 +769,7 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              style={{ padding: '0.3rem 0.65rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: '#ffffff', color: safePage <= 1 ? 'var(--text-muted)' : 'var(--text-primary)', fontWeight: 600, cursor: safePage <= 1 ? 'default' : 'pointer' }}
+              style={{ padding: '0.3rem 0.65rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--card-bg)', color: safePage <= 1 ? 'var(--text-muted)' : 'var(--text-primary)', fontWeight: 600, cursor: safePage <= 1 ? 'default' : 'pointer' }}
             >
               Prev
             </button>
@@ -780,7 +780,7 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              style={{ padding: '0.3rem 0.65rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: '#ffffff', color: safePage >= totalPages ? 'var(--text-muted)' : 'var(--text-primary)', fontWeight: 600, cursor: safePage >= totalPages ? 'default' : 'pointer' }}
+              style={{ padding: '0.3rem 0.65rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--card-bg)', color: safePage >= totalPages ? 'var(--text-muted)' : 'var(--text-primary)', fontWeight: 600, cursor: safePage >= totalPages ? 'default' : 'pointer' }}
             >
               Next
             </button>

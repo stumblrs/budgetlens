@@ -733,10 +733,10 @@ export function App() {
                           activeTab === 'agencies' || activeTab === 'network' ? (
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                               <div>
-                                <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                                   <Building2 color="#10b981" /> Official Ministries & Verbatim MDAs ({selectedYear})
                                 </h2>
-                                <p style={{ fontSize: '0.8rem', color: '#64748b' }}>
+                                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                                   Verbatim breakdown of top executing federal ministries and agencies
                                 </p>
                               </div>
@@ -767,17 +767,17 @@ export function App() {
                               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
                                   <div>
-                                    <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                    <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                                       <ShieldCheck color="#10b981" /> Forensic Evidence Engine &amp; Rule Matrix ({selectedYear})
                                     </h2>
-                                    <p style={{ fontSize: '0.8rem', color: '#64748b' }}>
+                                    <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                                       Live criteria-based verification engine flagging luxury vehicle fleets, palace renovations, and non-essential line items
                                     </p>
                                   </div>
                                   {isScanningForensics && (
                                     <span
                                       className="editorial-pill font-mono"
-                                      style={{ backgroundColor: 'var(--emerald-bg)', color: '#047857', borderColor: '#a7f3d0' }}
+                                      style={{ backgroundColor: 'var(--emerald-bg)', color: 'var(--banner-green-text)', borderColor: 'var(--emerald-border)' }}
                                     >
                                       Scanning {extractedProjects.length.toLocaleString()} line items...
                                     </span>
@@ -855,7 +855,7 @@ export function App() {
                                         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                                           <span
                                             className="editorial-pill font-mono"
-                                            style={{ backgroundColor: 'var(--emerald-bg)', color: '#047857', borderColor: '#a7f3d0' }}
+                                            style={{ backgroundColor: 'var(--emerald-bg)', color: 'var(--banner-green-text)', borderColor: 'var(--emerald-border)' }}
                                           >
                                             Scanning {extractedProjects.length.toLocaleString()} line items...
                                           </span>

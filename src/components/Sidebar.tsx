@@ -326,7 +326,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <p
                     className="font-mono"
                     style={{
-                      color: '#64748b',
+                      color: 'var(--text-muted)',
                       fontSize: '0.58rem',
                       letterSpacing: '0.07em',
                       textTransform: 'uppercase',
@@ -346,7 +346,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   className="font-mono desktop-sidebar-icon"
                   style={{
                     fontSize: '0.58rem',
-                    color: '#64748b',
+                    color: 'var(--text-muted)',
                     backgroundColor: 'rgba(255, 255, 255, 0.04)',
                     border: '1px solid rgba(255, 255, 255, 0.08)',
                     borderRadius: '5px',
@@ -515,7 +515,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         fontSize: '0.58rem',
                         fontWeight: 700,
                         letterSpacing: '0.1em',
-                        color: '#64748b',
+                        color: 'var(--text-muted)',
                         flexShrink: 0,
                       }}
                     >
@@ -742,7 +742,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           display: 'flex',
                           justifyContent: 'space-between',
                           fontSize: '0.6rem',
-                          color: '#64748b',
+                          color: 'var(--text-muted)',
                           marginTop: '0.38rem',
                         }}
                       >

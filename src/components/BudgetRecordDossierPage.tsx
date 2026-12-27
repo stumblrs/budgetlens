@@ -522,7 +522,7 @@ export const BudgetRecordDossierPage: React.FC<BudgetRecordDossierPageProps> = (
                 padding: '0.6rem',
                 borderRadius: '6px',
                 border: '1px solid var(--border-color)',
-                backgroundColor: '#f8fafc',
+                backgroundColor: 'var(--bg-secondary)',
                 resize: 'none',
               }}
             />
@@ -554,7 +554,7 @@ export const BudgetRecordDossierPage: React.FC<BudgetRecordDossierPageProps> = (
                 padding: '0.6rem',
                 borderRadius: '6px',
                 border: '1px solid var(--border-color)',
-                backgroundColor: '#f8fafc',
+                backgroundColor: 'var(--bg-secondary)',
                 resize: 'none',
               }}
             />

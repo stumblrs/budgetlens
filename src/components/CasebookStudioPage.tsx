@@ -42,9 +42,9 @@ function formatNairaCompact(amt: number): string {
 }
 
 const LEDGER_TAG_STYLES: Record<CasebookLedgerTag, { bg: string; color: string; border: string }> = {
-  'OAuGF Query': { bg: '#fef2f2', color: '#991b1b', border: '#fecaca' },
+  'OAuGF Query': { bg: '#fef2f2', color: 'var(--badge-high-text)', border: '#fecaca' },
   'Treasury Cash': { bg: '#fff1f2', color: '#be123c', border: '#fecdd3' },
-  'Bill Insertion': { bg: '#fffbeb', color: '#92400e', border: '#fde68a' },
+  'Bill Insertion': { bg: '#fffbeb', color: 'var(--badge-medium-text)', border: '#fde68a' },
   'Paid on Paper': { bg: '#fee2e2', color: '#7f1d1d', border: '#fca5a5' },
   'Compound Risk': { bg: '#fdf4ff', color: '#86198f', border: '#f5d0fe' },
   'Zombie Lineage': { bg: '#eff6ff', color: '#1e40af', border: '#bfdbfe' },
@@ -290,7 +290,7 @@ export const CasebookStudioPage: React.FC = () => {
           <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>
             Cumulative Exposure
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.45rem', fontWeight: 700, color: '#b45309', marginTop: '0.2rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.45rem', fontWeight: 700, color: 'var(--badge-medium-text)', marginTop: '0.2rem' }}>
             {formatNairaCompact(metrics.totalExposureNaira)}
           </div>
         </div>
@@ -310,11 +310,11 @@ export const CasebookStudioPage: React.FC = () => {
             {metrics.uniqueMdasCount}
           </div>
         </div>
-        <div className="dossier-card" style={{ padding: '1rem 1.2rem', borderColor: '#fecaca', backgroundColor: '#fef2f2' }}>
-          <div style={{ fontSize: '0.7rem', color: '#991b1b', textTransform: 'uppercase', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+        <div className="dossier-card" style={{ padding: '1rem 1.2rem', borderColor: 'var(--rose-border)', backgroundColor: 'var(--badge-high-bg)' }}>
+          <div style={{ fontSize: '0.7rem', color: 'var(--badge-high-text)', textTransform: 'uppercase', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <Scale size={12} /> 6-Ledger Cross-Links
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.45rem', fontWeight: 800, color: '#991b1b', marginTop: '0.2rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--badge-high-text)', marginTop: '0.2rem' }}>
             {metrics.crossLedgerTaggedCount}
           </div>
         </div>
@@ -323,7 +323,7 @@ export const CasebookStudioPage: React.FC = () => {
       {/* 6-Ledger Provenance Filter Strip */}
       {enrichedPins.length > 0 && (
         <div className="dossier-card" style={{ padding: '0.75rem 1.1rem', display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
-          <span className="font-mono" style={{ fontSize: '0.68rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '0.3rem', marginRight: '0.25rem' }}>
+          <span className="font-mono" style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '0.3rem', marginRight: '0.25rem' }}>
             <ShieldAlert size={13} color="#059669" /> Filter by 6-Ledger Signal:
           </span>
           <button
@@ -389,10 +389,10 @@ export const CasebookStudioPage: React.FC = () => {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap' }}>
                 <div>
                   <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '0.25rem' }}>
-                    <span className="font-mono" style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b' }}>
+                    <span className="font-mono" style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)' }}>
                       #{idx + 1}
                     </span>
-                    <span className="editorial-pill font-mono" style={{ backgroundColor: '#ecfdf5', color: '#047857', borderColor: '#a7f3d0' }}>
+                    <span className="editorial-pill font-mono" style={{ backgroundColor: 'var(--emerald-bg)', color: 'var(--banner-green-text)', borderColor: 'var(--emerald-border)' }}>
                       FY {pin.financialYear} · {pin.presidentName}
                     </span>
                     <span className="editorial-pill font-mono">{pin.kind}</span>
@@ -420,7 +420,7 @@ export const CasebookStudioPage: React.FC = () => {
                       );
                     })}
                     {prov?.mdaIntegrityGrade && prov.mdaIntegrityGrade !== 'N/A' && (
-                      <span className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, color: '#475569' }}>
+                      <span className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
                         MDA Grade {prov.mdaIntegrityGrade}
                       </span>
                     )}
@@ -434,7 +434,7 @@ export const CasebookStudioPage: React.FC = () => {
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                  <span className="font-mono tabular-nums" style={{ fontSize: '1.05rem', fontWeight: 700, color: '#047857' }}>
+                  <span className="font-mono tabular-nums" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--banner-green-text)' }}>
                     {formatNairaCompact(pin.amountNaira)}
                   </span>
                   <button type="button" onClick={() => movePin(pin.pinId, 'up')} className="editorial-btn" style={{ padding: '0.28rem 0.45rem' }}>
@@ -451,7 +451,7 @@ export const CasebookStudioPage: React.FC = () => {
 
               {/* 6-Ledger Provenance Toggle Bar */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.32rem', alignItems: 'center', paddingTop: '0.15rem' }}>
-                <span className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, color: '#64748b', marginRight: '0.2rem' }}>
+                <span className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, color: 'var(--text-muted)', marginRight: '0.2rem' }}>
                   6-Ledger Tags:
                 </span>
                 {ALL_CASEBOOK_LEDGER_TAGS.map((tag) => {
@@ -493,7 +493,7 @@ export const CasebookStudioPage: React.FC = () => {
                     borderRadius: '6px',
                     border: '1px solid var(--border-color)',
                     fontSize: '0.76rem',
-                    backgroundColor: '#faf9f6',
+                    backgroundColor: 'var(--card-subtle)',
                     resize: 'vertical',
                   }}
                 />
@@ -518,7 +518,7 @@ export const CasebookStudioPage: React.FC = () => {
                       borderRadius: '6px',
                       border: '1px solid var(--border-color)',
                       fontSize: '0.76rem',
-                      backgroundColor: '#faf9f6',
+                      backgroundColor: 'var(--card-subtle)',
                     }}
                   />
                 </div>

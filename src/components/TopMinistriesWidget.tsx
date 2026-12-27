@@ -198,8 +198,8 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
 
   return (
     <div style={{
-      backgroundColor: '#ffffff',
-      border: '1px solid #e2e8f0',
+      backgroundColor: 'var(--card-bg)',
+      border: '1px solid var(--border-color)',
       borderRadius: '10px',
       padding: '1.25rem',
       display: 'flex',
@@ -212,14 +212,14 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.2rem' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a' }}>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                 Verbatim Ministerial Allocations ({financialYear})
               </h3>
-              <span style={{ fontSize: '0.65rem', backgroundColor: '#e6f4ea', color: '#047857', fontWeight: 700, padding: '0.15rem 0.5rem', borderRadius: '4px', display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
+              <span style={{ fontSize: '0.65rem', backgroundColor: '#e6f4ea', color: 'var(--banner-green-text)', fontWeight: 700, padding: '0.15rem 0.5rem', borderRadius: '4px', display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
                 <ShieldCheck size={11} /> Pages 1–2 PDF
               </span>
             </div>
-            <p style={{ fontSize: '0.725rem', color: '#64748b' }}>
+            <p style={{ fontSize: '0.725rem', color: 'var(--text-muted)' }}>
               Extracted verbatim from Pages 1–2 of official Appropriation Act records
             </p>
           </div>
@@ -237,11 +237,11 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
               width: '100%',
               padding: '0.4rem 0.6rem 0.4rem 2rem',
               fontSize: '0.75rem',
-              border: '1px solid #cbd5e1',
+              border: '1px solid var(--border-strong)',
               borderRadius: '6px',
-              backgroundColor: '#f8fafc',
+              backgroundColor: 'var(--bg-secondary)',
               outline: 'none',
-              color: '#0f172a'
+              color: 'var(--text-primary)'
             }}
           />
         </div>
@@ -249,7 +249,7 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
         {/* 3. MDA List with Share Progress Bars */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', maxHeight: '320px', overflowY: 'auto', paddingRight: '0.2rem' }}>
           {filteredMinistries.length === 0 ? (
-            <div style={{ padding: '1rem', textAlign: 'center', fontSize: '0.75rem', color: '#64748b' }}>
+            <div style={{ padding: '1rem', textAlign: 'center', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
               No ministry matching "{searchQuery}"
             </div>
           ) : (
@@ -262,7 +262,7 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
                   flexDirection: 'column',
                   gap: '0.25rem',
                   padding: '0.45rem 0.6rem',
-                  backgroundColor: '#f8fafc',
+                  backgroundColor: 'var(--bg-secondary)',
                   border: '1px solid #f1f5f9',
                   borderRadius: '6px',
                   cursor: 'pointer',
@@ -271,10 +271,10 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.775rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', minWidth: 0, flex: 1 }}>
-                    <span style={{ fontSize: '0.65rem', fontWeight: 700, backgroundColor: '#e2e8f0', color: '#0f172a', padding: '0.1rem 0.35rem', borderRadius: '4px', flexShrink: 0 }}>
+                    <span style={{ fontSize: '0.65rem', fontWeight: 700, backgroundColor: '#e2e8f0', color: 'var(--text-primary)', padding: '0.1rem 0.35rem', borderRadius: '4px', flexShrink: 0 }}>
                       #{m.rank}
                     </span>
-                    <span style={{ color: '#0f172a', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <span style={{ color: 'var(--text-primary)', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {m.name}
                     </span>
                     {(() => {
@@ -303,7 +303,7 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
                   </div>
 
                   <div style={{ textAlign: 'right', flexShrink: 0, marginLeft: '0.5rem' }}>
-                    <span style={{ color: '#0f172a', fontWeight: 700, fontFamily: 'var(--font-family)', display: 'block' }}>
+                    <span style={{ color: 'var(--text-primary)', fontWeight: 700, fontFamily: 'var(--font-family)', display: 'block' }}>
                       {m.amountFormatted}
                     </span>
                     <span style={{ fontSize: '0.65rem', color: '#10b981', fontWeight: 600 }}>
@@ -345,7 +345,7 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
             type="button"
             onClick={() => handleExportMdas('docx')}
             disabled={ministries.length === 0 || exportingFormat !== null}
-            style={{ backgroundColor: 'transparent', border: 'none', color: '#475569', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.2rem' }}
+            style={{ backgroundColor: 'transparent', border: 'none', color: 'var(--text-secondary)', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.2rem' }}
           >
             <Download size={12} /> {exportingFormat === 'docx' ? 'DOCX...' : 'MDA DOCX'}
           </button>
@@ -371,21 +371,21 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <Building2 size={16} color="#10b981" />
-                <h4 style={{ fontSize: '0.875rem', fontWeight: 700, color: '#0f172a', maxWidth: '240px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <h4 style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-primary)', maxWidth: '240px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {selectedMDA.name}
                 </h4>
               </div>
-              <button onClick={() => setSelectedMDA(null)} style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer' }}>
+              <button onClick={() => setSelectedMDA(null)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
                 <X size={16} />
               </button>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.65rem', backgroundColor: '#f0fdf4', padding: '0.4rem 0.6rem', borderRadius: '6px', border: '1px solid #a7f3d0' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.65rem', backgroundColor: '#f0fdf4', padding: '0.4rem 0.6rem', borderRadius: '6px', border: '1px solid var(--emerald-border)' }}>
               <div>
-                <span style={{ fontSize: '0.65rem', color: '#047857', display: 'block' }}>Verbatim PDF Pages 1–2 Allocation</span>
-                <span style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a' }}>{selectedMDA.amountFormatted}</span>
+                <span style={{ fontSize: '0.65rem', color: 'var(--banner-green-text)', display: 'block' }}>Verbatim PDF Pages 1–2 Allocation</span>
+                <span style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-primary)' }}>{selectedMDA.amountFormatted}</span>
               </div>
-              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#047857' }}>
+              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--banner-green-text)' }}>
                 {selectedMDA.sharePct}% National Share
               </span>
             </div>
@@ -405,7 +405,7 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
                     marginBottom: '0.6rem',
                     padding: '0.45rem 0.6rem',
                     borderRadius: '6px',
-                    backgroundColor: '#f8fafc',
+                    backgroundColor: 'var(--bg-secondary)',
                     border: `1px solid ${gm.border}`,
                     display: 'flex',
                     flexDirection: 'column',
@@ -413,7 +413,7 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.7rem' }}>
-                    <span style={{ fontWeight: 700, color: '#0f172a' }}>
+                    <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
                       Composite Integrity ({selectedMdaScorecard.metricsPresent}/5 pillars)
                     </span>
                     <span className="font-mono" style={{ fontWeight: 700, color: gm.color }}>
@@ -448,22 +448,22 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
             })()}
 
             {/* Top Projects under MDA */}
-            <div style={{ fontSize: '0.725rem', color: '#475569', fontWeight: 600, marginBottom: '0.3rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+            <div style={{ fontSize: '0.725rem', color: 'var(--text-secondary)', fontWeight: 600, marginBottom: '0.3rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
               <Layers size={12} color="#3b82f6" /> Sample Line Item Projects under MDA:
             </div>
 
             {loadingProjects ? (
-              <div style={{ fontSize: '0.75rem', color: '#64748b', padding: '0.5rem 0' }}>Loading line items from PDF...</div>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', padding: '0.5rem 0' }}>Loading line items from PDF...</div>
             ) : mdaProjects.length === 0 ? (
-              <div style={{ fontSize: '0.725rem', color: '#64748b', padding: '0.4rem 0' }}>No standalone line items tagged directly under this MDA header.</div>
+              <div style={{ fontSize: '0.725rem', color: 'var(--text-muted)', padding: '0.4rem 0' }}>No standalone line items tagged directly under this MDA header.</div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                 {mdaProjects.map((p, idx) => (
-                  <div key={idx} style={{ padding: '0.35rem 0.5rem', backgroundColor: '#f8fafc', border: '1px solid #f1f5f9', borderRadius: '4px', fontSize: '0.7rem' }}>
-                    <div style={{ fontWeight: 600, color: '#0f172a', lineHeight: 1.35 }}>
+                  <div key={idx} style={{ padding: '0.35rem 0.5rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid #f1f5f9', borderRadius: '4px', fontSize: '0.7rem' }}>
+                    <div style={{ fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.35 }}>
                       <ExpandableText text={p.projectName} maxChars={130} />
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748b', marginTop: '0.1rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-muted)', marginTop: '0.1rem' }}>
                       <span>Pg. {p.page} · {p.projectCode}</span>
                       <span style={{ fontWeight: 700, color: '#10b981' }}>₦{p.amount.toLocaleString()}</span>
                     </div>

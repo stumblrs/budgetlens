@@ -398,7 +398,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
             <Award size={18} color="#059669" />
-            <h3 className="font-editorial" style={{ margin: 0, fontSize: '1.18rem', fontWeight: 700, color: '#0f172a' }}>
+            <h3 className="font-editorial" style={{ margin: 0, fontSize: '1.18rem', fontWeight: 700, color: 'var(--text-primary)' }}>
               Composite MDA Integrity Scorecard (2009–2026)
             </h3>
             <span
@@ -408,22 +408,22 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                 fontWeight: 700,
                 padding: '0.16rem 0.5rem',
                 borderRadius: '999px',
-                backgroundColor: '#ecfdf5',
-                color: '#047857',
-                border: '1px solid #a7f3d0',
+                backgroundColor: 'var(--emerald-bg)',
+                color: 'var(--banner-green-text)',
+                border: '1px solid var(--emerald-border)',
               }}
             >
               Open Formula · 5 Accountability Pillars
             </span>
           </div>
-          <p style={{ margin: '0.25rem 0 0', fontSize: '0.78rem', color: '#64748b', lineHeight: 1.45 }}>
+          <p style={{ margin: '0.25rem 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
             Transparent 0–100 weighted index combining Legislative Padding Restraint, BIR Capital Execution,
             Open Competitive Bidding, Vendor Diversification, and Treasury Cash Discipline. Uncovered pillars stay{' '}
             <strong>N/A</strong> and are strictly omitted from that agency’s denominator.
           </p>
         </div>
 
-        <div className="font-mono" style={{ fontSize: '0.7rem', color: '#64748b', textAlign: 'right' }}>
+        <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textAlign: 'right' }}>
           <div>{h.awardedContractsAnalyzed.toLocaleString()} awarded NOCOPO contracts</div>
           <div>{h.planningContractsExcluded.toLocaleString()} planning/tender excluded</div>
         </div>
@@ -431,62 +431,62 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
 
       {/* Headline KPIs */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(195px, 1fr))', gap: '0.75rem' }}>
-        <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.75rem 0.9rem' }}>
-          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+        <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0.75rem 0.9rem' }}>
+          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
             Audited MDAs
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', marginTop: '0.15rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.15rem' }}>
             {h.totalScoredMdas.toLocaleString()}
           </div>
-          <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b' }}>
+          <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
             of {h.totalCandidateMdas.toLocaleString()} federal entities
           </div>
         </div>
 
-        <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.75rem 0.9rem' }}>
-          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+        <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0.75rem 0.9rem' }}>
+          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
             4–5 Pillar High-Coverage
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#047857', marginTop: '0.15rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--banner-green-text)', marginTop: '0.15rem' }}>
             {h.strong4PlusPillarCount.toLocaleString()} MDAs
           </div>
-          <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b' }}>
+          <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
             {h.full5PillarCount} with all 5/5 pillars scored
           </div>
         </div>
 
-        <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.75rem 0.9rem' }}>
-          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+        <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0.75rem 0.9rem' }}>
+          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
             Median Integrity Score
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', marginTop: '0.15rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.15rem' }}>
             {h.medianCompositeScore !== null ? `${h.medianCompositeScore.toFixed(1)} / 100` : 'N/A'}
           </div>
-          <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b' }}>
+          <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
             Mean {h.meanCompositeScore !== null ? h.meanCompositeScore.toFixed(1) : 'N/A'} · A:{h.gradeDistribution.A || 0} B:{h.gradeDistribution.B || 0} C:{h.gradeDistribution.C || 0} D:{h.gradeDistribution.D || 0} F:{h.gradeDistribution.F || 0}
           </div>
         </div>
 
-        <div style={{ backgroundColor: '#fef2f2', border: '1px solid #fecaca', borderRadius: '8px', padding: '0.75rem 0.9rem' }}>
-          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: '#991b1b', textTransform: 'uppercase' }}>
+        <div style={{ backgroundColor: 'var(--badge-high-bg)', border: '1px solid var(--rose-border)', borderRadius: '8px', padding: '0.75rem 0.9rem' }}>
+          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--badge-high-text)', textTransform: 'uppercase' }}>
             6-Ledger Convergent MDAs
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.15rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.15rem' }}>
             {(convergenceData?.headline?.highRisk3PlusMdaCount ?? convergentCounts.count3Plus).toLocaleString('en-US')} High-Risk (3+)
           </div>
-          <div className="font-mono" style={{ fontSize: '0.68rem', color: '#991b1b' }}>
+          <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--badge-high-text)' }}>
             {(convergenceData?.headline?.convergentMdaCount ?? convergentCounts.count2Plus).toLocaleString('en-US')} MDAs with 2+ flags
           </div>
         </div>
 
-        <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.75rem 0.9rem' }}>
-          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+        <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0.75rem 0.9rem' }}>
+          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
             4–5 Pillar Leader vs. Laggard
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#047857', marginTop: '0.2rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--banner-green-text)', marginTop: '0.2rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             High: {extremumLeaders.top?.compositeScore?.toFixed(1) ?? 'N/A'} · {extremumLeaders.top?.mdaName || 'N/A'}
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '0.76rem', fontWeight: 600, color: '#b91c1c', marginTop: '0.12rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--badge-high-text)', marginTop: '0.12rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             Low: {extremumLeaders.bottom?.compositeScore?.toFixed(1) ?? 'N/A'} · {extremumLeaders.bottom?.mdaName || 'N/A'}
           </div>
         </div>
@@ -499,18 +499,18 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
           gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
           gap: '0.5rem',
           padding: '0.65rem 0.8rem',
-          backgroundColor: '#faf9f6',
+          backgroundColor: 'var(--card-subtle)',
           border: '1px solid rgba(15, 23, 42, 0.09)',
           borderRadius: '8px',
         }}
       >
         {payload.pillarDefinitions.map((pd) => (
           <div key={pd.key} style={{ fontSize: '0.7rem', lineHeight: 1.35 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, color: '#0f172a' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, color: 'var(--text-primary)' }}>
               <span>{pd.shortLabel}</span>
-              <span className="font-mono" style={{ color: '#047857' }}>{pd.weight} pts</span>
+              <span className="font-mono" style={{ color: 'var(--banner-green-text)' }}>{pd.weight} pts</span>
             </div>
-            <div style={{ color: '#64748b', fontSize: '0.66rem', marginTop: '0.12rem' }}>{pd.sourceLabel}</div>
+            <div style={{ color: 'var(--text-muted)', fontSize: '0.66rem', marginTop: '0.12rem' }}>{pd.sourceLabel}</div>
           </div>
         ))}
       </div>
@@ -528,17 +528,17 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
               width: '100%',
               padding: '0.42rem 0.7rem 0.42rem 2.05rem',
               borderRadius: '6px',
-              border: '1px solid #cbd5e1',
-              backgroundColor: '#f8fafc',
+              border: '1px solid var(--border-strong)',
+              backgroundColor: 'var(--bg-secondary)',
               fontSize: '0.78rem',
-              color: '#0f172a',
+              color: 'var(--text-primary)',
               outline: 'none',
             }}
           />
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
-          <div style={{ display: 'inline-flex', backgroundColor: '#f1f5f9', borderRadius: '6px', padding: '0.18rem', gap: '0.15rem' }}>
+          <div style={{ display: 'inline-flex', backgroundColor: 'var(--bg-primary)', borderRadius: '6px', padding: '0.18rem', gap: '0.15rem' }}>
             {(
               [
                 ['strong4Plus', '4–5 Pillars'],
@@ -566,7 +566,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
             ))}
           </div>
 
-          <div style={{ display: 'inline-flex', backgroundColor: '#f1f5f9', borderRadius: '6px', padding: '0.18rem', gap: '0.12rem' }}>
+          <div style={{ display: 'inline-flex', backgroundColor: 'var(--bg-primary)', borderRadius: '6px', padding: '0.18rem', gap: '0.12rem' }}>
             {(['ALL', 'A', 'B', 'C', 'D', 'F'] as const).map((g) => (
               <button
                 key={g}
@@ -589,7 +589,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
             ))}
           </div>
 
-          <div style={{ display: 'inline-flex', backgroundColor: '#f1f5f9', borderRadius: '6px', padding: '0.18rem', gap: '0.12rem' }}>
+          <div style={{ display: 'inline-flex', backgroundColor: 'var(--bg-primary)', borderRadius: '6px', padding: '0.18rem', gap: '0.12rem' }}>
             {(
               [
                 ['all', 'All Risk Levels'],
@@ -632,11 +632,11 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
               style={{
                 padding: '0.34rem 0.55rem',
                 borderRadius: '6px',
-                border: '1px solid #cbd5e1',
-                backgroundColor: '#ffffff',
+                border: '1px solid var(--border-strong)',
+                backgroundColor: 'var(--card-bg)',
                 fontSize: '0.73rem',
                 fontWeight: 600,
-                color: '#0f172a',
+                color: 'var(--text-primary)',
               }}
             >
               <option value="highestScore">Highest Score First</option>
@@ -655,7 +655,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
       <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.77rem' }}>
           <thead>
-            <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569', textAlign: 'left' }}>
+            <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)', textAlign: 'left' }}>
               <th style={{ padding: '0.55rem 0.6rem' }}>#</th>
               <th style={{ padding: '0.55rem 0.6rem' }}>Federal Ministry / Executing Agency</th>
               <th style={{ padding: '0.55rem 0.6rem', textAlign: 'center' }}>Composite</th>
@@ -671,7 +671,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
           <tbody>
             {displayedMdas.length === 0 ? (
               <tr>
-                <td colSpan={10} style={{ padding: '1.25rem', textAlign: 'center', color: '#64748b' }}>
+                <td colSpan={10} style={{ padding: '1.25rem', textAlign: 'center', color: 'var(--text-muted)' }}>
                   No agencies match the active scorecard filters.
                 </td>
               </tr>
@@ -698,19 +698,19 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                         backgroundColor: isExpanded ? '#f0fdf4' : undefined,
                       }}
                     >
-                      <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', color: '#64748b', fontWeight: 700 }}>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', color: 'var(--text-muted)', fontWeight: 700 }}>
                         {idx + 1}
                       </td>
                       <td style={{ padding: '0.55rem 0.6rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                           {isExpanded ? <ChevronDown size={14} color="#059669" /> : <ChevronRight size={14} color="#94a3b8" />}
                           <div>
-                            <div style={{ fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+                            <div style={{ fontWeight: 700, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
                               <Building2 size={13} color="#64748b" />
                               <span>{m.mdaName}</span>
                             </div>
                             {m.parentFamilies.length > 0 && (
-                              <div className="font-mono" style={{ fontSize: '0.65rem', color: '#64748b', marginTop: '0.1rem' }}>
+                              <div className="font-mono" style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.1rem' }}>
                                 Sector Family: {m.parentFamilies.join(' · ')}
                               </div>
                             )}
@@ -747,9 +747,9 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                       fontWeight: 700,
                                       padding: '0.07rem 0.36rem',
                                       borderRadius: '4px',
-                                      backgroundColor: '#fef2f2',
-                                      color: '#991b1b',
-                                      border: '1px solid #fecaca',
+                                      backgroundColor: 'var(--badge-high-bg)',
+                                      color: 'var(--badge-high-text)',
+                                      border: '1px solid var(--rose-border)',
                                     }}
                                   >
                                     Personal/Opaque Cash
@@ -763,9 +763,9 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                       fontWeight: 700,
                                       padding: '0.07rem 0.36rem',
                                       borderRadius: '4px',
-                                      backgroundColor: '#f1f5f9',
-                                      color: '#0f172a',
-                                      border: '1px solid #cbd5e1',
+                                      backgroundColor: 'var(--bg-primary)',
+                                      color: 'var(--text-primary)',
+                                      border: '1px solid var(--border-strong)',
                                     }}
                                   >
                                     28-Yr EE v3: {enrich.eeV3RuleHits.toLocaleString('en-US')} Hits
@@ -796,9 +796,9 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                       fontWeight: 700,
                                       padding: '0.07rem 0.36rem',
                                       borderRadius: '4px',
-                                      backgroundColor: '#fffbeb',
-                                      color: '#92400e',
-                                      border: '1px solid #fde68a',
+                                      backgroundColor: 'var(--orange-bg)',
+                                      color: 'var(--badge-medium-text)',
+                                      border: '1px solid var(--amber-border)',
                                     }}
                                   >
                                     OAuGF: {enrich.oaugfQueryCount} Queries
@@ -828,7 +828,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                           {gm.grade} · {m.compositeScore !== null ? m.compositeScore.toFixed(1) : 'N/A'}
                         </span>
                       </td>
-                      <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'center', fontSize: '0.71rem', color: '#475569' }}>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'center', fontSize: '0.71rem', color: 'var(--text-secondary)' }}>
                         <strong>{m.metricsPresent}/{m.totalExpectedMetrics}</strong>
                         <span style={{ color: '#94a3b8' }}> ({m.activeWeightSum}%)</span>
                       </td>
@@ -855,16 +855,16 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                           </td>
                         );
                       })}
-                      <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'right', fontWeight: 600, color: '#0f172a' }}>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'right', fontWeight: 600, color: 'var(--text-primary)' }}>
                         {fmtNairaCompact(m.totalTrackedExposureNaira)}
                       </td>
                     </tr>
 
                     {isExpanded && (
-                      <tr style={{ backgroundColor: '#fafdfb', borderBottom: '1px solid #a7f3d0' }}>
+                      <tr style={{ backgroundColor: '#fafdfb', borderBottom: '1px solid var(--emerald-border)' }}>
                         <td colSpan={10} style={{ padding: '0.85rem 1rem 1rem' }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.65rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.82rem', fontWeight: 700, color: '#0f172a' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                               <ShieldCheck size={15} color="#059669" />
                               <span>
                                 5-Pillar Forensic Breakdown — {m.mdaName} ({m.metricsPresent}/{m.totalExpectedMetrics} pillars · Active denominator {m.activeWeightSum}%)
@@ -920,7 +920,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                 <div
                                   key={pd.key}
                                   style={{
-                                    backgroundColor: '#ffffff',
+                                    backgroundColor: 'var(--card-bg)',
                                     border: `1px solid ${pScore === null ? '#e2e8f0' : pg.border}`,
                                     borderRadius: '8px',
                                     padding: '0.7rem 0.85rem',
@@ -930,7 +930,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                   }}
                                 >
                                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                    <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#0f172a' }}>{pd.label}</span>
+                                    <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-primary)' }}>{pd.label}</span>
                                     <span
                                       className="font-mono tabular-nums"
                                       style={{
@@ -953,12 +953,12 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                     />
                                   </div>
 
-                                  <div className="font-mono" style={{ fontSize: '0.65rem', color: '#64748b', display: 'flex', justifyContent: 'space-between' }}>
+                                  <div className="font-mono" style={{ fontSize: '0.65rem', color: 'var(--text-muted)', display: 'flex', justifyContent: 'space-between' }}>
                                     <span>{pScore !== null ? `Effective wt: ${effectiveWeightPct}%` : p?.status || 'NO_SOURCE_COVERAGE'}</span>
                                     <span>{pd.shortLabel}</span>
                                   </div>
 
-                                  <div style={{ fontSize: '0.7rem', color: '#334155', lineHeight: 1.4 }}>
+                                  <div style={{ fontSize: '0.7rem', color: 'var(--text-primary)', lineHeight: 1.4 }}>
                                     <ExpandableText text={renderPillarMetricsText(pd.key, m)} maxChars={155} />
                                   </div>
                                 </div>
@@ -976,16 +976,16 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                               style={{
                                 marginTop: '0.85rem',
                                 padding: '0.75rem 0.9rem',
-                                backgroundColor: '#f8fafc',
-                                border: '1px solid #cbd5e1',
+                                backgroundColor: 'var(--bg-secondary)',
+                                border: '1px solid var(--border-strong)',
                                 borderRadius: '8px',
                               }}
                             >
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.45rem' }}>
-                                <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#0f172a' }}>
+                                <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                                   6-Ledger Convergence, Evidence Engine v3.0 &amp; Repeat Asset Profile
                                 </span>
-                                <span className="font-mono" style={{ fontSize: '0.68rem', color: '#475569', fontWeight: 700 }}>
+                                <span className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', fontWeight: 700 }}>
                                   {enrich.flagCount} Convergence Flags · {enrich.eeV3RuleHits.toLocaleString('en-US')} EE v3 Hits ({enrich.eeV3CrossLedgerHits.toLocaleString('en-US')} cross-ledger)
                                 </span>
                               </div>
@@ -999,16 +999,16 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                       fontWeight: 700,
                                       padding: '0.12rem 0.42rem',
                                       borderRadius: '4px',
-                                      backgroundColor: '#fef2f2',
-                                      color: '#b91c1c',
-                                      border: '1px solid #fecaca',
+                                      backgroundColor: 'var(--badge-high-bg)',
+                                      color: 'var(--badge-high-text)',
+                                      border: '1px solid var(--rose-border)',
                                     }}
                                   >
                                     {formatConvergenceFlagLabel(fl)}
                                   </span>
                                 ))}
                                 {enrich.hasPersonalOrOpaqueCash && (
-                                  <span className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, padding: '0.12rem 0.42rem', borderRadius: '4px', backgroundColor: '#fef2f2', color: '#991b1b', border: '1px solid #fecaca' }}>
+                                  <span className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, padding: '0.12rem 0.42rem', borderRadius: '4px', backgroundColor: 'var(--badge-high-bg)', color: 'var(--badge-high-text)', border: '1px solid var(--rose-border)' }}>
                                     Personal/Opaque Treasury Vouchers Flagged
                                   </span>
                                 )}
@@ -1019,14 +1019,14 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                 )}
                               </div>
                               {enrich.flagDetails.length > 0 && (
-                                <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.71rem', color: '#334155', lineHeight: 1.45 }}>
+                                <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.71rem', color: 'var(--text-primary)', lineHeight: 1.45 }}>
                                   {enrich.flagDetails.map((d, dIdx) => (
                                     <li key={dIdx}>{d}</li>
                                   ))}
                                 </ul>
                               )}
                               {enrich.eeV3FlaggedProjects > 0 && (
-                                <div className="font-mono" style={{ fontSize: '0.67rem', color: '#475569', marginTop: '0.35rem' }}>
+                                <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
                                   28-Year Cumulative Rule Exposure (1999–2026): {enrich.eeV3FlaggedProjects.toLocaleString('en-US')} flagged items ({fmtNairaCompact(enrich.eeV3FlaggedAmountNaira)})
                                 </div>
                               )}
@@ -1041,17 +1041,17 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                 style={{
                                   marginTop: '0.85rem',
                                   padding: '0.75rem 0.9rem',
-                                  backgroundColor: '#fffbeb',
-                                  border: '1px solid #fde68a',
+                                  backgroundColor: 'var(--orange-bg)',
+                                  border: '1px solid var(--amber-border)',
                                   borderRadius: '8px',
                                 }}
                               >
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.5rem' }}>
-                                  <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#92400e' }}>
+                                  <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                                     Official OAuGF Constitutional Audit Findings — {oaugfMda.findingCount} parsed query citation(s) ({oaugfMda.reportYears.join(', ')})
                                   </span>
                                   {oaugfMda.totalFlaggedNaira > 0 && (
-                                    <span className="font-mono tabular-nums" style={{ fontSize: '0.7rem', fontWeight: 700, color: '#b45309' }}>
+                                    <span className="font-mono tabular-nums" style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                                       Referenced Amounts: {fmtNairaCompact(oaugfMda.totalFlaggedNaira)}
                                     </span>
                                   )}
@@ -1061,7 +1061,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                     <div
                                       key={sIdx}
                                       style={{
-                                        backgroundColor: '#ffffff',
+                                        backgroundColor: 'var(--card-bg)',
                                         border: '1px solid #fef3c7',
                                         borderRadius: '6px',
                                         padding: '0.5rem 0.65rem',
@@ -1069,13 +1069,13 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                       }}
                                     >
                                       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.2rem' }}>
-                                        <span style={{ fontWeight: 700, color: '#0f172a' }}>{sf.heading}</span>
-                                        <span className="font-mono" style={{ fontSize: '0.67rem', color: '#64748b' }}>
+                                        <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{sf.heading}</span>
+                                        <span className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>
                                           {sf.docTitle} · p.{sf.page} · {sf.category}
                                         </span>
                                       </div>
                                       {sf.excerpt && (
-                                        <div style={{ color: '#475569', lineHeight: 1.4 }}>
+                                        <div style={{ color: 'var(--text-secondary)', lineHeight: 1.4 }}>
                                           <ExpandableText text={sf.excerpt} maxChars={160} />
                                         </div>
                                       )}
@@ -1097,7 +1097,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
       </div>
 
       {/* Footer Pagination / Caveat */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem', fontSize: '0.73rem', color: '#64748b' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem', fontSize: '0.73rem', color: 'var(--text-muted)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
           <AlertTriangle size={13} color="#d97706" />
           <span>

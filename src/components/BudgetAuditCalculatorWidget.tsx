@@ -710,7 +710,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
               padding: '0.38rem 0.7rem',
               borderRadius: '6px',
               border: '1px solid var(--border-subtle)',
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--card-bg)',
               color: 'var(--text-secondary)',
               fontSize: '0.74rem',
               fontWeight: 600,
@@ -731,7 +731,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
               padding: '0.38rem 0.65rem',
               borderRadius: '6px',
               border: '1px solid var(--border-subtle)',
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--card-bg)',
               color: 'var(--text-secondary)',
               fontSize: '0.74rem',
               fontWeight: 600,
@@ -752,7 +752,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
               padding: '0.38rem 0.65rem',
               borderRadius: '6px',
               border: '1px solid var(--border-subtle)',
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--card-bg)',
               color: 'var(--text-secondary)',
               fontSize: '0.74rem',
               fontWeight: 600,
@@ -851,7 +851,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
                 Capital Share: {baselinePct.capital.toFixed(1)}% → {simulatedPct.capital.toFixed(1)}% ({capitalShareShiftPct >= 0 ? '+' : ''}{capitalShareShiftPct.toFixed(2)} pts)
               </span>
             </div>
-            <div style={{ height: '12px', width: '100%', borderRadius: '6px', overflow: 'hidden', display: 'flex', border: '1px solid #a7f3d0' }}>
+            <div style={{ height: '12px', width: '100%', borderRadius: '6px', overflow: 'hidden', display: 'flex', border: '1px solid var(--emerald-border)' }}>
               <div style={{ width: `${simulatedPct.recurrent}%`, backgroundColor: '#60a5fa', transition: 'width 0.25s ease' }} />
               <div style={{ width: `${simulatedPct.capital}%`, backgroundColor: '#10b981', transition: 'width 0.25s ease' }} />
               <div style={{ width: `${simulatedPct.debt}%`, backgroundColor: '#ef4444', transition: 'width 0.25s ease' }} />
@@ -935,7 +935,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
             padding: '1.25rem',
             borderRadius: '10px',
             backgroundColor: 'var(--bg-canvas)',
-            border: '1px solid #a7f3d0',
+            border: '1px solid var(--emerald-border)',
             display: 'flex',
             flexDirection: 'column',
             gap: '1.25rem',
@@ -994,7 +994,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
                   padding: '0.32rem 0.6rem',
                   borderRadius: '5px',
                   border: '1px solid var(--border-subtle)',
-                  backgroundColor: '#ffffff',
+                  backgroundColor: 'var(--card-bg)',
                   color: 'var(--text-secondary)',
                   fontSize: '0.72rem',
                   cursor: 'pointer',
@@ -1011,10 +1011,10 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
           {/* 3 Source Levers Grid */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0.85rem' }}>
             {/* Lever 1: Discretionary Overhead */}
-            <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: '#ffffff', border: '1px solid var(--border-subtle)' }}>
+            <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-subtle)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
                 <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)' }}>1. Discretionary Overhead Cut</span>
-                <span className="font-mono tabular-nums" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#b91c1c' }}>{overheadCutPct}%</span>
+                <span className="font-mono tabular-nums" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--badge-high-text)' }}>{overheadCutPct}%</span>
               </div>
               <input
                 type="range"
@@ -1033,10 +1033,10 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
             </div>
 
             {/* Lever 2: Service-Wide Votes */}
-            <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: '#ffffff', border: '1px solid var(--border-subtle)' }}>
+            <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-subtle)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
                 <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)' }}>2. Service-Wide Votes Trim</span>
-                <span className="font-mono tabular-nums" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#b91c1c' }}>{serviceWideCutPct}%</span>
+                <span className="font-mono tabular-nums" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--badge-high-text)' }}>{serviceWideCutPct}%</span>
               </div>
               <input
                 type="range"
@@ -1055,10 +1055,10 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
             </div>
 
             {/* Lever 3: Scrutiny-Flagged Capital */}
-            <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: '#ffffff', border: '1px solid var(--border-subtle)', opacity: extractedScrutinyCapitalPool > 0 ? 1 : 0.65 }}>
+            <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-subtle)', opacity: extractedScrutinyCapitalPool > 0 ? 1 : 0.65 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
                 <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)' }}>3. Flagged Capital Redirect</span>
-                <span className="font-mono tabular-nums" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#b91c1c' }}>
+                <span className="font-mono tabular-nums" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                   {extractedScrutinyCapitalPool > 0 ? `${scrutinyCapitalCutPct}%` : 'N/A'}
                 </span>
               </div>
@@ -1136,7 +1136,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
 
           {/* 4-Column Verifiable Civic Opportunity-Cost Cards */}
           <div className="grid-4-cols">
-            <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: '#ffffff', border: '1px solid var(--border-subtle)' }}>
+            <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-subtle)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.74rem', fontWeight: 700, color: '#059669' }}>
                 <HeartPulse size={15} /> Primary Healthcare
               </div>
@@ -1151,7 +1151,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
               </div>
             </div>
 
-            <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: '#ffffff', border: '1px solid var(--border-subtle)' }}>
+            <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-subtle)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.74rem', fontWeight: 700, color: '#2563eb' }}>
                 <GraduationCap size={15} /> Basic Education
               </div>
@@ -1166,7 +1166,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
               </div>
             </div>
 
-            <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: '#ffffff', border: '1px solid var(--border-subtle)' }}>
+            <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-subtle)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.74rem', fontWeight: 700, color: '#d97706' }}>
                 <ShieldAlert size={15} /> Water &amp; Rural Power
               </div>
@@ -1181,8 +1181,8 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
               </div>
             </div>
 
-            <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: '#ffffff', border: '1px solid var(--border-subtle)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.74rem', fontWeight: 700, color: '#6d28d9' }}>
+            <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-subtle)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.74rem', fontWeight: 700, color: 'var(--purple-primary)' }}>
                 <Waypoints size={15} /> Rural Roads &amp; Debt Relief
               </div>
               <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0.3rem 0 0.15rem' }}>
@@ -1198,7 +1198,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
           </div>
 
           {/* Save & Compare Scenarios */}
-          <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: '#ffffff', border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <div style={{ padding: '0.9rem', borderRadius: '8px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', justifyContent: 'space-between' }}>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                 Saved Policy Scenarios ({savedScenarios.length})
@@ -1276,7 +1276,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
                             <button
                               type="button"
                               onClick={() => handleLoadScenario(sc)}
-                              style={{ padding: '0.18rem 0.45rem', borderRadius: '4px', border: '1px solid var(--border-subtle)', backgroundColor: '#ffffff', fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer' }}
+                              style={{ padding: '0.18rem 0.45rem', borderRadius: '4px', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--card-bg)', fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer' }}
                             >
                               Load
                             </button>
@@ -1284,7 +1284,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
                               type="button"
                               onClick={() => handleDeleteScenario(sc.id)}
                               aria-label="Delete Scenario"
-                              style={{ padding: '0.18rem 0.35rem', borderRadius: '4px', border: '1px solid #fecaca', backgroundColor: '#fef2f2', color: '#b91c1c', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
+                              style={{ padding: '0.18rem 0.35rem', borderRadius: '4px', border: '1px solid var(--rose-border)', backgroundColor: 'var(--badge-high-bg)', color: 'var(--badge-high-text)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
                             >
                               <Trash2 size={11} />
                             </button>
@@ -1320,7 +1320,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
             style={{
               width: '100%',
               maxWidth: '620px',
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--card-bg)',
               borderRadius: '12px',
               border: '1px solid var(--border-subtle)',
               boxShadow: '0 25px 50px -12px rgba(0,0,0,0.3)',
@@ -1417,7 +1417,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
               <button
                 type="button"
                 onClick={() => setActiveModalPillar(null)}
-                style={{ padding: '0.45rem 0.9rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', backgroundColor: '#ffffff', fontSize: '0.78rem', fontWeight: 600, cursor: 'pointer' }}
+                style={{ padding: '0.45rem 0.9rem', borderRadius: '6px', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--card-bg)', fontSize: '0.78rem', fontWeight: 600, cursor: 'pointer' }}
               >
                 Close
               </button>

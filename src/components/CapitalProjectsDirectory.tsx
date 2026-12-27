@@ -74,12 +74,12 @@ function getRiskScoreBadgeStyle(score: number): {
   border: string;
 } {
   if (score >= 60) {
-    return { bg: '#fef2f2', color: '#b91c1c', border: '#fecaca' };
+    return { bg: '#fef2f2', color: 'var(--badge-high-text)', border: '#fecaca' };
   }
   if (score >= 35) {
-    return { bg: '#fffbeb', color: '#b45309', border: '#fde68a' };
+    return { bg: '#fffbeb', color: 'var(--badge-medium-text)', border: '#fde68a' };
   }
-  return { bg: '#f1f5f9', color: '#334155', border: '#cbd5e1' };
+  return { bg: '#f1f5f9', color: 'var(--text-primary)', border: '#cbd5e1' };
 }
 
 function summarizeBadgesText(compound: CompoundFlaggedProject | null): string {
@@ -522,7 +522,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
               style={{
                 fontSize: '1.25rem',
                 fontWeight: 700,
-                color: '#0f172a',
+                color: 'var(--text-primary)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.5rem',
@@ -536,8 +536,8 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                 className="editorial-pill font-mono"
                 style={{
                   backgroundColor: 'var(--emerald-bg)',
-                  color: '#047857',
-                  borderColor: '#a7f3d0',
+                  color: 'var(--banner-green-text)',
+                  borderColor: 'var(--emerald-border)',
                 }}
               >
                 Scoring risk rules...
@@ -547,9 +547,9 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
               <span
                 className="editorial-pill font-mono"
                 style={{
-                  backgroundColor: '#f1f5f9',
-                  color: '#334155',
-                  borderColor: '#cbd5e1',
+                  backgroundColor: 'var(--bg-primary)',
+                  color: 'var(--text-primary)',
+                  borderColor: 'var(--border-strong)',
                 }}
               >
                 Loading records...
@@ -559,9 +559,9 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
               <span
                 className="editorial-pill font-mono"
                 style={{
-                  backgroundColor: '#ecfdf5',
-                  color: '#047857',
-                  borderColor: '#a7f3d0',
+                  backgroundColor: 'var(--emerald-bg)',
+                  color: 'var(--banner-green-text)',
+                  borderColor: 'var(--emerald-border)',
                   fontWeight: 700,
                 }}
               >
@@ -570,7 +570,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
               </span>
             )}
           </div>
-          <p style={{ fontSize: '0.8rem', color: '#64748b', margin: '0.25rem 0 0' }}>
+          <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '0.25rem 0 0' }}>
             Searchable catalog of {(isServerActive ? totalMatchingCount : projects.length).toLocaleString('en-US')} official capital line items
             joined with Evidence Engine v3.0 compound risk scores &amp; cross-ledger signals
           </p>
@@ -604,10 +604,10 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
             style={{
               padding: '0.46rem 0.65rem',
               borderRadius: '6px',
-              border: '1px solid #cbd5e1',
+              border: '1px solid var(--border-strong)',
               fontSize: '0.78rem',
-              backgroundColor: '#ffffff',
-              color: '#0f172a',
+              backgroundColor: 'var(--card-bg)',
+              color: 'var(--text-primary)',
               fontWeight: 600,
             }}
           >
@@ -627,7 +627,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
               style={{
                 padding: '0.46rem 0.75rem 0.46rem 2.15rem',
                 borderRadius: '6px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid var(--border-strong)',
                 fontSize: '0.8rem',
                 width: '250px',
               }}
@@ -649,22 +649,22 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
       {/* Summary KPI Strip */}
       <div className="grid-4-cols">
         <div className="dossier-card" style={{ padding: '0.85rem 1rem' }}>
-          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
             Matching Schedule Lines
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', marginTop: '0.15rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.15rem' }}>
             {(isServerActive ? totalMatchingCount : filteredRows.length).toLocaleString('en-US')}
           </div>
-          <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b' }}>
+          <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
             {formatNairaCompact(isServerActive ? totalDisplayAmountNaira : filteredSummary.totalAmountNaira)} enacted
           </div>
         </div>
 
         <div className="dossier-card" style={{ padding: '0.85rem 1rem' }}>
-          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
             Evidence Engine Flagged
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#b45309', marginTop: '0.15rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--badge-medium-text)', marginTop: '0.15rem' }}>
             {(hasFullYearSummary && yearEvidence
               ? yearEvidence.flaggedProjectsCount
               : isServerActive && quickFilter === 'flagged'
@@ -672,34 +672,34 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                 : filteredSummary.flaggedInFilter
             ).toLocaleString('en-US')}
           </div>
-          <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b' }}>
+          <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
             Triggered 1+ rule checks
           </div>
         </div>
 
         <div className="dossier-card" style={{ padding: '0.85rem 1rem' }}>
-          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
             Cross-Ledger Hits
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.15rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.15rem' }}>
             {(hasFullYearSummary && yearEvidence
               ? yearEvidence.crossLedgerFindingsCount
               : filteredSummary.crossLedgerInFilter
             ).toLocaleString('en-US')}
           </div>
-          <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b' }}>
+          <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
             Linked to external ledgers
           </div>
         </div>
 
         <div className="dossier-card" style={{ padding: '0.85rem 1rem' }}>
-          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.67rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
             Paid on Paper / NASS Inserted
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', marginTop: '0.15rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.15rem' }}>
             {filteredSummary.paidOrInsertedInFilter.toLocaleString('en-US')}
           </div>
-          <div className="font-mono" style={{ fontSize: '0.68rem', color: '#64748b' }}>
+          <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
             In current filtered set
           </div>
         </div>
@@ -721,7 +721,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
           style={{
             fontSize: '0.68rem',
             fontWeight: 700,
-            color: '#64748b',
+            color: 'var(--text-muted)',
             marginRight: '0.25rem',
             display: 'inline-flex',
             alignItems: 'center',
@@ -777,9 +777,9 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
       {/* Projects Table */}
       <div
         style={{
-          backgroundColor: '#ffffff',
+          backgroundColor: 'var(--card-bg)',
           borderRadius: '10px',
-          border: '1px solid #e2e8f0',
+          border: '1px solid var(--border-color)',
           overflow: 'hidden',
         }}
       >
@@ -795,9 +795,9 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
             <thead>
               <tr
                 style={{
-                  backgroundColor: '#f8fafc',
-                  borderBottom: '1px solid #e2e8f0',
-                  color: '#475569',
+                  backgroundColor: 'var(--bg-secondary)',
+                  borderBottom: '1px solid var(--border-color)',
+                  color: 'var(--text-secondary)',
                   fontWeight: 600,
                 }}
               >
@@ -812,7 +812,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
             <tbody>
               {paginatedRows.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ padding: '1.5rem', textAlign: 'center', color: '#64748b' }}>
+                  <td colSpan={6} style={{ padding: '1.5rem', textAlign: 'center', color: 'var(--text-muted)' }}>
                     No capital line items match the active search or cross-ledger filter.
                   </td>
                 </tr>
@@ -841,7 +841,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                       <td
                         style={{
                           padding: '0.72rem 0.9rem',
-                          color: '#0f172a',
+                          color: 'var(--text-primary)',
                           fontWeight: 500,
                           maxWidth: '460px',
                         }}
@@ -863,9 +863,9 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                                 style={{
                                   fontSize: '0.62rem',
                                   fontWeight: 700,
-                                  backgroundColor: '#fef2f2',
-                                  color: '#b91c1c',
-                                  border: '1px solid #fecaca',
+                                  backgroundColor: 'var(--badge-high-bg)',
+                                  color: 'var(--badge-high-text)',
+                                  border: '1px solid var(--rose-border)',
                                   padding: '0.07rem 0.38rem',
                                   borderRadius: '4px',
                                 }}
@@ -879,9 +879,9 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                                 style={{
                                   fontSize: '0.62rem',
                                   fontWeight: 700,
-                                  backgroundColor: '#fffbeb',
-                                  color: '#b45309',
-                                  border: '1px solid #fde68a',
+                                  backgroundColor: 'var(--orange-bg)',
+                                  color: 'var(--badge-medium-text)',
+                                  border: '1px solid var(--amber-border)',
                                   padding: '0.07rem 0.38rem',
                                   borderRadius: '4px',
                                 }}
@@ -911,9 +911,9 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                                 style={{
                                   fontSize: '0.62rem',
                                   fontWeight: 700,
-                                  backgroundColor: '#f1f5f9',
-                                  color: '#334155',
-                                  border: '1px solid #cbd5e1',
+                                  backgroundColor: 'var(--bg-primary)',
+                                  color: 'var(--text-primary)',
+                                  border: '1px solid var(--border-strong)',
                                   padding: '0.07rem 0.38rem',
                                   borderRadius: '4px',
                                 }}
@@ -927,9 +927,9 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                                 style={{
                                   fontSize: '0.62rem',
                                   fontWeight: 700,
-                                  backgroundColor: '#fef2f2',
-                                  color: '#991b1b',
-                                  border: '1px solid #fecaca',
+                                  backgroundColor: 'var(--badge-high-bg)',
+                                  color: 'var(--badge-high-text)',
+                                  border: '1px solid var(--rose-border)',
                                   padding: '0.07rem 0.38rem',
                                   borderRadius: '4px',
                                 }}
@@ -944,9 +944,9 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                                 style={{
                                   fontSize: '0.62rem',
                                   fontWeight: 600,
-                                  backgroundColor: '#f8fafc',
-                                  color: '#475569',
-                                  border: '1px solid #e2e8f0',
+                                  backgroundColor: 'var(--bg-secondary)',
+                                  color: 'var(--text-secondary)',
+                                  border: '1px solid var(--border-color)',
                                   padding: '0.07rem 0.38rem',
                                   borderRadius: '4px',
                                 }}
@@ -961,9 +961,9 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                                 style={{
                                   fontSize: '0.62rem',
                                   fontWeight: 700,
-                                  backgroundColor: '#ecfdf5',
-                                  color: '#047857',
-                                  border: '1px solid #a7f3d0',
+                                  backgroundColor: 'var(--emerald-bg)',
+                                  color: 'var(--banner-green-text)',
+                                  border: '1px solid var(--emerald-border)',
                                   padding: '0.07rem 0.38rem',
                                   borderRadius: '4px',
                                   display: 'inline-flex',
@@ -977,7 +977,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                           </div>
                         )}
                       </td>
-                      <td style={{ padding: '0.72rem 0.9rem', color: '#475569' }}>
+                      <td style={{ padding: '0.72rem 0.9rem', color: 'var(--text-secondary)' }}>
                         <div style={{ fontWeight: 600 }}>{p.agency || 'Federal MDA'}</div>
                         {badges && badges.mdaIntegrityGrade && badges.mdaIntegrityGrade !== 'N/A' && (
                           <span
@@ -1028,7 +1028,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                             {compound.crossLedgerRuleCount > 0 && (
                               <div
                                 className="font-mono"
-                                style={{ fontSize: '0.61rem', color: '#64748b', marginTop: '0.12rem' }}
+                                style={{ fontSize: '0.61rem', color: 'var(--text-muted)', marginTop: '0.12rem' }}
                               >
                                 {compound.crossLedgerRuleCount} cross-ledger
                               </div>
@@ -1044,9 +1044,9 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                               borderRadius: '999px',
                               fontSize: '0.69rem',
                               fontWeight: 700,
-                              backgroundColor: '#fffbeb',
-                              color: '#b45309',
-                              border: '1px solid #fde68a',
+                              backgroundColor: 'var(--orange-bg)',
+                              color: 'var(--badge-medium-text)',
+                              border: '1px solid var(--amber-border)',
                             }}
                           >
                             {p.forensicEvidenceFlags.length} flag{p.forensicEvidenceFlags.length > 1 ? 's' : ''}
@@ -1063,7 +1063,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                           padding: '0.72rem 0.9rem',
                           textAlign: 'right',
                           fontWeight: 700,
-                          color: '#0f172a',
+                          color: 'var(--text-primary)',
                           whiteSpace: 'nowrap',
                         }}
                       >
@@ -1073,7 +1073,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                         style={{
                           padding: '0.72rem 0.9rem',
                           textAlign: 'center',
-                          color: '#64748b',
+                          color: 'var(--text-muted)',
                           whiteSpace: 'nowrap',
                         }}
                       >
@@ -1106,7 +1106,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
         {/* Mobile Native Card Feed (<= 640px) */}
         <div className="projects-mobile-cards" style={{ padding: '0.75rem' }}>
           {paginatedRows.length === 0 ? (
-            <div style={{ padding: '1.25rem', textAlign: 'center', fontSize: '0.82rem', color: '#64748b' }}>
+            <div style={{ padding: '1.25rem', textAlign: 'center', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
               No capital line items match the active search or cross-ledger filter.
             </div>
           ) : (
@@ -1126,7 +1126,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                     }
                   }}
                   style={{
-                    border: '1px solid #e2e8f0',
+                    border: '1px solid var(--border-color)',
                     borderRadius: '10px',
                     padding: '0.8rem 0.85rem',
                     backgroundColor: '#fafaf9',
@@ -1157,17 +1157,17 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                           {compound.compoundRiskScore}/100
                         </span>
                       )}
-                      <span className="font-mono tabular-nums" style={{ fontSize: '0.85rem', fontWeight: 800, color: '#0f172a' }}>
+                      <span className="font-mono tabular-nums" style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                         ₦{p.amount ? Number(p.amount).toLocaleString('en-US') : '0'}
                       </span>
                     </div>
                   </div>
 
-                  <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#0f172a', lineHeight: 1.38 }}>
+                  <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.38 }}>
                     <ExpandableText text={p.projectName} maxChars={140} />
                   </div>
 
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', fontSize: '0.72rem', color: '#475569' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
                     <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 600 }}>
                       {p.agency || 'Federal MDA'}
                     </span>
@@ -1189,12 +1189,12 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                   {(hasAi || badges?.paidOnPaper || badges?.billInsertedOrInflated || (badges && badges.mdaOaugfIssuesCount > 0)) && (
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginTop: '0.1rem' }}>
                       {badges?.paidOnPaper && (
-                        <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, backgroundColor: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca', padding: '0.06rem 0.34rem', borderRadius: '4px' }}>
+                        <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, backgroundColor: 'var(--badge-high-bg)', color: 'var(--badge-high-text)', border: '1px solid var(--rose-border)', padding: '0.06rem 0.34rem', borderRadius: '4px' }}>
                           Paid on Paper
                         </span>
                       )}
                       {badges?.billInsertedOrInflated && (
-                        <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, backgroundColor: '#fffbeb', color: '#b45309', border: '1px solid #fde68a', padding: '0.06rem 0.34rem', borderRadius: '4px' }}>
+                        <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, backgroundColor: 'var(--orange-bg)', color: 'var(--badge-medium-text)', border: '1px solid var(--amber-border)', padding: '0.06rem 0.34rem', borderRadius: '4px' }}>
                           NASS Insertion
                         </span>
                       )}
@@ -1204,7 +1204,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                         </span>
                       )}
                       {hasAi && (
-                        <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, backgroundColor: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', padding: '0.06rem 0.34rem', borderRadius: '4px' }}>
+                        <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, backgroundColor: 'var(--emerald-bg)', color: 'var(--banner-green-text)', border: '1px solid var(--emerald-border)', padding: '0.06rem 0.34rem', borderRadius: '4px' }}>
                           AI Enriched
                         </span>
                       )}
@@ -1222,10 +1222,10 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
             justifyContent: 'space-between',
             alignItems: 'center',
             padding: '0.75rem 1rem',
-            backgroundColor: '#f8fafc',
-            borderTop: '1px solid #e2e8f0',
+            backgroundColor: 'var(--bg-secondary)',
+            borderTop: '1px solid var(--border-color)',
             fontSize: '0.775rem',
-            color: '#475569',
+            color: 'var(--text-secondary)',
             flexWrap: 'wrap',
             gap: '0.5rem',
           }}
@@ -1243,8 +1243,8 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
               style={{
                 padding: '0.3rem 0.65rem',
                 borderRadius: '5px',
-                border: '1px solid #cbd5e1',
-                backgroundColor: '#ffffff',
+                border: '1px solid var(--border-strong)',
+                backgroundColor: 'var(--card-bg)',
                 color: projectPage <= 1 ? '#94a3b8' : '#0f172a',
                 fontWeight: 600,
               }}
@@ -1261,8 +1261,8 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
               style={{
                 padding: '0.3rem 0.65rem',
                 borderRadius: '5px',
-                border: '1px solid #cbd5e1',
-                backgroundColor: '#ffffff',
+                border: '1px solid var(--border-strong)',
+                backgroundColor: 'var(--card-bg)',
                 color: projectPage >= totalProjectPages ? '#94a3b8' : '#0f172a',
                 fontWeight: 600,
               }}

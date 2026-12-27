@@ -855,7 +855,7 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                       style={{
                         fontSize: '0.72rem',
                         fontWeight: 700,
-                        color: '#b91c1c',
+                        color: 'var(--badge-high-text)',
                         textDecoration: 'none',
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -867,21 +867,21 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.55rem', fontSize: '0.74rem' }}>
-                    <div style={{ backgroundColor: '#ffffff', padding: '0.48rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
+                    <div style={{ backgroundColor: 'var(--card-bg)', padding: '0.48rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
                       <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>OAuGF Audit Queries</div>
                       <div className="font-mono tabular-nums" style={{ fontSize: '0.92rem', fontWeight: 700, color: mdaRiskProfile.oi > 0 ? '#b91c1c' : 'var(--text-primary)' }}>
                         {mdaRiskProfile.oi.toLocaleString()} queries
                         {mdaRiskProfile.or > 0 ? ` (${mdaRiskProfile.or} repeat)` : ''}
                       </div>
                     </div>
-                    <div style={{ backgroundColor: '#ffffff', padding: '0.48rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
+                    <div style={{ backgroundColor: 'var(--card-bg)', padding: '0.48rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
                       <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>MDA Integrity Grade</div>
                       <div className="font-mono tabular-nums" style={{ fontSize: '0.92rem', fontWeight: 700, color: mdaRiskProfile.g === 'F' || mdaRiskProfile.g === 'D' ? '#b91c1c' : 'var(--text-primary)' }}>
                         Grade {mdaRiskProfile.g}
                         {mdaRiskProfile.s !== null ? ` (${mdaRiskProfile.s}/100)` : ''}
                       </div>
                     </div>
-                    <div style={{ backgroundColor: '#ffffff', padding: '0.48rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
+                    <div style={{ backgroundColor: 'var(--card-bg)', padding: '0.48rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
                       <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>Treasury Payout Risk</div>
                       <div className="font-mono" style={{ fontSize: '0.78rem', fontWeight: 700, color: mdaRiskProfile.po === 1 ? '#1e40af' : '#059669' }}>
                         {mdaRiskProfile.po === 1 ? 'Personal / Opaque Payouts Flagged' : 'Standard Corporate Payouts'}
@@ -893,20 +893,20 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
 
               {/* Relatable Equivalents Section (§18.4) */}
               {equivalents.length > 0 && (
-                <div style={{ backgroundColor: 'var(--emerald-bg)', border: '1px solid #a7f3d0', borderRadius: '8px', padding: '0.85rem 1rem' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#047857', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                <div style={{ backgroundColor: 'var(--emerald-bg)', border: '1px solid var(--emerald-border)', borderRadius: '8px', padding: '0.85rem 1rem' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--banner-green-text)', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                     <Sparkles size={14} color="#10b981" /> Relatable Human-Scale Equivalent (§18.4)
                   </div>
                   <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
                     {equivalents.map((eq, idx) => (
-                      <div key={idx} style={{ backgroundColor: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '6px', padding: '0.35rem 0.65rem', fontSize: '0.8rem', color: '#0f172a', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                      <div key={idx} style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-strong)', borderRadius: '6px', padding: '0.35rem 0.65rem', fontSize: '0.8rem', color: 'var(--text-primary)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                         <span>{eq.emoji}</span>
                         <span>{formatEquivalentText(eq)}</span>
-                        <span style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 400 }}>({eq.source})</span>
+                        <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 400 }}>({eq.source})</span>
                       </div>
                     ))}
                   </div>
-                  <div style={{ fontSize: '0.68rem', color: '#065f46', marginTop: '0.4rem' }}>
+                  <div style={{ fontSize: '0.68rem', color: 'var(--banner-green-text)', marginTop: '0.4rem' }}>
                     Sourced from cited Nigerian agency baseline averages. Displayed for citizen comprehension only.
                   </div>
                 </div>
@@ -1021,7 +1021,7 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
               <div
                 style={{
                   backgroundColor: 'var(--emerald-bg)',
-                  border: '1px solid #a7f3d0',
+                  border: '1px solid var(--emerald-border)',
                   borderRadius: '8px',
                   padding: '0.9rem 1rem',
                   display: 'flex',
@@ -1032,10 +1032,10 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                 }}
               >
                 <div style={{ flex: '1 1 360px' }}>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#047857', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--banner-green-text)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     <ShieldCheck size={16} /> Cryptographic Source Integrity &amp; Trust Guarantee
                   </div>
-                  <p style={{ fontSize: '0.73rem', color: '#065f46', marginTop: '0.25rem', lineHeight: 1.45 }}>
+                  <p style={{ fontSize: '0.73rem', color: 'var(--banner-green-text)', marginTop: '0.25rem', lineHeight: 1.45 }}>
                     Verified against <strong className="font-mono">{provenance.filename}</strong>
                     {provenance.sha256 ? (
                       <> · Digest <span className="font-mono">{provenance.shortSha256}…</span></>
@@ -1077,8 +1077,8 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                     className="editorial-pill"
                     style={{
                       backgroundColor: 'var(--emerald-bg)',
-                      color: '#047857',
-                      border: '1px solid #a7f3d0',
+                      color: 'var(--banner-green-text)',
+                      border: '1px solid var(--emerald-border)',
                     }}
                   >
                     {provenance.matchedExactFile ? 'Matched Schedule Record' : 'Primary FY Schedule'}
@@ -1244,13 +1244,13 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
           ) : activeSubTab === 'action' ? (
             /* Sub-Tab 4: Take Action (§18.1 Action Loop) */
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              <div style={{ backgroundColor: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-strong)', borderRadius: '10px', padding: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
                   <div>
-                    <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                    <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                       <UserCheck size={18} color="#10b981" /> 1. Contact Representative / Oversight Committee (§18.1)
                     </h3>
-                    <p style={{ fontSize: '0.725rem', color: '#64748b' }}>
+                    <p style={{ fontSize: '0.725rem', color: 'var(--text-muted)' }}>
                       Send an official public accountability message to National Assembly oversight members
                     </p>
                   </div>
@@ -1327,25 +1327,25 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                   style={{
                     width: '100%',
                     height: '150px',
-                    backgroundColor: '#f8fafc',
-                    border: '1px solid #cbd5e1',
+                    backgroundColor: 'var(--bg-secondary)',
+                    border: '1px solid var(--border-strong)',
                     borderRadius: '6px',
                     padding: '0.75rem',
                     fontSize: '0.75rem',
                     fontFamily: 'var(--font-mono)',
-                    color: '#0f172a',
+                    color: 'var(--text-primary)',
                     lineHeight: 1.45,
                     resize: 'none',
                   }}
                 />
               </div>
 
-              <div style={{ backgroundColor: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '10px', padding: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-strong)', borderRadius: '10px', padding: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 <div>
-                  <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     <AlertTriangle size={18} color="#f59e0b" /> 2. Citizen Field Tip Channel (§18.1)
                   </h3>
-                  <div style={{ marginTop: '0.35rem', padding: '0.45rem 0.65rem', borderRadius: '6px', backgroundColor: '#fffbeb', border: '1px solid #fde68a', fontSize: '0.7rem', fontWeight: 700, color: '#92400e' }}>
+                  <div style={{ marginTop: '0.35rem', padding: '0.45rem 0.65rem', borderRadius: '6px', backgroundColor: 'var(--orange-bg)', border: '1px solid var(--amber-border)', fontSize: '0.7rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                     {CITIZEN_TIP_LEGAL_BANNER}
                   </div>
                   {lifecycle?.paidOnPaperPriority && (
@@ -1382,15 +1382,15 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                 </div>
 
                 {tipsOffline && (
-                  <div style={{ padding: '0.45rem 0.65rem', borderRadius: '6px', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.72rem', color: '#475569' }}>
+                  <div style={{ padding: '0.45rem 0.65rem', borderRadius: '6px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-strong)', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
                     Live citizen field reports are temporarily unavailable.
                   </div>
                 )}
 
                 {tipSubmitted && (
-                  <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #a7f3d0', borderRadius: '8px', padding: '0.65rem 0.85rem', color: '#047857', fontWeight: 600, fontSize: '0.8rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ backgroundColor: '#f0fdf4', border: '1px solid var(--emerald-border)', borderRadius: '8px', padding: '0.65rem 0.85rem', color: 'var(--banner-green-text)', fontWeight: 600, fontSize: '0.8rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span>Citizen Field Report persisted with EXIF/GPS metadata scrubbed.</span>
-                    <button type="button" onClick={() => setTipSubmitted(false)} style={{ background: 'none', border: 'none', color: '#047857', textDecoration: 'underline', cursor: 'pointer', fontSize: '0.74rem' }}>
+                    <button type="button" onClick={() => setTipSubmitted(false)} style={{ background: 'none', border: 'none', color: 'var(--banner-green-text)', textDecoration: 'underline', cursor: 'pointer', fontSize: '0.74rem' }}>
                       Add another
                     </button>
                   </div>
@@ -1402,7 +1402,7 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                       aria-label="Field verification status"
                       value={tipStatus}
                       onChange={(e) => setTipStatus(e.target.value)}
-                      style={{ padding: '0.45rem 0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.78rem', backgroundColor: '#ffffff', color: '#0f172a' }}
+                      style={{ padding: '0.45rem 0.6rem', borderRadius: '6px', border: '1px solid var(--border-strong)', fontSize: '0.78rem', backgroundColor: 'var(--card-bg)', color: 'var(--text-primary)' }}
                     >
                       <option value="NOT_ON_GROUND">Project Not Found on Ground</option>
                       <option value="ABANDONED_SITE">Abandoned Site</option>
@@ -1416,7 +1416,7 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                       placeholder="Reporter alias (optional)"
                       value={tipAlias}
                       onChange={(e) => setTipAlias(e.target.value)}
-                      style={{ flex: 1, minWidth: '150px', padding: '0.45rem 0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.78rem' }}
+                      style={{ flex: 1, minWidth: '150px', padding: '0.45rem 0.6rem', borderRadius: '6px', border: '1px solid var(--border-strong)', fontSize: '0.78rem' }}
                     />
                   </div>
                   <textarea
@@ -1428,14 +1428,14 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                       height: '82px',
                       padding: '0.7rem',
                       borderRadius: '6px',
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid var(--border-strong)',
                       fontSize: '0.8rem',
                       outline: 'none',
                       resize: 'none',
                     }}
                   />
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                    <label style={{ fontSize: '0.72rem', color: '#475569', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                    <label style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                       <span>Photos (max 3, &le;5 MB, EXIF/GPS auto-stripped):</span>
                       <input
                         type="file"
@@ -1469,7 +1469,7 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                     </button>
                   </div>
                   {tipError && (
-                    <div style={{ fontSize: '0.74rem', color: '#b91c1c', backgroundColor: '#fef2f2', border: '1px solid #fecaca', borderRadius: '6px', padding: '0.45rem 0.65rem' }}>
+                    <div style={{ fontSize: '0.74rem', color: 'var(--badge-high-text)', backgroundColor: 'var(--badge-high-bg)', border: '1px solid var(--rose-border)', borderRadius: '6px', padding: '0.45rem 0.65rem' }}>
                       {tipError}
                     </div>
                   )}
@@ -1477,27 +1477,27 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
 
                 {tipsList.length > 0 && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginTop: '0.25rem' }}>
-                    <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
                       Recorded Field Observations ({tipsList.length})
                     </div>
                     {tipsList.map((tip) => (
-                      <div key={tip.tip_id} style={{ padding: '0.6rem 0.75rem', borderRadius: '6px', backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', fontSize: '0.76rem' }}>
+                      <div key={tip.tip_id} style={{ padding: '0.6rem 0.75rem', borderRadius: '6px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', fontSize: '0.76rem' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem', marginBottom: '0.25rem' }}>
-                          <span style={{ fontWeight: 700, color: '#0f172a' }}>
-                            {tip.status.replace(/_/g, ' ')} · <span style={{ fontWeight: 500, color: '#64748b' }}>{tip.reporter_alias}</span>
+                          <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
+                            {tip.status.replace(/_/g, ' ')} · <span style={{ fontWeight: 500, color: 'var(--text-muted)' }}>{tip.reporter_alias}</span>
                           </span>
-                          <span style={{ fontSize: '0.66rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: '999px', backgroundColor: '#fef3c7', color: '#92400e' }}>
+                          <span style={{ fontSize: '0.66rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: '999px', backgroundColor: '#fef3c7', color: 'var(--badge-medium-text)' }}>
                             {tip.moderation_status}
                           </span>
                         </div>
-                        <p style={{ margin: '0 0 0.35rem', color: '#334155', lineHeight: 1.4 }}>{tip.observation}</p>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.68rem', color: '#64748b' }}>
+                        <p style={{ margin: '0 0 0.35rem', color: 'var(--text-primary)', lineHeight: 1.4 }}>{tip.observation}</p>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.68rem', color: 'var(--text-muted)' }}>
                           <span>{tip.photos.length} scrubbed photo(s) · {new Date(tip.created_at_iso).toLocaleDateString()}</span>
                           <button
                             type="button"
                             disabled={corroboratingId === tip.tip_id}
                             onClick={() => handleCorroborate(tip.tip_id)}
-                            style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid #cbd5e1', backgroundColor: '#ffffff', color: '#0f172a', fontWeight: 600, cursor: 'pointer', fontSize: '0.7rem' }}
+                            style={{ padding: '0.2rem 0.55rem', borderRadius: '4px', border: '1px solid var(--border-strong)', backgroundColor: 'var(--card-bg)', color: 'var(--text-primary)', fontWeight: 600, cursor: 'pointer', fontSize: '0.7rem' }}
                           >
                             Corroborate ({tip.corroborations})
                           </button>
@@ -1513,10 +1513,10 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
                 <div>
-                  <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     <FileSignature size={18} color="#10b981" /> Freedom of Information (FOI) Act Draft Letter
                   </h3>
-                  <p style={{ fontSize: '0.725rem', color: '#64748b' }}>
+                  <p style={{ fontSize: '0.725rem', color: 'var(--text-muted)' }}>
                     Auto-generated formal request letter pursuant to FOI Act 2011 for citizen advocacy
                   </p>
                 </div>
@@ -1593,13 +1593,13 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                 style={{
                   width: '100%',
                   height: '250px',
-                  backgroundColor: '#f8fafc',
-                  border: '1px solid #cbd5e1',
+                  backgroundColor: 'var(--bg-secondary)',
+                  border: '1px solid var(--border-strong)',
                   borderRadius: '8px',
                   padding: '1rem',
                   fontSize: '0.76rem',
                   fontFamily: 'var(--font-mono)',
-                  color: '#0f172a',
+                  color: 'var(--text-primary)',
                   lineHeight: 1.45,
                   resize: 'none',
                 }}
@@ -1644,7 +1644,7 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
               type="button"
               onClick={() => setActiveSubTab('cite')}
               className="editorial-btn"
-              style={{ borderColor: '#a7f3d0', color: '#047857', backgroundColor: 'var(--emerald-bg)' }}
+              style={{ borderColor: 'var(--emerald-border)', color: 'var(--banner-green-text)', backgroundColor: 'var(--emerald-bg)' }}
             >
               <Quote size={14} /> Cite Record
             </button>

@@ -339,7 +339,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
               onClick={() => handleExport('docx')}
               disabled={exporting !== null}
               className="editorial-btn"
-              style={{ fontSize: '0.76rem', padding: '0.38rem 0.72rem', backgroundColor: '#ffffff', color: '#0f172a' }}
+              style={{ fontSize: '0.76rem', padding: '0.38rem 0.72rem', backgroundColor: 'var(--card-bg)', color: 'var(--text-primary)' }}
             >
               <Download size={13} color="#059669" /> {exporting === 'docx' ? 'Exporting...' : 'Dossier DOCX'}
             </button>
@@ -489,12 +489,12 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                 ))}
               </select>
 
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.76rem', fontWeight: 600, color: '#991b1b', cursor: 'pointer' }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.76rem', fontWeight: 600, color: 'var(--badge-high-text)', cursor: 'pointer' }}>
                 <input type="checkbox" checked={repeatOnly} onChange={(e) => setRepeatOnly(e.target.checked)} />
                 Repeat / Ignored Only
               </label>
 
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.76rem', fontWeight: 600, color: '#92400e', cursor: 'pointer' }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.76rem', fontWeight: 600, color: 'var(--badge-medium-text)', cursor: 'pointer' }}>
                 <input type="checkbox" checked={recoveryOnly} onChange={(e) => setRecoveryOnly(e.target.checked)} />
                 Recovery / Surcharge Only
               </label>
@@ -537,7 +537,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
                   <div style={{ flex: 1, minWidth: '250px' }}>
                     <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '0.25rem' }}>
-                      <span style={{ fontSize: '0.69rem', padding: '0.1rem 0.45rem', borderRadius: '999px', backgroundColor: '#fef3c7', color: '#92400e', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.69rem', padding: '0.1rem 0.45rem', borderRadius: '999px', backgroundColor: '#fef3c7', color: 'var(--badge-medium-text)', fontWeight: 700 }}>
                         {it.category}
                       </span>
                       {it.repeatNeglect && (
@@ -551,7 +551,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                         </span>
                       )}
                       {it.mdaName && (
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.22rem', fontSize: '0.71rem', fontWeight: 700, color: '#0f172a' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.22rem', fontSize: '0.71rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                           <Building2 size={11} /> {it.mdaName}
                         </span>
                       )}
@@ -566,7 +566,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                       </div>
                     )}
                     {it.recommendation && (
-                      <div style={{ fontSize: '0.74rem', color: '#065f46', backgroundColor: '#ecfdf5', padding: '0.35rem 0.55rem', borderRadius: '6px', marginTop: '0.35rem' }}>
+                      <div style={{ fontSize: '0.74rem', color: 'var(--banner-green-text)', backgroundColor: 'var(--emerald-bg)', padding: '0.35rem 0.55rem', borderRadius: '6px', marginTop: '0.35rem' }}>
                         <strong>OAuGF Recommendation:</strong> {it.recommendation}
                       </div>
                     )}
@@ -574,7 +574,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
 
                   <div style={{ textAlign: 'right', flexShrink: 0 }}>
                     {it.amountNaira > 0 && (
-                      <div className="font-mono tabular-nums" style={{ fontSize: '0.94rem', fontWeight: 800, color: '#991b1b' }}>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '0.94rem', fontWeight: 800, color: 'var(--badge-high-text)' }}>
                         {fmtNairaCompact(it.amountNaira)}
                       </div>
                     )}
@@ -586,7 +586,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                         href={it.sourceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.22rem', fontSize: '0.7rem', color: '#047857', fontWeight: 600, marginTop: '0.2rem' }}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.22rem', fontSize: '0.7rem', color: 'var(--banner-green-text)', fontWeight: 600, marginTop: '0.2rem' }}
                       >
                         Official OAuGF PDF <ExternalLink size={10} />
                       </a>
@@ -616,7 +616,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
               <div key={m.mdaKey} style={{ padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-secondary)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'flex-start' }}>
                   <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-primary)' }}>{m.mdaName}</div>
-                  <span className="font-mono" style={{ fontSize: '0.74rem', fontWeight: 800, color: '#991b1b', whiteSpace: 'nowrap' }}>
+                  <span className="font-mono" style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--badge-high-text)', whiteSpace: 'nowrap' }}>
                     {m.findingCount} queries
                   </span>
                 </div>
@@ -626,7 +626,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                 </div>
                 <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap', marginTop: '0.45rem' }}>
                   {Object.entries(m.categories).slice(0, 3).map(([cat, cnt]) => (
-                    <span key={cat} style={{ fontSize: '0.67rem', padding: '0.1rem 0.4rem', borderRadius: '6px', backgroundColor: '#ffffff', border: '1px solid #e2e8f0', color: '#334155' }}>
+                    <span key={cat} style={{ fontSize: '0.67rem', padding: '0.1rem 0.4rem', borderRadius: '6px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', color: 'var(--text-primary)' }}>
                       {cat}: {cnt}
                     </span>
                   ))}
@@ -639,13 +639,13 @@ export const OaugfNegligenceExplorer: React.FC = () => {
         {/* SUB-TAB 2B: 6-LEDGER RED-FLAG CONVERGENCE (CP-4) */}
         {subTab === 'convergence' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <div style={{ padding: '0.75rem 1rem', borderRadius: '8px', backgroundColor: '#fef2f2', border: '1px solid #fecaca', fontSize: '0.77rem', color: '#7f1d1d' }}>
+            <div style={{ padding: '0.75rem 1rem', borderRadius: '8px', backgroundColor: 'var(--badge-high-bg)', border: '1px solid var(--rose-border)', fontSize: '0.77rem', color: '#7f1d1d' }}>
               <strong>Multi-Layer Red-Flag Convergence Across All 6 Forensic Ledgers:</strong> Ranks contractors and federal MDAs that trigger multiple independent forensic alerts simultaneously (Legislative Padding, Non-Competitive Procurement, Variation Overruns, &gt;125% Treasury Overpayment, December Rush / Opaque Staff Payouts, and OAuGF Constitutional Audit Queries).
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 330px), 1fr))', gap: '0.9rem' }}>
               <div>
-                <h4 style={{ margin: '0 0 0.55rem', fontSize: '0.88rem', fontWeight: 700, color: '#991b1b' }}>
+                <h4 style={{ margin: '0 0 0.55rem', fontSize: '0.88rem', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                   Convergent High-Risk Contractors ({convergence?.headline.convergentContractorCount || 0} total · {convergence?.headline.highRisk3PlusContractorCount || 0} with &ge;3 layers)
                 </h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
@@ -653,21 +653,21 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                     .filter((c) => !query.trim() || c.contractorName.toLowerCase().includes(query.trim().toLowerCase()))
                     .slice(0, 25)
                     .map((c) => (
-                      <div key={c.contractorName} style={{ padding: '0.75rem', borderRadius: '8px', border: '1px solid #fecaca', backgroundColor: '#fff7ed' }}>
+                      <div key={c.contractorName} style={{ padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--rose-border)', backgroundColor: '#fff7ed' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'center' }}>
-                          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0f172a' }}>{c.contractorName}</span>
+                          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)' }}>{c.contractorName}</span>
                           <span className="font-mono" style={{ fontSize: '0.7rem', padding: '0.1rem 0.45rem', borderRadius: '999px', backgroundColor: '#dc2626', color: '#ffffff', fontWeight: 700 }}>
                             {c.flagCount} Red-Flag Layers · {fmtNairaCompact(c.totalExposureNaira)}
                           </span>
                         </div>
                         <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap', marginTop: '0.35rem' }}>
                           {c.flags.map((fl) => (
-                            <span key={fl} className="font-mono" style={{ fontSize: '0.64rem', padding: '0.08rem 0.38rem', borderRadius: '4px', backgroundColor: '#fee2e2', color: '#991b1b', fontWeight: 700 }}>
+                            <span key={fl} className="font-mono" style={{ fontSize: '0.64rem', padding: '0.08rem 0.38rem', borderRadius: '4px', backgroundColor: '#fee2e2', color: 'var(--badge-high-text)', fontWeight: 700 }}>
                               {fl}
                             </span>
                           ))}
                         </div>
-                        <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.1rem', fontSize: '0.72rem', color: '#334155' }}>
+                        <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-primary)' }}>
                           {c.flagDetails.slice(0, 3).map((fd, i) => (
                             <li key={i}>{fd}</li>
                           ))}
@@ -678,7 +678,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
               </div>
 
               <div>
-                <h4 style={{ margin: '0 0 0.55rem', fontSize: '0.88rem', fontWeight: 700, color: '#92400e' }}>
+                <h4 style={{ margin: '0 0 0.55rem', fontSize: '0.88rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                   Convergent Multi-Flag MDAs ({convergence?.headline.convergentMdaCount || 0} total · {convergence?.headline.highRisk3PlusMdaCount || 0} with &ge;3 layers)
                 </h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
@@ -686,21 +686,21 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                     .filter((m) => !query.trim() || m.mdaName.toLowerCase().includes(query.trim().toLowerCase()))
                     .slice(0, 25)
                     .map((m) => (
-                      <div key={m.mdaName} style={{ padding: '0.75rem', borderRadius: '8px', border: '1px solid #fde68a', backgroundColor: '#fffbeb' }}>
+                      <div key={m.mdaName} style={{ padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--amber-border)', backgroundColor: 'var(--orange-bg)' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'center' }}>
-                          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0f172a' }}>{m.mdaName}</span>
+                          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)' }}>{m.mdaName}</span>
                           <span className="font-mono" style={{ fontSize: '0.7rem', padding: '0.1rem 0.45rem', borderRadius: '999px', backgroundColor: '#b45309', color: '#ffffff', fontWeight: 700 }}>
                             {m.flagCount} Layers · Grade {m.grade}
                           </span>
                         </div>
                         <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap', marginTop: '0.35rem' }}>
                           {m.flags.map((fl) => (
-                            <span key={fl} className="font-mono" style={{ fontSize: '0.64rem', padding: '0.08rem 0.38rem', borderRadius: '4px', backgroundColor: '#fef3c7', color: '#92400e', fontWeight: 700 }}>
+                            <span key={fl} className="font-mono" style={{ fontSize: '0.64rem', padding: '0.08rem 0.38rem', borderRadius: '4px', backgroundColor: '#fef3c7', color: 'var(--badge-medium-text)', fontWeight: 700 }}>
                               {fl}
                             </span>
                           ))}
                         </div>
-                        <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.1rem', fontSize: '0.72rem', color: '#334155' }}>
+                        <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-primary)' }}>
                           {m.flagDetails.slice(0, 3).map((fd, i) => (
                             <li key={i}>{fd}</li>
                           ))}
@@ -717,7 +717,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
         {subTab === 'reports' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
             {payload?.upstreamMissing404Reports && payload.upstreamMissing404Reports.length > 0 && (
-              <div style={{ padding: '0.7rem 0.95rem', borderRadius: '8px', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.74rem', color: '#334155' }}>
+              <div style={{ padding: '0.7rem 0.95rem', borderRadius: '8px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-strong)', fontSize: '0.74rem', color: 'var(--text-primary)' }}>
                 <strong>Full 1999–2024 Upstream Transparency Note:</strong> {h.reportsIndexed} of 45 reports listed on <code>oaugf.ng</code> were downloaded and extracted ({h.reportsWithFindingsCount || h.reportsIndexed} with parsed audit findings). The remaining {payload.upstreamMissing404Reports.length} upstream links ({payload.upstreamMissing404Reports.map((r) => `${r.title} [${r.year}]`).join(', ')}) return HTTP 404 Not Found on the official OAuGF server.
               </div>
             )}
@@ -741,7 +741,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                     href={d.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.72rem', color: '#047857', fontWeight: 600 }}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.72rem', color: 'var(--banner-green-text)', fontWeight: 600 }}
                   >
                     Official OAuGF Source <ExternalLink size={11} />
                   </a>
@@ -764,7 +764,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
               </div>
               <div style={{ padding: '0.75rem', borderRadius: '8px', backgroundColor: 'var(--bg-canvas)', border: '1px solid var(--border-subtle)' }}>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700 }}>CEPTI PHASE V RECOVERIES</div>
-                <div className="font-mono" style={{ fontSize: '1.15rem', fontWeight: 800, color: '#047857' }}>
+                <div className="font-mono" style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--banner-green-text)' }}>
                   {fmtRecoveryText(ceptiData?.cepti?.phase5?.highlightsExtracted?.cumulativeSavingsText, '₦5.62B')} Savings
                 </div>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
@@ -786,7 +786,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
               <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.77rem', textAlign: 'left' }}>
                   <thead>
-                    <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                    <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                       <th style={{ padding: '0.5rem 0.75rem' }}>S/N</th>
                       <th style={{ padding: '0.5rem 0.75rem' }}>State (CEPTI Phase IV)</th>
                       <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right' }}>Tracked Projects</th>
@@ -812,7 +812,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
         {/* SUB-TAB 5: ICPC ONGOING COURT DOCKET */}
         {subTab === 'icpc' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-            <div style={{ padding: '0.7rem 0.9rem', borderRadius: '8px', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', fontSize: '0.76rem', color: '#1e3a8a' }}>
+            <div style={{ padding: '0.7rem 0.9rem', borderRadius: '8px', backgroundColor: 'var(--blue-bg)', border: '1px solid var(--blue-border)', fontSize: '0.76rem', color: '#1e3a8a' }}>
               <strong>Legal Presumption of Innocence:</strong> {icpcLegalNotice}
             </div>
             <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -831,7 +831,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
             <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.5rem 0.75rem' }}># / Page</th>
                     <th style={{ padding: '0.5rem 0.75rem' }}>Case &amp; Defendant / Office</th>
                     <th style={{ padding: '0.5rem 0.75rem' }}>Charge No. &amp; Court</th>

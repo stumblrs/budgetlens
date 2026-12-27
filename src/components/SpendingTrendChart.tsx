@@ -177,8 +177,8 @@ export const SpendingTrendChart: React.FC = () => {
 
   return (
     <div style={{
-      backgroundColor: '#ffffff',
-      border: '1px solid #e2e8f0',
+      backgroundColor: 'var(--card-bg)',
+      border: '1px solid var(--border-color)',
       borderRadius: '10px',
       padding: '1.25rem',
       display: 'flex',
@@ -189,31 +189,31 @@ export const SpendingTrendChart: React.FC = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.75rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.2rem' }}>
-            <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0f172a' }}>
+            <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
               Spending Trend ({minYear} – {maxYear})
             </h3>
-            <span style={{ fontSize: '0.65rem', backgroundColor: '#e6f4ea', color: '#047857', fontWeight: 700, padding: '0.15rem 0.5rem', borderRadius: '4px', display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
+            <span style={{ fontSize: '0.65rem', backgroundColor: 'var(--emerald-bg)', border: '1px solid var(--emerald-border)', color: 'var(--banner-green-text)', fontWeight: 700, padding: '0.15rem 0.5rem', borderRadius: '4px', display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
               <ShieldCheck size={11} /> 100% PDF Verified
             </span>
           </div>
-          <p style={{ fontSize: '0.725rem', color: '#64748b' }}>
+          <p style={{ fontSize: '0.725rem', color: 'var(--text-muted)' }}>
             Auto-ingested multi-year totals & capital vs recurrent allocation ratios
           </p>
         </div>
 
         {/* Range & View Mode Switchers */}
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', backgroundColor: '#f1f5f9', borderRadius: '6px', padding: '0.2rem' }}>
+          <div style={{ display: 'flex', backgroundColor: 'var(--bg-primary)', borderRadius: '6px', padding: '0.2rem' }}>
             <button
               onClick={() => setRangeFilter('all')}
               style={{
-                border: 'none',
                 borderRadius: '4px',
                 padding: '0.3rem 0.55rem',
                 fontSize: '0.7rem',
                 fontWeight: rangeFilter === 'all' ? 700 : 500,
-                backgroundColor: rangeFilter === 'all' ? '#ffffff' : 'transparent',
-                color: rangeFilter === 'all' ? '#0f172a' : '#64748b',
+                backgroundColor: rangeFilter === 'all' ? 'var(--card-bg)' : 'transparent',
+                color: rangeFilter === 'all' ? 'var(--text-primary)' : 'var(--text-muted)',
+                border: rangeFilter === 'all' ? '1px solid var(--border-color)' : '1px solid transparent',
                 cursor: 'pointer'
               }}
             >
@@ -222,32 +222,32 @@ export const SpendingTrendChart: React.FC = () => {
             <button
               onClick={() => setRangeFilter('recent')}
               style={{
-                border: 'none',
                 borderRadius: '4px',
                 padding: '0.3rem 0.55rem',
                 fontSize: '0.7rem',
                 fontWeight: rangeFilter === 'recent' ? 700 : 500,
-                backgroundColor: rangeFilter === 'recent' ? '#ffffff' : 'transparent',
-                color: rangeFilter === 'recent' ? '#0f172a' : '#64748b',
+                backgroundColor: rangeFilter === 'recent' ? 'var(--card-bg)' : 'transparent',
+                color: rangeFilter === 'recent' ? 'var(--text-primary)' : 'var(--text-muted)',
+                border: rangeFilter === 'recent' ? '1px solid var(--border-color)' : '1px solid transparent',
                 cursor: 'pointer'
               }}
             >
               2015–2026
             </button>
           </div>
-          <div style={{ display: 'flex', backgroundColor: '#f1f5f9', borderRadius: '6px', padding: '0.2rem' }}>
+          <div style={{ display: 'flex', backgroundColor: 'var(--bg-primary)', borderRadius: '6px', padding: '0.2rem' }}>
           <button
             onClick={() => setViewMode('nominal')}
             style={{
-              border: 'none',
               borderRadius: '4px',
               padding: '0.3rem 0.65rem',
               fontSize: '0.725rem',
               fontWeight: viewMode === 'nominal' ? 700 : 500,
-              backgroundColor: viewMode === 'nominal' ? '#ffffff' : 'transparent',
-              color: viewMode === 'nominal' ? '#0f172a' : '#64748b',
+              backgroundColor: viewMode === 'nominal' ? 'var(--card-bg)' : 'transparent',
+              color: viewMode === 'nominal' ? 'var(--text-primary)' : 'var(--text-muted)',
+              border: viewMode === 'nominal' ? '1px solid var(--border-color)' : '1px solid transparent',
               cursor: 'pointer',
-              boxShadow: viewMode === 'nominal' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
+              boxShadow: viewMode === 'nominal' ? 'var(--shadow-xs)' : 'none'
             }}
           >
             📊 Nominal (₦T)
@@ -255,15 +255,15 @@ export const SpendingTrendChart: React.FC = () => {
           <button
             onClick={() => setViewMode('ratio')}
             style={{
-              border: 'none',
               borderRadius: '4px',
               padding: '0.3rem 0.65rem',
               fontSize: '0.725rem',
               fontWeight: viewMode === 'ratio' ? 700 : 500,
-              backgroundColor: viewMode === 'ratio' ? '#ffffff' : 'transparent',
-              color: viewMode === 'ratio' ? '#0f172a' : '#64748b',
+              backgroundColor: viewMode === 'ratio' ? 'var(--card-bg)' : 'transparent',
+              color: viewMode === 'ratio' ? 'var(--text-primary)' : 'var(--text-muted)',
+              border: viewMode === 'ratio' ? '1px solid var(--border-color)' : '1px solid transparent',
               cursor: 'pointer',
-              boxShadow: viewMode === 'ratio' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
+              boxShadow: viewMode === 'ratio' ? 'var(--shadow-xs)' : 'none'
             }}
           >
             ⚖️ Capital Ratio (%)
@@ -271,15 +271,15 @@ export const SpendingTrendChart: React.FC = () => {
           <button
             onClick={() => setViewMode('real')}
             style={{
-              border: 'none',
               borderRadius: '4px',
               padding: '0.3rem 0.65rem',
               fontSize: '0.725rem',
               fontWeight: viewMode === 'real' ? 700 : 500,
-              backgroundColor: viewMode === 'real' ? '#ffffff' : 'transparent',
-              color: viewMode === 'real' ? '#0f172a' : '#64748b',
+              backgroundColor: viewMode === 'real' ? 'var(--card-bg)' : 'transparent',
+              color: viewMode === 'real' ? 'var(--text-primary)' : 'var(--text-muted)',
+              border: viewMode === 'real' ? '1px solid var(--border-color)' : '1px solid transparent',
               cursor: 'pointer',
-              boxShadow: viewMode === 'real' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
+              boxShadow: viewMode === 'real' ? 'var(--shadow-xs)' : 'none'
             }}
           >
             📉 Real (Adjusted)
@@ -291,13 +291,13 @@ export const SpendingTrendChart: React.FC = () => {
       {/* 2. Top Metric Badges */}
       {latestItem && (
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', fontSize: '0.725rem' }}>
-          <span style={{ backgroundColor: '#f0fdf4', border: '1px solid #a7f3d0', color: '#047857', padding: '0.2rem 0.55rem', borderRadius: '4px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+          <span style={{ backgroundColor: 'var(--emerald-bg)', border: '1px solid var(--emerald-border)', color: 'var(--banner-green-text)', padding: '0.2rem 0.55rem', borderRadius: '4px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
             <TrendingUp size={12} /> {yoyGrowth >= 0 ? `+${yoyGrowth}%` : `${yoyGrowth}%`} YoY Growth
           </span>
-          <span style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', color: '#1d4ed8', padding: '0.2rem 0.55rem', borderRadius: '4px', fontWeight: 600 }}>
+          <span style={{ backgroundColor: 'var(--blue-bg)', border: '1px solid var(--blue-border)', color: 'var(--blue-primary)', padding: '0.2rem 0.55rem', borderRadius: '4px', fontWeight: 600 }}>
             {latestItem.capitalRatio}% Capital Ratio ({maxYear})
           </span>
-          <span style={{ backgroundColor: '#faf5ff', border: '1px solid #e9d5ff', color: '#7e22ce', padding: '0.2rem 0.55rem', borderRadius: '4px', fontWeight: 600 }}>
+          <span style={{ backgroundColor: 'var(--purple-bg)', border: '1px solid var(--purple-border)', color: 'var(--purple-primary)', padding: '0.2rem 0.55rem', borderRadius: '4px', fontWeight: 600 }}>
             {latestItem.capitalRatio >= 35 ? '🟩 Balanced Capital Spend' : '🟧 Recurrent-Heavy'}
           </span>
         </div>
@@ -363,15 +363,15 @@ export const SpendingTrendChart: React.FC = () => {
           <>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <div style={{ width: '12px', height: '3px', backgroundColor: '#10b981', borderRadius: '2px' }} />
-              <span style={{ color: '#0f172a', fontWeight: 600 }}>Total Budget</span>
+              <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Total Budget</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <div style={{ width: '12px', height: '3px', backgroundColor: '#3b82f6', borderRadius: '2px' }} />
-              <span style={{ color: '#0f172a', fontWeight: 500 }}>Capital Budget</span>
+              <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>Capital Budget</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <div style={{ width: '12px', height: '3px', backgroundColor: '#a855f7', borderRadius: '2px' }} />
-              <span style={{ color: '#0f172a', fontWeight: 500 }}>Recurrent Cost</span>
+              <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>Recurrent Cost</span>
             </div>
           </>
         )}
@@ -379,11 +379,11 @@ export const SpendingTrendChart: React.FC = () => {
           <>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <div style={{ width: '12px', height: '3px', backgroundColor: '#3b82f6', borderRadius: '2px' }} />
-              <span style={{ color: '#0f172a', fontWeight: 600 }}>Capital Allocation %</span>
+              <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Capital Allocation %</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <div style={{ width: '12px', height: '3px', backgroundColor: '#a855f7', borderRadius: '2px' }} />
-              <span style={{ color: '#0f172a', fontWeight: 500 }}>Recurrent Cost %</span>
+              <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>Recurrent Cost %</span>
             </div>
           </>
         )}
@@ -391,11 +391,11 @@ export const SpendingTrendChart: React.FC = () => {
           <>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <div style={{ width: '12px', height: '3px', backgroundColor: '#10b981', borderRadius: '2px' }} />
-              <span style={{ color: '#0f172a', fontWeight: 600 }}>Nominal Naira</span>
+              <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Nominal Naira</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <div style={{ width: '12px', height: '3px', backgroundColor: '#f59e0b', borderRadius: '2px' }} />
-              <span style={{ color: '#0f172a', fontWeight: 500 }}>Purchasing Power (Real Value)</span>
+              <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>Purchasing Power (Real Value)</span>
             </div>
           </>
         )}
@@ -403,12 +403,12 @@ export const SpendingTrendChart: React.FC = () => {
 
       {/* 5. Selected Year Interactive Deep-Dive Inspector Card */}
       {activeSelectedItem && (
-        <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.85rem 1rem' }}>
+        <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0.85rem 1rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
-            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a' }}>
+            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)' }}>
               {activeSelectedItem.year} Fiscal Breakdown · {activeSelectedItem.president}
             </div>
-            <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 600 }}>
+            <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>
               Extracted: ₦{activeSelectedItem.total}T · Enacted: ₦{activeSelectedItem.officialTotal}T
             </span>
           </div>
@@ -419,7 +419,7 @@ export const SpendingTrendChart: React.FC = () => {
             <div style={{ width: `${activeSelectedItem.recurrentRatio}%`, backgroundColor: '#a855f7' }} title={`Recurrent: ${activeSelectedItem.recurrentRatio}%`} />
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.725rem', color: '#475569' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.725rem', color: 'var(--text-secondary)' }}>
             <span style={{ color: '#2563eb', fontWeight: 600 }}>
               Capital: ₦{activeSelectedItem.infra}T ({activeSelectedItem.capitalRatio}%)
             </span>
@@ -453,7 +453,7 @@ export const SpendingTrendChart: React.FC = () => {
             type="button"
             onClick={() => handleExportTrend('docx')}
             disabled={!trendData.length || exportingFormat !== null}
-            style={{ backgroundColor: 'transparent', border: 'none', color: '#475569', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.25rem' }}
+            style={{ backgroundColor: 'transparent', border: 'none', color: 'var(--text-secondary)', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.25rem' }}
           >
             <Download size={13} /> {exportingFormat === 'docx' ? 'DOCX...' : 'Download DOCX'}
           </button>

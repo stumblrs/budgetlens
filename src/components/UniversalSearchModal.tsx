@@ -337,16 +337,16 @@ export const UniversalSearchModal: React.FC<Props> = ({
           maxHeight: '82dvh',
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: '#ffffff',
+          backgroundColor: 'var(--card-bg)',
           borderRadius: '14px',
           boxShadow: '0 24px 60px rgba(9, 16, 23, 0.35)',
-          border: '1px solid #e2e8f0',
+          border: '1px solid var(--border-color)',
           overflow: 'hidden',
         }}
       >
         <div className="mobile-sheet-handle" />
         {/* Search Input */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', padding: '0.85rem 1.05rem', borderBottom: '1px solid #e2e8f0', flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', padding: '0.85rem 1.05rem', borderBottom: '1px solid var(--border-color)', flexShrink: 0 }}>
           <Search size={19} color="#10b981" style={{ flexShrink: 0 }} />
           <input
             ref={inputRef}
@@ -358,7 +358,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
             }
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', fontSize: '1rem', color: '#0f172a', fontWeight: 500, background: 'transparent' }}
+            style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', fontSize: '1rem', color: 'var(--text-primary)', fontWeight: 500, background: 'transparent' }}
           />
           {query && (
             <button type="button" onClick={() => setQuery('')} aria-label="Clear search query" style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: '0.35rem' }}>
@@ -376,9 +376,9 @@ export const UniversalSearchModal: React.FC<Props> = ({
               width: '34px',
               height: '34px',
               borderRadius: '8px',
-              border: '1px solid #e2e8f0',
-              backgroundColor: '#f8fafc',
-              color: '#475569',
+              border: '1px solid var(--border-color)',
+              backgroundColor: 'var(--bg-secondary)',
+              color: 'var(--text-secondary)',
               flexShrink: 0,
             }}
           >
@@ -387,7 +387,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
         </div>
 
         {/* Tabs + Scope Toggle */}
-        <div className="mobile-chip-scroll" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', padding: '0.5rem 1rem', backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', flexWrap: 'wrap', flexShrink: 0 }}>
+        <div className="mobile-chip-scroll" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', padding: '0.5rem 1rem', backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', flexWrap: 'wrap', flexShrink: 0 }}>
           {(['all', 'projects', 'sectors', 'commands'] as SearchTab[]).map((tab) => (
             <button key={tab} style={tabStyle(tab)} onClick={() => setActiveTab(tab)}>
               {tab === 'all' ? 'All' : tab === 'projects' ? 'Projects' : tab === 'sectors' ? 'Sectors' : 'AI Commands'}
@@ -400,7 +400,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
               style={{
                 padding: '0.2rem 0.55rem',
                 borderRadius: '4px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid var(--border-strong)',
                 fontSize: '0.68rem',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -416,7 +416,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
               style={{
                 padding: '0.2rem 0.55rem',
                 borderRadius: '4px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid var(--border-strong)',
                 fontSize: '0.68rem',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -434,15 +434,15 @@ export const UniversalSearchModal: React.FC<Props> = ({
 
         {/* Faceted Filter Bar (All 28 Years Mode) */}
         {searchScope === 'all' && (
-          <div style={{ padding: '0.45rem 1rem', backgroundColor: '#ffffff', borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', fontSize: '0.7rem' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', color: '#64748b', fontWeight: 700 }}>
+          <div style={{ padding: '0.45rem 1rem', backgroundColor: 'var(--card-bg)', borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', fontSize: '0.7rem' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', color: 'var(--text-muted)', fontWeight: 700 }}>
               <Filter size={11} /> Facets:
             </span>
             <select
               aria-label="Filter by President"
               value={filterPresident}
               onChange={(e) => setFilterPresident(e.target.value)}
-              style={{ padding: '0.2rem 0.45rem', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '0.7rem' }}
+              style={{ padding: '0.2rem 0.45rem', borderRadius: '4px', border: '1px solid var(--border-strong)', fontSize: '0.7rem' }}
             >
               <option value="ALL">All Administrations</option>
               <option value="obasanjo">Obasanjo (1999–2007)</option>
@@ -455,7 +455,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
               aria-label="Filter by Fiscal Year"
               value={filterYear}
               onChange={(e) => setFilterYear(e.target.value)}
-              style={{ padding: '0.2rem 0.45rem', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '0.7rem' }}
+              style={{ padding: '0.2rem 0.45rem', borderRadius: '4px', border: '1px solid var(--border-strong)', fontSize: '0.7rem' }}
             >
               <option value="ALL">All Years (1999–2026)</option>
               {availableYears.map((y) => (
@@ -468,7 +468,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
               aria-label="Filter by Forensic Severity"
               value={filterSeverity}
               onChange={(e) => setFilterSeverity(e.target.value)}
-              style={{ padding: '0.2rem 0.45rem', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '0.7rem' }}
+              style={{ padding: '0.2rem 0.45rem', borderRadius: '4px', border: '1px solid var(--border-strong)', fontSize: '0.7rem' }}
             >
               <option value="ALL">All Risk Levels</option>
               <option value="high">HIGH Risk Flagged</option>
@@ -488,7 +488,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
               <button
                 key={i}
                 onClick={() => setQuery(chip.label)}
-                style={{ backgroundColor: '#f1f5f9', border: '1px solid #e2e8f0', borderRadius: '20px', padding: '0.2rem 0.65rem', fontSize: '0.7rem', color: '#334155', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.2rem' }}
+                style={{ backgroundColor: 'var(--bg-primary)', border: '1px solid var(--border-color)', borderRadius: '20px', padding: '0.2rem 0.65rem', fontSize: '0.7rem', color: 'var(--text-primary)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.2rem' }}
               >
                 {chip.icon} {chip.label}
               </button>
@@ -509,13 +509,13 @@ export const UniversalSearchModal: React.FC<Props> = ({
                     setQuery(sector);
                     setActiveTab('projects');
                   }}
-                  style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.65rem 0.9rem', backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', cursor: 'pointer', textAlign: 'left' }}
+                  style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.65rem 0.9rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', cursor: 'pointer', textAlign: 'left' }}
                 >
                   <div>
                     <div style={{ fontSize: '0.8rem', fontWeight: 700, color: SECTOR_COLORS[sector] || '#64748b' }}>{sector}</div>
                     <div style={{ fontSize: '0.68rem', color: '#94a3b8' }}>{count.toLocaleString()} projects</div>
                   </div>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0f172a' }}>{formatNaira(total)}</div>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-primary)' }}>{formatNaira(total)}</div>
                 </button>
               );
             })}
@@ -535,7 +535,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
                 style={{ padding: '0.75rem 1.25rem', display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer', borderBottom: i < commands.length - 1 ? '1px solid #f1f5f9' : 'none' }}
               >
                 {cmd.icon}
-                <span style={{ fontSize: '0.85rem', color: '#0f172a', fontWeight: 500 }}>{cmd.label}</span>
+                <span style={{ fontSize: '0.85rem', color: 'var(--text-primary)', fontWeight: 500 }}>{cmd.label}</span>
                 <Bot size={14} color="#10b981" style={{ marginLeft: 'auto' }} />
               </div>
             ))}
@@ -573,7 +573,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
                         {p.projectCode || `PG-${p.page}`}
                       </span>
                       {p.sector && (
-                        <span style={{ fontSize: '0.65rem', backgroundColor: '#f1f5f9', color: SECTOR_COLORS[p.sector] || '#64748b', fontWeight: 600, padding: '0.1rem 0.4rem', borderRadius: '4px' }}>
+                        <span style={{ fontSize: '0.65rem', backgroundColor: 'var(--bg-primary)', color: SECTOR_COLORS[p.sector] || '#64748b', fontWeight: 600, padding: '0.1rem 0.4rem', borderRadius: '4px' }}>
                           {p.sector}
                         </span>
                       )}
@@ -581,17 +581,17 @@ export const UniversalSearchModal: React.FC<Props> = ({
                         <Hash size={10} /> FY {p.financialYear}
                       </span>
                     </div>
-                    <div style={{ fontSize: '0.875rem', fontWeight: 600, color: '#0f172a', lineHeight: 1.4 }}>
+                    <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.4 }}>
                       <ExpandableText text={p.projectName} maxChars={140} />
                     </div>
                     {p.agency && (
-                      <div style={{ fontSize: '0.68rem', color: '#64748b', marginTop: '0.1rem' }}>
+                      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '0.1rem' }}>
                         {p.agency}
                       </div>
                     )}
                   </div>
                   <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                    <div className="font-mono tabular-nums" style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0f172a' }}>
+                    <div className="font-mono tabular-nums" style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                       {formatNaira(p.amount)}
                     </div>
                     <div style={{ fontSize: '0.65rem', color: '#10b981', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.2rem', justifyContent: 'flex-end' }}>
@@ -601,7 +601,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
                 </div>
               ))
             ) : query ? (
-              <div style={{ padding: '2.5rem', textAlign: 'center', color: '#64748b', fontSize: '0.85rem' }}>
+              <div style={{ padding: '2.5rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
                 <Search size={32} color="#e2e8f0" style={{ marginBottom: '0.75rem' }} />
                 <div>No projects found for <strong>&ldquo;{query}&rdquo;</strong></div>
                 <div style={{ fontSize: '0.75rem', marginTop: '0.3rem', color: '#94a3b8' }}>Try broader keywords or clear facet filters</div>
@@ -611,7 +611,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
         )}
 
         {/* Footer */}
-        <div className="mobile-hide" style={{ padding: '0.6rem 1.25rem', backgroundColor: '#f8fafc', borderTop: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.7rem', color: '#94a3b8', flexShrink: 0 }}>
+        <div className="mobile-hide" style={{ padding: '0.6rem 1.25rem', backgroundColor: 'var(--bg-secondary)', borderTop: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.7rem', color: '#94a3b8', flexShrink: 0 }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <MapPin size={11} color="#10b981" />
             1999–2026 Federal Appropriation Corpus · FTS5 &amp; Offline Index

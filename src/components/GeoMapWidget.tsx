@@ -348,8 +348,8 @@ export const GeoMapWidget: React.FC<Props> = ({
                 style={{
                   padding: '0.45rem 0.65rem',
                   borderRadius: '6px',
-                  backgroundColor: '#eff6ff',
-                  border: '1px solid #bfdbfe',
+                  backgroundColor: 'var(--blue-bg)',
+                  border: '1px solid var(--blue-border)',
                   fontSize: '0.69rem',
                   color: '#1e3a8a',
                   marginBottom: '0.75rem',
@@ -379,7 +379,7 @@ export const GeoMapWidget: React.FC<Props> = ({
               style={{
                 padding: '0.45rem 0.65rem',
                 borderRadius: '6px',
-                backgroundColor: '#f5f3ff',
+                backgroundColor: 'var(--purple-bg)',
                 border: '1px solid #ddd6fe',
                 fontSize: '0.69rem',
                 color: '#5b21b6',
@@ -512,7 +512,7 @@ export const GeoMapWidget: React.FC<Props> = ({
           <button
             type="button"
             onClick={handleCopySummary}
-            style={{ padding: '0.3rem 0.6rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: '#ffffff', fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
+            style={{ padding: '0.3rem 0.6rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--card-bg)', fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
           >
             {copied ? <Check size={12} color="#059669" /> : <Copy size={12} />} {copied ? 'Copied' : 'Copy'}
           </button>
@@ -520,7 +520,7 @@ export const GeoMapWidget: React.FC<Props> = ({
             type="button"
             onClick={() => handleExportGeo('pdf')}
             disabled={!yearData || exportingFormat !== null}
-            style={{ padding: '0.3rem 0.6rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: '#ffffff', fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
+            style={{ padding: '0.3rem 0.6rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--card-bg)', fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
           >
             <FileText size={12} color="#059669" /> {exportingFormat === 'pdf' ? 'PDF...' : 'PDF'}
           </button>
@@ -528,7 +528,7 @@ export const GeoMapWidget: React.FC<Props> = ({
             type="button"
             onClick={() => handleExportGeo('docx')}
             disabled={!yearData || exportingFormat !== null}
-            style={{ padding: '0.3rem 0.6rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: '#ffffff', fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
+            style={{ padding: '0.3rem 0.6rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--card-bg)', fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
           >
             <Download size={12} /> {exportingFormat === 'docx' ? 'DOCX...' : 'DOCX'}
           </button>
@@ -557,7 +557,7 @@ export const GeoMapWidget: React.FC<Props> = ({
               maxWidth: '760px',
               maxHeight: '85vh',
               overflowY: 'auto',
-              backgroundColor: '#ffffff',
+              backgroundColor: 'var(--card-bg)',
               borderRadius: '12px',
               border: '1px solid var(--border-subtle)',
               boxShadow: '0 25px 50px -12px rgba(0,0,0,0.3)',
@@ -584,8 +584,8 @@ export const GeoMapWidget: React.FC<Props> = ({
                   <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 600 }}>FY {financialYear} Budgeted</div>
                   <div className="font-mono tabular-nums" style={{ fontSize: '1.02rem', fontWeight: 700, color: 'var(--accent-primary)' }}>{fmtNaira(selectedZone.amountNaira)}</div>
                 </div>
-                <div style={{ padding: '0.65rem', borderRadius: '8px', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe' }}>
-                  <div style={{ fontSize: '0.68rem', color: '#1d4ed8', fontWeight: 600 }}>Contracted (NOCOPO)</div>
+                <div style={{ padding: '0.65rem', borderRadius: '8px', backgroundColor: 'var(--blue-bg)', border: '1px solid var(--blue-border)' }}>
+                  <div style={{ fontSize: '0.68rem', color: 'var(--blue-primary)', fontWeight: 600 }}>Contracted (NOCOPO)</div>
                   <div className="font-mono tabular-nums" style={{ fontSize: '1.02rem', fontWeight: 700, color: '#1e3a8a' }}>
                     {fmtNaira(selectedZone.contractedNaira || 0)}
                   </div>
@@ -593,8 +593,8 @@ export const GeoMapWidget: React.FC<Props> = ({
                     2018–26: {fmtNaira(execSummary?.cumulativeByZone?.[selectedZone.name]?.contractedNaira || 0)}
                   </div>
                 </div>
-                <div style={{ padding: '0.65rem', borderRadius: '8px', backgroundColor: '#f5f3ff', border: '1px solid #ddd6fe' }}>
-                  <div style={{ fontSize: '0.68rem', color: '#6d28d9', fontWeight: 600 }}>Disbursed (GovSpend)</div>
+                <div style={{ padding: '0.65rem', borderRadius: '8px', backgroundColor: 'var(--purple-bg)', border: '1px solid #ddd6fe' }}>
+                  <div style={{ fontSize: '0.68rem', color: 'var(--purple-primary)', fontWeight: 600 }}>Disbursed (GovSpend)</div>
                   <div className="font-mono tabular-nums" style={{ fontSize: '1.02rem', fontWeight: 700, color: '#4c1d95' }}>
                     {fmtNaira(selectedZone.govspendDisbursedNaira || 0)}
                   </div>
@@ -653,7 +653,7 @@ export const GeoMapWidget: React.FC<Props> = ({
                         <div className="font-mono tabular-nums" style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>
                           {st.projectCount.toLocaleString()} items · {st.flaggedCount} flags
                         </div>
-                        <div className="font-mono tabular-nums" style={{ fontSize: '0.64rem', color: '#475569', marginTop: '0.1rem' }}>
+                        <div className="font-mono tabular-nums" style={{ fontSize: '0.64rem', color: 'var(--text-secondary)', marginTop: '0.1rem' }}>
                           Ctr: {fmtNaira(st.contractedNaira || 0)} · Paid: {fmtNaira(st.govspendDisbursedNaira || 0)}
                         </div>
                         {constProfile && (
@@ -684,7 +684,7 @@ export const GeoMapWidget: React.FC<Props> = ({
                         padding: '0.55rem 0.75rem',
                         borderRadius: '6px',
                         border: '1px solid var(--border-subtle)',
-                        backgroundColor: '#ffffff',
+                        backgroundColor: 'var(--card-bg)',
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
@@ -712,7 +712,7 @@ export const GeoMapWidget: React.FC<Props> = ({
               </div>
 
               {selectedZone.flaggedCount > 0 && (
-                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '6px', backgroundColor: '#fffbeb', border: '1px solid #fde68a', fontSize: '0.75rem', color: '#92400e', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <div style={{ padding: '0.65rem 0.85rem', borderRadius: '6px', backgroundColor: 'var(--orange-bg)', border: '1px solid var(--amber-border)', fontSize: '0.75rem', color: 'var(--badge-medium-text)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <AlertTriangle size={14} />
                   <span>
                     <strong className="font-mono tabular-nums">{selectedZone.flaggedCount}</strong> location-tagged items totaling{' '}

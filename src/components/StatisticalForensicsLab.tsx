@@ -290,33 +290,33 @@ const STAFF_PURPOSE_META: Record<
 > = {
   OPAQUE_OR_BLANK_DESCRIPTION: {
     label: 'Blank / Opaque Desc',
-    bg: '#fef2f2',
-    color: '#991b1b',
-    border: '#fecaca',
+    bg: 'var(--badge-high-bg)',
+    color: 'var(--badge-high-text)',
+    border: 'var(--rose-border)',
   },
   CONTRACT_OR_SUPPLY_VIA_INDIVIDUAL: {
     label: 'Contract / Supply via Person',
-    bg: '#fff1f2',
-    color: '#be123c',
-    border: '#fecdd3',
+    bg: 'var(--badge-high-bg)',
+    color: 'var(--badge-high-text)',
+    border: 'var(--rose-border)',
   },
   CASH_ADVANCE_OR_IMPREST: {
     label: 'Cash Advance / Imprest',
-    bg: '#fffbeb',
-    color: '#92400e',
-    border: '#fde68a',
+    bg: 'var(--orange-bg)',
+    color: 'var(--badge-medium-text)',
+    border: 'var(--amber-border)',
   },
   TRAVEL_ESTACODE_OR_DTA: {
     label: 'Travel / Estacode / DTA',
-    bg: '#fff7ed',
-    color: '#c2410c',
-    border: '#fed7aa',
+    bg: 'var(--orange-bg)',
+    color: 'var(--badge-medium-text)',
+    border: 'var(--amber-border)',
   },
   ALLOWANCE_WELFARE_OR_OTHER: {
     label: 'Allowance / Other',
-    bg: '#f1f5f9',
-    color: '#475569',
-    border: '#cbd5e1',
+    bg: 'var(--bg-primary)',
+    color: 'var(--text-secondary)',
+    border: 'var(--border-strong)',
   },
 };
 
@@ -335,37 +335,37 @@ const BAND_STYLES: Record<
 > = {
   CLOSE_CONFORMITY: {
     label: 'Close Conformity',
-    bg: '#ecfdf5',
-    color: '#047857',
-    border: '#a7f3d0',
+    bg: 'var(--emerald-bg)',
+    color: 'var(--banner-green-text)',
+    border: 'var(--emerald-border)',
     bar: '#059669',
   },
   ACCEPTABLE: {
     label: 'Acceptable Conformity',
-    bg: '#ecfdf5',
-    color: '#065f46',
-    border: '#a7f3d0',
+    bg: 'var(--emerald-bg)',
+    color: 'var(--banner-green-text)',
+    border: 'var(--emerald-border)',
     bar: '#10b981',
   },
   MARGINAL: {
     label: 'Marginal Conformity',
-    bg: '#fffbeb',
-    color: '#b45309',
-    border: '#fde68a',
+    bg: 'var(--orange-bg)',
+    color: 'var(--badge-medium-text)',
+    border: 'var(--amber-border)',
     bar: '#d97706',
   },
   NON_CONFORMITY: {
     label: 'Non-Conformity',
-    bg: '#fef2f2',
-    color: '#b91c1c',
-    border: '#fecaca',
+    bg: 'var(--badge-high-bg)',
+    color: 'var(--badge-high-text)',
+    border: 'var(--rose-border)',
     bar: '#dc2626',
   },
   INSUFFICIENT_SAMPLE: {
     label: 'Insufficient Sample (n < 30)',
-    bg: '#f1f5f9',
-    color: '#475569',
-    border: '#cbd5e1',
+    bg: 'var(--bg-primary)',
+    color: 'var(--text-secondary)',
+    border: 'var(--border-strong)',
     bar: '#94a3b8',
   },
 };
@@ -926,9 +926,9 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                   className="editorial-pill font-mono"
                   style={{
                     fontSize: '0.64rem',
-                    backgroundColor: '#ecfdf5',
-                    color: '#047857',
-                    borderColor: '#a7f3d0',
+                    backgroundColor: 'var(--emerald-bg)',
+                    color: 'var(--banner-green-text)',
+                    borderColor: 'var(--emerald-border)',
                   }}
                 >
                   {statisticalForensics.summary.totalRecordsAnalyzed.toLocaleString()} Pre-Indexed Rows
@@ -1026,15 +1026,15 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
               className="dossier-card"
               style={{
                 padding: '0.9rem 1.15rem',
-                backgroundColor: '#fffbeb',
-                borderColor: '#fde68a',
+                backgroundColor: 'var(--orange-bg)',
+                borderColor: 'var(--amber-border)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.7rem',
               }}
             >
               <Info size={18} color="#b45309" style={{ flexShrink: 0 }} />
-              <div style={{ fontSize: '0.8rem', color: '#78350f' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--badge-medium-text)' }}>
                 <strong>Statistical Guard Active (Low N):</strong> FY {financialYear} contains{' '}
                 <span className="font-mono">{benford.validRecordCount}</span> extracted line items (below the minimum
                 statistical threshold of <span className="font-mono">n = 30</span> for first-digit Benford testing).
@@ -1046,15 +1046,15 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
               className="dossier-card"
               style={{
                 padding: '0.85rem 1.15rem',
-                backgroundColor: '#f8fafc',
-                borderColor: '#cbd5e1',
+                backgroundColor: 'var(--bg-secondary)',
+                borderColor: 'var(--border-strong)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.7rem',
               }}
             >
               <Info size={17} color="#475569" style={{ flexShrink: 0 }} />
-              <div style={{ fontSize: '0.79rem', color: '#334155' }}>
+              <div style={{ fontSize: '0.79rem', color: 'var(--text-primary)' }}>
                 <strong>Small-Sample Summary Act Methodological Note:</strong> FY {financialYear} is indexed from an
                 aggregate Statutory Summary Act (<span className="font-mono">N = {benford.validRecordCount}</span>). Small
                 macro summary tables naturally elevate Nigrini MAD sampling variance; always weigh MAD alongside
@@ -1251,7 +1251,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.65rem 1rem' }}>Digit</th>
                     <th style={{ padding: '0.65rem 1rem', textAlign: 'right' }}>Observed Count</th>
                     <th style={{ padding: '0.65rem 1rem', textAlign: 'right' }}>Observed %</th>
@@ -1358,7 +1358,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.65rem 1rem' }}>Executing MDA</th>
                     <th style={{ padding: '0.65rem 1rem', textAlign: 'right' }}>Items</th>
                     <th style={{ padding: '0.65rem 1rem', textAlign: 'right' }}>MDA Spend</th>
@@ -1531,7 +1531,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                         </div>
                       </div>
                       <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                        <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 700, color: '#b45309' }}>
+                        <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                           {formatNairaCompact(alert.totalSpentNaira)}
                         </div>
                         <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
@@ -1541,7 +1541,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                     </button>
 
                     {isOpen && (
-                      <div style={{ borderTop: '1px solid var(--border-subtle)', backgroundColor: '#faf9f6', padding: '0.75rem 1.2rem' }}>
+                      <div style={{ borderTop: '1px solid var(--border-subtle)', backgroundColor: 'var(--card-subtle)', padding: '0.75rem 1.2rem' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.45rem' }}>
                           <div style={{ fontSize: '0.73rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
                             Underlying Official Appropriation Records (click any line to inspect PDF provenance &amp; citation):
@@ -1592,8 +1592,8 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                 gap: '0.75rem',
                                 padding: '0.52rem 0.75rem',
                                 borderRadius: '6px',
-                                border: '1px solid #e2e8f0',
-                                backgroundColor: '#ffffff',
+                                border: '1px solid var(--border-color)',
+                                backgroundColor: 'var(--card-bg)',
                                 textAlign: 'left',
                                 cursor: 'pointer',
                               }}
@@ -1744,7 +1744,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.65rem 1rem' }}>Code</th>
                     <th style={{ padding: '0.65rem 1rem' }}>Line Item Title</th>
                     <th style={{ padding: '0.65rem 1rem' }}>Bucket</th>
@@ -1790,7 +1790,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
             </div>
 
             {totalVirementPages > 1 && (
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', alignItems: 'center', padding: '0.75rem 1rem', backgroundColor: '#f8fafc', borderTop: '1px solid #e2e8f0', fontSize: '0.78rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', alignItems: 'center', padding: '0.75rem 1rem', backgroundColor: 'var(--bg-secondary)', borderTop: '1px solid var(--border-color)', fontSize: '0.78rem' }}>
                 <button
                   type="button"
                   disabled={safeVirementPage <= 1}
@@ -1909,7 +1909,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                             {cluster.isCrossMda ? (
                               <span
                                 className="editorial-pill font-mono"
-                                style={{ backgroundColor: '#fef2f2', color: '#b91c1c', borderColor: '#fecaca' }}
+                                style={{ backgroundColor: 'var(--badge-high-bg)', color: 'var(--badge-high-text)', borderColor: 'var(--rose-border)' }}
                               >
                                 Cross-MDA ({cluster.mdasInvolved.length} Agencies)
                               </span>
@@ -1930,7 +1930,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                         </div>
                       </div>
                       <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                        <div className="font-mono tabular-nums" style={{ fontSize: '0.98rem', fontWeight: 700, color: '#b45309' }}>
+                        <div className="font-mono tabular-nums" style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                           {cluster.totalNairaFormatted}
                         </div>
                         <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
@@ -1940,7 +1940,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                     </div>
 
                     {isOpen && (
-                      <div style={{ borderTop: '1px solid var(--border-subtle)', backgroundColor: '#faf9f6', padding: '0.75rem 1.2rem' }}>
+                      <div style={{ borderTop: '1px solid var(--border-subtle)', backgroundColor: 'var(--card-subtle)', padding: '0.75rem 1.2rem' }}>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                           {cluster.sampleRecords.map((rec, idx) => (
                             <button
@@ -1959,8 +1959,8 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                 gap: '0.75rem',
                                 padding: '0.5rem 0.75rem',
                                 borderRadius: '6px',
-                                border: '1px solid #e2e8f0',
-                                backgroundColor: '#ffffff',
+                                border: '1px solid var(--border-color)',
+                                backgroundColor: 'var(--card-bg)',
                                 textAlign: 'left',
                               }}
                             >
@@ -2258,9 +2258,9 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                           className="editorial-pill font-mono"
                           style={{
                             fontSize: '0.68rem',
-                            backgroundColor: '#f8fafc',
-                            color: '#475569',
-                            borderColor: '#cbd5e1',
+                            backgroundColor: 'var(--bg-secondary)',
+                            color: 'var(--text-secondary)',
+                            borderColor: 'var(--border-strong)',
                           }}
                         >
                           {(govForensics.headline.payrollStatutoryVoucherCount || 0).toLocaleString()} IPPIS / payroll &amp; pension transfers separated ·{' '}
@@ -2276,7 +2276,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                       <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                         Dec 2019–2025 Surge
                       </div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '1.26rem', fontWeight: 700, color: '#b45309', marginTop: '0.2rem' }}>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '1.26rem', fontWeight: 700, color: 'var(--badge-medium-text)', marginTop: '0.2rem' }}>
                         {formatNairaCompact(govForensics.headline.december2019To2025Naira)}
                       </div>
                       <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)', marginTop: '0.16rem' }}>
@@ -2288,7 +2288,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                       <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                         Near-Threshold Clustering
                       </div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '1.26rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.2rem' }}>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '1.26rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.2rem' }}>
                         {formatNairaCompact(govForensics.headline.nearThresholdNaira)}
                       </div>
                       <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)', marginTop: '0.16rem' }}>
@@ -2300,7 +2300,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                       <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                         7-Day Split Clusters{includePayrollInGovspend ? ' (All)' : ' (Commercial)'}
                       </div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '1.26rem', fontWeight: 700, color: '#0f172a', marginTop: '0.2rem' }}>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '1.26rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
                         {rollingClusterHeadlineCount.toLocaleString()}
                       </div>
                       <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)', marginTop: '0.16rem' }}>
@@ -2315,7 +2315,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                       <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                         Cash Benford MAD (1D / 2D)
                       </div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '1.26rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.2rem' }}>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '1.26rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.2rem' }}>
                         {govForensics.headline.benford1DMad.toFixed(4)} / {govForensics.headline.benford2DMad.toFixed(4)}
                       </div>
                       <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)', marginTop: '0.16rem' }}>
@@ -2327,7 +2327,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                       <div style={{ fontSize: '0.68rem', color: '#9f1239', textTransform: 'uppercase', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.28rem' }}>
                         <Users size={12} /> Personal / Staff Accounts
                       </div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '1.26rem', fontWeight: 800, color: '#991b1b', marginTop: '0.2rem' }}>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '1.26rem', fontWeight: 800, color: 'var(--badge-high-text)', marginTop: '0.2rem' }}>
                         {formatNairaCompact(staffHeadlineNaira)}
                       </div>
                       <div className="font-mono" style={{ fontSize: '0.67rem', color: '#881337', marginTop: '0.16rem' }}>
@@ -2335,14 +2335,14 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                       </div>
                     </div>
 
-                    <div className="dossier-card" style={{ padding: '0.95rem 1.05rem', borderColor: '#fecaca', backgroundColor: '#fef2f2' }}>
-                      <div style={{ fontSize: '0.68rem', color: '#991b1b', textTransform: 'uppercase', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.28rem' }}>
+                    <div className="dossier-card" style={{ padding: '0.95rem 1.05rem', borderColor: 'var(--rose-border)', backgroundColor: 'var(--badge-high-bg)' }}>
+                      <div style={{ fontSize: '0.68rem', color: 'var(--badge-high-text)', textTransform: 'uppercase', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.28rem' }}>
                         <EyeOff size={12} /> Opaque &amp; Discretionary Cash
                       </div>
                       <div className="font-mono tabular-nums" style={{ fontSize: '1.26rem', fontWeight: 800, color: '#7f1d1d', marginTop: '0.2rem' }}>
                         {formatNairaCompact(opaqueHeadlineNaira)}
                       </div>
-                      <div className="font-mono" style={{ fontSize: '0.67rem', color: '#991b1b', marginTop: '0.16rem' }}>
+                      <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--badge-high-text)', marginTop: '0.16rem' }}>
                         {opaqueHeadlineCount.toLocaleString()} vouchers across {govForensics.discretionaryAndOpaqueAudit?.categories.length || 6} categories
                       </div>
                     </div>
@@ -2408,7 +2408,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                       <div style={{ overflowX: 'auto' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem', textAlign: 'left' }}>
                           <thead>
-                            <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                            <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                               <th style={{ padding: '0.52rem 0.75rem' }}>FY</th>
                               <th style={{ padding: '0.52rem 0.75rem' }}>Coverage</th>
                               <th style={{ padding: '0.52rem 0.75rem', textAlign: 'right' }}>December Cash</th>
@@ -2422,11 +2422,11 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                 <td className="font-mono" style={{ padding: '0.5rem 0.75rem', fontWeight: 700 }}>{y.financialYear}</td>
                                 <td className="font-mono" style={{ padding: '0.5rem 0.75rem' }}>
                                   {y.isPartialYear ? (
-                                    <span style={{ fontSize: '0.64rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '4px', backgroundColor: '#fffbeb', color: '#92400e', border: '1px solid #fde68a' }}>
+                                    <span style={{ fontSize: '0.64rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '4px', backgroundColor: 'var(--orange-bg)', color: 'var(--badge-medium-text)', border: '1px solid var(--amber-border)' }}>
                                       PARTIAL ({y.monthsCovered}m)
                                     </span>
                                   ) : (
-                                    <span style={{ fontSize: '0.67rem', color: '#047857' }}>Full Year ({y.monthsCovered}m)</span>
+                                    <span style={{ fontSize: '0.67rem', color: 'var(--banner-green-text)' }}>Full Year ({y.monthsCovered}m)</span>
                                   )}
                                 </td>
                                 <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 600 }}>
@@ -2454,7 +2454,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                       <div style={{ overflowX: 'auto' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem', textAlign: 'left' }}>
                           <thead>
-                            <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                            <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                               <th style={{ padding: '0.52rem 0.75rem' }}>Approval Ceiling</th>
                               <th style={{ padding: '0.52rem 0.75rem', textAlign: 'right' }}>Vouchers</th>
                               <th style={{ padding: '0.52rem 0.75rem', textAlign: 'right' }}>Combined Cash</th>
@@ -2470,7 +2470,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                 <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right' }}>
                                   {t.voucherCount.toLocaleString()}
                                 </td>
-                                <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 700, color: '#b45309' }}>
+                                <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                                   {formatNairaCompact(t.totalNaira)}
                                 </td>
                                 <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right' }}>
@@ -2509,7 +2509,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                       <div style={{ overflowX: 'auto' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem', textAlign: 'left' }}>
                           <thead>
-                            <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                            <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                               <th style={{ padding: '0.5rem 0.75rem' }}>Window</th>
                               <th style={{ padding: '0.5rem 0.75rem' }}>MDA &amp; Payee</th>
                               <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right' }}>Count</th>
@@ -2533,9 +2533,9 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                           fontWeight: 700,
                                           padding: '0.06rem 0.3rem',
                                           borderRadius: '4px',
-                                          backgroundColor: '#f1f5f9',
-                                          color: '#475569',
-                                          border: '1px solid #cbd5e1',
+                                          backgroundColor: 'var(--bg-primary)',
+                                          color: 'var(--text-secondary)',
+                                          border: '1px solid var(--border-strong)',
                                         }}
                                       >
                                         Payroll / Statutory
@@ -2551,7 +2551,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                 <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.75rem', textAlign: 'right' }}>
                                   {cl.voucherCount}
                                 </td>
-                                <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.75rem', textAlign: 'right', fontWeight: 700, color: '#b45309' }}>
+                                <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.75rem', textAlign: 'right', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                                   {formatNairaCompact(cl.totalNaira)}
                                 </td>
                               </tr>
@@ -2570,7 +2570,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                       <div style={{ overflowX: 'auto' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem', textAlign: 'left' }}>
                           <thead>
-                            <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                            <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                               <th style={{ padding: '0.5rem 0.75rem' }}>Paying MDA &amp; OAuGF Cross-Link</th>
                               <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right' }}>Vouchers</th>
                               <th style={{ padding: '0.5rem 0.75rem', textAlign: 'right' }}>MAD</th>
@@ -2587,7 +2587,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                 <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.75rem', textAlign: 'right' }}>
                                   {m.validCount.toLocaleString()}
                                 </td>
-                                <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.75rem', textAlign: 'right', fontWeight: 700, color: '#b91c1c' }}>
+                                <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.75rem', textAlign: 'right', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                                   {m.mad.toFixed(4)}
                                 </td>
                                 <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.75rem', textAlign: 'right' }}>
@@ -2607,7 +2607,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
                           <Users size={16} color="#991b1b" />
-                          <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#991b1b' }}>
+                          <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                             Personal / Staff Bank Account &amp; Unclassified Treasury Disbursements ({formatNairaCompact(staffHeadlineNaira)} Staff + {formatNairaCompact(unclassHeadlineNaira)} Unclassified)
                           </h3>
                         </div>
@@ -2718,7 +2718,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                         <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
                           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem', textAlign: 'left' }}>
                             <thead>
-                              <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                              <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                                 <th style={{ padding: '0.52rem 0.75rem' }}>Payee &amp; Purpose Tag</th>
                                 <th style={{ padding: '0.52rem 0.75rem' }}>Top Paying MDAs &amp; OAuGF Cross-Link</th>
                                 <th style={{ padding: '0.52rem 0.75rem' }}>Sample Treasury Narration</th>
@@ -2740,7 +2740,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                   return (
                                     <tr key={`${personalBucket}-${row.beneficiaryName}`} style={{ borderBottom: '1px solid #f1f5f9', verticalAlign: 'top' }}>
                                       <td style={{ padding: '0.55rem 0.75rem', minWidth: '185px' }}>
-                                        <div style={{ fontWeight: 700, color: '#0f172a' }}>{row.beneficiaryName}</div>
+                                        <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{row.beneficiaryName}</div>
                                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.28rem', marginTop: '0.25rem', alignItems: 'center' }}>
                                           <span
                                             className="font-mono"
@@ -2790,7 +2790,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                       <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.75rem', textAlign: 'right' }}>
                                         {row.voucherCount.toLocaleString()}
                                       </td>
-                                      <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.75rem', textAlign: 'right', fontWeight: 700, color: '#991b1b', whiteSpace: 'nowrap' }}>
+                                      <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.75rem', textAlign: 'right', fontWeight: 700, color: 'var(--badge-high-text)', whiteSpace: 'nowrap' }}>
                                         {formatNairaCompact(row.totalPaidNaira)}
                                       </td>
                                     </tr>
@@ -2840,7 +2840,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                         <div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
                             <EyeOff size={16} color="#991b1b" />
-                            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#991b1b' }}>
+                            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                               Opaque, Blank-Description &amp; Self-Serving Discretionary Cash Explorer ({formatNairaCompact(opaqueHeadlineNaira)} across {opaqueHeadlineCount.toLocaleString()} vouchers)
                             </h3>
                           </div>
@@ -2893,17 +2893,17 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                               }}
                             >
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.35rem' }}>
-                                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#991b1b' }}>{cat.label}</div>
+                                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--badge-high-text)' }}>{cat.label}</div>
                                 {isSelected && (
                                   <span className="font-mono" style={{ fontSize: '0.6rem', fontWeight: 800, padding: '0.06rem 0.3rem', borderRadius: '4px', backgroundColor: '#991b1b', color: '#ffffff' }}>
                                     ACTIVE
                                   </span>
                                 )}
                               </div>
-                              <div className="font-mono tabular-nums" style={{ fontSize: '1.12rem', fontWeight: 800, color: '#0f172a', marginTop: '0.2rem' }}>
+                              <div className="font-mono tabular-nums" style={{ fontSize: '1.12rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
                                 {formatNairaCompact(catTotalNaira)}
                               </div>
-                              <div className="font-mono" style={{ fontSize: '0.68rem', color: '#475569', marginTop: '0.1rem' }}>
+                              <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', marginTop: '0.1rem' }}>
                                 {catVoucherCount.toLocaleString()} vouchers · Top: {catMdas[0]?.organizationName.slice(0, 26) || 'Federal MDA'}
                               </div>
                               {catVouchers[0] && (
@@ -2918,15 +2918,15 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
 
                       {/* Top Offending Paying MDAs Strip */}
                       {activeOpaqueMdas.length > 0 && (
-                        <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '0.75rem 0.9rem' }}>
-                          <div className="font-mono" style={{ fontSize: '0.69rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
+                        <div style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0.75rem 0.9rem' }}>
+                          <div className="font-mono" style={{ fontSize: '0.69rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
                             Top Offending Paying MDAs — {opaqueCatKey === 'ALL' ? 'Combined Opaque & Discretionary Pool' : OPAQUE_CATEGORY_SHORT[opaqueCatKey] || opaqueCatKey}
                           </div>
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.5rem' }}>
                             {activeOpaqueMdas.slice(0, 6).map((m) => (
-                              <div key={m.organizationName} style={{ padding: '0.48rem 0.62rem', borderRadius: '6px', backgroundColor: '#ffffff', border: '1px solid #e2e8f0' }}>
-                                <div style={{ fontSize: '0.73rem', fontWeight: 700, color: '#0f172a' }}>{m.organizationName}</div>
-                                <div className="font-mono" style={{ fontSize: '0.67rem', color: '#991b1b', fontWeight: 700, marginTop: '0.12rem' }}>
+                              <div key={m.organizationName} style={{ padding: '0.48rem 0.62rem', borderRadius: '6px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)' }}>
+                                <div style={{ fontSize: '0.73rem', fontWeight: 700, color: 'var(--text-primary)' }}>{m.organizationName}</div>
+                                <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--badge-high-text)', fontWeight: 700, marginTop: '0.12rem' }}>
                                   {formatNairaCompact(m.totalNaira)} · {m.voucherCount.toLocaleString()} vouchers
                                 </div>
                                 {renderMdaAuditBadges(m.organizationName)}
@@ -2964,7 +2964,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                       <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem', textAlign: 'left' }}>
                           <thead>
-                            <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                            <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                               <th style={{ padding: '0.5rem 0.75rem' }}>Date</th>
                               <th style={{ padding: '0.5rem 0.75rem' }}>Category</th>
                               <th style={{ padding: '0.5rem 0.75rem' }}>Paying MDA &amp; Audit Cross-Link</th>
@@ -2994,16 +2994,16 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                         fontWeight: 700,
                                         padding: '0.08rem 0.36rem',
                                         borderRadius: '4px',
-                                        backgroundColor: '#fef2f2',
-                                        color: '#991b1b',
-                                        border: '1px solid #fecaca',
+                                        backgroundColor: 'var(--badge-high-bg)',
+                                        color: 'var(--badge-high-text)',
+                                        border: '1px solid var(--rose-border)',
                                       }}
                                     >
                                       {v.categoryLabel}
                                     </span>
                                   </td>
                                   <td style={{ padding: '0.5rem 0.75rem', minWidth: '185px' }}>
-                                    <div style={{ fontWeight: 600, color: '#0f172a' }}>{v.organizationName}</div>
+                                    <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{v.organizationName}</div>
                                     {renderMdaAuditBadges(v.organizationName)}
                                   </td>
                                   <td style={{ padding: '0.5rem 0.75rem', fontWeight: 600, minWidth: '150px' }}>
@@ -3018,9 +3018,9 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                           fontWeight: 700,
                                           padding: '0.05rem 0.28rem',
                                           borderRadius: '4px',
-                                          backgroundColor: '#f1f5f9',
-                                          color: '#475569',
-                                          border: '1px solid #cbd5e1',
+                                          backgroundColor: 'var(--bg-primary)',
+                                          color: 'var(--text-secondary)',
+                                          border: '1px solid var(--border-strong)',
                                         }}
                                       >
                                         Payroll / Statutory
@@ -3033,7 +3033,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                       maxChars={105}
                                     />
                                   </td>
-                                  <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 700, color: '#b91c1c', whiteSpace: 'nowrap' }}>
+                                  <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 700, color: 'var(--badge-high-text)', whiteSpace: 'nowrap' }}>
                                     {formatNairaCompact(v.amountNaira)}
                                   </td>
                                 </tr>

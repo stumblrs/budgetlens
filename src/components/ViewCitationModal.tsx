@@ -216,7 +216,7 @@ export const ViewCitationModal: React.FC<ViewCitationModalProps> = ({
               </span>
               <span
                 className="editorial-pill"
-                style={{ backgroundColor: 'var(--emerald-bg)', color: '#047857', border: '1px solid #a7f3d0' }}
+                style={{ backgroundColor: 'var(--emerald-bg)', color: 'var(--banner-green-text)', border: '1px solid var(--emerald-border)' }}
               >
                 {president.presidentName} ({president.termLabel})
               </span>

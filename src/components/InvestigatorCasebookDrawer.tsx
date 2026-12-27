@@ -114,7 +114,7 @@ export const InvestigatorCasebookDrawer: React.FC<InvestigatorCasebookDrawerProp
         <div
           style={{
             padding: '0.75rem 1.15rem',
-            backgroundColor: '#ffffff',
+            backgroundColor: 'var(--card-bg)',
             borderBottom: '1px solid var(--border-subtle)',
             display: 'flex',
             alignItems: 'center',
@@ -167,7 +167,7 @@ export const InvestigatorCasebookDrawer: React.FC<InvestigatorCasebookDrawerProp
               <div key={pin.pinId} className="dossier-card" style={{ padding: '0.85rem 0.95rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.4rem' }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', alignItems: 'center' }}>
-                    <span className="editorial-pill font-mono" style={{ fontSize: '0.64rem', backgroundColor: '#ecfdf5', color: '#047857', borderColor: '#a7f3d0' }}>
+                    <span className="editorial-pill font-mono" style={{ fontSize: '0.64rem', backgroundColor: 'var(--emerald-bg)', color: 'var(--banner-green-text)', borderColor: 'var(--emerald-border)' }}>
                       FY {pin.financialYear}
                     </span>
                     <span className="editorial-pill font-mono" style={{ fontSize: '0.62rem' }}>
@@ -187,9 +187,9 @@ export const InvestigatorCasebookDrawer: React.FC<InvestigatorCasebookDrawerProp
                           fontWeight: 700,
                           padding: '0.08rem 0.34rem',
                           borderRadius: '4px',
-                          backgroundColor: '#fef2f2',
-                          color: '#991b1b',
-                          border: '1px solid #fecaca',
+                          backgroundColor: 'var(--badge-high-bg)',
+                          color: 'var(--badge-high-text)',
+                          border: '1px solid var(--rose-border)',
                         }}
                       >
                         {tag}
@@ -197,10 +197,10 @@ export const InvestigatorCasebookDrawer: React.FC<InvestigatorCasebookDrawerProp
                     ))}
                   </div>
                   <div style={{ display: 'flex', gap: '0.2rem' }}>
-                    <button type="button" onClick={() => movePin(pin.pinId, 'up')} title="Move up" style={{ background: 'none', border: 'none', color: '#64748b' }}>
+                    <button type="button" onClick={() => movePin(pin.pinId, 'up')} title="Move up" style={{ background: 'none', border: 'none', color: 'var(--text-muted)' }}>
                       <ArrowUp size={13} />
                     </button>
-                    <button type="button" onClick={() => movePin(pin.pinId, 'down')} title="Move down" style={{ background: 'none', border: 'none', color: '#64748b' }}>
+                    <button type="button" onClick={() => movePin(pin.pinId, 'down')} title="Move down" style={{ background: 'none', border: 'none', color: 'var(--text-muted)' }}>
                       <ArrowDown size={13} />
                     </button>
                     <button type="button" onClick={() => removePin(pin.pinId)} title="Remove pin" style={{ background: 'none', border: 'none', color: '#dc2626' }}>
@@ -214,7 +214,7 @@ export const InvestigatorCasebookDrawer: React.FC<InvestigatorCasebookDrawerProp
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                   <span>{pin.mdaName}</span>
-                  <strong className="font-mono" style={{ color: '#047857' }}>{formatNairaCompact(pin.amountNaira)}</strong>
+                  <strong className="font-mono" style={{ color: 'var(--banner-green-text)' }}>{formatNairaCompact(pin.amountNaira)}</strong>
                 </div>
 
                 <input
@@ -228,7 +228,7 @@ export const InvestigatorCasebookDrawer: React.FC<InvestigatorCasebookDrawerProp
                     borderRadius: '5px',
                     border: '1px solid var(--border-color)',
                     fontSize: '0.74rem',
-                    backgroundColor: '#faf9f6',
+                    backgroundColor: 'var(--card-subtle)',
                   }}
                 />
               </div>
@@ -240,7 +240,7 @@ export const InvestigatorCasebookDrawer: React.FC<InvestigatorCasebookDrawerProp
         <div
           style={{
             padding: '0.85rem 1.15rem calc(0.85rem + var(--safe-bottom, 0px))',
-            backgroundColor: '#ffffff',
+            backgroundColor: 'var(--card-bg)',
             borderTop: '1px solid var(--border-color)',
             display: 'flex',
             gap: '0.5rem',

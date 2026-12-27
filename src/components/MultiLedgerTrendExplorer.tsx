@@ -288,7 +288,7 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
                 28-Year Multi-Ledger Trajectory Explorer (1999–2026)
               </span>
             </div>
-            <h3 className="font-editorial" style={{ margin: 0, fontSize: '1.25rem', fontWeight: 600, color: '#0f172a' }}>
+            <h3 className="font-editorial" style={{ margin: 0, fontSize: '1.25rem', fontWeight: 600, color: 'var(--text-primary)' }}>
               Appropriations, Sovereign Debt, Execution Credibility &amp; Constitutional Audits
             </h3>
             <p style={{ margin: '0.2rem 0 0', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
@@ -440,7 +440,7 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
           <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <Scale size={12} color="#d97706" /> DMO Sovereign Debt Stock
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#b45309', marginTop: '0.18rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--badge-medium-text)', marginTop: '0.18rem' }}>
             {latestDebtPoint?.dmoDebtTn ? `₦${latestDebtPoint.dmoDebtTn.toFixed(2)}T` : 'N/A'}
             {latestDebtPoint?.dmoDebtUsdBn ? ` ($${latestDebtPoint.dmoDebtUsdBn.toFixed(1)}B)` : ''}
           </div>
@@ -453,9 +453,9 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
           <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
             BIR Capital vs. Debt Service
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', marginTop: '0.18rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.18rem' }}>
             {macroCredibility?.headline.meanCapitalPerformancePct?.toFixed(1) ?? 'N/A'}% vs{' '}
-            <span style={{ color: '#b91c1c' }}>
+            <span style={{ color: 'var(--badge-high-text)' }}>
               {macroCredibility?.headline.meanDebtServicePerformancePct?.toFixed(1) ?? 'N/A'}%
             </span>
           </div>
@@ -468,7 +468,7 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
           <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <ShieldAlert size={12} color="#b91c1c" /> EE v3 &amp; OAuGF Oversight
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: '#991b1b', marginTop: '0.18rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.18rem' }}>
             {(evidenceAllYears?.summary?.totalRuleFindings ?? 49679).toLocaleString()} /{' '}
             {(oaugfData?.headline?.parsedAuditIssuesCount ?? 7028).toLocaleString()}
           </div>
@@ -481,7 +481,7 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
       {/* Chart 1: Monetary Trajectory Overlay */}
       {(showEnacted || showDebt || showEeFlagged) && (
         <div className="dossier-card" style={{ padding: '1.15rem 1.25rem' }}>
-          <h4 style={{ margin: '0 0 0.25rem', fontSize: '0.95rem', fontWeight: 700, color: '#0f172a' }}>
+          <h4 style={{ margin: '0 0 0.25rem', fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
             Monetary Scale Overlay: Enacted Budgets, Sovereign Debt &amp; Evidence Engine v3.0 Flagged Spend
           </h4>
           <p style={{ margin: '0 0 0.75rem', fontSize: '0.73rem', color: 'var(--text-muted)' }}>
@@ -557,7 +557,7 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
       {/* Chart 2: BIR Execution & OAuGF Oversight Overlay */}
       {(showBirExec || showOaugf) && (
         <div className="dossier-card" style={{ padding: '1.15rem 1.25rem' }}>
-          <h4 style={{ margin: '0 0 0.25rem', fontSize: '0.95rem', fontWeight: 700, color: '#0f172a' }}>
+          <h4 style={{ margin: '0 0 0.25rem', fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
             Accountability &amp; Execution Overlay: BIR Capital vs. Debt-Service Execution (%) &amp; OAuGF Queries
           </h4>
           <p style={{ margin: '0 0 0.75rem', fontSize: '0.73rem', color: 'var(--text-muted)' }}>
@@ -640,7 +640,7 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
       {/* Yearly Multi-Ledger Data Table */}
       <div className="dossier-card" style={{ overflow: 'hidden' }}>
         <div style={{ padding: '0.85rem 1.15rem', borderBottom: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-          <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 700, color: '#0f172a' }}>
+          <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-primary)' }}>
             28-Year Multi-Ledger Fiscal Ledger ({firstPoint?.year}–{lastPoint?.year})
           </h4>
           <span className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
@@ -650,7 +650,7 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem', textAlign: 'left' }}>
             <thead>
-              <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+              <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                 <th style={{ padding: '0.52rem 0.7rem' }}>FY</th>
                 <th style={{ padding: '0.52rem 0.7rem' }}>Administration</th>
                 <th style={{ padding: '0.52rem 0.7rem', textAlign: 'right' }}>Enacted Budget</th>
@@ -702,7 +702,7 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
                         : `₦${r.dmoDebtTn.toFixed(2)}T`
                       : <span style={{ color: '#94a3b8' }}>N/A (Pre-2005)</span>}
                   </td>
-                  <td className="font-mono tabular-nums" style={{ padding: '0.46rem 0.7rem', textAlign: 'right', color: '#047857', fontWeight: 600 }}>
+                  <td className="font-mono tabular-nums" style={{ padding: '0.46rem 0.7rem', textAlign: 'right', color: 'var(--banner-green-text)', fontWeight: 600 }}>
                     {r.birCapitalExecPct !== null
                       ? `${r.birCapitalExecPct.toFixed(1)}%${r.birIsPartialYear ? '*' : ''}`
                       : <span style={{ color: '#94a3b8', fontWeight: 400 }}>N/A (Pre-2009)</span>}
@@ -720,10 +720,10 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
                       ? `${r.birDebtServiceExecPct.toFixed(1)}%`
                       : <span style={{ color: '#94a3b8', fontWeight: 400 }}>N/A</span>}
                   </td>
-                  <td className="font-mono tabular-nums" style={{ padding: '0.46rem 0.7rem', textAlign: 'right', color: '#991b1b', fontWeight: 600 }}>
+                  <td className="font-mono tabular-nums" style={{ padding: '0.46rem 0.7rem', textAlign: 'right', color: 'var(--badge-high-text)', fontWeight: 600 }}>
                     ₦{r.eeFlaggedSpendTn.toFixed(2)}T ({r.eeRuleFindingsCount.toLocaleString()})
                   </td>
-                  <td className="font-mono tabular-nums" style={{ padding: '0.46rem 0.7rem', textAlign: 'right', fontWeight: 600, color: '#6d28d9' }}>
+                  <td className="font-mono tabular-nums" style={{ padding: '0.46rem 0.7rem', textAlign: 'right', fontWeight: 600, color: 'var(--purple-primary)' }}>
                     {r.oaugfFindingsCount !== null
                       ? r.oaugfFindingsCount.toLocaleString()
                       : <span style={{ color: '#94a3b8', fontWeight: 400 }}>—</span>}

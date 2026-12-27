@@ -100,7 +100,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
           <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
             Off-NOCOPO Private Vendors
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#b45309', marginTop: '0.2rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--badge-medium-text)', marginTop: '0.2rem' }}>
             {formatNairaCompact(h.offNocopoPrivatePaidNaira)}
           </div>
           <div className="font-mono" style={{ fontSize: '0.69rem', color: 'var(--text-muted)', marginTop: '0.16rem' }}>
@@ -112,7 +112,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
           <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
             Captive MDA &harr; Vendor Pairs
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#b91c1c', marginTop: '0.2rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.2rem' }}>
             {h.captivePairCount.toLocaleString()} Pairs
           </div>
           <div className="font-mono" style={{ fontSize: '0.69rem', color: 'var(--text-muted)', marginTop: '0.16rem' }}>
@@ -124,7 +124,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
           <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
             Multi-MDA Super-Contractors
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#1d4ed8', marginTop: '0.2rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--blue-primary)', marginTop: '0.2rem' }}>
             {h.multiMdaContractorCount.toLocaleString()} Vendors
           </div>
           <div className="font-mono" style={{ fontSize: '0.69rem', color: 'var(--text-muted)', marginTop: '0.16rem' }}>
@@ -136,7 +136,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
           <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
             GovSpend &gt; 125% of Awards
           </div>
-          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#0f172a', marginTop: '0.2rem' }}>
+          <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
             {h.overpaid125Count.toLocaleString()} / {h.matchedNocopoGovspendCount.toLocaleString()}
           </div>
           <div className="font-mono" style={{ fontSize: '0.69rem', color: 'var(--text-muted)', marginTop: '0.16rem' }}>
@@ -201,9 +201,9 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
             style={{
               padding: '0.38rem 0.68rem',
               borderRadius: '6px',
-              backgroundColor: '#ecfdf5',
-              border: '1px solid #a7f3d0',
-              color: '#065f46',
+              backgroundColor: 'var(--emerald-bg)',
+              border: '1px solid var(--emerald-border)',
+              color: 'var(--banner-green-text)',
               fontSize: '0.7rem',
               fontWeight: 600,
             }}
@@ -407,7 +407,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
         {/* View A: Off-NOCOPO Private Vendors + Entity Taxonomy Hygiene Strip */}
         {innerView === 'offnocopo' && (
           <div style={{ padding: '1rem 1.2rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem 0.9rem', borderRadius: '8px', backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', fontSize: '0.75rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem 0.9rem', borderRadius: '8px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', fontSize: '0.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flex: '1 1 420px' }}>
                 <Info size={15} color="#059669" style={{ flexShrink: 0 }} />
                 <span>
@@ -440,10 +440,10 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                     <div style={{ fontSize: '0.66rem', fontWeight: 700, color: meta.color }}>
                       {meta.label}
                     </div>
-                    <div className="font-mono tabular-nums" style={{ fontSize: '1.02rem', fontWeight: 700, marginTop: '0.18rem', color: '#0f172a' }}>
+                    <div className="font-mono tabular-nums" style={{ fontSize: '1.02rem', fontWeight: 700, marginTop: '0.18rem', color: 'var(--text-primary)' }}>
                       {formatNairaCompact(tb.totalPaidNaira)}
                     </div>
-                    <div className="font-mono" style={{ fontSize: '0.65rem', color: '#475569' }}>
+                    <div className="font-mono" style={{ fontSize: '0.65rem', color: 'var(--text-secondary)' }}>
                       {tb.beneficiaryCount.toLocaleString()} entities · {tb.shareOfOffNocopoNairaPct.toFixed(1)}%
                     </div>
                   </div>
@@ -452,10 +452,10 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
             </div>
 
             {showExcludedInstitutions && (
-              <div style={{ border: '1px solid #e2e8f0', borderRadius: '8px', overflowX: 'auto' }}>
+              <div style={{ border: '1px solid var(--border-color)', borderRadius: '8px', overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem', textAlign: 'left' }}>
                   <thead>
-                    <tr style={{ backgroundColor: '#f1f5f9', borderBottom: '1px solid #cbd5e1', color: '#334155' }}>
+                    <tr style={{ backgroundColor: 'var(--bg-primary)', borderBottom: '1px solid var(--border-strong)', color: 'var(--text-primary)' }}>
                       <th style={{ padding: '0.5rem 0.8rem' }}>Excluded Statutory / Payroll / Bank Payee</th>
                       <th style={{ padding: '0.5rem 0.8rem' }}>Taxonomy Bucket</th>
                       <th style={{ padding: '0.5rem 0.8rem', textAlign: 'right' }}>Vouchers</th>
@@ -485,7 +485,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
             <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.58rem 0.85rem' }}>Private Corporate Payee (Zero Public NOCOPO Match)</th>
                     <th style={{ padding: '0.58rem 0.85rem' }}>Primary Paying MDA &amp; Purpose</th>
                     <th style={{ padding: '0.58rem 0.85rem', textAlign: 'right' }}>Vouchers</th>
@@ -505,7 +505,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                     .map((v) => (
                       <tr key={v.beneficiaryName} style={{ borderBottom: '1px solid #f1f5f9' }}>
                         <td style={{ padding: '0.55rem 0.85rem' }}>
-                          <div style={{ fontWeight: 700, color: '#0f172a' }}>{cleanEntityDisplayName(v.beneficiaryName)}</div>
+                          <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{cleanEntityDisplayName(v.beneficiaryName)}</div>
                           <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>
                             {v.payingMdaCount} MDA(s) · {v.firstYear || '—'}–{v.lastYear || '—'}
                           </div>
@@ -523,7 +523,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                         <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.85rem', textAlign: 'right' }}>
                           {v.voucherCount.toLocaleString()}
                         </td>
-                        <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.85rem', textAlign: 'right', fontWeight: 700, color: '#b45309' }}>
+                        <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.85rem', textAlign: 'right', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                           {formatNairaCompact(v.totalPaidNaira)}
                         </td>
                       </tr>
@@ -537,7 +537,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
         {/* View A2: Staff / Personal Accounts & Unclassified Off-Portal Payouts (CP-2) */}
         {innerView === 'staff' && (
           <div style={{ padding: '1rem 1.2rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-            <div style={{ padding: '0.75rem 1rem', borderRadius: '8px', backgroundColor: '#fef2f2', border: '1px solid #fecaca', fontSize: '0.76rem', color: '#7f1d1d', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div style={{ padding: '0.75rem 1rem', borderRadius: '8px', backgroundColor: 'var(--badge-high-bg)', border: '1px solid var(--rose-border)', fontSize: '0.76rem', color: '#7f1d1d', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <ShieldAlert size={16} color="#dc2626" style={{ flexShrink: 0 }} />
               <span>
                 <strong>₦1.49 Trillion across {(h.offNocopoStaffCount || 10851).toLocaleString()} Personal / Staff-Named Beneficiaries</strong> ({h.offNocopoStaffBillionPlusCount || 235} &ge; ₦1B) plus <strong>₦1.26 Trillion across {(h.offNocopoUnclassifiedCount || 4169).toLocaleString()} Unclassified Payees</strong>. OAuGF reports repeatedly warn against paying contractors or project funds through personal staff bank accounts (Financial Regulations para. 601). Inspect the verbatim voucher description to distinguish legitimate imprest/allowance transfers from contract/supply payments routed to individuals.
@@ -547,7 +547,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
             <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.58rem 0.85rem' }}>Personal / Staff or Unclassified Payee</th>
                     <th style={{ padding: '0.58rem 0.85rem' }}>Purpose Classification</th>
                     <th style={{ padding: '0.58rem 0.85rem' }}>Paying MDA &amp; Verbatim Voucher Description</th>
@@ -572,7 +572,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                     .map((v, idx) => (
                       <tr key={`${v.beneficiaryName}-${idx}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
                         <td style={{ padding: '0.55rem 0.85rem' }}>
-                          <div style={{ fontWeight: 700, color: '#0f172a' }}>{cleanEntityDisplayName(v.beneficiaryName)}</div>
+                          <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{cleanEntityDisplayName(v.beneficiaryName)}</div>
                           <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>
                             {v.category} · {v.payingMdaCount} MDA(s) · {v.firstYear || '—'}–{v.lastYear || '—'}
                           </div>
@@ -593,7 +593,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                                 v.purposeTag === 'CONTRACT_OR_SUPPLY_VIA_INDIVIDUAL' || v.purposeTag === 'OPAQUE_OR_BLANK_DESCRIPTION'
                                   ? '#b91c1c'
                                   : '#92400e',
-                              border: '1px solid #fde68a',
+                              border: '1px solid var(--amber-border)',
                             }}
                           >
                             {v.purposeTag || 'PERSONAL_PAYOUT'}
@@ -616,7 +616,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                         <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.85rem', textAlign: 'right' }}>
                           {v.voucherCount.toLocaleString()}
                         </td>
-                        <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.85rem', textAlign: 'right', fontWeight: 700, color: '#b91c1c' }}>
+                        <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.85rem', textAlign: 'right', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                           {formatNairaCompact(v.totalPaidNaira)}
                         </td>
                       </tr>
@@ -632,7 +632,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
               <thead>
-                <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                   <th style={{ padding: '0.6rem 0.9rem' }}>Executing MDA (&ge;3 Awards)</th>
                   <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>HHI (0–10k)</th>
                   <th style={{ padding: '0.6rem 0.9rem' }}>Concentration Band</th>
@@ -694,9 +694,9 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                               fontSize: '0.73rem',
                               padding: '0.16rem 0.45rem',
                               borderRadius: '4px',
-                              border: '1px solid #bfdbfe',
-                              backgroundColor: '#eff6ff',
-                              color: '#1d4ed8',
+                              border: '1px solid var(--blue-border)',
+                              backgroundColor: 'var(--blue-bg)',
+                              color: 'var(--blue-primary)',
                               fontWeight: 600,
                               cursor: 'pointer',
                               textAlign: 'left',
@@ -724,7 +724,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
               <thead>
-                <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                   <th style={{ padding: '0.6rem 0.9rem' }}>MDA</th>
                   <th style={{ padding: '0.6rem 0.9rem' }}>Captive Contractor</th>
                   <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>Pair Awards</th>
@@ -738,7 +738,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                   .map((p) => (
                     <tr key={`${p.mdaName}-${p.contractorName}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
                       <td style={{ padding: '0.58rem 0.9rem', fontWeight: 600 }}>
-                        <Building2 size={12} style={{ verticalAlign: 'middle', marginRight: '0.3rem', color: '#64748b' }} />
+                        <Building2 size={12} style={{ verticalAlign: 'middle', marginRight: '0.3rem', color: 'var(--text-muted)' }} />
                         {cleanEntityDisplayName(p.mdaName)}
                       </td>
                       <td style={{ padding: '0.58rem 0.9rem' }}>
@@ -760,9 +760,9 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                             fontSize: '0.73rem',
                             padding: '0.16rem 0.45rem',
                             borderRadius: '4px',
-                            border: '1px solid #fecaca',
-                            backgroundColor: '#fef2f2',
-                            color: '#b91c1c',
+                            border: '1px solid var(--rose-border)',
+                            backgroundColor: 'var(--badge-high-bg)',
+                            color: 'var(--badge-high-text)',
                             fontWeight: 700,
                             cursor: 'pointer',
                             textAlign: 'left',
@@ -774,7 +774,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                       <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right' }}>
                         {p.pairAwardCount} / {p.mdaAwardCount}
                       </td>
-                      <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', fontWeight: 700, color: '#b91c1c' }}>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                         {p.shareOfMdaPct.toFixed(1)}%
                       </td>
                       <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', fontWeight: 700 }}>
@@ -792,7 +792,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
               <thead>
-                <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                   <th style={{ padding: '0.6rem 0.9rem' }}>Multi-MDA Contractor (&ge;5 MDAs)</th>
                   <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>MDAs Won</th>
                   <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>Awards</th>
@@ -833,9 +833,9 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                             fontSize: '0.74rem',
                             padding: '0.18rem 0.48rem',
                             borderRadius: '4px',
-                            border: '1px solid #bfdbfe',
-                            backgroundColor: '#eff6ff',
-                            color: '#1d4ed8',
+                            border: '1px solid var(--blue-border)',
+                            backgroundColor: 'var(--blue-bg)',
+                            color: 'var(--blue-primary)',
                             fontWeight: 700,
                             cursor: 'pointer',
                             textAlign: 'left',
@@ -844,7 +844,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                           {cleanEntityDisplayName(c.contractorName)}
                         </button>
                       </td>
-                      <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', fontWeight: 700, color: '#1d4ed8' }}>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', fontWeight: 700, color: 'var(--blue-primary)' }}>
                         {c.mdaCount}
                       </td>
                       <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right' }}>
@@ -856,7 +856,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                       <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', fontWeight: 700 }}>
                         {formatNairaCompact(c.totalAwardedNaira)}
                       </td>
-                      <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', color: '#047857', fontWeight: 600 }}>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', color: 'var(--banner-green-text)', fontWeight: 600 }}>
                         {c.govspendPaidNaira ? formatNairaCompact(c.govspendPaidNaira) : '—'}
                       </td>
                     </tr>
@@ -869,7 +869,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
         {/* View E: GovSpend > 125% Discrepancy */}
         {innerView === 'discrepancies' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-            <div style={{ padding: '0.75rem 1.1rem', backgroundColor: '#fffbeb', borderBottom: '1px solid #fde68a', fontSize: '0.75rem', color: '#78350f', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div style={{ padding: '0.75rem 1.1rem', backgroundColor: 'var(--orange-bg)', borderBottom: '1px solid var(--amber-border)', fontSize: '0.75rem', color: 'var(--badge-medium-text)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <ShieldAlert size={15} color="#b45309" style={{ flexShrink: 0 }} />
               <span>
                 Compares total Open Treasury cash receipts (2018–2026) against publicly disclosed awarded NOCOPO contract totals. Excess may reflect multi-year contract amendments, sub-threshold lots, or undisclosed tender awards.
@@ -878,7 +878,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>
+                  <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
                     <th style={{ padding: '0.6rem 0.9rem' }}>Matched Contractor</th>
                     <th style={{ padding: '0.6rem 0.9rem' }}>Top Paying Treasury MDAs</th>
                     <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>NOCOPO Awarded</th>
@@ -920,9 +920,9 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                               fontSize: '0.74rem',
                               padding: '0.18rem 0.48rem',
                               borderRadius: '4px',
-                              border: '1px solid #bfdbfe',
-                              backgroundColor: '#eff6ff',
-                              color: '#1d4ed8',
+                              border: '1px solid var(--blue-border)',
+                              backgroundColor: 'var(--blue-bg)',
+                              color: 'var(--blue-primary)',
                               fontWeight: 700,
                               cursor: 'pointer',
                               textAlign: 'left',
@@ -937,10 +937,10 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                         <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right' }}>
                           {formatNairaCompact(d.nocopoAwardedNaira)}
                         </td>
-                        <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', fontWeight: 700, color: '#b45309' }}>
+                        <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                           {formatNairaCompact(d.govspendPaidNaira)}
                         </td>
-                        <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', fontWeight: 700, color: '#b91c1c' }}>
+                        <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                           +{formatNairaCompact(d.excessNaira)} ({d.payoutToAwardPct.toFixed(0)}%)
                         </td>
                       </tr>
