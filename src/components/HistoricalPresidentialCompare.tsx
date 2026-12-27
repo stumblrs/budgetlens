@@ -11,6 +11,7 @@ import {
   Cell,
   Legend,
   ReferenceLine,
+  LabelList,
 } from 'recharts';
 import {
   Calendar,
@@ -1071,39 +1072,145 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 })()}
               </div>
 
-              {/* Net Debt Added Chart */}
-              <div style={{ width: '100%', height: '240px', minWidth: 0 }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={displayedDebtRows.map((a) => ({
-                      name: a.presidentName.split(' ').slice(-1)[0],
-                      netValue:
-                        debtMetricUnit === 'usd'
-                          ? Number((a.netAddedUsdM / 1e3).toFixed(2))
-                          : Number((a.netAddedNairaM / 1e6).toFixed(2)),
-                      color: a.accentColor,
-                    }))}
-                    margin={{ top: 10, right: 16, left: 4, bottom: 8 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                    <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#475569' }} />
-                    <YAxis
-                      tick={{ fontSize: 11, fill: '#64748b' }}
-                      tickFormatter={(v) => (debtMetricUnit === 'usd' ? `$${v}B` : `₦${v}T`)}
-                    />
-                    <Tooltip
-                      formatter={(val: any) =>
-                        debtMetricUnit === 'usd' ? [`$${val} Billion`, 'Net USD Debt Delta'] : [`₦${val} Trillion`, 'Net Naira Debt Delta']
-                      }
-                    />
-                    <Bar dataKey="netValue" radius={[4, 4, 0, 0]}>
-                      {displayedDebtRows.map((entry) => (
-                        <Cell key={entry.presidentId} fill={entry.accentColor} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
+              {/* Net Debt Added — Horizontal Diverging Bar Chart */}
+              {(() => {
+                const isUsd = debtMetricUnit === 'usd';
+                const formatSigned = (v: number) => {
+                  const abs = Math.abs(v).toFixed(2);
+                  const sign = v < 0 ? '−' : v > 0 ? '+' : '';
+                  return isUsd ? `${sign}$${abs}B` : `${sign}₦${abs}T`;
+                };
+                const formatAxisTick = (v: number) => {
+                  const abs = Math.abs(v);
+                  const sign = v < 0 ? '−' : '';
+                  return isUsd ? `${sign}$${abs}B` : `${sign}₦${abs}T`;
+                };
+                const divergingData = displayedDebtRows.map((a) => ({
+                  id: a.presidentId,
+                  name: a.presidentName.split(' ').slice(-1)[0],
+                  windowLabel: a.windowLabel,
+                  netValue: isUsd
+                    ? Number((a.netAddedUsdM / 1e3).toFixed(2))
+                    : Number((a.netAddedNairaM / 1e6).toFixed(2)),
+                }));
+                const values = divergingData.map((d) => d.netValue);
+                const minVal = Math.min(0, ...values);
+                const maxVal = Math.max(0, ...values);
+                const span = Math.max(1, maxVal - minVal);
+                const domainMin = minVal < 0 ? Math.floor((minVal - span * 0.24) * 10) / 10 : 0;
+                const domainMax = Math.ceil((maxVal + span * 0.24) * 10) / 10;
+
+                return (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', fontSize: '0.72rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                          <span style={{ width: '9px', height: '9px', borderRadius: '2px', backgroundColor: '#10b981' }} />
+                          Net Debt Reduction
+                        </span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                          <span style={{ width: '9px', height: '9px', borderRadius: '2px', backgroundColor: '#f43f5e' }} />
+                          Net Debt Increase
+                        </span>
+                      </div>
+                      <span className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>
+                        Baseline: {isUsd ? '$0B' : '₦0T'} net change
+                      </span>
+                    </div>
+
+                    <div style={{ width: '100%', height: `${Math.max(240, divergingData.length * 48 + 44)}px`, minWidth: 0 }}>
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart
+                          data={divergingData}
+                          layout="vertical"
+                          margin={{ top: 6, right: 20, left: 6, bottom: 8 }}
+                          barCategoryGap="24%"
+                        >
+                          <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" horizontal={false} />
+                          <XAxis
+                            type="number"
+                            domain={[domainMin, domainMax]}
+                            tick={{ fontSize: 11, fill: 'var(--text-muted)' }}
+                            tickFormatter={formatAxisTick}
+                            axisLine={{ stroke: 'var(--border-color)' }}
+                            tickLine={false}
+                          />
+                          <YAxis
+                            type="category"
+                            dataKey="name"
+                            width={86}
+                            tick={{ fontSize: 11.5, fontWeight: 600, fill: 'var(--text-primary)' }}
+                            axisLine={false}
+                            tickLine={false}
+                          />
+                          <ReferenceLine x={0} stroke="var(--text-muted)" strokeWidth={1.5} />
+                          <Tooltip
+                            cursor={{ fill: 'var(--bg-primary)', opacity: 0.45 }}
+                            contentStyle={{
+                              backgroundColor: 'var(--card-bg)',
+                              border: '1px solid var(--border-color)',
+                              borderRadius: '8px',
+                              color: 'var(--text-primary)',
+                              fontSize: '0.78rem',
+                              boxShadow: 'var(--shadow-sm)',
+                            }}
+                            labelStyle={{ color: 'var(--text-primary)', fontWeight: 700, marginBottom: '0.2rem' }}
+                            formatter={(val: unknown, _name: unknown, item: { payload?: { windowLabel?: string } }) => {
+                              const num = Number(val ?? 0);
+                              const label = num < 0 ? 'Net Debt Reduction' : 'Net Debt Added';
+                              const win = item?.payload?.windowLabel ? ` (${item.payload.windowLabel})` : '';
+                              return [`${formatSigned(num)}${win}`, label];
+                            }}
+                          />
+                          <Bar dataKey="netValue" maxBarSize={26} radius={[0, 4, 4, 0]}>
+                            {divergingData.map((entry) => (
+                              <Cell
+                                key={entry.id}
+                                fill={entry.netValue < 0 ? '#10b981' : '#f43f5e'}
+                              />
+                            ))}
+                            <LabelList
+                              dataKey="netValue"
+                              content={(props: unknown) => {
+                                const p = props as {
+                                  x?: number;
+                                  y?: number;
+                                  width?: number;
+                                  height?: number;
+                                  value?: number;
+                                };
+                                const num = Number(p.value ?? 0);
+                                const x = Number(p.x ?? 0);
+                                const y = Number(p.y ?? 0);
+                                const width = Number(p.width ?? 0);
+                                const height = Number(p.height ?? 0);
+                                const isNeg = num < 0;
+                                const rightEdge = Math.max(x, x + width);
+                                const leftEdge = Math.min(x, x + width);
+                                const labelX = isNeg ? leftEdge - 7 : rightEdge + 7;
+                                return (
+                                  <text
+                                    x={labelX}
+                                    y={y + height / 2}
+                                    dy="0.35em"
+                                    textAnchor={isNeg ? 'end' : 'start'}
+                                    fill={isNeg ? 'var(--banner-green-text)' : 'var(--badge-high-text)'}
+                                    fontSize={11}
+                                    fontWeight={700}
+                                    fontFamily="var(--font-mono)"
+                                  >
+                                    {formatSigned(num)}
+                                  </text>
+                                );
+                              }}
+                            />
+                          </Bar>
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Breakdown Table */}
               <div>
