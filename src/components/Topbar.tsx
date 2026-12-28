@@ -31,6 +31,7 @@ const TAB_BREADCRUMBS: Record<string, { group: string; label: string }> = {
   scrutiny: { group: 'Observatory', label: 'Presidential Scrutiny Sweep' },
   cbn: { group: 'Observatory', label: 'CBN Governors & Debt Ledger' },
   trends: { group: 'Observatory', label: 'Spending Trends' },
+  race: { group: 'Observatory', label: 'Fiscal Race Explorer' },
   execution: { group: 'Observatory', label: 'Execution & Contracts' },
   projects: { group: 'Budget Explorer', label: 'Capital Projects' },
   agencies: { group: 'Budget Explorer', label: 'Ministries & MDAs' },

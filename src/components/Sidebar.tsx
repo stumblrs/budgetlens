@@ -133,6 +133,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { id: 'cbn', label: 'CBN & Debt Ledger', icon: <Landmark size={15} />, badge: 'New' },
         { id: 'extractive', label: 'Extractive & FAAC', icon: <Layers size={15} />, badge: 'New' },
         { id: 'trends', label: 'Spending Trends', icon: <TrendingUp size={15} /> },
+        { id: 'race', label: 'Fiscal Race', icon: <BarChart3 size={15} />, badge: 'New' },
         { id: 'execution', label: 'Execution & Contracts', icon: <FileCheck2 size={15} /> },
       ],
     },

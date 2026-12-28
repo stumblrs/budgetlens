@@ -134,6 +134,11 @@ const MultiLedgerTrendExplorer = lazy(() =>
     default: m.MultiLedgerTrendExplorer,
   }))
 );
+const BudgetAllocationRaceCard = lazy(() =>
+  import('./components/BudgetAllocationRaceCard').then((m) => ({
+    default: m.BudgetAllocationRaceCard,
+  }))
+);
 import { Building2, ShieldCheck } from 'lucide-react';
 import type { CompoundFlaggedProject, EvidenceItem } from './utils/ruleEngine';
 import type { DuplicateCluster } from './utils/duplicateDetector';
@@ -949,6 +954,21 @@ export function App() {
                                                           />
 
                                                           <SpendingTrendChart />
+                                                        </div>
+                                                      ) :
+
+                                                      activeTab === 'race' ? (
+                                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                                                          <div>
+                                                            <h2 className="font-editorial" style={{ fontSize: '1.4rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
+                                                              Interactive Fiscal Race Explorer (1999–2026)
+                                                            </h2>
+                                                            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                                                              Animated year-by-year comparison of Federal Budget Pillars, all 36 States &amp; FCT capital growth, and Nigeria&apos;s 6 Geo-Political Zones.
+                                                            </p>
+                                                          </div>
+
+                                                          <BudgetAllocationRaceCard />
                                                         </div>
                                                       ) :
 
