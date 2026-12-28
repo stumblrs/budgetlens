@@ -861,7 +861,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                     </tr>
 
                     {isExpanded && (
-                      <tr style={{ backgroundColor: '#fafdfb', borderBottom: '1px solid var(--emerald-border)' }}>
+                      <tr style={{ backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--emerald-border)' }}>
                         <td colSpan={10} style={{ padding: '0.85rem 1rem 1rem' }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.65rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)' }}>
@@ -921,7 +921,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                   key={pd.key}
                                   style={{
                                     backgroundColor: 'var(--card-bg)',
-                                    border: `1px solid ${pScore === null ? '#e2e8f0' : pg.border}`,
+                                    border: `1px solid ${pScore === null ? 'var(--border-color)' : pg.border}`,
                                     borderRadius: '8px',
                                     padding: '0.7rem 0.85rem',
                                     display: 'flex',
@@ -936,19 +936,19 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                       style={{
                                         fontSize: '0.74rem',
                                         fontWeight: 700,
-                                        color: pScore === null ? '#64748b' : pg.color,
+                                        color: pScore === null ? 'var(--text-muted)' : pg.color,
                                       }}
                                     >
                                       {pScore !== null ? `${pScore.toFixed(1)}/100` : 'N/A'}
                                     </span>
                                   </div>
 
-                                  <div style={{ width: '100%', height: '5px', backgroundColor: '#e2e8f0', borderRadius: '3px', overflow: 'hidden' }}>
+                                  <div style={{ width: '100%', height: '5px', backgroundColor: 'var(--bg-primary)', borderRadius: '3px', overflow: 'hidden' }}>
                                     <div
                                       style={{
                                         width: `${pScore !== null ? Math.min(100, Math.max(0, pScore)) : 0}%`,
                                         height: '100%',
-                                        backgroundColor: pScore === null ? '#cbd5e1' : pg.color,
+                                        backgroundColor: pScore === null ? 'var(--border-strong)' : pg.color,
                                       }}
                                     />
                                   </div>
@@ -1062,7 +1062,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                       key={sIdx}
                                       style={{
                                         backgroundColor: 'var(--card-bg)',
-                                        border: '1px solid #fef3c7',
+                                        border: '1px solid var(--amber-border)',
                                         borderRadius: '6px',
                                         padding: '0.5rem 0.65rem',
                                         fontSize: '0.72rem',

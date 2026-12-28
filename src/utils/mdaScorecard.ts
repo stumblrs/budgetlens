@@ -212,53 +212,53 @@ export function getScoreGradeMeta(score: number | null | undefined): ScoreGradeM
     return {
       grade: 'N/A',
       label: 'Uncovered',
-      color: '#64748b',
-      bg: '#f1f5f9',
-      border: '#cbd5e1',
+      color: 'var(--text-muted)',
+      bg: 'var(--bg-primary)',
+      border: 'var(--border-strong)',
     };
   }
   if (score >= 80) {
     return {
       grade: 'A',
       label: 'High Integrity',
-      color: '#047857',
-      bg: '#ecfdf5',
-      border: '#a7f3d0',
+      color: 'var(--banner-green-text)',
+      bg: 'var(--emerald-bg)',
+      border: 'var(--emerald-border)',
     };
   }
   if (score >= 65) {
     return {
       grade: 'B',
       label: 'Satisfactory',
-      color: '#0284c7',
-      bg: '#f0f9ff',
-      border: '#bae6fd',
+      color: 'var(--blue-primary)',
+      bg: 'var(--blue-bg)',
+      border: 'var(--blue-border)',
     };
   }
   if (score >= 50) {
     return {
       grade: 'C',
       label: 'Moderate Risk',
-      color: '#b45309',
-      bg: '#fffbeb',
-      border: '#fde68a',
+      color: 'var(--badge-medium-text)',
+      bg: 'var(--orange-bg)',
+      border: 'var(--amber-border)',
     };
   }
   if (score >= 35) {
     return {
       grade: 'D',
       label: 'Elevated Risk',
-      color: '#c2410c',
-      bg: '#fff7ed',
-      border: '#fed7aa',
+      color: 'var(--badge-medium-text)',
+      bg: 'var(--orange-bg)',
+      border: 'var(--amber-border)',
     };
   }
   return {
     grade: 'F',
     label: 'Critical Scrutiny',
-    color: '#b91c1c',
-    bg: '#fef2f2',
-    border: '#fecaca',
+    color: 'var(--badge-high-text)',
+    bg: 'var(--badge-high-bg)',
+    border: 'var(--rose-border)',
   };
 }
 
