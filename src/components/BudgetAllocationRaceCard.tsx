@@ -3,10 +3,19 @@ import { HISTORICAL_MACRO_DATA } from '../data/historicalMacroData';
 import { getPresidentForYear } from '../data/presidentialTerms';
 import { PresidentAvatar } from './PresidentAvatar';
 import { loadGeoIntelligenceIndex, type GeoIntelligenceIndexPayload } from '../utils/geoIntelligence';
+import {
+  STATE_FISCAL_SERIES,
+  getPopulatedStateFiscalYears,
+  getStateFiscalValuesForYear,
+  type StateFiscalMetricKey,
+} from '../data/stateFiscalSeries';
 
 type RaceDataset = 'pillars' | 'states' | 'zones';
 type RaceMetricMode = 'share' | 'nominal' | 'usd';
-type GeoMetricMode = 'budget' | 'contracted' | 'disbursed';
+type GeoMetricMode = 'budget' | 'contracted' | 'disbursed' | StateFiscalMetricKey;
+
+const isExternalStateMetric = (m: GeoMetricMode): m is StateFiscalMetricKey =>
+  m === 'faac' || m === 'igr' || m === 'stateDebt';
 
 interface RaceItem {
   id: string;
@@ -63,7 +72,7 @@ export const BudgetAllocationRaceCard: React.FC = () => {
   const [geoLoading, setGeoLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    if (dataset === 'pillars' || geoIndex) return;
+    if (dataset === 'pillars' || geoIndex || (dataset === 'states' && isExternalStateMetric(geoMetric))) return;
     let active = true;
     setGeoLoading(true);
     loadGeoIntelligenceIndex()
@@ -77,15 +86,19 @@ export const BudgetAllocationRaceCard: React.FC = () => {
     return () => {
       active = false;
     };
-  }, [dataset, geoIndex]);
+  }, [dataset, geoIndex, geoMetric]);
 
   const availableYears = useMemo(() => {
     if (dataset === 'pillars') return MACRO_YEARS;
+    if (dataset === 'states' && isExternalStateMetric(geoMetric)) {
+      const extYears = getPopulatedStateFiscalYears(geoMetric);
+      return extYears.length > 0 ? extYears : [];
+    }
     const yrs = geoIndex?.yearsCovered?.length
       ? [...geoIndex.yearsCovered].sort((a, b) => a - b)
       : [];
     return yrs.length > 0 ? yrs : MACRO_YEARS;
-  }, [dataset, geoIndex]);
+  }, [dataset, geoMetric, geoIndex]);
 
   // Reset to first year when switching datasets or metrics
   useEffect(() => {
@@ -138,6 +151,22 @@ export const BudgetAllocationRaceCard: React.FC = () => {
           : total >= 1e12
           ? `₦${(total / 1e12).toFixed(2)}T`
           : `₦${(total / 1e9).toFixed(0)}B`;
+    } else if (dataset === 'states' && isExternalStateMetric(geoMetric)) {
+      const valuesMap = getStateFiscalValuesForYear(geoMetric, currentYear);
+      const entries = Object.entries(valuesMap).filter(([, v]) => v > 0);
+      const sumAll = Math.max(1, entries.reduce((acc, [, v]) => acc + v, 0));
+      items = entries
+        .sort((a, b) => b[1] - a[1])
+        .map(([stateName, valB]) => ({
+          id: stateName,
+          label: stateName,
+          shortIcon: stateName.slice(0, 2).toUpperCase(),
+          color: hashColor(stateName),
+          value: valB,
+          sublabel: `${((valB / sumAll) * 100).toFixed(1)}% share`,
+        }));
+      const meta = STATE_FISCAL_SERIES[geoMetric];
+      totalLabel = sumAll >= 1000 ? `₦${(sumAll / 1000).toFixed(2)}T ${meta.label}` : `₦${sumAll.toFixed(1)}B ${meta.label}`;
     } else if (dataset === 'states' && geoIndex) {
       const yrData = geoIndex.years[String(currentYear)];
       const states = yrData ? Object.values(yrData.states || {}) : [];
@@ -212,7 +241,10 @@ export const BudgetAllocationRaceCard: React.FC = () => {
 
   const rowCount = Math.max(dataset === 'pillars' ? 4 : dataset === 'zones' ? 6 : 12, ranked.items.length);
   const chartHeight = rowCount * ROW_STEP;
-  const geoUnavailable = dataset !== 'pillars' && !geoLoading && (!geoIndex || ranked.items.length === 0);
+  const externalAwaitingData =
+    dataset === 'states' && isExternalStateMetric(geoMetric) && getPopulatedStateFiscalYears(geoMetric).length === 0;
+  const geoUnavailable =
+    dataset !== 'pillars' && !externalAwaitingData && !geoLoading && (!geoIndex || ranked.items.length === 0);
 
   return (
     <section
@@ -313,6 +345,13 @@ export const BudgetAllocationRaceCard: React.FC = () => {
               ['budget', 'Federal Capital Budget'],
               ['contracted', 'Contracted (NOCOPO)'],
               ['disbursed', 'Treasury Disbursed'],
+              ...(dataset === 'states'
+                ? ([
+                    ['faac', 'FAAC (Queued)'],
+                    ['igr', 'IGR (Queued)'],
+                    ['stateDebt', 'State Debt (Queued)'],
+                  ] as const)
+                : []),
             ] as const
           ).map(([id, label]) => {
             const active = geoMetric === id;
@@ -340,7 +379,33 @@ export const BudgetAllocationRaceCard: React.FC = () => {
       )}
 
       {/* Animated Bar Race Stage */}
-      {geoLoading ? (
+      {externalAwaitingData && isExternalStateMetric(geoMetric) ? (
+        <div
+          style={{
+            padding: '1.8rem 1.25rem',
+            textAlign: 'center',
+            fontSize: '0.82rem',
+            color: 'var(--text-secondary)',
+            backgroundColor: 'var(--bg-secondary)',
+            border: '1px dashed var(--border-strong)',
+            borderRadius: '8px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '0.35rem',
+            alignItems: 'center',
+          }}
+        >
+          <strong style={{ color: 'var(--text-primary)' }}>
+            {STATE_FISCAL_SERIES[geoMetric].label} — Ready for Data Upload
+          </strong>
+          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            {STATE_FISCAL_SERIES[geoMetric].note} Source target: {STATE_FISCAL_SERIES[geoMetric].sourceLabel}.
+          </span>
+          <span className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--emerald-primary)', marginTop: '0.2rem' }}>
+            Slot wired in src/data/stateFiscalSeries.ts — race activates automatically once populated.
+          </span>
+        </div>
+      ) : geoLoading ? (
         <div style={{ padding: '2.5rem 1rem', textAlign: 'center', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
           Loading multi-year state &amp; zone allocation index...
         </div>
@@ -542,6 +607,8 @@ export const BudgetAllocationRaceCard: React.FC = () => {
         <span>
           {dataset === 'pillars'
             ? `FX: ₦${macro.fxNairaPerUsd.toLocaleString('en-US', { maximumFractionDigits: 2 })}/$ · CPI: ${macro.cpiInflationRate}%`
+            : isExternalStateMetric(geoMetric)
+            ? STATE_FISCAL_SERIES[geoMetric].sourceLabel
             : geoMetric === 'contracted'
             ? 'NOCOPO contract awards by state'
             : geoMetric === 'disbursed'
