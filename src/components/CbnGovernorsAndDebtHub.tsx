@@ -46,6 +46,7 @@ import { buildCanonicalPermalink } from '../utils/urlState';
 import { InfoHint } from './InfoHint';
 import { PresidentAvatar } from './PresidentAvatar';
 import { PartyBadge } from './PartyBadge';
+import { ExternalCreditorsCard } from './ExternalCreditorsCard';
 
 interface CbnGovernorsAndDebtHubProps {
   onSelectYear?: (year: number) => void;
@@ -849,6 +850,8 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
           </div>
         </section>
       )}
+
+      {(sectionFocus === 'all' || sectionFocus === 'debt') && <ExternalCreditorsCard />}
 
       {/* ================================================================== */}
       {/* SECTION 2: ALL 12 CBN GOVERNORS (1958–2026)                        */}
