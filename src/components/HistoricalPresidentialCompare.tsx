@@ -36,6 +36,7 @@ import {
 } from '../data/presidentialTerms';
 import { getMacroForYear } from '../data/historicalMacroData';
 import { PresidentAvatar } from './PresidentAvatar';
+import { PartyBadge } from './PartyBadge';
 import { InfoHint } from './InfoHint';
 import {
   computeAdministrationDebtProjection,
@@ -736,18 +737,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                   />
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-                      <span
-                        style={{
-                          fontSize: '0.65rem',
-                          fontWeight: 800,
-                          backgroundColor: term.party === 'PDP' ? '#dcfce7' : '#e0f2fe',
-                          color: term.party === 'PDP' ? '#15803d' : '#0369a1',
-                          padding: '0.1rem 0.4rem',
-                          borderRadius: '4px',
-                        }}
-                      >
-                        {term.party}
-                      </span>
+                      <PartyBadge party={term.party} size={22} />
                       <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                         {term.subtitle}
                       </span>
@@ -1246,18 +1236,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                                 <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                                   {row.presidentName}
                                 </span>
-                                <span
-                                  style={{
-                                    fontSize: '0.64rem',
-                                    fontWeight: 700,
-                                    padding: '0.08rem 0.36rem',
-                                    borderRadius: '4px',
-                                    backgroundColor: row.party === 'PDP' ? '#dcfce7' : '#e0f2fe',
-                                    color: row.party === 'PDP' ? '#15803d' : '#0369a1',
-                                  }}
-                                >
-                                  {row.party}
-                                </span>
+                                <PartyBadge party={row.party} size={18} />
                               </div>
                             </div>
                           </td>

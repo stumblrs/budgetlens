@@ -45,6 +45,7 @@ import {
 import { buildCanonicalPermalink } from '../utils/urlState';
 import { InfoHint } from './InfoHint';
 import { PresidentAvatar } from './PresidentAvatar';
+import { PartyBadge } from './PartyBadge';
 
 interface CbnGovernorsAndDebtHubProps {
   onSelectYear?: (year: number) => void;
@@ -695,18 +696,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                     />
                     <div style={{ minWidth: 0, flex: 1 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
-                        <span
-                          style={{
-                            fontSize: '0.64rem',
-                            fontWeight: 800,
-                            backgroundColor: rec.party === 'PDP' ? '#dcfce7' : '#e0f2fe',
-                            color: rec.party === 'PDP' ? '#15803d' : '#0369a1',
-                            padding: '0.08rem 0.4rem',
-                            borderRadius: '4px',
-                          }}
-                        >
-                          {rec.party}
-                        </span>
+                        <PartyBadge party={rec.party} size={20} />
                         <span className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>
                           {rec.handoverWindow}
                         </span>

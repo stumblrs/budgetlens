@@ -430,6 +430,11 @@ html[data-theme="dark"] [style*="rgb(221, 214, 254)"] {
   border-color: rgba(139, 92, 246, 0.32) !important;
 }
 
+/* Keep crisp white backing behind political party emblems in dark mode */
+html[data-theme="dark"] .party-logo-frame {
+  background-color: #ffffff !important;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
