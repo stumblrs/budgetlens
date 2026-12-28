@@ -1745,7 +1745,7 @@ export function buildStatisticalForensicsSpec(
     replacement: 'Premature Asset Replacement (1999–2026)',
     virements: 'Virement & Contingency Tracking',
     rings: 'Coordinated Duplicate Rings',
-    govspend: 'GovSpend Cash & December Rush Forensics',
+    govspend: 'Treasury Payments & December Rush Forensics',
   };
   const activeLabel = subLabelMap[input.activeSubTab] || 'All Four Pillars';
   const crossMdaCount = input.duplicateRings.filter((r) => r.isCrossMda).length;
@@ -2496,8 +2496,8 @@ export function buildExecutionProcurementSpec(
 
   if (input.govspendSummary?.nocopoCrossLinks?.length) {
     tables.push({
-      heading: `${tables.length + 1}. GovSpend Open Treasury <-> NOCOPO Contractor Cross-Links`,
-      columns: ['Contractor / Beneficiary', 'NOCOPO Awarded (NGN)', 'Treasury Vouchers', 'GovSpend Paid (NGN)'],
+      heading: `${tables.length + 1}. Treasury Payments <-> NOCOPO Contractor Cross-Links`,
+      columns: ['Contractor / Beneficiary', 'NOCOPO Awarded (NGN)', 'Treasury Vouchers', 'Treasury Paid (NGN)'],
       rows: input.govspendSummary.nocopoCrossLinks.slice(0, 20).map((g) => [
         cleanEntityDisplayName(g.contractorName),
         formatNairaExact(g.nocopoAwardedNaira),
@@ -3125,7 +3125,7 @@ export function buildGovspendForensicsSpec(
     tables,
     permalink: input.permalink,
     footnote:
-      'Source: OAGF Open Treasury Portal (GovSpend) & OAuGF Annual Audit Reports. Statistical and disbursement anomalies warrant audit inquiry and do not constitute proof of misconduct.',
+      'Source: OAGF Open Treasury Portal & OAuGF Annual Audit Reports. Statistical and disbursement anomalies warrant audit inquiry and do not constitute proof of misconduct.',
   };
 }
 
@@ -3240,7 +3240,7 @@ export function buildContractorBriefSpec(
       rightAlignColumns: [4, 5],
     },
     {
-      heading: `2. Open Treasury GovSpend Vouchers (${Math.min(40, input.payments.length)} of ${input.payments.length})`,
+      heading: `2. Open Treasury Payment Vouchers (${Math.min(40, input.payments.length)} of ${input.payments.length})`,
       columns: ['Date', 'Payment No', 'Paying MDA', 'Payment Description', 'Amount (NGN)'],
       rows:
         input.payments.length > 0
@@ -3292,7 +3292,7 @@ export function buildContractorBriefSpec(
         : undefined,
     tables,
     permalink: input.permalink,
-    footnote: 'Derived from BPP NOCOPO OCDS 1.1 and OAGF Open Treasury (GovSpend) public records. Evidence for audit inquiry.',
+    footnote: 'Derived from BPP NOCOPO OCDS 1.1 and OAGF Open Treasury Portal public records. Evidence for audit inquiry.',
   };
 }
 
@@ -3483,7 +3483,7 @@ export function buildMdaScorecardBriefSpec(input: MdaScorecardBriefInput): Tabul
     tables,
     permalink: input.permalink,
     footnote:
-      'Joins Appropriation Bill-vs-Act diffs (2017–2025), Budget Office BIR (2009–2026), BPP NOCOPO, OAGF GovSpend, OAuGF Audit Reports (1999–2024), and 28-Year Evidence Engine v3.0.',
+      'Joins Appropriation Bill-vs-Act diffs (2017–2025), Budget Office BIR (2009–2026), BPP NOCOPO, OAGF Open Treasury, OAuGF Audit Reports (1999–2024), and 28-Year Evidence Engine v3.0.',
   };
 }
 
@@ -3547,7 +3547,7 @@ export function buildRecordForensicBriefSpec(
 ): TabularDossierSpec {
   const tables: ExportSectionTable[] = [
     {
-      heading: '1. Five-Stage Lifecycle Trace (MTEF -> Bill Diff -> BIR -> NOCOPO -> GovSpend)',
+      heading: '1. Five-Stage Lifecycle Trace (MTEF -> Bill Diff -> BIR -> NOCOPO -> Treasury)',
       columns: ['Accountability Stage', 'Verification Status', 'Observed Evidence & Telemetry'],
       rows: input.stages.map((s) => [s.stage, s.status, s.evidenceSummary.slice(0, 150)]),
     },
@@ -3556,7 +3556,7 @@ export function buildRecordForensicBriefSpec(
   if (input.contractors && input.contractors.length > 0) {
     tables.push({
       heading: '2. Linked Procurement Contractors & Treasury Payouts',
-      columns: ['Contractor Name', 'Awards', 'NOCOPO Awarded (NGN)', 'GovSpend Paid (NGN)'],
+      columns: ['Contractor Name', 'Awards', 'NOCOPO Awarded (NGN)', 'Treasury Paid (NGN)'],
       rows: input.contractors.slice(0, 20).map((c) => [
         cleanEntityDisplayName(c.contractorName),
         c.awardCount.toLocaleString('en-US'),
@@ -3586,7 +3586,7 @@ export function buildRecordForensicBriefSpec(
       { label: 'Paid-on-Paper Check', value: input.paidOnPaperPriority ? 'PRIORITY FLAG' : 'Checked', subtext: (input.paidOnPaperReason || 'See stage ledger below').slice(0, 48) },
       { label: 'Lifecycle Stages', value: `${input.stages.length} Checked`, subtext: '100% static audit trace' },
     ],
-    narrative: `Verbatim appropriation record traced across MTEF macro assumptions, National Assembly Bill-vs-Act diffs, parent MDA BIR releases, BPP NOCOPO awards, and OAGF GovSpend disbursements.`,
+    narrative: `Verbatim appropriation record traced across MTEF macro assumptions, National Assembly Bill-vs-Act diffs, parent MDA BIR releases, BPP NOCOPO awards, and OAGF Open Treasury disbursements.`,
     tables,
     sourceFilename: input.sourceFilename,
     sha256: input.sha256,
@@ -3789,7 +3789,7 @@ export function buildStateBriefSpec(input: StateAccountabilityBriefInput): Tabul
         subtext: `2018-26: ${formatNairaCompact(input.contractedNairaCumulative)}`,
       },
       {
-        label: 'Disbursed (GovSpend)',
+        label: 'Disbursed (Treasury)',
         value: formatNairaCompact(input.disbursedNairaFy),
         subtext: `2018-26: ${formatNairaCompact(input.disbursedNairaCumulative)}`,
       },
@@ -3806,7 +3806,7 @@ export function buildStateBriefSpec(input: StateAccountabilityBriefInput): Tabul
     sha256: input.sha256,
     permalink: input.permalink,
     footnote:
-      'Sources: Official Federal Appropriation Acts, Bill-vs-Act Diffs (2017-2025), OAuGF Audit Reports (1999-2024), BPP NOCOPO OCDS Awards (planning excluded), and OAGF Open Treasury (GovSpend).',
+      'Sources: Official Federal Appropriation Acts, Bill-vs-Act Diffs (2017-2025), OAuGF Audit Reports (1999-2024), BPP NOCOPO OCDS Awards (planning excluded), and OAGF Open Treasury Portal.',
   };
 }
 

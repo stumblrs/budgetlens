@@ -610,7 +610,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
             >
               <div style={{ minWidth: '220px' }}>
                 <div className="font-mono" style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--banner-green-text)', textTransform: 'uppercase' }}>
-                  Padded-to-Paid Cross-Link (FY {yearDataset.financialYear} &middot; NOCOPO + GovSpend)
+                  Padded-to-Paid Cross-Link (FY {yearDataset.financialYear} &middot; NOCOPO + Treasury)
                 </div>
                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>
                   Tracks legislative insertions &amp; inflated lines that converted into real public contract awards.

@@ -248,7 +248,7 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
               { id: 'deliveryGap', label: 'Delivery Gap' },
               { id: 'spend', label: 'Budgeted (₦)' },
               { id: 'contracted', label: 'Contracted (NOCOPO)' },
-              { id: 'disbursed', label: 'Paid (GovSpend)' },
+              { id: 'disbursed', label: 'Paid (Treasury)' },
               { id: 'flaggedShare', label: 'Flagged %' },
             ].map((m) => (
               <button
@@ -317,7 +317,7 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
           }}
         >
           <span>
-            {colorMode === 'contracted' ? 'NOCOPO Awarded' : 'GovSpend Disbursed'} geoMatchedPct:{' '}
+            {colorMode === 'contracted' ? 'NOCOPO Awarded' : 'Treasury Disbursed'} geoMatchedPct:{' '}
             <strong>
               {execScope === 'cumulative'
                 ? `${(colorMode === 'contracted'
@@ -582,7 +582,7 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
                 </div>
                 <div style={{ backgroundColor: 'var(--purple-bg)', border: '1px solid #ddd6fe', borderRadius: '6px', padding: '0.5rem 0.65rem' }}>
                   <div style={{ fontSize: '0.63rem', color: 'var(--purple-primary)', fontWeight: 700 }}>
-                    Disbursed (GovSpend · FY {activeYear})
+                    Disbursed (Treasury · FY {activeYear})
                   </div>
                   <div className="font-mono tabular-nums" style={{ fontSize: '0.88rem', fontWeight: 700, color: '#4c1d95' }}>
                     {fmtNaira(activeState.govspendDisbursedNaira || 0)}{' '}

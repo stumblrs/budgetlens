@@ -257,7 +257,7 @@ export const BudgetRecordDossierPage: React.FC<BudgetRecordDossierPageProps> = (
           evidenceSummary:
             (lifecycle?.govspend?.directVoucherCount || 0) + (lifecycle?.govspend?.vendorMdaVoucherCount || 0) > 0
               ? `${lifecycle!.govspend.directVoucherCount} ERGP direct + ${lifecycle!.govspend.vendorMdaVoucherCount} contractor-MDA vouchers`
-              : 'No direct GovSpend ERGP/contractor voucher linked',
+              : 'No direct Treasury ERGP/contractor voucher linked',
         },
       ];
 

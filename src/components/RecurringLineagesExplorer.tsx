@@ -120,7 +120,7 @@ const CLASSIFICATION_META: Record<
     bg: '#fffbeb',
     color: 'var(--badge-medium-text)',
     border: '#fde68a',
-    note: 'Public contract award recorded without matching recorded disbursement in NOCOPO or MDA GovSpend.',
+    note: 'Public contract award recorded without matching recorded disbursement in NOCOPO or MDA Treasury.',
   },
   PLANNED_ONLY_REPEAT: {
     label: 'Planned / Tender Only',
@@ -746,7 +746,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                       </div>
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>MDA-Matched GovSpend Cash</div>
+                      <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>MDA-Matched Treasury Cash</div>
                       <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--blue-primary)' }}>
                         {formatNaira(selectedLink.matchedMdaGovspendPaidNaira)}
                       </div>

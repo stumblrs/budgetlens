@@ -253,7 +253,7 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
               <MapPin color="#059669" /> Geo &amp; Anomaly Accountability Map (FY {effectiveYear})
             </h2>
             <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-              Unified 36-State + FCT, 774-LGA &amp; 6-Zone Intelligence comparing Enacted Budget, NOCOPO Awarded Contracts, and GovSpend Disbursements
+              Unified 36-State + FCT, 774-LGA &amp; 6-Zone Intelligence comparing Enacted Budget, NOCOPO Awarded Contracts, and Treasury Disbursements
             </p>
           </div>
 
@@ -331,7 +331,7 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
                 [
                   ['budget', `FY ${effectiveYear} Budget`],
                   ['contracted', 'NOCOPO Contracted'],
-                  ['disbursed', 'GovSpend Paid'],
+                  ['disbursed', 'Treasury Paid'],
                 ] as const
               ).map(([k, lbl]) => (
                 <button
@@ -554,7 +554,7 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
                   }}
                 >
                   <option value="contracted">Sort: NOCOPO Contracted</option>
-                  <option value="disbursed">Sort: GovSpend Disbursed</option>
+                  <option value="disbursed">Sort: Treasury Disbursed</option>
                   <option value="budgeted">Sort: FY {effectiveYear} Budgeted</option>
                   <option value="oaugfExposure">Sort: OAuGF-Queried Exposure</option>
                   <option value="billInsertions">Sort: Bill→Act / ZIP Insertions</option>
@@ -574,7 +574,7 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
                   <th style={{ padding: '0.52rem 0.55rem', textAlign: 'right' }}>FY Budgeted</th>
                   <th style={{ padding: '0.52rem 0.55rem', textAlign: 'right' }}>Flagged</th>
                   <th style={{ padding: '0.52rem 0.55rem', textAlign: 'right' }}>Contracted (NOCOPO)</th>
-                  <th style={{ padding: '0.52rem 0.55rem', textAlign: 'right' }}>Disbursed (GovSpend)</th>
+                  <th style={{ padding: '0.52rem 0.55rem', textAlign: 'right' }}>Disbursed (Treasury)</th>
                   <th style={{ padding: '0.52rem 0.55rem' }}>OAuGF &amp; Bill→Act</th>
                   <th style={{ padding: '0.52rem 0.55rem' }}>Delivery Gap</th>
                   <th style={{ padding: '0.52rem 0.55rem' }}>Top State Contractor</th>

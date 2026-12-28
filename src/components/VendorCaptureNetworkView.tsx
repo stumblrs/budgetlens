@@ -134,7 +134,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
 
         <div className="dossier-card" style={{ padding: '1rem 1.15rem' }}>
           <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
-            GovSpend &gt; 125% of Awards
+            Treasury &gt; 125% of Awards
           </div>
           <div className="font-mono tabular-nums" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
             {h.overpaid125Count.toLocaleString()} / {h.matchedNocopoGovspendCount.toLocaleString()}
@@ -371,7 +371,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                 { id: 'hhi', label: `MDA Concentration HHI (${data.mdaConcentration.length})` },
                 { id: 'captive', label: `Captive Pairs (${data.captivePairs.length})` },
                 { id: 'multimda', label: `Multi-MDA (${data.multiMdaContractors.length})` },
-                { id: 'discrepancies', label: `GovSpend > 125% (${data.payoutDiscrepancies.length})` },
+                { id: 'discrepancies', label: `Treasury > 125% (${data.payoutDiscrepancies.length})` },
               ] as const
             ).map((t) => (
               <button
@@ -798,7 +798,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                   <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>Awards</th>
                   <th style={{ padding: '0.6rem 0.9rem' }}>Top MDAs Awarded</th>
                   <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>Total Contracted</th>
-                  <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>GovSpend Paid</th>
+                  <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>Treasury Paid</th>
                 </tr>
               </thead>
               <tbody>
@@ -866,7 +866,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
           </div>
         )}
 
-        {/* View E: GovSpend > 125% Discrepancy */}
+        {/* View E: Treasury > 125% Discrepancy */}
         {innerView === 'discrepancies' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
             <div style={{ padding: '0.75rem 1.1rem', backgroundColor: 'var(--orange-bg)', borderBottom: '1px solid var(--amber-border)', fontSize: '0.75rem', color: 'var(--badge-medium-text)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -882,7 +882,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                     <th style={{ padding: '0.6rem 0.9rem' }}>Matched Contractor</th>
                     <th style={{ padding: '0.6rem 0.9rem' }}>Top Paying Treasury MDAs</th>
                     <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>NOCOPO Awarded</th>
-                    <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>GovSpend Paid</th>
+                    <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>Treasury Paid</th>
                     <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>Excess / Ratio</th>
                   </tr>
                 </thead>

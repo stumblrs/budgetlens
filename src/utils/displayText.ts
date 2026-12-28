@@ -91,8 +91,8 @@ const PARTIAL_BIR_DEFAULT_NOTES: Record<number, string> = {
 };
 
 const PARTIAL_TREASURY_NOTES: Record<number, string> = {
-  2018: 'Open Treasury (GovSpend) FY 2018 is a partial boundary calendar year (excluded from December Rush baseline).',
-  2026: 'Open Treasury (GovSpend) FY 2026 is an in-progress partial calendar year (excluded from December Rush baseline).',
+  2018: 'Open Treasury Portal FY 2018 is a partial boundary calendar year (excluded from December Rush baseline).',
+  2026: 'Open Treasury Portal FY 2026 is an in-progress partial calendar year (excluded from December Rush baseline).',
 };
 
 let cachedCoverageAuditPromise: Promise<CoverageAuditIndexPayload | null> | null = null;

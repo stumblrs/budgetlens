@@ -1101,7 +1101,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
           <AlertTriangle size={13} color="#d97706" />
           <span>
-            Showing {displayedMdas.length} of {filteredMdas.length} matching MDAs (missing BIR/NOCOPO/GovSpend coverage never penalizes an MDA with 0).
+            Showing {displayedMdas.length} of {filteredMdas.length} matching MDAs (missing BIR/NOCOPO/Treasury coverage never penalizes an MDA with 0).
           </span>
         </div>
 

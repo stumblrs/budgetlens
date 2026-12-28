@@ -698,7 +698,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
               onClick={() => setSubTab('govspend')}
               className={subTab === 'govspend' ? 'editorial-btn-primary' : 'editorial-btn'}
             >
-              Open Treasury Payments (GovSpend)
+              Open Treasury Payments
             </button>
           </div>
 
@@ -2216,7 +2216,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>3+ vouchers same MDA + beneficiary + day</div>
               </div>
               <div className="dossier-card" style={{ padding: '1rem 1.2rem' }}>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>NOCOPO ↔ GovSpend Links</div>
+                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>NOCOPO ↔ Treasury Links</div>
                 <div className="font-mono tabular-nums" style={{ fontSize: '1.4rem', fontWeight: 700 }}>{govData.nocopoCrossLinkCount.toLocaleString()}</div>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Contractors matched to treasury payouts</div>
               </div>
@@ -2260,7 +2260,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
               <div className="dossier-card" style={{ overflow: 'hidden' }}>
                 <div style={{ padding: '0.9rem 1.2rem', borderBottom: '1px solid var(--border-subtle)' }}>
                   <h3 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 700 }}>
-                    Follow-the-Money Bridge: NOCOPO Contract Awards vs. GovSpend Cash Paid
+                    Follow-the-Money Bridge: NOCOPO Contract Awards vs. Treasury Cash Paid
                   </h3>
                 </div>
                 <div style={{ overflowX: 'auto' }}>
@@ -2272,7 +2272,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                         <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>NOCOPO Awards</th>
                         <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>Awarded Value</th>
                         <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>Treasury Vouchers</th>
-                        <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>Cash Paid (GovSpend)</th>
+                        <th style={{ padding: '0.6rem 0.9rem', textAlign: 'right' }}>Cash Paid (Treasury)</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -2450,7 +2450,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
         ) : (
           <div className="dossier-card" style={{ padding: '1.6rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: 'var(--badge-medium-text)', fontWeight: 700 }}>
-              <Info size={18} /> GovSpend Open Treasury Summary Not Yet Indexed
+              <Info size={18} /> Treasury Payments Summary Not Yet Indexed
             </div>
             <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.55 }}>
               Treasury disbursement records are currently unavailable.

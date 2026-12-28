@@ -173,7 +173,7 @@ export const GeoMapWidget: React.FC<Props> = ({
         tables: [
           {
             heading: `FY ${financialYear} Geopolitical Zone Ledger (Budgeted vs. Contracted vs. Disbursed)`,
-            columns: ['Zone', 'Budgeted (NGN)', 'Contracted NOCOPO', 'Disbursed GovSpend', 'Line Items', 'Per Capita', 'Top MDA'],
+            columns: ['Zone', 'Budgeted (NGN)', 'Contracted NOCOPO', 'Disbursed (Treasury)', 'Line Items', 'Per Capita', 'Top MDA'],
             rows: zoneList.map((z) => [
               z.name,
               `₦${Math.round(z.amountNaira).toLocaleString()}`,
@@ -391,7 +391,7 @@ export const GeoMapWidget: React.FC<Props> = ({
               }}
             >
               <span>
-                GovSpend Paid geoMatchedPct: <strong>{matchedPct.toFixed(1)}%</strong> ({fmtNaira(matchedAmt)} · {matchedCnt.toLocaleString()} vouchers)
+                Treasury Paid geoMatchedPct: <strong>{matchedPct.toFixed(1)}%</strong> ({fmtNaira(matchedAmt)} · {matchedCnt.toLocaleString()} vouchers)
               </span>
               <span>
                 Nationwide / Abuja HQ Isolated: <strong>{fmtNaira(hqAmt)}</strong>
@@ -594,7 +594,7 @@ export const GeoMapWidget: React.FC<Props> = ({
                   </div>
                 </div>
                 <div style={{ padding: '0.65rem', borderRadius: '8px', backgroundColor: 'var(--purple-bg)', border: '1px solid #ddd6fe' }}>
-                  <div style={{ fontSize: '0.68rem', color: 'var(--purple-primary)', fontWeight: 600 }}>Disbursed (GovSpend)</div>
+                  <div style={{ fontSize: '0.68rem', color: 'var(--purple-primary)', fontWeight: 600 }}>Disbursed (Treasury)</div>
                   <div className="font-mono tabular-nums" style={{ fontSize: '1.02rem', fontWeight: 700, color: '#4c1d95' }}>
                     {fmtNaira(selectedZone.govspendDisbursedNaira || 0)}
                   </div>

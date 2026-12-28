@@ -271,7 +271,7 @@ const CROSS_LEDGER_ARTIFACT_DESCRIPTIONS: Record<string, { label: string; scope:
   },
   'follow_the_money_links.json': {
     label: 'Follow-the-Money Padding & Zombie Lineage Cross-Links',
-    scope: 'Links 7 Bill-vs-Act padding cycles (9,403 items) and 3,500 recurring lineages to NOCOPO & GovSpend payouts',
+    scope: 'Links 7 Bill-vs-Act padding cycles (9,403 items) and 3,500 recurring lineages to NOCOPO & Treasury payouts',
   },
   'mda_integrity_scorecards.json': {
     label: 'Composite 5-Pillar MDA Integrity Scorecards',
@@ -283,7 +283,7 @@ const CROSS_LEDGER_ARTIFACT_DESCRIPTIONS: Record<string, { label: string; scope:
   },
   'geo_intelligence_index.json': {
     label: '36-State + FCT & 774-LGA 3-Layer Geo Execution Index',
-    scope: 'Maps Budgeted vs. Contracted (NOCOPO) vs. Disbursed (GovSpend) across 37 states & 774 LGAs',
+    scope: 'Maps Budgeted vs. Contracted (NOCOPO) vs. Disbursed (Treasury) across 37 states & 774 LGAs',
   },
 };
 
@@ -828,7 +828,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
 
           <div style={{ backgroundColor: 'rgba(15, 24, 34, 0.88)', border: '1px solid #1e293b', borderRadius: '8px', padding: '0.72rem 0.85rem' }}>
             <div style={{ fontSize: '0.66rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              3. Open Treasury (GovSpend)
+              3. Open Treasury Portal
             </div>
             <div className="font-mono tabular-nums" style={{ fontSize: '1.1rem', fontWeight: 700, color: '#93c5fd', marginTop: '0.15rem' }}>
               467,763 Vouchers · ₦47.53T
@@ -1521,7 +1521,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                   color: '#7c3aed',
                 },
                 {
-                  stage: 'Stage 5 · OAGF Open Treasury Cash (GovSpend)',
+                  stage: 'Stage 5 · OAGF Open Treasury Payments',
                   source: '467,763 Daily Vouchers (2018–2026 / ₦47.53T)',
                   method: 'Audits actual Treasury payouts: 2.75x December Rush, 16,996 7-day threshold-splitting clusters, 10,851 Staff/Personal accounts (₦1.49T), and 33,366 opaque vouchers (₦2.44T).',
                   color: '#2563eb',

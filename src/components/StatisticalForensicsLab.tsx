@@ -3079,7 +3079,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
           </div>
         ) : (
           <div className="dossier-card" style={{ padding: '1.6rem', color: 'var(--text-muted)', fontSize: '0.82rem' }}>
-            GovSpend Treasury Cash forensics summary is currently unavailable.
+            Treasury Payments forensics summary is currently unavailable.
           </div>
         )
       )}

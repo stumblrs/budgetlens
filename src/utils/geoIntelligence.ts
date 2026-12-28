@@ -262,11 +262,11 @@ export function computeHqVsStateSplit(
   } else if (scope === 'cumulative') {
     stateMatchedNaira = execSummary?.govspendGeoMatchedNaira || 0;
     hqNationwideNaira = execSummary?.govspendHqNationwideNaira || 0;
-    headlineLabel = '2018–2026 GovSpend Disbursed Split';
+    headlineLabel = '2018–2026 Treasury Disbursed Split';
   } else {
     stateMatchedNaira = yearData?.summary.execution?.govspendGeoMatchedNaira || 0;
     hqNationwideNaira = yearData?.summary.execution?.govspendHqNationwideNaira || 0;
-    headlineLabel = `FY ${yearData?.financialYear || ''} GovSpend Disbursed Split`;
+    headlineLabel = `FY ${yearData?.financialYear || ''} Treasury Disbursed Split`;
   }
 
   const totalNaira = stateMatchedNaira + hqNationwideNaira;
