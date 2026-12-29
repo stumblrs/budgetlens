@@ -52,7 +52,7 @@ const MACRO_BASE_ROWS: Array<{
   { year: 2023, totalBn: 24820.0, capitalRatio: 0.31, recurrentRatio: 0.31, debtRatio: 0.26, statutoryRatio: 0.05, fx: 645.19, cpi: 24.5 },
   { year: 2024, totalBn: 28770.0, capitalRatio: 0.35, recurrentRatio: 0.30, debtRatio: 0.29, statutoryRatio: 0.06, fx: 1480.00, cpi: 31.7 },
   { year: 2025, totalBn: 46019.6, capitalRatio: 0.28, recurrentRatio: 0.26, debtRatio: 0.36, statutoryRatio: 0.10, fx: 1550.00, cpi: 22.0 },
-  { year: 2026, totalBn: 54200.0, capitalRatio: 0.31, recurrentRatio: 0.29, debtRatio: 0.30, statutoryRatio: 0.10, fx: 1500.00, cpi: 18.0 },
+  { year: 2026, totalBn: 66459.4, capitalRatio: 0.3833, recurrentRatio: 0.2367, debtRatio: 0.3052, statutoryRatio: 0.0748, fx: 1500.00, cpi: 18.0 },
 ];
 
 // Build cumulative CPI index so 2026 = 1.0 (every prior year's cpiDeflatorTo2026 > 1.0)
