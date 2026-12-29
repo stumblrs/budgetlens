@@ -136,6 +136,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
   const [ritcItems, setRitcItems] = useState<RitcRoadItem[]>([]);
   const [ritcTotal, setRitcTotal] = useState(0);
   const [selectedContractor, setSelectedContractor] = useState<ContractorSummaryItem | null>(null);
+  const [expandedRitcId, setExpandedRitcId] = useState<string | number | null>(null);
 
   // Audit corpus search
   const [auditQuery, setAuditQuery] = useState('FAAC NDDC derivation shortfall');
@@ -476,63 +477,146 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {ritcItems.map((r) => (
-                    <tr key={r.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                      <td className="font-mono" style={{ padding: '0.5rem 0.75rem', whiteSpace: 'nowrap', verticalAlign: 'top' }}>
-                        <div style={{ fontWeight: 700 }}>{r.paymentDate || '—'}</div>
-                        <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>
-                          Tranche {r.tranche ? r.tranche.replace(/^tranche\s+/i, '') : '—'} · FI {r.fiNumber || '—'}
-                        </div>
-                      </td>
-                      <td style={{ padding: '0.5rem 0.75rem', fontWeight: 600, verticalAlign: 'top' }}>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setSelectedContractor({
-                              contractorName: r.vendorName,
-                              contractCount: 0,
-                              totalContractedNaira: 0,
-                              firstYear: null,
-                              lastYear: null,
-                              mdaCount: 0,
-                              topMdas: [],
-                            })
-                          }
-                          title="Inspect full contractor awards, Treasury payouts, and RITC history"
-                          style={{
-                            background: 'none',
-                            border: 'none',
-                            padding: 0,
-                            margin: 0,
-                            textAlign: 'left',
-                            font: 'inherit',
-                            fontWeight: 700,
-                            color: '#0f766e',
-                            textDecoration: 'underline',
-                            textUnderlineOffset: '2px',
-                            cursor: 'pointer',
-                          }}
-                        >
-                          {r.vendorName}
-                        </button>
-                      </td>
-                      <td style={{ padding: '0.5rem 0.75rem', maxWidth: '390px', verticalAlign: 'top' }}>
-                        <div>{r.roadDescription}</div>
-                        {r.matchedBudgetCount > 0 && (
-                          <div style={{ marginTop: '0.35rem', padding: '0.35rem 0.5rem', borderRadius: '6px', backgroundColor: 'var(--orange-bg)', border: '1px solid var(--amber-border)', fontSize: '0.71rem', color: 'var(--badge-medium-text)' }}>
-                            <strong>{r.matchedBudgetCount} Federal Works Budget Corridor Match(es):</strong>{' '}
-                            {r.matchedBudgetItems.slice(0, 2).map((b) => `FY ${b.financialYear} ${b.projectCode}: ${b.projectName} (${fmtCurr(b.amountNaira, 'NGN')})`).join(' · ')}
-                          </div>
+                  {ritcItems.map((r) => {
+                    const isExpanded = expandedRitcId === r.id;
+                    return (
+                      <React.Fragment key={r.id}>
+                        <tr style={{ borderBottom: isExpanded ? 'none' : '1px solid var(--border-subtle)' }}>
+                          <td className="font-mono" style={{ padding: '0.55rem 0.75rem', whiteSpace: 'nowrap', verticalAlign: 'top' }}>
+                            <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{r.paymentDate || '—'}</div>
+                            <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>
+                              Tranche {r.tranche ? r.tranche.replace(/^tranche\s+/i, '') : '—'} · FI {r.fiNumber || '—'}
+                            </div>
+                          </td>
+                          <td style={{ padding: '0.55rem 0.75rem', fontWeight: 600, verticalAlign: 'top' }}>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setSelectedContractor({
+                                  contractorName: r.vendorName,
+                                  contractCount: 0,
+                                  totalContractedNaira: 0,
+                                  firstYear: null,
+                                  lastYear: null,
+                                  mdaCount: 0,
+                                  topMdas: [],
+                                })
+                              }
+                              title="Inspect full contractor awards, Treasury payouts, and RITC history"
+                              style={{
+                                background: 'none',
+                                border: 'none',
+                                padding: 0,
+                                margin: 0,
+                                textAlign: 'left',
+                                font: 'inherit',
+                                fontWeight: 700,
+                                color: 'var(--emerald-primary)',
+                                textDecoration: 'underline',
+                                textUnderlineOffset: '2px',
+                                cursor: 'pointer',
+                              }}
+                            >
+                              {r.vendorName}
+                            </button>
+                          </td>
+                          <td style={{ padding: '0.55rem 0.75rem', maxWidth: '420px', verticalAlign: 'top', color: 'var(--text-primary)' }}>
+                            <div style={{ lineHeight: 1.4 }}>{r.roadDescription}</div>
+                            {r.matchedBudgetCount > 0 && (
+                              <button
+                                type="button"
+                                onClick={() => setExpandedRitcId(isExpanded ? null : r.id)}
+                                aria-expanded={isExpanded}
+                                style={{
+                                  marginTop: '0.4rem',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '0.38rem',
+                                  padding: '0.24rem 0.58rem',
+                                  borderRadius: '999px',
+                                  fontSize: '0.69rem',
+                                  fontWeight: 700,
+                                  cursor: 'pointer',
+                                  border: '1px solid var(--amber-border)',
+                                  backgroundColor: isExpanded ? 'var(--bg-primary)' : 'var(--orange-bg)',
+                                  color: 'var(--text-primary)',
+                                }}
+                              >
+                                <span style={{ width: '7px', height: '7px', borderRadius: '999px', backgroundColor: '#f59e0b', display: 'inline-block' }} />
+                                <span className="font-mono tabular-nums">{r.matchedBudgetCount}</span>
+                                <span>Works Corridor {r.matchedBudgetCount === 1 ? 'Match' : 'Matches'}</span>
+                                <span style={{ color: 'var(--text-muted)', fontSize: '0.64rem' }}>{isExpanded ? '▴' : '▾'}</span>
+                              </button>
+                            )}
+                          </td>
+                          <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.75rem', textAlign: 'right', fontWeight: 700, verticalAlign: 'top', color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>
+                            {fmtCurr(r.amountLocal, 'NGN')}
+                          </td>
+                          <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.75rem', textAlign: 'right', color: 'var(--banner-green-text)', fontWeight: 600, verticalAlign: 'top', whiteSpace: 'nowrap' }}>
+                            {fmtCurr(r.amountUsd, 'USD')}
+                          </td>
+                        </tr>
+
+                        {isExpanded && r.matchedBudgetCount > 0 && (
+                          <tr style={{ borderBottom: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-secondary)' }}>
+                            <td colSpan={5} style={{ padding: '0.7rem 0.9rem 0.85rem 0.95rem', borderLeft: '3px solid #f59e0b' }}>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.5rem' }}>
+                                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                                  Federal Works Budget Corridor Cross-Check
+                                </span>
+                                <span className="font-mono" style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>
+                                  Showing {r.matchedBudgetItems.length} of {r.matchedBudgetCount} matched budget {r.matchedBudgetCount === 1 ? 'line' : 'lines'}
+                                </span>
+                              </div>
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.38rem' }}>
+                                {r.matchedBudgetItems.map((b, bi) => (
+                                  <div
+                                    key={`${r.id}-b-${bi}`}
+                                    style={{
+                                      display: 'grid',
+                                      gridTemplateColumns: 'auto auto minmax(0, 1fr) auto',
+                                      alignItems: 'center',
+                                      gap: '0.55rem',
+                                      padding: '0.45rem 0.65rem',
+                                      borderRadius: '6px',
+                                      backgroundColor: 'var(--card-bg)',
+                                      border: '1px solid var(--border-subtle)',
+                                      fontSize: '0.72rem',
+                                    }}
+                                  >
+                                    <span
+                                      className="font-mono"
+                                      style={{
+                                        fontSize: '0.64rem',
+                                        fontWeight: 700,
+                                        padding: '0.12rem 0.38rem',
+                                        borderRadius: '4px',
+                                        backgroundColor: 'var(--bg-primary)',
+                                        border: '1px solid var(--border-subtle)',
+                                        color: 'var(--text-secondary)',
+                                        whiteSpace: 'nowrap',
+                                      }}
+                                    >
+                                      FY {b.financialYear}
+                                    </span>
+                                    <span className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+                                      {b.projectCode}
+                                    </span>
+                                    <span style={{ color: 'var(--text-primary)', lineHeight: 1.35, minWidth: 0 }}>
+                                      {b.projectName}
+                                    </span>
+                                    <span className="font-mono tabular-nums" style={{ fontWeight: 700, color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>
+                                      {fmtCurr(b.amountNaira, 'NGN')}
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
+                            </td>
+                          </tr>
                         )}
-                      </td>
-                      <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 700, verticalAlign: 'top' }}>
-                        {fmtCurr(r.amountLocal, 'NGN')}
-                      </td>
-                      <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', color: 'var(--banner-green-text)', fontWeight: 600, verticalAlign: 'top' }}>
-                        {fmtCurr(r.amountUsd, 'USD')}
-                      </td>
-                    </tr>
-                  ))}
+                      </React.Fragment>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
