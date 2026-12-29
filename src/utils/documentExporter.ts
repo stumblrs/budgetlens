@@ -33,6 +33,7 @@ import {
 } from './displayText';
 import type { CbnActingGovernorNote, CbnGovernorProfile } from '../data/cbnGovernors';
 import type { HandoverDebtRecord } from './administrationDebt';
+import { publishDocumentPreview } from './documentPreviewBus';
 import {
   PDF_THEME,
   drawPdfBulletBlock,
@@ -151,7 +152,7 @@ function formatDateUtc(isoOrDate?: string): string {
   return d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
 }
 
-/** Strict sole download sink: permits ONLY verified `.pdf` or `.docx` binary files. */
+/** Strict sole document output sink: previews PDF/DOCX in-app before any download. */
 function triggerVerifiedDocumentDownload(
   bytes: Uint8Array,
   filenameBase: string,
@@ -163,18 +164,36 @@ function triggerVerifiedDocumentDownload(
   const safeBase = sanitizeFilenameBase(filenameBase);
   const fullFilename = `${safeBase}.${format}`;
   const mime = format === 'pdf' ? PDF_MIME : DOCX_MIME;
-  const copyBuffer = new Uint8Array(bytes.byteLength);
-  copyBuffer.set(bytes);
-  const blob = new Blob([copyBuffer], { type: mime });
-  const objectUrl = URL.createObjectURL(blob);
 
-  const anchor = document.createElement('a');
-  anchor.href = objectUrl;
-  anchor.download = fullFilename;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+  const performDownload = () => {
+    const copyBuffer = new Uint8Array(bytes.byteLength);
+    copyBuffer.set(bytes);
+    const blob = new Blob([copyBuffer], { type: mime });
+    const objectUrl = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = objectUrl;
+    anchor.download = fullFilename;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+  };
+
+  // In the live UI, always open the preview modal first so users choose whether to download.
+  if (
+    publishDocumentPreview({
+      filename: fullFilename,
+      format,
+      bytes,
+      mime,
+      downloadNow: performDownload,
+    })
+  ) {
+    return fullFilename;
+  }
+
+  // Fallback for headless / test environments without a mounted modal.
+  performDownload();
   return fullFilename;
 }
 

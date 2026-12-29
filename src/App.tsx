@@ -8,6 +8,7 @@ import { TransparencyCard } from './components/TransparencyCard';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { MobileInstallPrompt } from './components/MobileInstallPrompt';
 import { PlainEnglishGuideModal } from './components/PlainEnglishGuideModal';
+import { DocumentPreviewModal } from './components/DocumentPreviewModal';
 import { computeCasebookMetrics, useCasebook } from './context/CasebookContext';
 
 const CapitalProjectsDirectory = lazy(() =>
@@ -1072,6 +1073,7 @@ export function App() {
         onReselectActiveTab={() => mainContentRef.current?.scrollTo({ top: 0, behavior: 'smooth' })}
       />
       <PlainEnglishGuideModal isOpen={guideOpen} onClose={() => setGuideOpen(false)} />
+      <DocumentPreviewModal />
     </div>
   );
 }

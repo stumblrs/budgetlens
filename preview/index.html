@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BudgetLens — Fiscal Observatory (Nova UI Preview)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --mint: #34d399;
+      --teal: #2dd4bf;
+      --lavender: #a78bfa;
+      --coral: #fb7185;
+      --amber: #fbbf24;
+      --grad: linear-gradient(135deg, #34d399 0%, #a78bfa 100%);
+      --grad-soft: linear-gradient(90deg, rgba(52, 211, 153, 0.14) 0%, rgba(167, 139, 250, 0.12) 100%);
+      --bg: #0a0d14;
+      --sidebar-bg: rgba(13, 17, 26, 0.88);
+      --glass: rgba(19, 25, 38, 0.72);
+      --glass-strong: rgba(22, 29, 44, 0.92);
+      --glass-hover: rgba(30, 39, 58, 0.82);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --ink: #f1f5f9;
+      --ink-2: #cbd5e1;
+      --ink-muted: #7e8ba0;
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --sidebar-bg: rgba(255, 255, 255, 0.84);
+      --glass: rgba(255, 255, 255, 0.84);
+      --glass-strong: rgba(255, 255, 255, 0.96);
+      --glass-hover: rgba(241, 245, 249, 0.94);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --ink-muted: #64748b;
+      --pill-bg: rgba(15, 23, 42, 0.05);
+      --mint: #059669;
+      --lavender: #7c3aed;
+      --coral: #e11d48;
+      --amber: #d97706;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(52, 211, 153, 0.13), transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(167, 139, 250, 0.12), transparent 40%),
+        radial-gradient(circle at 60% 88%, rgba(45, 212, 191, 0.08), transparent 45%);
+    }
+
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    .app { display: flex; height: 100vh; width: 100vw; overflow: hidden; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 248px; background: var(--sidebar-bg); backdrop-filter: blur(16px);
+      border-right: 1px solid var(--border); display: flex; flex-direction: column;
+      justify-content: space-between; flex-shrink: 0; transition: width 0.2s ease; z-index: 25;
+    }
+    .sidebar.collapsed { width: 72px; }
+    .sb-head { height: 58px; padding: 0 16px; display: flex; align-items: center; border-bottom: 1px solid var(--border); }
+    .sb-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .sb-logo {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--grad); color: #091017;
+      font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sb-title { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; line-height: 1.1; }
+    .sb-sub { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); font-weight: 600; }
+    .sidebar.collapsed .sb-text,
+    .sidebar.collapsed .nav-group-label,
+    .sidebar.collapsed .nav-label,
+    .sidebar.collapsed .nav-badge,
+    .sidebar.collapsed .sb-foot-text { display: none; }
+
+    .sb-scroll {
+      flex: 1; overflow-y: auto; padding: 14px 10px; display: flex; flex-direction: column; gap: 16px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .sb-scroll::-webkit-scrollbar { display: none; }
+    .nav-group-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink-muted); padding: 0 10px 6px;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 3px; }
+    .nav-item {
+      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 11px; border-radius: 10px; color: var(--ink-2); font-size: 13px; font-weight: 500;
+      border: 1px solid transparent; transition: background 0.15s, color 0.15s; text-align: left;
+    }
+    .nav-item:hover { background: var(--pill-bg); color: var(--ink); }
+    .nav-item.active { background: var(--grad-soft); border-color: var(--border); color: var(--ink); font-weight: 600; }
+    .nav-item.active::before {
+      content: ""; position: absolute; left: -10px; top: 8px; bottom: 8px; width: 3px;
+      border-radius: 0 3px 3px 0; background: var(--grad);
+    }
+    .nav-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .nav-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-badge {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px;
+      background: rgba(251, 113, 133, 0.16); color: var(--coral);
+    }
+    .nav-badge-mint { background: rgba(52, 211, 153, 0.16); color: var(--mint); }
+    .sb-foot { padding: 12px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+    .avatar-grad {
+      width: 34px; height: 34px; border-radius: 999px; background: var(--grad); color: #091017;
+      font-weight: 700; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* Main Column */
+    .main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar {
+      height: 58px; padding: 0 20px; background: var(--sidebar-bg); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+    }
+    .tb-left, .tb-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .crumb { font-size: 13px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb strong { color: var(--ink); font-weight: 600; }
+    .select-glass {
+      height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--glass); font-size: 12px; font-weight: 600;
+    }
+    .search-pill {
+      height: 36px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--glass); color: var(--ink-muted); font-size: 12px;
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 210px;
+    }
+    .search-pill:hover { border-color: var(--border-strong); color: var(--ink); }
+    .kbd {
+      font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--pill-bg); color: var(--ink-muted);
+    }
+    .icon-pill {
+      position: relative; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--glass); display: inline-flex; align-items: center; justify-content: center; color: var(--ink-2); flex-shrink: 0;
+    }
+    .icon-pill:hover { border-color: var(--border-strong); color: var(--ink); }
+    .notif-count {
+      position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; border-radius: 999px;
+      background: var(--coral); color: #ffffff; font-size: 10px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0 4px;
+    }
+    .btn-grad {
+      height: 36px; padding: 0 14px; border-radius: 10px; background: var(--grad); color: #091017;
+      font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .btn-grad:hover { filter: brightness(1.06); }
+    .btn-outline {
+      height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--glass); color: var(--ink); font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .btn-outline:hover { border-color: var(--border-strong); }
+
+    /* Ticker */
+    .ticker-strip { height: 34px; background: var(--glass); border-bottom: 1px solid var(--border); overflow: hidden; display: flex; align-items: center; flex-shrink: 0; }
+    .ticker-track { display: flex; align-items: center; gap: 32px; white-space: nowrap; animation: ticker-scroll 34s linear infinite; padding-left: 20px; }
+    .ticker-strip:hover .ticker-track { animation-play-state: paused; }
+    @keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .tick-item { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-family: var(--font-mono); }
+    .tick-name { color: var(--ink-muted); font-weight: 600; }
+    .tick-up { color: var(--mint); font-weight: 600; }
+    .tick-dn { color: var(--coral); font-weight: 600; }
+
+    /* Hidden Scrollbars on Main Content */
+    .content-scroll {
+      flex: 1; overflow-y: auto; padding: 22px 24px 48px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .content-scroll::-webkit-scrollbar { display: none; }
+    .page-inner { max-width: 1380px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    .sub-text { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+
+    /* Glass Cards & Grids */
+    .glass-card { background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
+    .card-pad { padding: 20px; }
+    .card-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .card-title { font-size: 15px; font-weight: 600; }
+    .kpi-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .heat-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+
+    /* KPI Card */
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .kpi-icon { width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; }
+    .kpi-val { font-family: var(--font-mono); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
+    .delta-pill { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; font-family: var(--font-mono); white-space: nowrap; }
+    .delta-up { background: rgba(52, 211, 153, 0.14); color: var(--mint); }
+    .delta-dn { background: rgba(251, 113, 133, 0.14); color: var(--coral); }
+    .delta-warn { background: rgba(251, 191, 36, 0.14); color: var(--amber); }
+
+    /* Interactive Chart Tooltips */
+    .chart-wrap { position: relative; }
+    .chart-tip {
+      position: absolute; top: 8px; right: 8px; padding: 8px 12px; border-radius: 10px;
+      background: var(--glass-strong); border: 1px solid var(--border-strong); font-size: 12px;
+      pointer-events: none; box-shadow: var(--shadow);
+    }
+
+    /* Controls & Tables */
+    .seg-ctrl { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--pill-bg); border: 1px solid var(--border); }
+    .seg-btn { padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+    .seg-btn.active { background: var(--glass-strong); color: var(--ink); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-chip { padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--pill-bg); color: var(--ink-2); border: 1px solid var(--border); }
+    .filter-chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .bar-track { height: 9px; border-radius: 999px; background: var(--pill-bg); overflow: hidden; display: flex; }
+
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th { padding: 11px 16px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); border-bottom: 1px solid var(--border); }
+    th.sort { cursor: pointer; }
+    td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr { cursor: pointer; transition: background 0.12s; }
+    tbody tr:hover { background: var(--glass-hover); }
+    tbody tr.row-sel { background: rgba(52, 211, 153, 0.10); }
+    .asset-dot { width: 32px; height: 32px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: #091017; flex-shrink: 0; }
+
+    .heat-tile { padding: 14px; border-radius: 12px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; text-align: left; transition: transform 0.12s; }
+    .heat-tile:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .watch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 18px; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .watch-row:last-child { border-bottom: none; }
+    .watch-row:hover { background: var(--glass-hover); }
+
+    /* Popover, Command Modal & Right Slide-Over Drawers */
+    .notif-pop { position: fixed; top: 64px; right: 20px; width: 330px; z-index: 40; background: var(--glass-strong); backdrop-filter: blur(18px); border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+    .blur-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(6, 9, 15, 0.62); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .modal-card { width: 100%; max-width: 560px; background: var(--glass-strong); backdrop-filter: blur(18px); border: 1px solid var(--border-strong); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 48; background: rgba(6, 9, 15, 0.42); backdrop-filter: blur(5px); display: flex; justify-content: flex-end; }
+    .drawer-panel { width: 410px; max-width: 100%; height: 100%; background: var(--glass-strong); backdrop-filter: blur(20px); border-left: 1px solid var(--border-strong); display: flex; flex-direction: column; }
+
+    .legal-banner { padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.10); font-size: 13px; }
+    .input-glass { height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--pill-bg); font-size: 13px; color: var(--ink); }
+    .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 60; padding: 9px 18px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 600; box-shadow: var(--shadow); }
+    .preview-badge { position: fixed; right: 16px; bottom: 14px; z-index: 25; padding: 5px 12px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--border); font-size: 11px; color: var(--ink-muted); display: inline-flex; align-items: center; gap: 8px; }
+
+    /* Mobile 5-Icon Frosted Bottom Dock */
+    .mobile-dock { display: none; }
+
+    @media (max-width: 1150px) {
+      .kpi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2-1, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .heat-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); transition: transform 0.2s ease; }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .search-pill { min-width: 0; }
+      .search-txt, .kbd, #cmpSelect { display: none; }
+      .heat-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-4 { grid-template-columns: 1fr; }
+      .content-scroll { padding: 16px 14px 86px; }
+      .mobile-dock {
+        position: fixed; left: 10px; right: 10px; bottom: 10px; height: 58px; z-index: 35;
+        background: var(--glass-strong); backdrop-filter: blur(18px);
+        border: 1px solid var(--border-strong); border-radius: 16px;
+        display: grid; grid-template-columns: repeat(5, 1fr); box-shadow: var(--shadow);
+      }
+      .dock-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: var(--ink-muted); }
+      .dock-btn.active { color: var(--mint); font-weight: 700; }
+      .preview-badge { bottom: 76px; right: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation"></aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="tb-left">
+          <button id="menuToggleBtn" type="button" class="icon-pill" title="Toggle sidebar" aria-label="Toggle sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div id="crumb" class="crumb"></div>
+        </div>
+
+        <div class="tb-right">
+          <select id="fySelect" class="select-glass" aria-label="Fiscal Year"></select>
+          <select id="cmpSelect" class="select-glass" aria-label="Comparison Baseline">
+            <option value="prior">vs Prior FY</option>
+            <option value="y2023">vs FY 2023</option>
+            <option value="term">vs Term Avg</option>
+          </select>
+
+          <button id="cmdBtn" type="button" class="search-pill">
+            <span style="display:inline-flex;align-items:center;gap:8px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span class="search-txt">Search page, contractor, MDA...</span>
+            </span>
+            <span class="kbd">⌘K</span>
+          </button>
+
+          <button id="themeBtn" type="button" class="icon-pill" title="Toggle Dark / Light Mode" aria-label="Toggle theme"></button>
+
+          <button id="notifBtn" type="button" class="icon-pill" title="Cross-Ledger Alerts" aria-label="Notifications">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span id="notifBadge" class="notif-count">3</span>
+          </button>
+
+          <button id="aiBtn" type="button" class="btn-grad">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+            <span>Ask AI</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="ticker-strip" aria-label="Fiscal Ticker">
+        <div id="tickerTrack" class="ticker-track"></div>
+      </div>
+
+      <main class="content-scroll">
+        <div id="pageRoot" class="page-inner"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile 5-Icon Frosted Bottom Dock -->
+  <nav id="mobileDock" class="mobile-dock" aria-label="Quick Navigation"></nav>
+
+  <!-- Notifications Popover -->
+  <div id="notifPop" class="notif-pop hidden"></div>
+
+  <!-- Blurred Command Palette Modal -->
+  <div id="cmdModal" class="blur-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmdInput" type="text" placeholder="Jump to any page, contractor, MDA, or ZIP..." style="flex:1;border:none;background:transparent;outline:none;font-size:14px;" />
+        <button id="cmdClose" type="button" class="kbd">Esc</button>
+      </div>
+      <div id="cmdList" style="max-height:320px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Right-Hand Slide-Over Drawer (Entity Inspector OR AI Analyst) -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden">
+    <aside id="drawerPanel" class="drawer-panel" role="dialog" aria-modal="true"></aside>
+  </div>
+
+  <div id="previewBadge" class="preview-badge">
+    <span>Nova v3 Glass Preview · Sample Data</span>
+    <button id="dismissPreview" type="button" aria-label="Dismiss badge" style="font-weight:700;">✕</button>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      const ICONS = {
+        dashboard: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+        projects: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7h18M3 12h18M3 17h12"/></svg>',
+        execution: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="m9 15 2 2 4-4"/></svg>',
+        extractive: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+        cbn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg>',
+        citizen: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+        padding: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6"/></svg>',
+        forensics: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>',
+        icpc: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v18M5 7h14M3 13l2-6 2 6a2.5 2.5 0 0 1-4 0ZM17 13l2-6 2 6a2.5 2.5 0 0 1-4 0Z"/></svg>',
+        scorecards: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.5 5.8 21 7 14 2 9.3 9 8.5"/></svg>',
+        casebook: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>',
+        reports: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M12 18v-6M9 15l3 3 3-3"/></svg>',
+        methodology: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+        sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
+        moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+      };
+
+      const NAV_GROUPS = [
+        {
+          title: 'OBSERVATORY',
+          items: [
+            { id: 'dashboard', label: 'Dashboard', icon: ICONS.dashboard },
+            { id: 'projects', label: 'Capital Projects', icon: ICONS.projects },
+            { id: 'execution', label: 'Execution & RITC', icon: ICONS.execution, badge: '71' },
+            { id: 'extractive', label: 'Extractive & FAAC', icon: ICONS.extractive },
+            { id: 'cbn', label: 'CBN & Debt Ledger', icon: ICONS.cbn },
+            { id: 'citizen', label: 'Your Area (ZIP)', icon: ICONS.citizen }
+          ]
+        },
+        {
+          title: 'FORENSICS',
+          items: [
+            { id: 'padding', label: 'Bill vs. Act Diff', icon: ICONS.padding },
+            { id: 'forensics', label: 'Statistical Forensics', icon: ICONS.forensics },
+            { id: 'icpc', label: 'ICPC & OAuGF', icon: ICONS.icpc, badge: '425' },
+            { id: 'scorecards', label: 'MDA Scorecards', icon: ICONS.scorecards }
+          ]
+        },
+        {
+          title: 'DOSSIER',
+          items: [
+            { id: 'casebook', label: 'Investigator Casebook', icon: ICONS.casebook, isCasebook: true },
+            { id: 'reports', label: 'Reports & Export', icon: ICONS.reports },
+            { id: 'methodology', label: 'Sources & Methodology', icon: ICONS.methodology }
+          ]
+        }
+      ];
+
+      const HIST_DATA = [];
+      for (let y = 1999; y <= 2026; y++) {
+        const idx = y - 1999;
+        const enacted = +(0.9 + Math.pow(idx / 27, 2.2) * 41.77).toFixed(2);
+        const bill = +(enacted * (y >= 2022 ? 0.89 : 0.94)).toFixed(2);
+        const debtPct = +(11 + (idx / 27) * 21.4).toFixed(1);
+        HIST_DATA.push({ year: y, enacted, bill, debtPct });
+      }
+
+      const ENTITIES = {
+        salini: {
+          type: 'Contractor', name: 'SALINI NIGERIA LIMITED', init: 'S', color: '#34d399',
+          stats: [{ l: 'RITC Tranches', v: '5' }, { l: 'RITC Total', v: '₦5.61B' }, { l: 'Vouchers', v: '26' }],
+          timeline: ['2024 Q2 — 5th RITC road tax-credit tranche logged', '2023 Q4 — Works corridor overlap flagged', '2022–2023 — 26 treasury vouchers matched'],
+          note: 'Corridor overlap with Federal Ministry of Works capital line items.'
+        },
+        cgc: {
+          type: 'Contractor', name: 'CGC Nigeria Limited', init: 'C', color: '#a78bfa',
+          stats: [{ l: 'RITC Tranches', v: '20' }, { l: 'RITC Total', v: '₦71.06B' }, { l: 'States', v: '7' }],
+          timeline: ['2024 Q2 — 20th RITC tranche across northern corridors', '2023 Q4 — Cross-matched against Works schedule'],
+          note: '20 verified RITC disbursements; 41 treasury vouchers matched.'
+        },
+        setraco: {
+          type: 'Contractor', name: 'SETRACO NIGERIA LIMITED', init: 'E', color: '#fbbf24',
+          stats: [{ l: 'RITC Tranches', v: '2' }, { l: 'RITC Total', v: '₦8.05B' }, { l: 'Overlaps', v: '4' }],
+          timeline: ['2024 Q1 — Dual-funding corridor check flagged', '2023 Q3 — NNPC RITC tranche 2 disbursed'],
+          note: '4 road corridors overlap enacted Works appropriations.'
+        },
+        works: {
+          type: 'Ministry / MDA', name: 'Federal Ministry of Works', init: 'W', color: '#2dd4bf',
+          stats: [{ l: 'Enacted', v: '₦1.03T' }, { l: 'Bill vs Act', v: '+18.4%' }, { l: 'RITC Overlaps', v: '71' }],
+          timeline: ['FY 2026 — +₦160.00B increase over Executive Bill', '2024 — 71 NNPC RITC corridor overlaps identified'],
+          note: '14 active OAuGF audit queries and 71 RITC corridor overlaps.'
+        },
+        zip20220001: {
+          type: 'ZIP Project', name: 'ZIP20220001 — Rural Feeder Road', init: 'Z', color: '#60a5fa',
+          stats: [{ l: 'Allocation', v: '₦150.0M' }, { l: 'Schedule', v: '2022 ZIP' }, { l: 'Status', v: 'Verified' }],
+          timeline: ['2023 — Cross-checked against ICPC CEPTI Phase V', '2022 — Inserted via Senatorial ZIP schedule'],
+          note: 'Senatorial road intervention in Oyo South.'
+        }
+      };
+
+      const PROJECTS = [
+        { code: 'ERGP301442', title: 'Dualisation of Abuja–Lokoja–Benin Corridor', mda: 'Federal Ministry of Works', key: 'works', state: 'Kogi / FCT', amt: 48.50, amtStr: '₦48.50B', status: 'RITC Overlap', tone: 'warn' },
+        { code: 'ERGP201988', title: 'Construction of Regional Oncology Centre', mda: 'Federal Ministry of Health', key: 'works', state: 'Enugu', amt: 12.20, amtStr: '₦12.20B', status: 'NASS Increase', tone: 'dn' },
+        { code: 'ERGP114020', title: 'Solar Mini-Grid Rollout for Primary Clinics', mda: 'Rural Electrification Agency', key: 'works', state: 'Kano', amt: 6.40, amtStr: '₦6.40B', status: 'Verified', tone: 'up' },
+        { code: 'ZIP20220001', title: 'Rural Feeder Road Rehabilitation (Senatorial)', mda: 'Border Communities Dev. Agency', key: 'zip20220001', state: 'Oyo', amt: 0.15, amtStr: '₦150.0M', status: 'Verified', tone: 'up' },
+        { code: 'ERGP408812', title: 'Rehabilitation of Ikot Ekpene–Aba Highway', mda: 'Federal Ministry of Works', key: 'salini', state: 'Akwa Ibom', amt: 19.80, amtStr: '₦19.80B', status: 'RITC Overlap', tone: 'warn' },
+        { code: 'ERGP610044', title: 'Irrigation Dam Desilting & Canal Lining', mda: "Hadejia-Jama'are River Basin", key: 'setraco', state: 'Jigawa', amt: 8.10, amtStr: '₦8.10B', status: 'RITC Overlap', tone: 'warn' }
+      ];
+
+      const CONSTITUENCIES = {
+        'Oyo South': { state: 'Oyo', amt: '₦4.82B', count: 34, rate: 78, zip: 'ZIP20220001 — Rural Feeder Road (₦150.0M)' },
+        'Kano Central': { state: 'Kano', amt: '₦7.15B', count: 52, rate: 84, zip: 'ZIP20230114 — Primary Health Solar Grid (₦95.0M)' },
+        'Lagos West': { state: 'Lagos', amt: '₦6.40B', count: 41, rate: 89, zip: 'ZIP20230208 — Vocational ICT Centre (₦120.0M)' },
+        'Enugu North': { state: 'Enugu', amt: '₦3.95B', count: 29, rate: 74, zip: 'ZIP20230319 — Rural Transformer Drop (₦85.0M)' },
+        'FCT': { state: 'FCT', amt: '₦5.20B', count: 38, rate: 81, zip: 'ZIP20230402 — Area Council Road Grading (₦210.0M)' }
+      };
+
+      const state = {
+        page: 'dashboard', fy: 2026, cmp: 'prior', theme: 'dark', collapsed: false, mobileNav: false,
+        span: '10Y', chip: 'All', search: '', sortAsc: false, citizenArea: 'Oyo South',
+        unread: 3, notifOpen: false, cmdOpen: false, cmdIdx: 0,
+        drawerMode: null, drawerEntity: null, aiText: null,
+        casebook: [
+          { name: 'SALINI NIGERIA LIMITED', type: 'Contractor', fy: 2026, note: '5 RITC tranches (₦5.61B) + 26 vouchers' },
+          { name: 'Federal Ministry of Works', type: 'Ministry / MDA', fy: 2026, note: '+18.4% Bill-vs-Act variance' }
+        ]
+      };
+
+      try {
+        const saved = localStorage.getItem('budgetlens_nova_theme');
+        if (saved === 'light' || saved === 'dark') { state.theme = saved; document.documentElement.setAttribute('data-theme', saved); }
+      } catch (e) {}
+
+      const fyScale = (fy) => Math.max(0.05, Math.min(1, (fy - 1998) / 28));
+      const cmpMult = () => state.cmp === 'y2023' ? 1.59 : state.cmp === 'term' ? 1.24 : 1.0;
+
+      function toast(msg) {
+        const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('hidden');
+        clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      function go(page) {
+        state.page = page; state.mobileNav = false;
+        if (window.location.hash !== '#' + page) history.pushState(null, '', '#' + page);
+        render();
+      }
+
+      function openEntityDrawer(key) {
+        state.drawerEntity = key; state.drawerMode = 'entity';
+        renderDrawer();
+        if (state.page === 'projects' || state.page === 'execution') renderPage();
+      }
+
+      function openAiDrawer() { state.drawerMode = 'ai'; renderDrawer(); }
+
+      function renderSidebar() {
+        const sb = document.getElementById('sidebar');
+        sb.classList.toggle('collapsed', state.collapsed);
+        sb.classList.toggle('mobile-open', state.mobileNav);
+        sb.innerHTML = `
+          <div>
+            <div class="sb-head"><div class="sb-brand"><span class="sb-logo">BL</span><div class="sb-text"><div class="sb-title">BudgetLens</div><div class="sb-sub">Fiscal Observatory</div></div></div></div>
+            <div class="sb-scroll">
+              ${NAV_GROUPS.map((g) => `
+                <div>
+                  <div class="nav-group-label">${g.title}</div>
+                  <div class="nav-list">
+                    ${g.items.map((it) => {
+                      const act = it.id === state.page;
+                      const badge = it.isCasebook ? String(state.casebook.length) : it.badge;
+                      return `<button type="button" data-nav="${it.id}" class="nav-item ${act ? 'active' : ''}" title="${it.label}"><span class="nav-left">${it.icon}<span class="nav-label">${it.label}</span></span>${badge ? `<span class="nav-badge ${it.isCasebook ? 'nav-badge-mint' : ''}">${badge}</span>` : ''}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="sb-foot"><span class="avatar-grad">NG</span><div class="sb-foot-text"><div style="font-size:13px;font-weight:600;">FY ${state.fy} Active</div><div style="font-size:11px;color:var(--ink-muted);">Tinubu Admin (2023–)</div></div></div>
+        `;
+        sb.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => go(b.getAttribute('data-nav'))));
+      }
+
+      function renderMobileDock() {
+        const items = [
+          { id: 'dashboard', label: 'Home', icon: ICONS.dashboard },
+          { id: 'projects', label: 'Projects', icon: ICONS.projects },
+          { id: 'execution', label: 'RITC', icon: ICONS.execution },
+          { id: 'icpc', label: 'ICPC', icon: ICONS.icpc },
+          { id: 'casebook', label: 'Dossier', icon: ICONS.casebook }
+        ];
+        const dock = document.getElementById('mobileDock');
+        dock.innerHTML = items.map((i) => `<button type="button" data-dock="${i.id}" class="dock-btn ${state.page === i.id ? 'active' : ''}">${i.icon}<span>${i.label}</span></button>`).join('');
+        dock.querySelectorAll('[data-dock]').forEach((b) => b.addEventListener('click', () => go(b.getAttribute('data-dock'))));
+      }
+
+      function renderTopbarAndTicker() {
+        let curGroup = 'Observatory', curLabel = 'Dashboard';
+        NAV_GROUPS.forEach((g) => g.items.forEach((it) => { if (it.id === state.page) { curGroup = g.title[0] + g.title.slice(1).toLowerCase(); curLabel = it.label; } }));
+        document.getElementById('crumb').innerHTML = `${curGroup} &rsaquo; <strong>${curLabel}</strong>`;
+
+        const sel = document.getElementById('fySelect');
+        if (!sel.options.length) {
+          for (let y = 2026; y >= 1999; y--) {
+            const o = document.createElement('option'); o.value = String(y); o.textContent = `FY ${y}`; sel.appendChild(o);
+          }
+        }
+        sel.value = String(state.fy);
+        document.getElementById('cmpSelect').value = state.cmp;
+        document.getElementById('themeBtn').innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
+        const nb = document.getElementById('notifBadge');
+        nb.textContent = String(state.unread); nb.classList.toggle('hidden', state.unread === 0);
+
+        const ticks = [
+          { n: `FY ${state.fy} ENACTED`, v: `₦${(42.67 * fyScale(state.fy)).toFixed(2)}T`, d: `▲ ${(18.4 * cmpMult()).toFixed(1)}%`, up: true },
+          { n: 'PUBLIC DEBT', v: '₦121.67T', d: '▲ 12.1%', up: false },
+          { n: 'NUPRC ARREARS (AS AT 31 AUG 2024)', v: '$5.02B', d: '532 entries', up: false },
+          { n: 'FIRS USD ARREARS (AS AT 30 JUN 2024)', v: '$21.93M', d: '6 debtors', up: false },
+          { n: 'NNPC RITC ROADS', v: '₦84.72B', d: '80 tranches', up: true },
+          { n: 'CEPTI PHASE V SAVINGS', v: '₦5.62B', d: '▲ verified', up: true },
+          { n: 'ICPC ONGOING DOCKET', v: '425 cases', d: 'Unadjudicated', up: false }
+        ];
+        const html = ticks.map((t) => `<span class="tick-item"><span class="tick-name">${t.n}</span><span>${t.v}</span><span class="${t.up ? 'tick-up' : 'tick-dn'}">${t.d}</span></span>`).join('');
+        document.getElementById('tickerTrack').innerHTML = html + html;
+      }
+
+      function renderDashboard() {
+        const s = fyScale(state.fy);
+        const m = cmpMult();
+        const spanCount = state.span === '10Y' ? 10 : state.span === '20Y' ? 20 : 28;
+        const slice = HIST_DATA.slice(-spanCount);
+        const maxEn = Math.max(...slice.map((d) => d.enacted));
+        const pts = slice.map((d, i) => {
+          const x = 18 + (i / Math.max(1, slice.length - 1)) * 564;
+          const y = 160 - (d.enacted / maxEn) * 136;
+          return { x, y, d };
+        });
+        const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        const areaPath = `${linePath} L${pts[pts.length - 1].x.toFixed(1)},168 L${pts[0].x.toFixed(1)},168 Z`;
+
+        const billSlice = HIST_DATA.slice(-6);
+        const maxB = Math.max(...billSlice.map((d) => d.enacted));
+        const bPts = billSlice.map((d, i) => ({ x: 18 + (i / 5) * 564, yAct: 112 - (d.enacted / maxB) * 92, yBill: 112 - (d.bill / maxB) * 92, d }));
+
+        const heatTiles = [
+          { mda: 'Works & Infra', delta: `+${(18.4 * m).toFixed(1)}%`, amt: '₦1.03T', bg: 'rgba(251, 113, 133, 0.22)', key: 'works' },
+          { mda: 'Border Comm.', delta: `+${(133.7 * m).toFixed(1)}%`, amt: '₦98.4B', bg: 'rgba(251, 113, 133, 0.30)', key: 'zip20220001' },
+          { mda: 'Agriculture', delta: `+${(14.2 * m).toFixed(1)}%`, amt: '₦680.4B', bg: 'rgba(251, 191, 36, 0.20)', key: 'setraco' },
+          { mda: 'Health', delta: `+${(6.4 * m).toFixed(1)}%`, amt: '₦1.33T', bg: 'rgba(52, 211, 153, 0.14)', key: 'works' },
+          { mda: 'Defence', delta: `+${(3.1 * m).toFixed(1)}%`, amt: '₦1.65T', bg: 'rgba(52, 211, 153, 0.18)', key: 'cgc' },
+          { mda: 'Education', delta: `+${(2.8 * m).toFixed(1)}%`, amt: '₦1.54T', bg: 'rgba(52, 211, 153, 0.22)', key: 'salini' }
+        ];
+        const watchlist = [
+          { name: 'Works & Housing', sub: '71 RITC overlaps', val: '₦1.03T', d: `+${(18.4 * m).toFixed(1)}%`, pts: '0,18 14,15 28,16 42,9 56,5', key: 'works', c: '#fb7185' },
+          { name: 'CGC Nigeria Ltd', sub: '20 RITC tranches', val: '₦71.06B', d: 'Active', pts: '0,16 14,14 28,10 42,8 56,4', key: 'cgc', c: '#34d399' },
+          { name: 'SALINI Nigeria Ltd', sub: '5 RITC tranches', val: '₦5.61B', d: 'Overlap', pts: '0,12 14,14 28,9 42,11 56,6', key: 'salini', c: '#fbbf24' },
+          { name: 'SETRACO Nigeria', sub: '2 RITC tranches', val: '₦8.05B', d: '4 corridors', pts: '0,15 14,11 28,13 42,8 56,7', key: 'setraco', c: '#a78bfa' }
+        ];
+
+        return `
+          <div class="page-head">
+            <div><h1 class="h1">Dashboard</h1><p class="sub-text">Nigeria Federal Fiscal Observatory · FY ${state.fy} (${state.cmp === 'prior' ? 'vs Prior FY' : state.cmp === 'y2023' ? 'vs FY 2023' : 'vs Term Avg'})</p></div>
+            <div style="display:flex;gap:10px;"><button type="button" data-go="reports" class="btn-outline">Export Brief</button><button type="button" id="heroAiBtn" class="btn-grad">+ Ask AI</button></div>
+          </div>
+
+          <div class="kpi-4">
+            <div class="glass-card card-pad"><div class="kpi-top"><span class="kpi-icon" style="background:rgba(52,211,153,0.16);color:var(--mint);">₦</span><span class="delta-pill delta-up">↑ ${(18.4 * m).toFixed(1)}%</span></div><div style="font-size:12px;color:var(--ink-muted);">Enacted Budget (FY ${state.fy})</div><div class="kpi-val">₦${(42.67 * s).toFixed(2)}T</div></div>
+            <div class="glass-card card-pad"><div class="kpi-top"><span class="kpi-icon" style="background:rgba(167,139,250,0.16);color:var(--lavender);">◈</span><span class="delta-pill delta-up">36.1%</span></div><div style="font-size:12px;color:var(--ink-muted);">Capital Appropriation</div><div class="kpi-val">₦${(15.42 * s).toFixed(2)}T</div></div>
+            <div class="glass-card card-pad"><div class="kpi-top"><span class="kpi-icon" style="background:rgba(251,191,36,0.16);color:var(--amber);">⚡</span><span class="delta-pill delta-warn">71 overlaps</span></div><div style="font-size:12px;color:var(--ink-muted);">NNPC RITC Road Credits</div><div class="kpi-val">₦84.72B</div></div>
+            <div class="glass-card card-pad"><div class="kpi-top"><span class="kpi-icon" style="background:rgba(251,113,133,0.16);color:var(--coral);">⚖</span><span class="delta-pill delta-dn">425 cases</span></div><div style="font-size:12px;color:var(--ink-muted);">NUPRC Arrears (31 Aug 2024)</div><div class="kpi-val">$5.02B</div></div>
+          </div>
+
+          <div class="grid-2-1">
+            <div class="glass-card card-pad chart-wrap">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                <div><div class="card-title">Federal Budget Trajectory (${slice[0].year}–2026)</div><div style="font-size:12px;color:var(--ink-muted);">Hover across curve to inspect fiscal cycle</div></div>
+                <div class="seg-ctrl">${['10Y', '20Y', '28Y'].map((sp) => `<button type="button" data-span="${sp}" class="seg-btn ${state.span === sp ? 'active' : ''}">${sp}</button>`).join('')}</div>
+              </div>
+              <div id="trajTip" class="chart-tip hidden"></div>
+              <svg id="trajSvg" viewBox="0 0 600 190" style="width:100%;height:auto;" role="img" aria-label="Interactive trajectory">
+                <defs><linearGradient id="spGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a78bfa" stop-opacity="0.42"/><stop offset="100%" stop-color="#34d399" stop-opacity="0.02"/></linearGradient></defs>
+                <line x1="18" y1="30" x2="582" y2="30" stroke="var(--border)" stroke-dasharray="3 3"/><text x="0" y="34" font-size="10" class="mono" fill="var(--ink-muted)">₦${maxEn.toFixed(0)}T</text>
+                <line x1="18" y1="98" x2="582" y2="98" stroke="var(--border)" stroke-dasharray="3 3"/><text x="0" y="102" font-size="10" class="mono" fill="var(--ink-muted)">₦${(maxEn / 2).toFixed(0)}T</text>
+                <path d="${areaPath}" fill="url(#spGrad)"/><path d="${linePath}" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+                <line id="trajLine" x1="0" y1="16" x2="0" y2="168" stroke="var(--mint)" stroke-dasharray="3 3" class="hidden"/>
+                <circle id="trajDot" cx="0" cy="0" r="5" fill="#34d399" stroke="#0a0d14" stroke-width="2" class="hidden"/>
+                <text x="18" y="185" font-size="10" class="mono" fill="var(--ink-muted)">${slice[0].year}</text>
+                <text x="552" y="185" font-size="10" class="mono" fill="var(--ink-muted)">2026</text>
+              </svg>
+            </div>
+
+            <div class="glass-card card-pad" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="card-title">Budget Allocation</div>
+              <div style="display:flex;align-items:center;justify-content:center;padding:8px 0;">
+                <svg id="donutSvg" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Interactive donut">
+                  <circle cx="75" cy="75" r="54" fill="none" stroke="var(--pill-bg)" stroke-width="18"/>
+                  <circle class="donut-seg" data-dl="36% Cap" data-dv="₦15.42T" cx="75" cy="75" r="54" fill="none" stroke="#34d399" stroke-width="18" stroke-dasharray="122 339" transform="rotate(-90 75 75)" style="cursor:pointer;"/>
+                  <circle class="donut-seg" data-dl="44% Rec" data-dv="₦18.98T" cx="75" cy="75" r="54" fill="none" stroke="#a78bfa" stroke-width="18" stroke-dasharray="149 339" stroke-dashoffset="-122" transform="rotate(-90 75 75)" style="cursor:pointer;"/>
+                  <circle class="donut-seg" data-dl="20% Debt" data-dv="₦8.27T" cx="75" cy="75" r="54" fill="none" stroke="#fbbf24" stroke-width="18" stroke-dasharray="68 339" stroke-dashoffset="-271" transform="rotate(-90 75 75)" style="cursor:pointer;"/>
+                  <text id="donutLbl" x="75" y="72" text-anchor="middle" font-size="14" font-weight="700" class="mono" fill="var(--ink)">36% Cap</text>
+                  <text id="donutVal" x="75" y="89" text-anchor="middle" font-size="11" class="mono" fill="var(--ink-muted)">₦15.42T</text>
+                </svg>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;">
+                <span><span style="color:#34d399;">●</span> Capital 36%</span>
+                <span><span style="color:#a78bfa;">●</span> Recurrent 44%</span>
+                <span><span style="color:#fbbf24;">●</span> Debt Svc 20%</span>
+                <span><span style="color:var(--ink-muted);">●</span> Hover slice</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2-1">
+            <div class="glass-card card-pad chart-wrap">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <div class="card-title">Executive Bill vs. Enacted Act (2021–2026)</div>
+                <span id="billReadout" class="mono" style="font-size:12px;color:var(--mint);">Hover to compare Bill vs Act</span>
+              </div>
+              <svg id="billSvg" viewBox="0 0 600 130" style="width:100%;height:auto;" role="img" aria-label="Bill vs Act dual series">
+                <polyline fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 4" points="${bPts.map((p) => `${p.x.toFixed(1)},${p.yBill.toFixed(1)}`).join(' ')}"/>
+                <polyline fill="none" stroke="#34d399" stroke-width="2.5" points="${bPts.map((p) => `${p.x.toFixed(1)},${p.yAct.toFixed(1)}`).join(' ')}"/>
+                <line id="billLine" x1="0" y1="8" x2="0" y2="115" stroke="var(--border-strong)" stroke-dasharray="3 3" class="hidden"/>
+              </svg>
+            </div>
+            <div class="glass-card card-pad">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <div class="card-title">Debt Service Share</div>
+                <span id="debtReadout" class="mono" style="font-size:12px;color:var(--coral);">32.4%</span>
+              </div>
+              <svg id="debtSvg" viewBox="0 0 260 130" style="width:100%;height:auto;" role="img" aria-label="Debt service share">
+                <path d="M5,112 C60,105 120,90 180,58 C215,40 235,28 255,18 L255,122 L5,122 Z" fill="rgba(251,113,133,0.18)"/>
+                <path d="M5,112 C60,105 120,90 180,58 C215,40 235,28 255,18" fill="none" stroke="#fb7185" stroke-width="2.2"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="glass-card card-pad">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><div class="card-title">MDA Bill-to-Act Variance Heat Map</div><span style="font-size:12px;color:var(--ink-muted);">Click any tile to open Details drawer</span></div>
+            <div class="heat-6">${heatTiles.map((h) => `<button type="button" data-ent="${h.key}" class="heat-tile" style="background:${h.bg};"><span style="font-size:12px;font-weight:700;">${h.mda}</span><span class="mono" style="font-size:15px;font-weight:700;">${h.delta}</span><span class="mono" style="font-size:11px;color:var(--ink-2);">${h.amt}</span></button>`).join('')}</div>
+          </div>
+
+          <div class="grid-2-1">
+            <div class="glass-card">
+              <div class="card-head"><span class="card-title">Recent RITC &amp; Flagged Contracts</span><button type="button" data-go="execution" style="font-size:12px;font-weight:600;color:var(--mint);">View all →</button></div>
+              <div class="tbl-wrap"><table><tbody>
+                ${[
+                  { key: 'salini', init: 'S', c: '#34d399', name: 'SALINI NIGERIA LIMITED', sub: '5 RITC tranches · 26 vouchers', amt: '₦5.61B', pill: 'Corridor Overlap', cls: 'delta-warn' },
+                  { key: 'cgc', init: 'C', c: '#a78bfa', name: 'CGC Nigeria Limited', sub: '20 RITC tranches · 7 states', amt: '₦71.06B', pill: 'Active Multi-State', cls: 'delta-up' },
+                  { key: 'setraco', init: 'E', c: '#fbbf24', name: 'SETRACO NIGERIA LIMITED', sub: '2 RITC tranches · 4 overlaps', amt: '₦8.05B', pill: 'Corridor Overlap', cls: 'delta-warn' }
+                ].map((r) => `<tr data-ent="${r.key}" class="${state.drawerMode === 'entity' && state.drawerEntity === r.key ? 'row-sel' : ''}"><td><div style="display:flex;align-items:center;gap:10px;"><span class="asset-dot" style="background:${r.c};">${r.init}</span><div><div style="font-weight:600;">${r.name}</div><div style="font-size:12px;color:var(--ink-muted);">${r.sub}</div></div></div></td><td class="mono" style="text-align:right;font-weight:700;">${r.amt}</td><td style="text-align:right;"><span class="delta-pill ${r.cls}">${r.pill}</span></td></tr>`).join('')}
+              </tbody></table></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-head"><span class="card-title">MDA &amp; Contractor Watchlist</span></div>
+              <div>${watchlist.map((w) => `<div class="watch-row" data-ent="${w.key}"><div style="min-width:0;"><div style="font-weight:600;font-size:13px;">${w.name}</div><div style="font-size:11px;color:var(--ink-muted);">${w.sub}</div></div><svg width="58" height="22" viewBox="0 0 58 22"><polyline fill="none" stroke="${w.c}" stroke-width="2" points="${w.pts}"/></svg><div style="text-align:right;"><div class="mono" style="font-size:12px;font-weight:700;">${w.val}</div><div class="mono" style="font-size:11px;color:${w.c};">${w.d}</div></div></div>`).join('')}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderProjectsOrExecution(mode) {
+        const chips = ['All', 'RITC Overlap', 'NASS Increase', 'Verified'];
+        const q = state.search.toLowerCase();
+        const rows = PROJECTS.filter((r) => (state.chip === 'All' || r.status === state.chip) && (!q || r.title.toLowerCase().includes(q) || r.mda.toLowerCase().includes(q) || r.code.toLowerCase().includes(q)))
+          .slice().sort((a, b) => state.sortAsc ? a.amt - b.amt : b.amt - a.amt);
+        return `
+          <div class="page-head"><div><h1 class="h1">${mode === 'projects' ? 'Capital Projects' : 'Execution & RITC Contracts'}</h1><p class="sub-text">Click any row to inspect in the rapid-scan Details drawer · FY ${state.fy}</p></div><button type="button" data-go="reports" class="btn-outline">Export Brief</button></div>
+          <div class="glass-card">
+            <div class="card-head"><div class="chip-row">${chips.map((c) => `<button type="button" data-chip="${c}" class="filter-chip ${state.chip === c ? 'active' : ''}">${c}</button>`).join('')}</div><input id="tblSearch" class="input-glass" type="text" value="${state.search}" placeholder="Search asset, MDA, or code..." /></div>
+            <div class="tbl-wrap"><table>
+              <thead><tr><th>Code</th><th>Project / Corridor</th><th>MDA</th><th>State</th><th id="sortAmt" class="sort" style="text-align:right;">Amount ↕</th><th>Status</th></tr></thead>
+              <tbody>${rows.map((r) => `<tr data-ent="${r.key}" class="${state.drawerMode === 'entity' && state.drawerEntity === r.key ? 'row-sel' : ''}"><td class="mono" style="color:var(--ink-muted);">${r.code}</td><td style="font-weight:600;">${r.title}</td><td style="color:var(--ink-2);">${r.mda}</td><td>${r.state}</td><td class="mono" style="text-align:right;font-weight:700;">${r.amtStr}</td><td><span class="delta-pill ${r.tone === 'up' ? 'delta-up' : r.tone === 'dn' ? 'delta-dn' : 'delta-warn'}">${r.status}</span></td></tr>`).join('')}</tbody>
+            </table></div>
+          </div>
+        `;
+      }
+
+      function renderExtractive() {
+        const cards = [
+          { title: 'NUPRC Royalties & Flare', sub: 'as at 31 August 2024', val: '$5.02B', code: '532 operator entries', key: 'works' },
+          { title: 'FIRS Corporate USD', sub: 'as at 30 June 2024', val: '$21.93M', code: '6 USD debtors · ₦492.77M', key: 'salini' },
+          { title: 'NNPC RITC Road Credits', sub: 'Appendix 13 Ledger', val: '₦84.72B', code: '80 tranches · 71 overlaps', key: 'cgc' }
+        ];
+        return `
+          <div class="page-head"><div><h1 class="h1">Extractive &amp; FAAC</h1><p class="sub-text">NEITI corporate arrears, NNPC Road Credits, PMS cargoes, and FAAC flows</p></div></div>
+          <div class="grid-3">${cards.map((c) => `<div class="glass-card card-pad" style="display:flex;flex-direction:column;gap:12px;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-weight:600;">${c.title}</span><span class="delta-pill delta-warn">${c.sub}</span></div><div class="kpi-val">${c.val}</div><div class="mono" style="font-size:12px;color:var(--ink-muted);">${c.code}</div><div style="display:flex;gap:8px;"><button type="button" data-ent="${c.key}" class="btn-outline" style="flex:1;justify-content:center;">Inspect</button><button type="button" data-go="execution" class="btn-grad" style="flex:1;justify-content:center;">Cross-Check</button></div></div>`).join('')}</div>
+          <div class="glass-card"><div class="card-head"><span class="card-title">FIRS &amp; NUPRC Unpaid Liabilities</span></div><div class="tbl-wrap"><table>
+            <thead><tr><th>Agency</th><th>Company</th><th>As At Date</th><th style="text-align:right;">Arrears</th></tr></thead>
+            <tbody>
+              <tr><td>NUPRC</td><td style="font-weight:600;">Sample Upstream Operator A</td><td>as at 31 August 2024</td><td class="mono" style="text-align:right;font-weight:700;">$508.36M</td></tr>
+              <tr><td>NUPRC</td><td style="font-weight:600;">NNPC-TOTAL E AND P NIGERIA</td><td>as at 31 August 2024</td><td class="mono" style="text-align:right;font-weight:700;">$184.10M</td></tr>
+              <tr><td>FIRS</td><td style="font-weight:600;">Sample Downstream JV B</td><td>as at 30 June 2024</td><td class="mono" style="text-align:right;font-weight:700;">$11.40M</td></tr>
+            </tbody>
+          </table></div></div>
+        `;
+      }
+
+      function renderCbn() {
+        return `
+          <div class="page-head"><div><h1 class="h1">CBN &amp; Debt Ledger</h1><p class="sub-text">Public debt composition, external vs. domestic stock, and revenue burden</p></div></div>
+          <div class="kpi-4">
+            <div class="glass-card card-pad"><div style="font-size:12px;color:var(--ink-muted);">Total Public Debt</div><div class="kpi-val">₦121.67T</div></div>
+            <div class="glass-card card-pad"><div style="font-size:12px;color:var(--ink-muted);">Domestic Debt (54.2%)</div><div class="kpi-val">₦65.94T</div></div>
+            <div class="glass-card card-pad"><div style="font-size:12px;color:var(--ink-muted);">External Debt (45.8%)</div><div class="kpi-val">₦55.73T</div></div>
+            <div class="glass-card card-pad"><div style="font-size:12px;color:var(--ink-muted);">Debt Service / Revenue</div><div class="kpi-val" style="color:var(--coral);">32.4%</div></div>
+          </div>
+          <div class="glass-card card-pad" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card-title">Domestic vs. External Debt Mix</div>
+            <div class="bar-track" style="height:14px;"><div style="width:54.2%;background:#34d399;"></div><div style="width:45.8%;background:#a78bfa;"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);"><span>● Domestic Bonds &amp; Ways/Means: ₦65.94T</span><span>● Multilateral &amp; Eurobonds: ₦55.73T</span></div>
+          </div>
+        `;
+      }
+
+      function renderCitizen() {
+        const area = CONSTITUENCIES[state.citizenArea] || CONSTITUENCIES['Oyo South'];
+        const circ = 2 * Math.PI * 42;
+        const off = circ * (1 - area.rate / 100);
+        return `
+          <div class="page-head"><div><h1 class="h1">Your Area (ZIP)</h1><p class="sub-text">Constituency ZIP schedules paired with ICPC CEPTI inspection completion</p></div>
+            <select id="citSel" class="select-glass">${Object.keys(CONSTITUENCIES).map((k) => `<option value="${k}" ${state.citizenArea === k ? 'selected' : ''}>${k}</option>`).join('')}</select>
+          </div>
+          <div class="grid-2">
+            <div class="glass-card card-pad" style="display:flex;align-items:center;gap:22px;">
+              <svg width="108" height="108" viewBox="0 0 108 108"><circle cx="54" cy="54" r="42" fill="none" stroke="var(--pill-bg)" stroke-width="10"/><circle cx="54" cy="54" r="42" fill="none" stroke="#34d399" stroke-width="10" stroke-dasharray="${circ}" stroke-dashoffset="${off}" transform="rotate(-90 54 54)"/><text x="54" y="59" text-anchor="middle" font-size="16" font-weight="700" class="mono" fill="var(--ink)">${area.rate}%</text></svg>
+              <div><div style="font-size:12px;color:var(--ink-muted);">${state.citizenArea} (${area.state})</div><div class="kpi-val">${area.amt}</div><div style="font-size:12px;color:var(--mint);margin-top:4px;">${area.count} ZIP projects · CEPTI verified</div></div>
+            </div>
+            <div class="glass-card card-pad" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div class="card-title">Featured Constituency Line Item</div>
+              <div style="font-size:13px;color:var(--ink-2);">${area.zip}</div>
+              <button type="button" data-ent="zip20220001" class="btn-grad" style="align-self:flex-start;">Inspect ZIP20220001 →</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPadding() {
+        return `
+          <div class="page-head"><div><h1 class="h1">Bill vs. Act Diff</h1><p class="sub-text">Line-by-line Executive Bill vs. Enacted Appropriation Act variance · FY ${state.fy}</p></div></div>
+          <div class="glass-card"><div class="tbl-wrap"><table>
+            <thead><tr><th>MDA</th><th style="text-align:right;">Executive Bill</th><th style="text-align:right;">Enacted Act</th><th style="text-align:right;">Variance</th><th>Classification</th></tr></thead>
+            <tbody>
+              <tr data-ent="works"><td style="font-weight:600;">Federal Ministry of Works</td><td class="mono" style="text-align:right;text-decoration:line-through;color:var(--ink-muted);">₦870.00B</td><td class="mono" style="text-align:right;font-weight:700;">₦1.03T</td><td class="mono" style="text-align:right;color:var(--coral);font-weight:700;">+₦160.00B</td><td><span class="delta-pill delta-dn">+18.4% Increase</span></td></tr>
+              <tr data-ent="zip20220001"><td style="font-weight:600;">Border Communities Dev. Agency</td><td class="mono" style="text-align:right;text-decoration:line-through;color:var(--ink-muted);">₦42.10B</td><td class="mono" style="text-align:right;font-weight:700;">₦98.40B</td><td class="mono" style="text-align:right;color:var(--coral);font-weight:700;">+₦56.30B</td><td><span class="delta-pill delta-warn">NASS Insertion</span></td></tr>
+              <tr data-ent="works"><td style="font-weight:600;">Federal Ministry of Health</td><td class="mono" style="text-align:right;text-decoration:line-through;color:var(--ink-muted);">₦412.50B</td><td class="mono" style="text-align:right;font-weight:700;">₦438.90B</td><td class="mono" style="text-align:right;color:var(--amber);font-weight:700;">+₦26.40B</td><td><span class="delta-pill delta-warn">Line Adjustment</span></td></tr>
+            </tbody>
+          </table></div></div>
+        `;
+      }
+
+      function renderForensics() {
+        const digits = [{d:1,e:30.1,o:28.4},{d:2,e:17.6,o:16.9},{d:3,e:12.5,o:13.8},{d:4,e:9.7,o:9.2},{d:5,e:7.9,o:11.4},{d:6,e:6.7,o:6.1},{d:7,e:5.8,o:5.4},{d:8,e:5.1,o:4.9},{d:9,e:4.6,o:3.9}];
+        const expPts = digits.map((x, i) => `${28 + i * 56},${140 - Math.round(x.e * 3.6)}`).join(' ');
+        return `
+          <div class="page-head"><div><h1 class="h1">Statistical Forensics</h1><p class="sub-text">Benford's Law first-digit test, duplicate clusters, and multi-year recurring lineages</p></div></div>
+          <div class="grid-2-1">
+            <div class="glass-card card-pad">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title">Benford's Law First-Digit Distribution</div><span class="delta-pill delta-warn">Digit 5 Spike (+3.5%)</span></div>
+              <svg viewBox="0 0 530 165" style="width:100%;height:auto;">${digits.map((x, i) => { const gx = 16 + i * 56; const h = Math.round(x.o * 3.6); return `<rect x="${gx}" y="${140 - h}" width="24" height="${h}" rx="4" fill="${x.d === 5 ? '#fbbf24' : '#34d399'}" opacity="0.85"/><text x="${gx + 8}" y="156" font-size="11" class="mono" fill="var(--ink-muted)">${x.d}</text>`; }).join('')}<polyline fill="none" stroke="#a78bfa" stroke-width="2.2" points="${expPts}"/></svg>
+            </div>
+            <div class="glass-card card-pad" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card-title">Detected Clusters &amp; Lineages</div>
+              <div style="padding:12px;border-radius:12px;background:var(--pill-bg);"><div style="font-weight:600;">Solar Streetlights #104</div><div style="font-size:12px;color:var(--coral);">96% Duplicate Match across 4 agencies</div></div>
+              <div style="padding:12px;border-radius:12px;background:var(--pill-bg);cursor:pointer;" data-ent="works"><div style="font-weight:600;">Abuja–Lokoja–Benin Lineage</div><div style="font-size:12px;color:var(--mint);">2021 → 2022 → 2023 → 2026 (₦142.80B)</div></div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderScorecards() {
+        const rows = [
+          { key: 'works', mda: 'Federal Ministry of Works', cap: 82, q: 14, r: 71, g: 'Watch', cls: 'delta-warn' },
+          { key: 'salini', mda: 'Federal Ministry of Health', cap: 44, q: 6, r: 0, g: 'Moderate', cls: 'delta-up' },
+          { key: 'cgc', mda: 'Federal Ministry of Education', cap: 38, q: 8, r: 0, g: 'Standard', cls: 'delta-up' }
+        ];
+        return `
+          <div class="page-head"><div><h1 class="h1">MDA Scorecards</h1><p class="sub-text">Composite ministry integrity signals across audits, RITC overlaps, and diffs</p></div></div>
+          <div class="glass-card"><div class="tbl-wrap"><table>
+            <thead><tr><th>Ministry / MDA</th><th style="min-width:160px;">Capital Ratio</th><th style="text-align:right;">OAuGF Queries</th><th style="text-align:right;">RITC Overlaps</th><th>Rating</th></tr></thead>
+            <tbody>${rows.map((r) => `<tr data-ent="${r.key}"><td style="font-weight:600;">${r.mda}</td><td><div class="bar-track"><div style="width:${r.cap}%;background:#34d399;"></div></div></td><td class="mono" style="text-align:right;">${r.q}</td><td class="mono" style="text-align:right;">${r.r}</td><td><span class="delta-pill ${r.cls}">${r.g}</span></td></tr>`).join('')}</tbody>
+          </table></div></div>
+        `;
+      }
+
+      function renderIcpc() {
+        return `
+          <div class="page-head"><div><h1 class="h1">ICPC &amp; OAuGF Accountability</h1><p class="sub-text">Constituency inspections (Phases IV–V · ₦5.62B savings), OAuGF queries, and ongoing court docket</p></div></div>
+          <div class="legal-banner"><strong>Legal Notice:</strong> Public court record — defendants are presumed innocent unless convicted.</div>
+          <div class="glass-card"><div class="card-head"><span class="card-title">Published Ongoing Court Docket (425 cases)</span></div><div class="tbl-wrap"><table>
+            <thead><tr><th>Charge No.</th><th>Case Title</th><th>Court</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr data-ent="works"><td class="mono">CR/412/2023</td><td style="font-weight:600;">FRN v. Procurement Officer &amp; Contractor</td><td>FCT High Court</td><td><span class="delta-pill delta-warn">Ongoing (unadjudicated)</span></td></tr>
+              <tr data-ent="works"><td class="mono">CR/188/2024</td><td style="font-weight:600;">FRN v. Former Project Desk Director</td><td>Federal High Court</td><td><span class="delta-pill delta-warn">Ongoing (unadjudicated)</span></td></tr>
+            </tbody>
+          </table></div></div>
+        `;
+      }
+
+      function renderCasebookOrReports(mode) {
+        return `
+          <div class="page-head">
+            <div><h1 class="h1">${mode === 'casebook' ? 'Investigator Casebook' : 'Reports & Export'}</h1><p class="sub-text">${state.casebook.length} pinned entities · Includes official provenance &amp; legal attribution</p></div>
+            <div style="display:flex;gap:8px;"><button id="dlTxt" type="button" class="btn-grad">Download Brief (.txt)</button><button id="dlJson" type="button" class="btn-outline">Export JSON</button></div>
+          </div>
+          <div class="glass-card"><div class="tbl-wrap"><table>
+            <thead><tr><th>Entity</th><th>Type</th><th>FY</th><th>Working Note</th><th>Action</th></tr></thead>
+            <tbody>${state.casebook.map((c, i) => `<tr><td style="font-weight:600;">${c.name}</td><td><span class="delta-pill delta-up">${c.type}</span></td><td class="mono">FY ${c.fy}</td><td style="color:var(--ink-2);">${c.note}</td><td><button type="button" data-rm="${i}" style="color:var(--coral);font-weight:600;font-size:12px;">Remove</button></td></tr>`).join('')}</tbody>
+          </table></div></div>
+        `;
+      }
+
+      function renderMethodology() {
+        return `
+          <div class="page-head"><div><h1 class="h1">Sources &amp; Methodology</h1><p class="sub-text">Official primary corpus provenance, snapshot dates, and verification rules</p></div></div>
+          <div class="glass-card"><div class="tbl-wrap"><table>
+            <thead><tr><th>Source Corpus</th><th>Coverage</th><th>Snapshot / Attribution</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:600;">Federal Appropriation Acts &amp; Bills</td><td>1999–2026 (568,779 line items)</td><td>Enacted schedules &amp; ZIP workbooks</td></tr>
+              <tr><td style="font-weight:600;">NEITI Appendices (FIRS &amp; NUPRC)</td><td>551 liabilities · 80 RITC · 543 PMS</td><td>FIRS as at 30 June 2024 · NUPRC as at 31 August 2024</td></tr>
+              <tr><td style="font-weight:600;">ICPC CEPTI &amp; Ongoing Court Docket</td><td>Phases IV–V &amp; 425 court cases</td><td>Public court record — defendants presumed innocent unless convicted</td></tr>
+              <tr><td style="font-weight:600;">NOCOPO, GovSpend &amp; OAuGF</td><td>98,866 contracts &amp; treasury vouchers</td><td>Public procurement &amp; Auditor-General reports</td></tr>
+            </tbody>
+          </table></div></div>
+        `;
+      }
+
+      function bindDashboardCharts() {
+        const trajSvg = document.getElementById('trajSvg');
+        if (trajSvg) {
+          const spanCount = state.span === '10Y' ? 10 : state.span === '20Y' ? 20 : 28;
+          const slice = HIST_DATA.slice(-spanCount);
+          const maxEn = Math.max(...slice.map((d) => d.enacted));
+          trajSvg.addEventListener('mousemove', (e) => {
+            const rect = trajSvg.getBoundingClientRect();
+            const relX = Math.max(0, Math.min(1, ((e.clientX - rect.left) / rect.width * 600 - 18) / 564));
+            const idx = Math.round(relX * (slice.length - 1));
+            const d = slice[idx];
+            const px = 18 + (idx / Math.max(1, slice.length - 1)) * 564;
+            const py = 160 - (d.enacted / maxEn) * 136;
+            const ln = document.getElementById('trajLine'), dt = document.getElementById('trajDot'), tip = document.getElementById('trajTip');
+            ln.setAttribute('x1', px); ln.setAttribute('x2', px); ln.classList.remove('hidden');
+            dt.setAttribute('cx', px); dt.setAttribute('cy', py); dt.classList.remove('hidden');
+            tip.innerHTML = `<strong>FY ${d.year}</strong> · Enacted <span class="mono" style="color:var(--mint);">₦${d.enacted.toFixed(2)}T</span> · Bill <span class="mono">₦${d.bill.toFixed(2)}T</span>`;
+            tip.classList.remove('hidden');
+          });
+          trajSvg.addEventListener('mouseleave', () => {
+            document.getElementById('trajLine')?.classList.add('hidden');
+            document.getElementById('trajDot')?.classList.add('hidden');
+            document.getElementById('trajTip')?.classList.add('hidden');
+          });
+        }
+        document.querySelectorAll('.donut-seg').forEach((seg) => {
+          seg.addEventListener('mouseenter', () => {
+            document.querySelectorAll('.donut-seg').forEach((s) => s.setAttribute('opacity', s === seg ? '1' : '0.35'));
+            document.getElementById('donutLbl').textContent = seg.getAttribute('data-dl');
+            document.getElementById('donutVal').textContent = seg.getAttribute('data-dv');
+          });
+          seg.addEventListener('mouseleave', () => {
+            document.querySelectorAll('.donut-seg').forEach((s) => s.setAttribute('opacity', '1'));
+            document.getElementById('donutLbl').textContent = '36% Cap';
+            document.getElementById('donutVal').textContent = '₦15.42T';
+          });
+        });
+        const billSvg = document.getElementById('billSvg');
+        if (billSvg) {
+          const bSlice = HIST_DATA.slice(-6);
+          billSvg.addEventListener('mousemove', (e) => {
+            const rect = billSvg.getBoundingClientRect();
+            const relX = Math.max(0, Math.min(1, ((e.clientX - rect.left) / rect.width * 600 - 18) / 564));
+            const idx = Math.round(relX * 5);
+            const d = bSlice[idx];
+            const px = 18 + (idx / 5) * 564;
+            const ln = document.getElementById('billLine');
+            ln.setAttribute('x1', px); ln.setAttribute('x2', px); ln.classList.remove('hidden');
+            document.getElementById('billReadout').textContent = `FY ${d.year}: Act ₦${d.enacted}T vs Bill ₦${d.bill}T (+${(((d.enacted - d.bill) / d.bill) * 100).toFixed(1)}%)`;
+          });
+          billSvg.addEventListener('mouseleave', () => {
+            document.getElementById('billLine')?.classList.add('hidden');
+            document.getElementById('billReadout').textContent = 'Hover to compare Bill vs Act';
+          });
+        }
+      }
+
+      function renderPage() {
+        const root = document.getElementById('pageRoot');
+        if (state.page === 'dashboard') root.innerHTML = renderDashboard();
+        else if (state.page === 'projects' || state.page === 'execution') root.innerHTML = renderProjectsOrExecution(state.page);
+        else if (state.page === 'extractive') root.innerHTML = renderExtractive();
+        else if (state.page === 'cbn') root.innerHTML = renderCbn();
+        else if (state.page === 'citizen') root.innerHTML = renderCitizen();
+        else if (state.page === 'padding') root.innerHTML = renderPadding();
+        else if (state.page === 'forensics') root.innerHTML = renderForensics();
+        else if (state.page === 'scorecards') root.innerHTML = renderScorecards();
+        else if (state.page === 'icpc') root.innerHTML = renderIcpc();
+        else if (state.page === 'casebook' || state.page === 'reports') root.innerHTML = renderCasebookOrReports(state.page);
+        else root.innerHTML = renderMethodology();
+
+        bindDashboardCharts();
+        root.querySelectorAll('[data-ent]').forEach((el) => el.addEventListener('click', () => openEntityDrawer(el.getAttribute('data-ent'))));
+        root.querySelectorAll('[data-go]').forEach((el) => el.addEventListener('click', () => go(el.getAttribute('data-go'))));
+        root.querySelectorAll('[data-span]').forEach((el) => el.addEventListener('click', () => { state.span = el.getAttribute('data-span'); renderPage(); }));
+        root.querySelectorAll('[data-chip]').forEach((el) => el.addEventListener('click', () => { state.chip = el.getAttribute('data-chip'); renderPage(); }));
+        root.querySelectorAll('[data-rm]').forEach((el) => el.addEventListener('click', () => {
+          state.casebook.splice(parseInt(el.getAttribute('data-rm'), 10), 1); renderSidebar(); renderPage();
+        }));
+        const ts = document.getElementById('tblSearch');
+        if (ts) ts.addEventListener('input', (e) => { state.search = e.target.value; renderPage(); });
+        const cs = document.getElementById('citSel');
+        if (cs) cs.addEventListener('change', (e) => { state.citizenArea = e.target.value; renderPage(); });
+        const sa = document.getElementById('sortAmt');
+        if (sa) sa.addEventListener('click', () => { state.sortAsc = !state.sortAsc; renderPage(); });
+        const ha = document.getElementById('heroAiBtn');
+        if (ha) ha.addEventListener('click', openAiDrawer);
+
+        const attr = '\n\n---\nOfficial Provenance & Legal Attribution:\n- FIRS liabilities as at 30 June 2024; NUPRC liabilities as at 31 August 2024.\n- ICPC court docket is a public court record — defendants are presumed innocent unless convicted.';
+        const dt = document.getElementById('dlTxt');
+        if (dt) dt.addEventListener('click', () => {
+          const txt = `BudgetLens Executive Brief (FY ${state.fy})\n\n` + state.casebook.map((c) => `- ${c.name} [${c.type}]: ${c.note}`).join('\n') + attr;
+          const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })); a.download = `budgetlens-fy${state.fy}.txt`; a.click();
+          toast('Downloaded Brief with Provenance (.txt)');
+        });
+        const dj = document.getElementById('dlJson');
+        if (dj) dj.addEventListener('click', () => {
+          const payload = { fy: state.fy, provenance: { firsAsAt: '2024-06-30', nuprcAsAt: '2024-08-31', icpcNotice: 'Public court record — defendants are presumed innocent unless convicted.' }, casebook: state.casebook };
+          const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })); a.download = `budgetlens-fy${state.fy}.json`; a.click();
+          toast('Exported Casebook JSON');
+        });
+      }
+
+      function renderDrawer() {
+        const bd = document.getElementById('drawerBackdrop');
+        const dr = document.getElementById('drawerPanel');
+        if (!state.drawerMode) { bd.classList.add('hidden'); dr.innerHTML = ''; return; }
+        bd.classList.remove('hidden');
+
+        if (state.drawerMode === 'entity') {
+          const ent = ENTITIES[state.drawerEntity] || ENTITIES.salini;
+          dr.innerHTML = `
+            <div class="card-head"><div style="display:flex;align-items:center;gap:10px;"><span class="asset-dot" style="background:${ent.color};">${ent.init}</span><div><div style="font-weight:700;">${ent.name}</div><div style="font-size:12px;color:var(--ink-muted);">${ent.type} · FY ${state.fy}</div></div></div><button id="drClose" type="button" class="kbd">✕</button></div>
+            <div style="flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;">
+              <p style="font-size:13px;color:var(--ink-2);">${ent.desc}</p>
+              <div class="grid-3">${ent.stats.map((s) => `<div style="padding:10px;border-radius:10px;background:var(--pill-bg);border:1px solid var(--border);"><div style="font-size:11px;color:var(--ink-muted);">${s.l}</div><div class="mono" style="font-weight:700;margin-top:2px;">${s.v}</div></div>`).join('')}</div>
+              <div><div style="font-size:12px;font-weight:700;margin-bottom:6px;">Timeline</div>${ent.timeline.map((t) => `<div style="font-size:12px;color:var(--ink-2);padding-left:10px;border-left:2px solid var(--mint);margin-bottom:6px;">${t}</div>`).join('')}</div>
+              <div style="padding:10px 12px;border-radius:10px;background:var(--pill-bg);font-size:12px;color:var(--ink-2);">${ent.note}</div>
+            </div>
+            <div style="padding:14px 18px;border-top:1px solid var(--border);"><button id="drPin" type="button" class="btn-grad" style="width:100%;justify-content:center;">+ Add to Investigator Casebook</button></div>
+          `;
+          document.getElementById('drPin').addEventListener('click', () => {
+            state.casebook.push({ name: ent.name, type: ent.type, fy: state.fy, note: ent.note });
+            renderSidebar(); if (state.page === 'casebook' || state.page === 'reports') renderPage();
+            toast(`Pinned "${ent.name}" to Casebook`);
+          });
+        } else {
+          dr.innerHTML = `
+            <div class="card-head"><span style="font-weight:700;">Grounded AI Analyst · FY ${state.fy}</span><button id="drClose" type="button" class="kbd">✕</button></div>
+            <div style="flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;">
+              <div style="padding:10px 12px;border-radius:10px;background:var(--pill-bg);font-size:12px;color:var(--ink-2);">Active View: <strong style="color:var(--ink);">${state.page}</strong> · FY ${state.fy}</div>
+              <button type="button" data-ap="1" class="btn-outline" style="justify-content:flex-start;">Which contractors overlap between RITC and Works?</button>
+              <button type="button" data-ap="2" class="btn-outline" style="justify-content:flex-start;">Summarize NUPRC &amp; FIRS arrears snapshot dates</button>
+              ${state.aiText ? `<div class="glass-card card-pad" style="font-size:13px;color:var(--ink-2);">${state.aiText}</div>` : ''}
+            </div>
+            <div style="padding:14px 16px;border-top:1px solid var(--border);"><form id="aiForm" style="display:flex;gap:8px;"><input id="aiInp" class="input-glass" style="flex:1;" type="text" placeholder="Ask about FY ${state.fy}..." /><button type="submit" class="btn-grad">Send</button></form></div>
+          `;
+          dr.querySelectorAll('[data-ap]').forEach((b) => b.addEventListener('click', () => {
+            state.aiText = `In FY ${state.fy}, 71 NNPC RITC corridors overlap Works appropriations, led by CGC Nigeria Limited (₦71.06B) and SALINI NIGERIA LIMITED (₦5.61B). FIRS arrears are reported as at 30 June 2024; NUPRC as at 31 August 2024.`;
+            renderDrawer();
+          }));
+          document.getElementById('aiForm').addEventListener('submit', (e) => {
+            e.preventDefault(); const v = document.getElementById('aiInp').value.trim(); if (!v) return;
+            state.aiText = `Grounded note for "${v}" (FY ${state.fy}): matched 26 treasury vouchers and 5 RITC tranches on SALINI NIGERIA LIMITED.`;
+            renderDrawer();
+          });
+        }
+        document.getElementById('drClose').addEventListener('click', () => { state.drawerMode = null; renderDrawer(); });
+      }
+
+      function renderNotifs() {
+        const pop = document.getElementById('notifPop');
+        if (!state.notifOpen) { pop.classList.add('hidden'); return; }
+        pop.classList.remove('hidden');
+        pop.innerHTML = `
+          <div class="card-head"><span style="font-size:13px;font-weight:700;">Cross-Ledger Alerts</span><button id="markReadBtn" type="button" style="font-size:12px;color:var(--mint);font-weight:600;">Mark all as read</button></div>
+          <div>
+            <div class="watch-row" data-n-ent="salini"><span style="color:var(--amber);">●</span><div style="flex:1;font-size:12px;"><strong>SALINI NIGERIA LIMITED</strong> — 5 RITC tranches overlap Works</div></div>
+            <div class="watch-row" data-n-ent="works"><span style="color:var(--coral);">●</span><div style="flex:1;font-size:12px;"><strong>Federal Ministry of Works</strong> — +18.4% Bill-to-Act variance</div></div>
+            <div class="watch-row" data-n-ent="cgc"><span style="color:var(--mint);">●</span><div style="flex:1;font-size:12px;"><strong>CGC Nigeria Limited</strong> — 20 RITC tranches verified</div></div>
+          </div>
+        `;
+        document.getElementById('markReadBtn').addEventListener('click', () => { state.unread = 0; state.notifOpen = false; renderTopbarAndTicker(); renderNotifs(); });
+        pop.querySelectorAll('[data-n-ent]').forEach((r) => r.addEventListener('click', () => { state.notifOpen = false; renderNotifs(); openEntityDrawer(r.getAttribute('data-n-ent')); }));
+      }
+
+      function getCmdList(q) {
+        const s = q.trim().toLowerCase(); const out = [];
+        NAV_GROUPS.forEach((g) => g.items.forEach((it) => out.push({ kind: 'Page', title: it.label, run: () => go(it.id) })));
+        Object.keys(ENTITIES).forEach((k) => out.push({ kind: ENTITIES[k].type, title: ENTITIES[k].name, run: () => openEntityDrawer(k) }));
+        return out.filter((x) => !s || x.title.toLowerCase().includes(s)).slice(0, 10);
+      }
+
+      function renderCmd() {
+        const list = getCmdList(document.getElementById('cmdInput').value);
+        if (state.cmdIdx >= list.length) state.cmdIdx = 0;
+        const el = document.getElementById('cmdList');
+        el.innerHTML = list.map((it, i) => `<button type="button" data-ci="${i}" class="watch-row" style="width:100%;background:${i === state.cmdIdx ? 'var(--glass-hover)' : 'transparent'};"><span>${it.title}</span><span class="kbd">${it.kind}</span></button>`).join('');
+        el.querySelectorAll('[data-ci]').forEach((b) => b.addEventListener('click', () => {
+          const item = list[parseInt(b.getAttribute('data-ci'), 10)];
+          state.cmdOpen = false; document.getElementById('cmdModal').classList.add('hidden');
+          if (item) item.run();
+        }));
+      }
+
+      function render() { renderSidebar(); renderMobileDock(); renderTopbarAndTicker(); renderPage(); renderNotifs(); renderDrawer(); }
+
+      document.getElementById('menuToggleBtn').addEventListener('click', () => {
+        if (window.innerWidth <= 760) state.mobileNav = !state.mobileNav;
+        else state.collapsed = !state.collapsed;
+        renderSidebar();
+      });
+      document.getElementById('fySelect').addEventListener('change', (e) => { state.fy = parseInt(e.target.value, 10); render(); });
+      document.getElementById('cmpSelect').addEventListener('change', (e) => { state.cmp = e.target.value; render(); });
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        try { localStorage.setItem('budgetlens_nova_theme', state.theme); } catch (e) {}
+        renderTopbarAndTicker();
+      });
+      document.getElementById('notifBtn').addEventListener('click', () => { state.notifOpen = !state.notifOpen; renderNotifs(); });
+      document.getElementById('aiBtn').addEventListener('click', () => { state.drawerMode = state.drawerMode === 'ai' ? null : 'ai'; renderDrawer(); });
+      document.getElementById('drawerBackdrop').addEventListener('click', (e) => { if (e.target.id === 'drawerBackdrop') { state.drawerMode = null; renderDrawer(); } });
+      document.getElementById('cmdBtn').addEventListener('click', () => {
+        state.cmdOpen = true; state.cmdIdx = 0; document.getElementById('cmdModal').classList.remove('hidden');
+        const inp = document.getElementById('cmdInput'); inp.value = ''; renderCmd(); setTimeout(() => inp.focus(), 10);
+      });
+      document.getElementById('cmdClose').addEventListener('click', () => { state.cmdOpen = false; document.getElementById('cmdModal').classList.add('hidden'); });
+      document.getElementById('cmdModal').addEventListener('click', (e) => { if (e.target.id === 'cmdModal') { state.cmdOpen = false; document.getElementById('cmdModal').classList.add('hidden'); } });
+      document.getElementById('cmdInput').addEventListener('input', () => { state.cmdIdx = 0; renderCmd(); });
+      document.getElementById('dismissPreview').addEventListener('click', () => document.getElementById('previewBadge').classList.add('hidden'));
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (state.cmdOpen) { state.cmdOpen = false; document.getElementById('cmdModal').classList.add('hidden'); }
+          else document.getElementById('cmdBtn').click();
+          return;
+        }
+        if (e.key === 'Escape') {
+          state.cmdOpen = false; document.getElementById('cmdModal').classList.add('hidden');
+          state.drawerMode = null; state.notifOpen = false; renderNotifs(); renderDrawer();
+          return;
+        }
+        if (state.cmdOpen && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter')) {
+          const list = getCmdList(document.getElementById('cmdInput').value); if (!list.length) return;
+          if (e.key === 'ArrowDown') { e.preventDefault(); state.cmdIdx = (state.cmdIdx + 1) % list.length; renderCmd(); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); state.cmdIdx = (state.cmdIdx - 1 + list.length) % list.length; renderCmd(); }
+          else if (e.key === 'Enter') { e.preventDefault(); const item = list[state.cmdIdx]; state.cmdOpen = false; document.getElementById('cmdModal').classList.add('hidden'); if (item) item.run(); }
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        const h = window.location.hash.replace('#', '');
+        if (h) { state.page = h; render(); }
+      });
+
+      if (window.location.hash) state.page = window.location.hash.replace('#', '') || 'dashboard';
+      render();
+    })();
+  </script>
+</body>
+</html>

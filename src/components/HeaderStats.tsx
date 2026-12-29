@@ -68,7 +68,19 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
     0;
   const priorAmount = propPrior || priorStats?.totalAmountNaira;
   const [narrative, setNarrative] = useState<YearNarrativeDossier | null>(null);
-  const [yearDebt, setYearDebt] = useState<{ totalDebtNairaM?: number | null; totalDebtUsdM?: number | null } | null>(null);
+  const [yearDebt, setYearDebt] = useState<{
+    financialYear?: number;
+    asAt?: string | null;
+    totalDebtNairaM?: number | null;
+    totalDebtUsdM?: number | null;
+  } | null>(null);
+  const [prevDebt, setPrevDebt] = useState<{
+    financialYear?: number;
+    asAt?: string | null;
+    totalDebtNairaM?: number | null;
+  } | null>(null);
+  const [latestDebtYear, setLatestDebtYear] = useState<number | null>(null);
+  const [clockTick, setClockTick] = useState<number>(() => Date.now());
   const [coverageAudit, setCoverageAudit] = useState<CoverageAuditIndexPayload | null>(null);
   const [spendingBreakdown, setSpendingBreakdown] = useState<{
     capitalCount?: number;
@@ -96,14 +108,37 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
       .catch(() => {
         if (active) setSpendingBreakdown(null);
       });
-    fetchDataset<{ yearlyDebt?: Array<{ financialYear: number; totalDebtNairaM?: number | null; totalDebtUsdM?: number | null }> }>('debt_profile')
+    fetchDataset<{
+      yearlyDebt?: Array<{
+        financialYear: number;
+        asAt?: string | null;
+        totalDebtNairaM?: number | null;
+        totalDebtUsdM?: number | null;
+      }>;
+    }>('debt_profile')
       .then((data) => {
         if (!active || !data?.yearlyDebt) return;
-        const match = data.yearlyDebt.find((d) => d.financialYear === effectiveYear) || null;
-        setYearDebt(match);
+        const valid = [...data.yearlyDebt]
+          .filter((d) => typeof d.totalDebtNairaM === 'number' && (d.totalDebtNairaM || 0) > 0)
+          .sort((a, b) => a.financialYear - b.financialYear);
+        const latestRow = valid[valid.length - 1] || null;
+        setLatestDebtYear(latestRow?.financialYear ?? null);
+
+        const matchIdx = valid.findIndex((d) => d.financialYear === effectiveYear);
+        if (matchIdx >= 0) {
+          setYearDebt(valid[matchIdx]);
+          setPrevDebt(matchIdx > 0 ? valid[matchIdx - 1] : null);
+        } else {
+          // If the selected year has no DMO snapshot yet, keep the card blank
+          setYearDebt(null);
+          setPrevDebt(null);
+        }
       })
       .catch(() => {
-        if (active) setYearDebt(null);
+        if (active) {
+          setYearDebt(null);
+          setPrevDebt(null);
+        }
       });
     loadCoverageAuditIndex().then((audit) => {
       if (active && audit) setCoverageAudit(audit);
@@ -201,6 +236,54 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
   const oilBench = macro?.benchmarkOilPriceUSD;
   const fxBench = macro?.exchangeRateNairaPerUSD ?? historicalMacro?.fxNairaPerUsd;
   const enactedTotal = historicalMacro?.officialTotalBudget;
+
+  // Conservative live-ticking Naira debt clock for the latest DMO snapshot (or FY 2025+)
+  const debtClock = useMemo(() => {
+    if (!yearDebt?.totalDebtNairaM || yearDebt.totalDebtNairaM <= 0) return null;
+    const isCurrentEra = latestDebtYear !== null && effectiveYear >= Math.min(2025, latestDebtYear);
+    if (!isCurrentEra || !prevDebt?.totalDebtNairaM || prevDebt.totalDebtNairaM <= 0) {
+      return null;
+    }
+
+    const baseNaira = yearDebt.totalDebtNairaM * 1e6;
+    const prevNaira = prevDebt.totalDebtNairaM * 1e6;
+    const deltaNaira = baseNaira - prevNaira;
+    if (deltaNaira <= 0) return null;
+
+    const yearGap = Math.max(1, (yearDebt.financialYear || effectiveYear) - (prevDebt.financialYear || effectiveYear - 1));
+    const periodSeconds = yearGap * 365 * 24 * 3600;
+    const rawRatePerSec = deltaNaira / periodSeconds;
+
+    // Conservative 0.75x damping factor so short-term FX revaluation spikes don't overstate live borrowing pace
+    const conservativeRatePerSec = rawRatePerSec * 0.75;
+
+    // Anchor start time: snapshot date if parseable, else Dec 31 of that fiscal year
+    let anchorMs = Date.UTC(yearDebt.financialYear || effectiveYear, 11, 31, 0, 0, 0);
+    if (yearDebt.asAt) {
+      const parsed = Date.parse(yearDebt.asAt);
+      if (Number.isFinite(parsed)) anchorMs = parsed;
+    }
+    // Cap elapsed projection to at most 18 months past the anchor so estimates never drift wildly
+    const elapsedSec = Math.min(Math.max(0, (clockTick - anchorMs) / 1000), 18 * 30 * 24 * 3600);
+    const liveEstimateNaira = baseNaira + conservativeRatePerSec * elapsedSec;
+
+    return {
+      liveEstimateNaira,
+      conservativeRatePerSec,
+      baseNaira,
+      prevYear: prevDebt.financialYear,
+      baseYear: yearDebt.financialYear || effectiveYear,
+      asAt: yearDebt.asAt || `Dec 31, ${yearDebt.financialYear || effectiveYear}`,
+    };
+  }, [yearDebt, prevDebt, latestDebtYear, effectiveYear, clockTick]);
+
+  useEffect(() => {
+    if (!debtClock) return;
+    const id = window.setInterval(() => {
+      setClockTick(Date.now());
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [Boolean(debtClock)]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.25rem' }}>
@@ -354,23 +437,70 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
 
           {yearDebt?.totalDebtNairaM ? (
             <div
+              title={
+                debtClock
+                  ? `Conservative live estimate anchored to DMO ${debtClock.asAt} (₦${(debtClock.baseNaira / 1e12).toFixed(2)}T). Pace uses 0.75× of the ${debtClock.prevYear}–${debtClock.baseYear} implied annual change (+₦${Math.round(debtClock.conservativeRatePerSec).toLocaleString('en-US')}/sec) to avoid overstating FX revaluation spikes. Official debt is published quarterly by DMO.`
+                  : `Official DMO public debt stock for FY ${effectiveYear}.`
+              }
               style={{
                 padding: '0.5rem 0.85rem',
                 borderRadius: '8px',
-                backgroundColor: 'var(--orange-bg)',
-                border: '1px solid var(--amber-border)',
+                backgroundColor: debtClock ? 'rgba(220, 38, 38, 0.08)' : 'var(--orange-bg)',
+                border: debtClock ? '1px solid rgba(220, 38, 38, 0.38)' : '1px solid var(--amber-border)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '0.15rem',
               }}
             >
-              <span style={{ fontSize: '0.66rem', color: 'var(--badge-medium-text)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>
-                DMO Public Debt
+              <span
+                style={{
+                  fontSize: '0.66rem',
+                  color: debtClock ? '#dc2626' : 'var(--badge-medium-text)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.05em',
+                  fontWeight: 700,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.32rem',
+                }}
+              >
+                {debtClock && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: '6px',
+                      height: '6px',
+                      borderRadius: '50%',
+                      backgroundColor: '#dc2626',
+                      display: 'inline-block',
+                      boxShadow: '0 0 0 3px rgba(220, 38, 38, 0.2)',
+                    }}
+                  />
+                )}
+                DMO Public Debt {debtClock ? '(Est. Live)' : ''}
               </span>
-              <span className="font-mono tabular-nums" style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
-                ₦{(yearDebt.totalDebtNairaM / 1e6).toFixed(2)}T
-                {yearDebt.totalDebtUsdM ? ` ($${(yearDebt.totalDebtUsdM / 1e3).toFixed(1)}B)` : ''}
+              <span
+                className="font-mono tabular-nums"
+                style={{
+                  fontSize: debtClock ? '0.96rem' : '0.95rem',
+                  fontWeight: 800,
+                  color: debtClock ? '#dc2626' : 'var(--badge-medium-text)',
+                }}
+              >
+                {debtClock
+                  ? `₦${Math.round(debtClock.liveEstimateNaira).toLocaleString('en-US')}`
+                  : `₦${(yearDebt.totalDebtNairaM / 1e6).toFixed(2)}T${
+                      yearDebt.totalDebtUsdM ? ` ($${(yearDebt.totalDebtUsdM / 1e3).toFixed(1)}B)` : ''
+                    }`}
               </span>
+              {debtClock && (
+                <span
+                  className="font-mono tabular-nums"
+                  style={{ fontSize: '0.63rem', fontWeight: 700, color: '#b91c1c' }}
+                >
+                  +₦{Math.round(debtClock.conservativeRatePerSec).toLocaleString('en-US')}/sec · conservative pace
+                </span>
+              )}
             </div>
           ) : null}
         </div>
