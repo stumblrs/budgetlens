@@ -44,6 +44,9 @@ import {
 } from '../utils/documentExporter';
 import { buildCanonicalPermalink } from '../utils/urlState';
 import { ExpandableText } from './ExpandableText';
+import { CitizenStateContextCard } from './CitizenStateContextCard';
+import { NATIONAL_SDG_FISCAL } from '../data/sdgFiscalOutcomes';
+import { FAAC_MONTHLY_HIGHLIGHTS } from '../data/faacMonthlyHighlights';
 
 interface Props {
   compoundProjects?: CompoundFlaggedProject[];
@@ -554,6 +557,9 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
             </label>
           </div>
 
+          {/* Your State's Money (IGR, FAAC, Debt, Area, SDG Outcomes) & FY 2026 ZIP Projects */}
+          <CitizenStateContextCard stateFilter={stateFilter} areaQuery={areaQuery} />
+
           {/* Local Accountability Summary Card */}
           <div
             style={{
@@ -794,27 +800,111 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
       )}
 
       {/* PANEL 3: STATE OF YOUR MONEY (4 PLAIN-ENGLISH VERDICTS) */}
-      {subTab === 'brief' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.85rem' }}>
-          {verdicts.map((v) => {
-            const border = v.tone === 'danger' ? 'var(--rose-border)' : v.tone === 'warning' ? 'var(--amber-border)' : 'var(--blue-border)';
-            const bg = v.tone === 'danger' ? 'var(--badge-high-bg)' : v.tone === 'warning' ? 'var(--orange-bg)' : 'var(--blue-bg)';
-            const accent = v.tone === 'danger' ? 'var(--badge-high-text)' : v.tone === 'warning' ? 'var(--badge-medium-text)' : 'var(--blue-primary)';
-            return (
-              <div key={v.id} className="card" style={{ padding: '1rem 1.15rem', border: `1px solid ${border}`, backgroundColor: bg }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.84rem', fontWeight: 700, color: accent }}>
-                  <AlertTriangle size={15} />
-                  {v.title}
+      {subTab === 'brief' && (() => {
+        const latestFaac = FAAC_MONTHLY_HIGHLIGHTS[FAAC_MONTHLY_HIGHLIGHTS.length - 1];
+        const latestSdg = NATIONAL_SDG_FISCAL[NATIONAL_SDG_FISCAL.length - 1];
+        const latestTaxSdg = [...NATIONAL_SDG_FISCAL].reverse().find((r) => typeof r.taxToGdpPct === 'number');
+        const latestDebtExpSdg = [...NATIONAL_SDG_FISCAL].reverse().find((r) => typeof r.debtServiceToExportsPct === 'number');
+        return (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.85rem' }}>
+              {verdicts.map((v) => {
+                const border = v.tone === 'danger' ? 'var(--rose-border)' : v.tone === 'warning' ? 'var(--amber-border)' : 'var(--blue-border)';
+                const bg = v.tone === 'danger' ? 'var(--badge-high-bg)' : v.tone === 'warning' ? 'var(--orange-bg)' : 'var(--blue-bg)';
+                const accent = v.tone === 'danger' ? 'var(--badge-high-text)' : v.tone === 'warning' ? 'var(--badge-medium-text)' : 'var(--blue-primary)';
+                return (
+                  <div key={v.id} className="card" style={{ padding: '1rem 1.15rem', border: `1px solid ${border}`, backgroundColor: bg }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.84rem', fontWeight: 700, color: accent }}>
+                      <AlertTriangle size={15} />
+                      {v.title}
+                    </div>
+                    <div className="font-mono" style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0.4rem 0' }}>
+                      {v.headlineMetric}
+                    </div>
+                    <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>{v.plainSummary}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Latest Monthly FAAC Sharing Snapshot */}
+            {latestFaac && (
+              <div className="card" style={{ padding: '0.95rem 1.15rem', border: '1px solid var(--border-subtle)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.55rem' }}>
+                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    Latest Monthly FAAC Pool Shared ({latestFaac.monthKey})
+                  </span>
+                  <span className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+                    NBS / OAGF Monthly Highlights
+                  </span>
                 </div>
-                <div className="font-mono" style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0.4rem 0' }}>
-                  {v.headlineMetric}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: '0.5rem' }}>
+                  {[
+                    { label: 'Gross Pool', value: `₦${(latestFaac.totalB / 1000).toFixed(2)}T` },
+                    { label: 'Federal (FGN)', value: `₦${latestFaac.fgnB.toFixed(1)}B` },
+                    { label: '36 States', value: `₦${latestFaac.statesB.toFixed(1)}B` },
+                    { label: '774 LGCs', value: `₦${latestFaac.lgcsB.toFixed(1)}B` },
+                    { label: '13% Derivation', value: `₦${latestFaac.derivationB.toFixed(1)}B` },
+                  ].map((item) => (
+                    <div key={item.label} style={{ padding: '0.5rem 0.65rem', borderRadius: '7px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}>
+                      <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>{item.label}</div>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-primary)' }}>{item.value}</div>
+                    </div>
+                  ))}
                 </div>
-                <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>{v.plainSummary}</p>
               </div>
-            );
-          })}
-        </div>
-      )}
+            )}
+
+            {/* Official NBS / UN SDG Fiscal Reality Check */}
+            {latestSdg && (
+              <div className="card" style={{ padding: '0.95rem 1.15rem', border: '1px solid var(--border-subtle)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.55rem' }}>
+                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    Fiscal Reality Check (Official NBS / UN SDG Series)
+                  </span>
+                  <span className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+                    SDG 16.6.1 · 17.1.1 · 17.1.2 · 17.4.1
+                  </span>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.5rem' }}>
+                  <div style={{ padding: '0.5rem 0.65rem', borderRadius: '7px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}>
+                    <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>Capital Budget Executed ({latestSdg.year})</div>
+                    <div className="font-mono tabular-nums" style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--badge-high-text)' }}>
+                      {latestSdg.capitalCredibilityPct?.toFixed(1) ?? '—'}%
+                    </div>
+                    <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)' }}>vs. {latestSdg.recurrentCredibilityPct?.toFixed(1) ?? '—'}% recurrent</div>
+                  </div>
+                  <div style={{ padding: '0.5rem 0.65rem', borderRadius: '7px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}>
+                    <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>Gov&apos;t Revenue / GDP ({latestSdg.year})</div>
+                    <div className="font-mono tabular-nums" style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                      {latestSdg.revenueToGdpPct?.toFixed(2) ?? '—'}%
+                    </div>
+                    <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)' }}>UN SDG 17.1.1</div>
+                  </div>
+                  {latestTaxSdg && (
+                    <div style={{ padding: '0.5rem 0.65rem', borderRadius: '7px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}>
+                      <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>Tax Revenue / GDP ({latestTaxSdg.year})</div>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                        {latestTaxSdg.taxToGdpPct?.toFixed(2)}%
+                      </div>
+                      <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)' }}>UN SDG 17.1.2</div>
+                    </div>
+                  )}
+                  {latestDebtExpSdg && (
+                    <div style={{ padding: '0.5rem 0.65rem', borderRadius: '7px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}>
+                      <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>Debt Service / Exports ({latestDebtExpSdg.year})</div>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--badge-medium-text)' }}>
+                        {latestDebtExpSdg.debtServiceToExportsPct?.toFixed(2)}%
+                      </div>
+                      <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)' }}>UN SDG 17.4.1</div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })()}
     </div>
   );
 };
