@@ -144,6 +144,16 @@ const SdgOutcomesCard = lazy(() =>
     default: m.SdgOutcomesCard,
   }))
 );
+const IgrVsAreaCard = lazy(() =>
+  import('./components/IgrVsAreaCard').then((m) => ({
+    default: m.IgrVsAreaCard,
+  }))
+);
+const FaacMonthlyPoolsCard = lazy(() =>
+  import('./components/FaacMonthlyPoolsCard').then((m) => ({
+    default: m.FaacMonthlyPoolsCard,
+  }))
+);
 import { Building2, ShieldCheck } from 'lucide-react';
 import type { CompoundFlaggedProject, EvidenceItem } from './utils/ruleEngine';
 import type { DuplicateCluster } from './utils/duplicateDetector';
@@ -974,6 +984,8 @@ export function App() {
                                                           </div>
 
                                                           <BudgetAllocationRaceCard />
+                                                          <FaacMonthlyPoolsCard />
+                                                          <IgrVsAreaCard />
                                                           <SdgOutcomesCard />
                                                         </div>
                                                       ) :
