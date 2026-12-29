@@ -248,7 +248,7 @@ export const Zip2026RepealCard: React.FC = () => {
                   </span>
                 </td>
                 <td className="font-mono tabular-nums" style={{ textAlign: 'right', padding: '0.42rem 0.6rem', fontWeight: 700, color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>
-                  ₦{(p.amountNaira / 1e6).toFixed(1)}M
+                  ₦{(p.amountNaira / 1e6).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}M
                 </td>
               </tr>
             ))}

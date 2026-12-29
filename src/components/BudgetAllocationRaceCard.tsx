@@ -105,6 +105,13 @@ export const BudgetAllocationRaceCard: React.FC = () => {
     setYearIndex(0);
   }, [dataset, geoMetric, availableYears.length]);
 
+  // Reset external state-only metric when leaving 'states' scope
+  useEffect(() => {
+    if (dataset === 'zones' && isExternalStateMetric(geoMetric)) {
+      setGeoMetric('budget');
+    }
+  }, [dataset, geoMetric]);
+
   const currentYear = availableYears[Math.min(yearIndex, Math.max(0, availableYears.length - 1))] ?? 2026;
   const macro = HISTORICAL_MACRO_DATA[currentYear] ?? HISTORICAL_MACRO_DATA[2026];
   const president = getPresidentForYear(currentYear);
@@ -114,7 +121,7 @@ export const BudgetAllocationRaceCard: React.FC = () => {
     if (availableYears.length <= 1) return;
     if (dataset !== 'pillars' && !(dataset === 'states' && isExternalStateMetric(geoMetric)) && (!geoIndex || geoLoading)) return;
     const isLast = yearIndex >= availableYears.length - 1;
-    const delay = isLast ? 2200 : 1050;
+    const delay = isLast ? 3800 : 2200;
     const timer = window.setTimeout(() => {
       setYearIndex((prev) => (prev >= availableYears.length - 1 ? 0 : prev + 1));
     }, delay);
@@ -500,7 +507,7 @@ export const BudgetAllocationRaceCard: React.FC = () => {
                   top: 0,
                   height: `${ROW_HEIGHT}px`,
                   transform: `translateY(${rank * ROW_STEP}px)`,
-                  transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
+                  transition: 'transform 1.05s cubic-bezier(0.22, 1, 0.36, 1)',
                   display: 'grid',
                   gridTemplateColumns: 'minmax(120px, 180px) minmax(0, 1fr)',
                   gap: '0.7rem',
@@ -530,7 +537,7 @@ export const BudgetAllocationRaceCard: React.FC = () => {
                       borderRadius: '6px',
                       backgroundColor: item.color,
                       opacity: 0.9,
-                      transition: 'width 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
+                      transition: 'width 1.05s cubic-bezier(0.22, 1, 0.36, 1)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'flex-end',
@@ -542,8 +549,8 @@ export const BudgetAllocationRaceCard: React.FC = () => {
                         width: '18px',
                         height: '18px',
                         borderRadius: '999px',
-                        backgroundColor: 'rgba(255,255,255,0.9)',
-                        color: '#0f172a',
+                        backgroundColor: 'rgba(15,23,42,0.72)',
+                        color: '#f8fafc',
                         fontSize: '0.58rem',
                         fontWeight: 800,
                         display: 'inline-flex',
@@ -618,7 +625,7 @@ export const BudgetAllocationRaceCard: React.FC = () => {
         <span>
           {dataset === 'pillars'
             ? `FX: ₦${macro.fxNairaPerUsd.toLocaleString('en-US', { maximumFractionDigits: 2 })}/$ · CPI: ${macro.cpiInflationRate}%`
-            : isExternalStateMetric(geoMetric)
+            : dataset === 'states' && isExternalStateMetric(geoMetric)
             ? STATE_FISCAL_SERIES[geoMetric].sourceLabel
             : geoMetric === 'contracted'
             ? 'NOCOPO contract awards by state'
