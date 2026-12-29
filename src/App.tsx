@@ -154,6 +154,11 @@ const FaacMonthlyPoolsCard = lazy(() =>
     default: m.FaacMonthlyPoolsCard,
   }))
 );
+const Zip2026RepealCard = lazy(() =>
+  import('./components/Zip2026RepealCard').then((m) => ({
+    default: m.Zip2026RepealCard,
+  }))
+);
 import { Building2, ShieldCheck } from 'lucide-react';
 import type { CompoundFlaggedProject, EvidenceItem } from './utils/ruleEngine';
 import type { DuplicateCluster } from './utils/duplicateDetector';
@@ -984,6 +989,7 @@ export function App() {
                                                           </div>
 
                                                           <BudgetAllocationRaceCard />
+                                                          <Zip2026RepealCard />
                                                           <FaacMonthlyPoolsCard />
                                                           <IgrVsAreaCard />
                                                           <SdgOutcomesCard />
