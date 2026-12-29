@@ -121,6 +121,13 @@ export function cleanEntityDisplayName(raw: string | null | undefined): string {
   if (!repaired) return '';
 
   let out = repaired;
+  // Strip leaked PDF agency-summary table text (e.g. "Police Formations And Command Total Allocation: Personnel Cost ...")
+  const summaryCut = out.match(
+    /\s+(?:Total\s+Allocation\b|Personnel\s+Cost\b|Total\s+Personnel\b|Total\s+Goods\s+And\s+Non\b|Goods\s+And\s+Non\s*-\s*Personal\b|Capital\s+Expenditure\b|\d{4}\s+Budget\s+Proposal\b)/i
+  );
+  if (summaryCut && summaryCut.index !== undefined && summaryCut.index >= 4) {
+    out = out.slice(0, summaryCut.index);
+  }
   for (const rule of TYPO_RULES) {
     out = out.replace(rule.pattern, (token) => {
       if (token === token.toUpperCase()) return rule.upper;

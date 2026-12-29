@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { ExpandableText } from './ExpandableText';
+import { cleanEntityDisplayName } from '../utils/displayText';
 import {
   buildCompoundProjectLookup,
   findCompoundForProject,
@@ -977,8 +978,10 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                           </div>
                         )}
                       </td>
-                      <td style={{ padding: '0.72rem 0.9rem', color: 'var(--text-secondary)' }}>
-                        <div style={{ fontWeight: 600 }}>{p.agency || 'Federal MDA'}</div>
+                      <td style={{ padding: '0.72rem 0.9rem', color: 'var(--text-secondary)', maxWidth: '240px' }}>
+                        <div style={{ fontWeight: 600 }} title={p.agency || 'Federal MDA'}>
+                          {cleanEntityDisplayName(p.agency) || 'Federal MDA'}
+                        </div>
                         {badges && badges.mdaIntegrityGrade && badges.mdaIntegrityGrade !== 'N/A' && (
                           <span
                             className="font-mono"
@@ -1168,8 +1171,11 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
-                    <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 600 }}>
-                      {p.agency || 'Federal MDA'}
+                    <span
+                      title={p.agency || 'Federal MDA'}
+                      style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 600 }}
+                    >
+                      {cleanEntityDisplayName(p.agency) || 'Federal MDA'}
                     </span>
                     <a
                       href={buildRecordDossierUrl({
