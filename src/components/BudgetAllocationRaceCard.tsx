@@ -71,8 +71,14 @@ export const BudgetAllocationRaceCard: React.FC = () => {
   const [geoIndex, setGeoIndex] = useState<GeoIntelligenceIndexPayload | null>(null);
   const [geoLoading, setGeoLoading] = useState<boolean>(false);
 
+  const needsGeoIndex =
+    dataset !== 'pillars' && !(dataset === 'states' && isExternalStateMetric(geoMetric));
+
   useEffect(() => {
-    if (dataset === 'pillars' || geoIndex || (dataset === 'states' && isExternalStateMetric(geoMetric))) return;
+    if (!needsGeoIndex || geoIndex) {
+      setGeoLoading(false);
+      return;
+    }
     let active = true;
     setGeoLoading(true);
     loadGeoIntelligenceIndex()
@@ -80,13 +86,16 @@ export const BudgetAllocationRaceCard: React.FC = () => {
         if (!active) return;
         setGeoIndex(res);
       })
+      .catch(() => {
+        // Leave geoIndex null so UI displays fallback state instead of hanging
+      })
       .finally(() => {
         if (active) setGeoLoading(false);
       });
     return () => {
       active = false;
     };
-  }, [dataset, geoIndex, geoMetric]);
+  }, [needsGeoIndex, geoIndex]);
 
   const availableYears = useMemo(() => {
     if (dataset === 'pillars') return MACRO_YEARS;
@@ -261,7 +270,7 @@ export const BudgetAllocationRaceCard: React.FC = () => {
   const externalAwaitingData =
     dataset === 'states' && isExternalStateMetric(geoMetric) && getPopulatedStateFiscalYears(geoMetric).length === 0;
   const geoUnavailable =
-    dataset !== 'pillars' && !externalAwaitingData && !geoLoading && (!geoIndex || ranked.items.length === 0);
+    needsGeoIndex && !geoLoading && (!geoIndex || ranked.items.length === 0);
 
   return (
     <section
@@ -423,7 +432,7 @@ export const BudgetAllocationRaceCard: React.FC = () => {
             Slot wired in src/data/stateFiscalSeries.ts — race activates automatically once populated.
           </span>
         </div>
-      ) : geoLoading ? (
+      ) : needsGeoIndex && geoLoading ? (
         <div style={{ padding: '2.5rem 1rem', textAlign: 'center', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
           Loading multi-year state &amp; zone allocation index...
         </div>
