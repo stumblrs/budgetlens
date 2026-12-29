@@ -347,9 +347,9 @@ export const BudgetAllocationRaceCard: React.FC = () => {
               ['disbursed', 'Treasury Disbursed'],
               ...(dataset === 'states'
                 ? ([
-                    ['faac', 'FAAC (Queued)'],
-                    ['igr', 'IGR (Queued)'],
-                    ['stateDebt', 'State Debt (Queued)'],
+                    ['faac', 'FAAC Allocations'],
+                    ['igr', 'State IGR'],
+                    ['stateDebt', 'State Debt'],
                   ] as const)
                 : []),
             ] as const
