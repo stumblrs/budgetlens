@@ -919,7 +919,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
           </div>
 
           {/* Live DMO Public Debt by Administration Panel */}
-          {displayedDebtRows.length > 0 && (
+          {(handoverDebtLedger.records.length > 0 || debtRows.length > 0) && (
             <div className="dossier-card" style={{ padding: '1.25rem 1.4rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <div>

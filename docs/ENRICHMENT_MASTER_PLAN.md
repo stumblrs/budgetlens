@@ -1,7 +1,7 @@
 # BudgetLens Enrichment Master Plan (`cepti-neit/` Corpus Integration)
 
 > [!NOTE]
-> **Status (`2026-12-29 13:45 WAT`):** **ALL 23/23 WINDOWS COMPLETE LIVE (100% FY 2022 ZIP + 100% FY 2023 Act + 100% FY 2026 Act)** on Cloudflare Workers (`https://budgetlens.breezeatnight.workers.dev`, Version ID `df3fe4c1-073b-477c-afc5-c28b7c6d0808`). Final parity verified: `budget_records = budget_fts_docsize = 568,779`, `old_2026_bill = 0`, `new_2026_act = 64,758`, `budgetlens-budgets = 413.95 MB`, live `/api/v1/health?deep=1` = `ok: true` (`nocopo_contracts = 98,866`, `app_datasets = 89`).
+> **Status (`2026-12-29 18:45 WAT`):** **ALL 23/23 ENRICHMENT WINDOWS + 14/14 FY 2026 REPEAL & RE-ENACTMENT ACT (`₦66.46T`) SLICES COMPLETE LIVE** on Cloudflare Workers (`https://budgetlens.breezeatnight.workers.dev`). Final parity verified: `budget_records = budget_fts_docsize = 574,236` (`old_2026_act = 0`, `new_repeal_pdf = 69,495`, `new_excel_zip = 720` exact `₦100.00B`), `budgetlens-budgets = 402.46 MB` (after FTS5 rebuild), live `/api/v1/health?deep=1` = `ok: true` (`nocopo_contracts = 98,866`, `app_datasets = 89`).
 
 ---
 
