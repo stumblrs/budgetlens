@@ -139,6 +139,11 @@ const BudgetAllocationRaceCard = lazy(() =>
     default: m.BudgetAllocationRaceCard,
   }))
 );
+const SdgOutcomesCard = lazy(() =>
+  import('./components/SdgOutcomesCard').then((m) => ({
+    default: m.SdgOutcomesCard,
+  }))
+);
 import { Building2, ShieldCheck } from 'lucide-react';
 import type { CompoundFlaggedProject, EvidenceItem } from './utils/ruleEngine';
 import type { DuplicateCluster } from './utils/duplicateDetector';
@@ -969,6 +974,7 @@ export function App() {
                                                           </div>
 
                                                           <BudgetAllocationRaceCard />
+                                                          <SdgOutcomesCard />
                                                         </div>
                                                       ) :
 

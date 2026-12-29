@@ -15,7 +15,7 @@ type RaceMetricMode = 'share' | 'nominal' | 'usd';
 type GeoMetricMode = 'budget' | 'contracted' | 'disbursed' | StateFiscalMetricKey;
 
 const isExternalStateMetric = (m: GeoMetricMode): m is StateFiscalMetricKey =>
-  m === 'faac' || m === 'igr' || m === 'stateDebt';
+  m === 'faac' || m === 'igr' || m === 'stateDebt' || m === 'stateExternalDebt';
 
 interface RaceItem {
   id: string;
@@ -112,14 +112,14 @@ export const BudgetAllocationRaceCard: React.FC = () => {
   // Auto-play continuously in a smooth loop (brief pause on the final year)
   useEffect(() => {
     if (availableYears.length <= 1) return;
-    if (dataset !== 'pillars' && (!geoIndex || geoLoading)) return;
+    if (dataset !== 'pillars' && !(dataset === 'states' && isExternalStateMetric(geoMetric)) && (!geoIndex || geoLoading)) return;
     const isLast = yearIndex >= availableYears.length - 1;
     const delay = isLast ? 2200 : 1050;
     const timer = window.setTimeout(() => {
       setYearIndex((prev) => (prev >= availableYears.length - 1 ? 0 : prev + 1));
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [yearIndex, availableYears.length, dataset, geoIndex, geoLoading]);
+  }, [yearIndex, availableYears.length, dataset, geoMetric, geoIndex, geoLoading]);
 
   const ranked = useMemo(() => {
     let items: RaceItem[] = [];
@@ -166,7 +166,14 @@ export const BudgetAllocationRaceCard: React.FC = () => {
           sublabel: `${((valB / sumAll) * 100).toFixed(1)}% share`,
         }));
       const meta = STATE_FISCAL_SERIES[geoMetric];
-      totalLabel = sumAll >= 1000 ? `₦${(sumAll / 1000).toFixed(2)}T ${meta.label}` : `₦${sumAll.toFixed(1)}B ${meta.label}`;
+      totalLabel =
+        meta.unit === 'usdM'
+          ? sumAll >= 1000
+            ? `$${(sumAll / 1000).toFixed(2)}B ${meta.label}`
+            : `$${sumAll.toFixed(1)}M ${meta.label}`
+          : sumAll >= 1000
+          ? `₦${(sumAll / 1000).toFixed(2)}T ${meta.label}`
+          : `₦${sumAll.toFixed(1)}B ${meta.label}`;
     } else if (dataset === 'states' && geoIndex) {
       const yrData = geoIndex.years[String(currentYear)];
       const states = yrData ? Object.values(yrData.states || {}) : [];
@@ -234,6 +241,9 @@ export const BudgetAllocationRaceCard: React.FC = () => {
       if (metricMode === 'share') return `${v.toFixed(1)}%`;
       if (metricMode === 'nominal') return v >= 1 ? `₦${v.toFixed(2)}T` : `₦${(v * 1000).toFixed(0)}B`;
       return `$${v.toFixed(2)}B`;
+    }
+    if (dataset === 'states' && isExternalStateMetric(geoMetric) && STATE_FISCAL_SERIES[geoMetric].unit === 'usdM') {
+      return v >= 1000 ? `$${(v / 1000).toFixed(2)}B` : `$${v.toFixed(1)}M`;
     }
     // states & zones are in ₦ Billions
     return v >= 1000 ? `₦${(v / 1000).toFixed(2)}T` : `₦${v.toFixed(1)}B`;
@@ -349,7 +359,8 @@ export const BudgetAllocationRaceCard: React.FC = () => {
                 ? ([
                     ['faac', 'FAAC Allocations'],
                     ['igr', 'State IGR'],
-                    ['stateDebt', 'State Debt'],
+                    ['stateDebt', 'State Domestic Debt'],
+                    ['stateExternalDebt', 'State External Debt (USD)'],
                   ] as const)
                 : []),
             ] as const
