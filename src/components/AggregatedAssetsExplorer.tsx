@@ -40,6 +40,11 @@ import {
 } from '../utils/documentExporter';
 import { formatNairaExact } from '../utils/reportExporter';
 import { buildCanonicalPermalink } from '../utils/urlState';
+import {
+  computeMarketEquivQty,
+  getMarketUnitPriceForYear,
+  getPricingProfileMeta,
+} from '../utils/assetMarketPricing';
 
 interface AssetRecordCitation {
   id: string;
@@ -663,7 +668,19 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
           {filteredCategories.map((item) => {
             const isExpanded = expandedItemKey === item.itemKey;
-            const totalUnits = item.scopedVerbatimQty + item.scopedEstimatedQty;
+            const pricingMeta = getPricingProfileMeta(item.itemKey);
+            const totalMarketEquivUnits = Math.round(
+              item.scopedYears.reduce(
+                (acc, yb) =>
+                  acc + computeMarketEquivQty(item.itemKey, item.baseUnitPrice2023, yb.year, yb.spendNaira),
+                0
+              )
+            );
+            const activeYearMarketUnit = getMarketUnitPriceForYear(
+              item.itemKey,
+              item.baseUnitPrice2023,
+              activeYear
+            );
             return (
               <div key={item.itemKey} className="dossier-card" style={{ overflow: 'hidden' }}>
                 <div
@@ -676,7 +693,7 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                     gap: '1rem',
                     flexWrap: 'wrap',
                     cursor: 'pointer',
-                    backgroundColor: isExpanded ? 'var(--bg-canvas)' : '#ffffff',
+                    backgroundColor: isExpanded ? 'var(--bg-canvas)' : 'var(--card-bg)',
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', minWidth: '240px', flex: '1 1 300px' }}>
@@ -691,21 +708,35 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                         <span style={{ fontSize: '0.68rem', padding: '0.1rem 0.45rem', borderRadius: '4px', backgroundColor: 'var(--bg-primary)', color: 'var(--text-secondary)', fontWeight: 600 }}>
                           {item.categoryGroup}
                         </span>
+                        <span
+                          className="font-mono"
+                          title={pricingMeta.label}
+                          style={{
+                            fontSize: '0.63rem',
+                            padding: '0.1rem 0.42rem',
+                            borderRadius: '4px',
+                            backgroundColor: 'var(--emerald-bg)',
+                            color: 'var(--banner-green-text)',
+                            fontWeight: 700,
+                          }}
+                        >
+                          {pricingMeta.shortLabel}
+                        </span>
                       </div>
                       <div className="font-mono tabular-nums" style={{ fontSize: '0.73rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
-                        {item.scopedLineCount.toLocaleString()} lines · Usable lifespan: {item.lifespanYears} yrs
-                        {item.avgVerbatimUnitCostNaira ? ` · Verbatim avg: ${fmtNaira(item.avgVerbatimUnitCostNaira)}/unit` : ''}
+                        {item.scopedLineCount.toLocaleString()} lines · FY {activeYear} mkt bench: {fmtNaira(activeYearMarketUnit)}/unit
+                        {item.avgVerbatimUnitCostNaira ? ` · Stated avg: ${fmtNaira(item.avgVerbatimUnitCostNaira)}/unit` : ''}
                       </div>
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '1.4rem', flexWrap: 'wrap' }}>
                     <div style={{ textAlign: 'right' }}>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                        {totalUnits.toLocaleString()} units
+                      <div className="font-mono tabular-nums" style={{ fontSize: '1.02rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                        {item.scopedVerbatimQty.toLocaleString()} stated
                       </div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '0.7rem', color: 'var(--accent-primary)', fontWeight: 600 }}>
-                        {item.scopedVerbatimQty.toLocaleString()} verbatim · {item.scopedEstimatedQty.toLocaleString()} est.
+                      <div className="font-mono tabular-nums" style={{ fontSize: '0.7rem', color: 'var(--emerald-primary)', fontWeight: 600 }}>
+                        ≈ {totalMarketEquivUnits.toLocaleString()} at yr market price
                       </div>
                     </div>
 
@@ -730,16 +761,22 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                         <Clock size={13} /> Multi-Year Spend &amp; Unit Timeline
                       </div>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                        {item.scopedYears.slice(0, 12).map((yb) => (
-                          <div key={yb.year} style={{ padding: '0.4rem 0.7rem', borderRadius: '6px', backgroundColor: 'var(--bg-canvas)', border: '1px solid var(--border-subtle)', fontSize: '0.74rem' }}>
-                            <div className="font-mono tabular-nums" style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
-                              FY {yb.year} · {Math.max(0, activeYear - yb.year)}y ago
+                        {item.scopedYears.slice(0, 12).map((yb) => {
+                          const yrUnit = getMarketUnitPriceForYear(item.itemKey, item.baseUnitPrice2023, yb.year);
+                          const yrEquiv = Math.round(
+                            computeMarketEquivQty(item.itemKey, item.baseUnitPrice2023, yb.year, yb.spendNaira)
+                          );
+                          return (
+                            <div key={yb.year} style={{ padding: '0.4rem 0.7rem', borderRadius: '6px', backgroundColor: 'var(--bg-canvas)', border: '1px solid var(--border-subtle)', fontSize: '0.74rem' }}>
+                              <div className="font-mono tabular-nums" style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
+                                FY {yb.year} · {fmtNaira(yrUnit)}/u
+                              </div>
+                              <div className="font-mono tabular-nums" style={{ fontSize: '0.7rem', color: '#059669', fontWeight: 600 }}>
+                                {fmtNaira(yb.spendNaira)} · {yb.verbatimQty > 0 ? `${yb.verbatimQty} verb / ` : ''}≈{yrEquiv} mkt
+                              </div>
                             </div>
-                            <div className="font-mono tabular-nums" style={{ fontSize: '0.7rem', color: '#059669', fontWeight: 600 }}>
-                              {fmtNaira(yb.spendNaira)} ({yb.verbatimQty > 0 ? `${yb.verbatimQty} verb` : `${yb.estimatedQty} est`})
-                            </div>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
 
@@ -752,38 +789,63 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                             <th style={{ padding: '0.5rem 0.65rem' }}>Code</th>
                             <th style={{ padding: '0.5rem 0.65rem' }}>Agency</th>
                             <th style={{ padding: '0.5rem 0.65rem' }}>Verbatim Description</th>
-                            <th style={{ padding: '0.5rem 0.65rem', textAlign: 'right' }}>Units</th>
+                            <th style={{ padding: '0.5rem 0.65rem', textAlign: 'right' }}>Stated (Verb)</th>
+                            <th style={{ padding: '0.5rem 0.65rem', textAlign: 'right' }}>Mkt-Equiv.</th>
                             <th style={{ padding: '0.5rem 0.65rem', textAlign: 'right' }}>Amount</th>
                             <th style={{ padding: '0.5rem 0.65rem', textAlign: 'center' }}>PDF</th>
                           </tr>
                         </thead>
                         <tbody>
-                          {item.scopedRecords.slice(0, 15).map((rec, idx) => (
-                            <tr
-                              key={`${rec.financialYear}-${rec.id}-${idx}`}
-                              onClick={() => openModal(rec)}
-                              style={{ borderBottom: '1px solid var(--border-subtle)', cursor: onSelectProject ? 'pointer' : 'default' }}
-                            >
-                              <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.65rem', fontWeight: 700 }}>{rec.financialYear}</td>
-                              <td className="font-mono" style={{ padding: '0.48rem 0.65rem', color: 'var(--accent-primary)', fontWeight: 600 }}>{rec.projectCode}</td>
-                              <td style={{ padding: '0.48rem 0.65rem', color: 'var(--text-secondary)', maxWidth: '180px' }}>{rec.agency}</td>
-                              <td style={{ padding: '0.48rem 0.65rem', color: 'var(--text-primary)' }}>
-                                <div><ExpandableText text={rec.projectName} maxChars={150} /></div>
-                                {rec.impliedUnitCostNaira ? (
-                                  <span className="font-mono tabular-nums" style={{ fontSize: '0.68rem', color: 'var(--badge-medium-text)', fontWeight: 600 }}>
-                                    Implied unit cost: {fmtNaira(rec.impliedUnitCostNaira)}
-                                  </span>
-                                ) : null}
-                              </td>
-                              <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.65rem', textAlign: 'right', color: rec.verbatimQty ? '#059669' : 'var(--text-muted)', fontWeight: 600 }}>
-                                {rec.verbatimQty ? `${rec.verbatimQty} (verb)` : `${rec.estimatedQty || 1} (est)`}
-                              </td>
-                              <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.65rem', textAlign: 'right', fontWeight: 700 }}>{fmtNaira(rec.amount)}</td>
-                              <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.65rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-                                p.{rec.page} <ExternalLink size={10} style={{ verticalAlign: 'middle' }} />
-                              </td>
-                            </tr>
-                          ))}
+                          {item.scopedRecords.slice(0, 15).map((rec, idx) => {
+                            const yrUnitBench = getMarketUnitPriceForYear(
+                              item.itemKey,
+                              item.baseUnitPrice2023,
+                              rec.financialYear
+                            );
+                            const mktEquiv = computeMarketEquivQty(
+                              item.itemKey,
+                              item.baseUnitPrice2023,
+                              rec.financialYear,
+                              rec.amount
+                            );
+                            const variancePct =
+                              rec.impliedUnitCostNaira && yrUnitBench > 0
+                                ? ((rec.impliedUnitCostNaira - yrUnitBench) / yrUnitBench) * 100
+                                : null;
+                            return (
+                              <tr
+                                key={`${rec.financialYear}-${rec.id}-${idx}`}
+                                onClick={() => openModal(rec)}
+                                style={{ borderBottom: '1px solid var(--border-subtle)', cursor: onSelectProject ? 'pointer' : 'default' }}
+                              >
+                                <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.65rem', fontWeight: 700 }}>{rec.financialYear}</td>
+                                <td className="font-mono" style={{ padding: '0.48rem 0.65rem', color: 'var(--accent-primary)', fontWeight: 600 }}>{rec.projectCode}</td>
+                                <td style={{ padding: '0.48rem 0.65rem', color: 'var(--text-secondary)', maxWidth: '180px' }}>{rec.agency}</td>
+                                <td style={{ padding: '0.48rem 0.65rem', color: 'var(--text-primary)' }}>
+                                  <div><ExpandableText text={rec.projectName} maxChars={150} /></div>
+                                  <div className="font-mono tabular-nums" style={{ fontSize: '0.67rem', color: 'var(--text-muted)', marginTop: '0.15rem', display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                                    <span>FY {rec.financialYear} mkt bench: {fmtNaira(yrUnitBench)}/u</span>
+                                    {rec.impliedUnitCostNaira ? (
+                                      <span style={{ color: variancePct && variancePct > 25 ? '#f43f5e' : 'var(--badge-medium-text)', fontWeight: 700 }}>
+                                        Stated: {fmtNaira(rec.impliedUnitCostNaira)}/u
+                                        {variancePct !== null ? ` (${variancePct >= 0 ? '+' : ''}${Math.round(variancePct)}% vs mkt)` : ''}
+                                      </span>
+                                    ) : null}
+                                  </div>
+                                </td>
+                                <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.65rem', textAlign: 'right', color: rec.verbatimQty ? '#059669' : 'var(--text-muted)', fontWeight: 600 }}>
+                                  {rec.verbatimQty ? rec.verbatimQty.toLocaleString() : '—'}
+                                </td>
+                                <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.65rem', textAlign: 'right', color: 'var(--text-primary)', fontWeight: 600 }}>
+                                  ≈{mktEquiv < 10 ? mktEquiv.toFixed(1) : Math.round(mktEquiv).toLocaleString()}
+                                </td>
+                                <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.65rem', textAlign: 'right', fontWeight: 700 }}>{fmtNaira(rec.amount)}</td>
+                                <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.65rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+                                  p.{rec.page} <ExternalLink size={10} style={{ verticalAlign: 'middle' }} />
+                                </td>
+                              </tr>
+                            );
+                          })}
                         </tbody>
                       </table>
                     </div>

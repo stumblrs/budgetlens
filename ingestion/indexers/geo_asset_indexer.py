@@ -31,13 +31,13 @@ MDA_ROLLUP_RE = re.compile(r"^[0-5]\d{8,9}$")
 COA_OH_PERS_RE = re.compile(r"^(21|22)\d{4,6}$")
 LEAF_CAP_RE = re.compile(r"^(ERGP|ZIP|NASS)", re.I)
 
-# Strictly positive price index relative to 2023 = 1.0 (matching historicalMacroData.ts)
+# Strictly positive price index relative to 2023 = 1.0 (smoothed, no 2020->2021 cliff; synced with historicalMacroData.ts)
 ASSET_INFLATION_FROM_2023: dict[int, float] = {
     1999: 0.085, 2000: 0.091, 2001: 0.108, 2002: 0.122, 2003: 0.139,
     2004: 0.160, 2005: 0.189, 2006: 0.204, 2007: 0.215, 2008: 0.240,
     2009: 0.270, 2010: 0.307, 2011: 0.340, 2012: 0.382, 2013: 0.414,
     2014: 0.448, 2015: 0.488, 2016: 0.565, 2017: 0.658, 2018: 0.738,
-    2019: 0.822, 2020: 0.931, 2021: 0.720, 2022: 0.850, 2023: 1.000,
+    2019: 0.558, 2020: 0.632, 2021: 0.720, 2022: 0.850, 2023: 1.000,
     2024: 1.320, 2025: 1.620, 2026: 1.850,
 }
 
