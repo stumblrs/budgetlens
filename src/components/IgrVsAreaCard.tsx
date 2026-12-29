@@ -2,12 +2,14 @@ import React, { useMemo, useState } from 'react';
 import {
   CartesianGrid,
   Cell,
+  LabelList,
   ResponsiveContainer,
   Scatter,
   ScatterChart,
   Tooltip,
   XAxis,
   YAxis,
+  ZAxis,
 } from 'recharts';
 import { getPopulatedStateFiscalYears, getStateFiscalValuesForYear } from '../data/stateFiscalSeries';
 import { STATE_GEOGRAPHY, TOTAL_NIGERIA_AREA_KM2 } from '../data/stateGeography';
@@ -40,6 +42,10 @@ export const IgrVsAreaCard: React.FC = () => {
   const [selectedYear, setSelectedYear] = useState<number>(latestYear);
   const [sortKey, setSortKey] = useState<SortKey>('density');
   const [showAll, setShowAll] = useState<boolean>(false);
+  const [scaleMode, setScaleMode] = useState<'log' | 'linear'>('log');
+  const [excludeLagos, setExcludeLagos] = useState<boolean>(false);
+
+  const LABELED_STATES = new Set(['Lagos', 'Rivers', 'Enugu', 'FCT', 'Ogun', 'Delta', 'Oyo', 'Kano', 'Niger', 'Borno', 'Yobe']);
 
   const activeYear = igrYears.includes(selectedYear) ? selectedYear : latestYear;
 
@@ -203,16 +209,62 @@ export const IgrVsAreaCard: React.FC = () => {
         </div>
       )}
 
+      {/* Scale & Outlier Controls */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+        <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Y-Axis:</span>
+          {(['log', 'linear'] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              onClick={() => setScaleMode(m)}
+              style={{
+                padding: '0.2rem 0.55rem',
+                borderRadius: '6px',
+                fontSize: '0.7rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                border: scaleMode === m ? '1px solid var(--emerald-primary)' : '1px solid var(--border-subtle)',
+                backgroundColor: scaleMode === m ? 'var(--emerald-bg)' : 'transparent',
+                color: scaleMode === m ? 'var(--banner-green-text)' : 'var(--text-muted)',
+              }}
+            >
+              {m === 'log' ? 'Log Scale (Spread All)' : 'Linear Scale'}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => setExcludeLagos((v) => !v)}
+            style={{
+              padding: '0.2rem 0.55rem',
+              borderRadius: '6px',
+              fontSize: '0.7rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              border: excludeLagos ? '1px solid var(--emerald-primary)' : '1px solid var(--border-subtle)',
+              backgroundColor: excludeLagos ? 'var(--emerald-bg)' : 'transparent',
+              color: excludeLagos ? 'var(--banner-green-text)' : 'var(--text-muted)',
+            }}
+          >
+            {excludeLagos ? 'Showing 36 (Lagos hidden)' : 'Hide Lagos Outlier'}
+          </button>
+        </div>
+        <span className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>
+          Bubble size = IGR Density (₦M / km²)
+        </span>
+      </div>
+
       {/* Scatter Plot: Area vs IGR */}
-      <div style={{ width: '100%', height: 290, border: '1px solid var(--border-subtle)', borderRadius: '8px', padding: '0.75rem 0.5rem 0.25rem 0' }}>
+      <div style={{ width: '100%', height: 340, border: '1px solid var(--border-subtle)', borderRadius: '8px', padding: '0.75rem 0.75rem 0.25rem 0' }}>
         <ResponsiveContainer width="100%" height="100%">
-          <ScatterChart margin={{ top: 10, right: 20, bottom: 18, left: 10 }}>
+          <ScatterChart margin={{ top: 18, right: 28, bottom: 18, left: 10 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
             <XAxis
               type="number"
               dataKey="areaKm2"
               name="Land Area"
               unit=" km²"
+              domain={[0, 80000]}
               tickFormatter={(v) => `${Math.round(v / 1000)}k`}
               tick={{ fill: 'var(--text-muted)', fontSize: 11 }}
               stroke="var(--border-strong)"
@@ -221,10 +273,14 @@ export const IgrVsAreaCard: React.FC = () => {
               type="number"
               dataKey="igrB"
               name="IGR"
-              tickFormatter={(v) => (v >= 1000 ? `₦${(v / 1000).toFixed(1)}T` : `₦${v}B`)}
+              scale={scaleMode === 'log' ? 'log' : 'auto'}
+              domain={scaleMode === 'log' ? [1, 'auto'] : [0, 'auto']}
+              allowDataOverflow={false}
+              tickFormatter={(v) => (v >= 1000 ? `₦${(v / 1000).toFixed(1)}T` : `₦${Math.round(v)}B`)}
               tick={{ fill: 'var(--text-muted)', fontSize: 11 }}
               stroke="var(--border-strong)"
             />
+            <ZAxis type="number" dataKey="densityMPerKm2" range={[60, 520]} name="Density" />
             <Tooltip
               cursor={{ strokeDasharray: '3 3', stroke: 'var(--border-strong)' }}
               content={({ active, payload }) => {
@@ -255,10 +311,20 @@ export const IgrVsAreaCard: React.FC = () => {
                 );
               }}
             />
-            <Scatter data={rows}>
-              {rows.map((entry) => (
-                <Cell key={entry.state} fill={ZONE_COLORS[entry.zone] || '#10b981'} fillOpacity={0.85} />
+            <Scatter
+              data={excludeLagos ? rows.filter((r) => r.state !== 'Lagos') : rows}
+              isAnimationActive={true}
+              animationDuration={650}
+            >
+              {(excludeLagos ? rows.filter((r) => r.state !== 'Lagos') : rows).map((entry) => (
+                <Cell key={entry.state} fill={ZONE_COLORS[entry.zone] || '#10b981'} fillOpacity={0.82} stroke="var(--card-bg)" strokeWidth={1} />
               ))}
+              <LabelList
+                dataKey="state"
+                position="top"
+                formatter={(val: unknown) => (LABELED_STATES.has(String(val)) ? String(val) : '')}
+                style={{ fill: 'var(--text-secondary)', fontSize: 10, fontWeight: 600, pointerEvents: 'none' }}
+              />
             </Scatter>
           </ScatterChart>
         </ResponsiveContainer>
