@@ -33,6 +33,22 @@ import {
 } from './displayText';
 import type { CbnActingGovernorNote, CbnGovernorProfile } from '../data/cbnGovernors';
 import type { HandoverDebtRecord } from './administrationDebt';
+import {
+  PDF_THEME,
+  drawPdfBulletBlock,
+  drawPdfDocumentHeader,
+  drawPdfKpiGrid,
+  drawPdfMetadataStrip,
+  drawPdfNarrativeBox,
+  drawPdfProvenanceBox,
+  drawPdfRunningChrome,
+  drawPdfSectionHeading,
+  ensurePdfSpace,
+  getPdfAutoTableTheme,
+  resolvePdfAccent,
+  type PdfAccentPreset,
+  type PdfLayoutContext,
+} from './pdfDesignSystem';
 
 export type AllowedExportFormat = 'pdf' | 'docx';
 
@@ -64,6 +80,7 @@ export interface TabularDossierSpec {
   title: string;
   subtitle?: string;
   eyebrow?: string;
+  accent?: PdfAccentPreset;
   orientation?: 'portrait' | 'landscape';
   metadata?: Array<{ label: string; value: string }>;
   kpis?: ExportKpi[];
@@ -161,7 +178,11 @@ function triggerVerifiedDocumentDownload(
   return fullFilename;
 }
 
-/** Builds a native multi-page A4 PDF binary using `jspdf` and `jspdf-autotable`. */
+/**
+ * Builds a native multi-page A4 PDF binary using `jspdf` and `jspdf-autotable`.
+ * All visual tokens, headers, KPI cards, tables, provenance boxes, and running
+ * chrome are inherited from the centralized `pdfDesignSystem.ts` module.
+ */
 export async function buildTabularDossierPdfBytes(
   spec: TabularDossierSpec
 ): Promise<Uint8Array> {
@@ -173,190 +194,72 @@ export async function buildTabularDossierPdfBytes(
   const autoTable = (autoTableMod as any).default || (autoTableMod as any).autoTable;
 
   const orientation = spec.orientation === 'landscape' ? 'landscape' : 'portrait';
-  const doc = new JsPDF({ orientation, unit: 'pt', format: 'a4' });
+  const doc = new JsPDF({
+    orientation,
+    unit: PDF_THEME.page.unit,
+    format: PDF_THEME.page.format,
+  });
+  const margin = PDF_THEME.page.margin;
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
-  const margin = 36;
   const contentWidth = pageWidth - margin * 2;
   const timestamp = formatDateUtc();
+  const accent = resolvePdfAccent(spec.accent);
 
-  const ensureSpace = (neededPt: number, currentY: number): number => {
-    if (currentY + neededPt <= pageHeight - 48) return currentY;
-    doc.addPage();
-    return margin;
+  const ctx: PdfLayoutContext = {
+    doc,
+    pageWidth,
+    pageHeight,
+    margin,
+    contentWidth,
+    accent,
+    timestamp,
+    sanitize: sanitizePdfText,
   };
 
-  // Obsidian header banner + emerald top strip
-  const eyebrowText = sanitizePdfText(
-    spec.eyebrow || 'BUDGETLENS CIVIC FISCAL OBSERVATORY | VERIFIED SCHEDULE DOSSIER'
-  );
-  const titleText = sanitizePdfText(spec.title);
-  const subtitleText = spec.subtitle ? sanitizePdfText(spec.subtitle) : '';
+  // Unified Obsidian hero banner with brand wordmark & accent bar
+  let y = drawPdfDocumentHeader(ctx, {
+    eyebrow: spec.eyebrow,
+    title: spec.title,
+    subtitle: spec.subtitle,
+  });
 
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(15);
-  const titleLines: string[] = doc.splitTextToSize(titleText, contentWidth - 24);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9.5);
-  const subtitleLines: string[] = subtitleText
-    ? doc.splitTextToSize(subtitleText, contentWidth - 24)
-    : [];
-
-  const headerHeight =
-    26 + titleLines.length * 18 + (subtitleLines.length ? subtitleLines.length * 12 + 4 : 0) + 16;
-
-  doc.setFillColor(9, 16, 23); // #091017 Obsidian
-  doc.rect(margin, margin, contentWidth, headerHeight, 'F');
-  doc.setFillColor(5, 150, 105); // #059669 Emerald accent bar
-  doc.rect(margin, margin, contentWidth, 4, 'F');
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.5);
-  doc.setTextColor(110, 231, 183);
-  doc.text(eyebrowText, margin + 12, margin + 17);
-
-  doc.setFontSize(14.5);
-  doc.setTextColor(255, 255, 255);
-  let cursorY = margin + 34;
-  doc.text(titleLines, margin + 12, cursorY);
-  cursorY += titleLines.length * 17;
-
-  if (subtitleLines.length > 0) {
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(203, 213, 225);
-    doc.text(subtitleLines, margin + 12, cursorY + 2);
-  }
-
-  let y = margin + headerHeight + 12;
-
-  // Metadata strip
+  // Unified metadata strip
   const metaRows = [
     ...(spec.metadata || []),
     { label: 'Generated', value: timestamp },
   ];
-  if (metaRows.length > 0) {
-    const metaString = sanitizePdfText(
-      metaRows.map((m) => `${m.label}: ${m.value}`).join('   |   ')
-    );
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8);
-    const metaLines: string[] = doc.splitTextToSize(metaString, contentWidth - 16);
-    const boxH = Math.max(22, metaLines.length * 11 + 10);
-    y = ensureSpace(boxH + 8, y);
+  y = drawPdfMetadataStrip(ctx, metaRows, y);
 
-    doc.setFillColor(248, 250, 252);
-    doc.setDrawColor(203, 213, 225);
-    doc.roundedRect(margin, y, contentWidth, boxH, 4, 4, 'FD');
-    doc.setTextColor(51, 65, 85);
-    doc.text(metaLines, margin + 8, y + 14);
-    y += boxH + 12;
-  }
-
-  // KPI summary grid (up to 4 cards per row)
+  // Unified KPI summary grid (up to 4 cards per row)
   if (spec.kpis && spec.kpis.length > 0) {
-    const cols = Math.min(4, Math.max(1, spec.kpis.length));
-    const gap = 8;
-    const cardW = (contentWidth - gap * (cols - 1)) / cols;
-    const cardH = 48;
-
-    for (let i = 0; i < spec.kpis.length; i += cols) {
-      y = ensureSpace(cardH + 10, y);
-      const chunk = spec.kpis.slice(i, i + cols);
-      chunk.forEach((kpi, idx) => {
-        const x = margin + idx * (cardW + gap);
-        doc.setFillColor(245, 244, 240);
-        doc.setDrawColor(203, 213, 225);
-        doc.roundedRect(x, y, cardW, cardH, 4, 4, 'FD');
-
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(7);
-        doc.setTextColor(82, 96, 117);
-        const lbl = doc.splitTextToSize(sanitizePdfText(kpi.label).toUpperCase(), cardW - 12)[0] || '';
-        doc.text(lbl, x + 7, y + 13);
-
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(11);
-        doc.setTextColor(15, 23, 42);
-        const val = doc.splitTextToSize(sanitizePdfText(kpi.value), cardW - 12)[0] || '';
-        doc.text(val, x + 7, y + 29);
-
-        if (kpi.subtext) {
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(7);
-          doc.setTextColor(100, 116, 139);
-          const sub = doc.splitTextToSize(sanitizePdfText(kpi.subtext), cardW - 12)[0] || '';
-          doc.text(sub, x + 7, y + 41);
-        }
-      });
-      y += cardH + 10;
-    }
-    y += 2;
+    y = drawPdfKpiGrid(ctx, spec.kpis, y);
   }
 
-  // Narrative Brief
+  // Unified narrative brief
   if (spec.narrative && spec.narrative.trim()) {
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    const narLines: string[] = doc.splitTextToSize(sanitizePdfText(spec.narrative), contentWidth - 16);
-    const boxH = narLines.length * 12 + 14;
-    y = ensureSpace(boxH + 8, y);
-
-    doc.setFillColor(248, 250, 252);
-    doc.setDrawColor(226, 232, 240);
-    doc.rect(margin, y, contentWidth, boxH, 'FD');
-    doc.setFillColor(5, 150, 105);
-    doc.rect(margin, y, 3, boxH, 'F');
-    doc.setTextColor(30, 41, 59);
-    doc.text(narLines, margin + 10, y + 14);
-    y += boxH + 12;
+    y = drawPdfNarrativeBox(ctx, spec.narrative, y);
   }
 
-  // Bullet Blocks
+  // Unified bullet blocks
   if (spec.bulletBlocks && spec.bulletBlocks.length > 0) {
     for (const block of spec.bulletBlocks) {
-      if (!block.items.length) continue;
-      y = ensureSpace(38, y);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10.5);
-      doc.setTextColor(15, 23, 42);
-      doc.text(sanitizePdfText(block.heading), margin, y);
-      y += 14;
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.5);
-      doc.setTextColor(51, 65, 85);
-      for (const item of block.items) {
-        const itemLines: string[] = doc.splitTextToSize(`- ${sanitizePdfText(item)}`, contentWidth - 10);
-        y = ensureSpace(itemLines.length * 11 + 4, y);
-        doc.text(itemLines, margin + 6, y);
-        y += itemLines.length * 11 + 3;
-      }
-      y += 8;
+      y = drawPdfBulletBlock(ctx, block, y);
     }
   }
 
-  // Structured AutoTables
+  // Structured AutoTables inheriting unified table theme
   for (const tbl of spec.tables) {
-    y = ensureSpace(64, y);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10.5);
-    doc.setTextColor(15, 23, 42);
-    doc.text(sanitizePdfText(tbl.heading), margin, y);
-    y += 12;
+    y = ensurePdfSpace(ctx, 64, y);
+    y = drawPdfSectionHeading(ctx, tbl.heading, y, 12);
 
     if (tbl.caption) {
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8);
-      doc.setTextColor(100, 116, 139);
+      doc.setFont(PDF_THEME.fonts.family, 'normal');
+      doc.setFontSize(PDF_THEME.fonts.caption);
+      doc.setTextColor(...PDF_THEME.colors.inkCaption);
       const capLines: string[] = doc.splitTextToSize(sanitizePdfText(tbl.caption), contentWidth);
       doc.text(capLines, margin, y);
       y += capLines.length * 10 + 4;
-    }
-
-    const colStyles: Record<number, { halign?: 'right' | 'left' }> = {};
-    for (const idx of tbl.rightAlignColumns || []) {
-      colStyles[idx] = { halign: 'right' };
     }
 
     const headRow = [tbl.columns.map((c) => sanitizePdfText(c))];
@@ -367,81 +270,24 @@ export async function buildTabularDossierPdfBytes(
 
     autoTable(doc, {
       startY: y,
-      margin: { left: margin, right: margin, bottom: 44 },
+      ...getPdfAutoTableTheme(accent, tbl.rightAlignColumns),
       head: headRow,
       body: bodyRows,
-      theme: 'grid',
-      showHead: 'everyPage',
-      styles: {
-        font: 'helvetica',
-        fontSize: 7.8,
-        cellPadding: 4.5,
-        textColor: [30, 41, 59],
-        lineColor: [226, 232, 240],
-        lineWidth: 0.5,
-        overflow: 'linebreak',
-      },
-      headStyles: {
-        fillColor: [15, 23, 42],
-        textColor: [255, 255, 255],
-        fontStyle: 'bold',
-        fontSize: 7.8,
-      },
-      alternateRowStyles: {
-        fillColor: [248, 250, 252],
-      },
-      columnStyles: colStyles,
     });
 
     y = ((doc as any).lastAutoTable?.finalY ?? y + 30) + 14;
   }
 
-  // Provenance & Citation Box
+  // Unified provenance & citation box
   const provLines: string[] = [];
   if (spec.sourceFilename) provLines.push(`Primary PDF Source: ${spec.sourceFilename}`);
   if (spec.sha256) provLines.push(`SHA-256 Digest: ${spec.sha256}`);
   if (spec.permalink) provLines.push(`Canonical Permalink: ${spec.permalink}`);
   if (spec.footnote) provLines.push(spec.footnote);
+  drawPdfProvenanceBox(ctx, provLines, y);
 
-  if (provLines.length > 0) {
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.6);
-    const wrapped = doc.splitTextToSize(sanitizePdfText(provLines.join('\n')), contentWidth - 16);
-    const pHeight = wrapped.length * 10 + 20;
-    y = ensureSpace(pHeight + 8, y);
-
-    doc.setFillColor(236, 253, 245);
-    doc.setDrawColor(167, 243, 208);
-    doc.roundedRect(margin, y, contentWidth, pHeight, 4, 4, 'FD');
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(7.8);
-    doc.setTextColor(4, 120, 87);
-    doc.text('SOURCE PROVENANCE & CITATION RECORD', margin + 8, y + 12);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
-    doc.setTextColor(6, 95, 70);
-    doc.text(wrapped, margin + 8, y + 23);
-  }
-
-  // Running Header & Footer Page X of Y
-  const pageCount = doc.getNumberOfPages();
-  for (let p = 1; p <= pageCount; p++) {
-    doc.setPage(p);
-    doc.setDrawColor(226, 232, 240);
-    doc.line(margin, pageHeight - 30, pageWidth - margin, pageHeight - 30);
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
-    doc.setTextColor(100, 116, 139);
-    doc.text(
-      sanitizePdfText(`BudgetLens Civic Fiscal Observatory | Generated ${timestamp}`),
-      margin,
-      pageHeight - 18
-    );
-    doc.text(`Page ${p} of ${pageCount}`, pageWidth - margin, pageHeight - 18, {
-      align: 'right',
-    });
-  }
+  // Unified running header (pages 2+) and footer (all pages)
+  drawPdfRunningChrome(ctx, spec.title);
 
   const buffer: ArrayBuffer = doc.output('arraybuffer');
   return new Uint8Array(buffer);
