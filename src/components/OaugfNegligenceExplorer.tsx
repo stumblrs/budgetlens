@@ -3,7 +3,6 @@ import { apiUrl, fetchDataset } from '../services/apiClient';
 import {
   Building2,
   Download,
-  ExternalLink,
   FileText,
   FileWarning,
   Repeat,
@@ -19,6 +18,7 @@ import {
 import {
   exportOaugfNegligenceDocx,
   exportOaugfNegligencePdf,
+  exportOaugfReportPdf,
 } from '../utils/documentExporter';
 import { buildCanonicalPermalink } from '../utils/urlState';
 import { ExpandableText } from './ExpandableText';
@@ -106,6 +106,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
   const [recoveryOnly, setRecoveryOnly] = useState(false);
   const [visibleCount, setVisibleCount] = useState(40);
   const [exporting, setExporting] = useState<'pdf' | 'docx' | null>(null);
+  const [generatingReportId, setGeneratingReportId] = useState<string | null>(null);
   const [ceptiData, setCeptiData] = useState<IcpcCeptiPayload | null>(null);
   const [icpcCases, setIcpcCases] = useState<IcpcCaseItem[]>([]);
   const [icpcLegalNotice, setIcpcLegalNotice] = useState<string>(
@@ -257,6 +258,57 @@ export const OaugfNegligenceExplorer: React.FC = () => {
       else await exportOaugfNegligenceDocx(spec);
     } finally {
       setExporting(null);
+    }
+  };
+
+  const handleGenerateReportPdf = async (doc: {
+    id: string;
+    title: string;
+    category: string;
+    years: number[];
+    publishedDate: string | null;
+    pageCount: number;
+    issueCount: number;
+    sourceUrl?: string;
+  }) => {
+    if (generatingReportId) return;
+    setGeneratingReportId(doc.id);
+    try {
+      let reportItems: OaugfAuditFindingSample[] = [];
+      let totalMatches = doc.issueCount;
+
+      const res = await fetch(
+        apiUrl(`/api/v1/forensics/oaugf?doc_id=${encodeURIComponent(doc.id)}&limit=200`)
+      )
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null);
+
+      if (res?.ok && Array.isArray(res.findings) && res.findings.length > 0) {
+        reportItems = res.findings;
+        if (typeof res.totalMatches === 'number' && res.totalMatches > 0) {
+          totalMatches = res.totalMatches;
+        }
+      } else {
+        reportItems = allIssues.filter(
+          (it) => it.docId === doc.id || it.docTitle === doc.title
+        );
+      }
+
+      await exportOaugfReportPdf({
+        docId: doc.id,
+        title: doc.title,
+        category: doc.category,
+        years: doc.years,
+        publishedDate: doc.publishedDate,
+        pageCount: doc.pageCount,
+        issueCount: doc.issueCount,
+        totalMatches,
+        sourceCitation: 'oaugf.ng (structured extract)',
+        items: reportItems,
+        permalink: buildCanonicalPermalink({ tab: 'oaugf' }),
+      });
+    } finally {
+      setGeneratingReportId(null);
     }
   };
 
@@ -581,15 +633,45 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                     <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>
                       {it.docTitle} · p.{it.page}
                     </div>
-                    {it.sourceUrl && (
-                      <a
-                        href={it.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.22rem', fontSize: '0.7rem', color: 'var(--banner-green-text)', fontWeight: 600, marginTop: '0.2rem' }}
+                    {(it.docId || it.docTitle) && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const docMeta = payload?.documents?.find(
+                            (d) => (it.docId && d.id === it.docId) || d.title === it.docTitle
+                          );
+                          handleGenerateReportPdf(
+                            docMeta || {
+                              id: it.docId || it.docTitle,
+                              title: it.docTitle,
+                              category: it.category,
+                              years: it.year ? [it.year] : [],
+                              publishedDate: null,
+                              pageCount: it.page || 0,
+                              issueCount: 1,
+                            }
+                          );
+                        }}
+                        disabled={generatingReportId !== null}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.24rem',
+                          fontSize: '0.7rem',
+                          color: 'var(--banner-green-text)',
+                          fontWeight: 600,
+                          marginTop: '0.25rem',
+                          background: 'none',
+                          border: 'none',
+                          padding: 0,
+                          cursor: generatingReportId ? 'wait' : 'pointer',
+                        }}
                       >
-                        Official OAuGF PDF <ExternalLink size={10} />
-                      </a>
+                        <FileText size={11} />
+                        {generatingReportId && generatingReportId === (it.docId || it.docTitle)
+                          ? 'Generating...'
+                          : 'Report PDF'}
+                      </button>
                     )}
                   </div>
                 </div>
@@ -736,16 +818,30 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                   <FileWarning size={14} color="#b45309" style={{ flexShrink: 0, marginTop: '0.15rem' }} />
                   <span>{d.title}</span>
                 </div>
-                {d.sourceUrl && (
-                  <a
-                    href={d.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.72rem', color: 'var(--banner-green-text)', fontWeight: 600 }}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginTop: 'auto', paddingTop: '0.25rem' }}>
+                  <button
+                    type="button"
+                    onClick={() => handleGenerateReportPdf(d)}
+                    disabled={generatingReportId !== null}
+                    className="editorial-btn"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.32rem',
+                      fontSize: '0.72rem',
+                      color: 'var(--banner-green-text)',
+                      fontWeight: 600,
+                      padding: '0.28rem 0.6rem',
+                      cursor: generatingReportId ? 'wait' : 'pointer',
+                    }}
                   >
-                    Official OAuGF Source <ExternalLink size={11} />
-                  </a>
-                )}
+                    <FileText size={12} />
+                    {generatingReportId === d.id ? 'Generating PDF...' : 'Generate Report PDF'}
+                  </button>
+                  <span className="font-mono" style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>
+                    Extracted brief · oaugf.ng
+                  </span>
+                </div>
               </div>
             ))}
             </div>

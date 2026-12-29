@@ -283,12 +283,17 @@ mdasAndForensicsRouter.get('/forensics/:pillar', async (c) => {
   }
 
   if (pillar === 'oaugf') {
+    const docId = (c.req.query('doc_id') || '').trim();
     const yearRaw = c.req.query('year');
     const mda = (c.req.query('mda') || '').trim();
     const category = (c.req.query('category') || '').trim();
 
     const clauses: string[] = [];
     const params: unknown[] = [];
+    if (docId) {
+      clauses.push('doc_id = ?');
+      params.push(docId);
+    }
     if (yearRaw) {
       const yr = Number.parseInt(yearRaw, 10);
       if (Number.isFinite(yr)) {

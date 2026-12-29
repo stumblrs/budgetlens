@@ -4151,6 +4151,197 @@ export async function exportOaugfNegligenceDocx(
   return triggerVerifiedDocumentDownload(bytes, 'BudgetLens_OAuGF_Audit_Negligence_Dossier', 'docx');
 }
 
+export interface OaugfReportExportInput {
+  docId: string;
+  title: string;
+  category: string;
+  years: number[];
+  publishedDate: string | null;
+  pageCount: number;
+  issueCount: number;
+  totalMatches?: number;
+  sourceCitation?: string;
+  items: Array<{
+    heading: string;
+    category: string;
+    mdaName?: string | null;
+    year: number | null;
+    page: number;
+    amountNaira: number;
+    repeatNeglect?: boolean;
+    recoveryRequired?: boolean;
+    recommendation?: string;
+    excerpt?: string;
+  }>;
+  permalink?: string;
+}
+
+function buildOaugfReportSpec(input: OaugfReportExportInput): TabularDossierSpec {
+  const items = input.items || [];
+  const totalFlagged = items.reduce((sum, it) => sum + (it.amountNaira > 0 ? it.amountNaira : 0), 0);
+  const repeatCount = items.filter((it) => it.repeatNeglect).length;
+  const recoveryCount = items.filter((it) => it.recoveryRequired).length;
+  const totalAvailable = input.totalMatches && input.totalMatches > 0 ? input.totalMatches : input.issueCount;
+
+  const catTotals = new Map<string, { count: number; amount: number }>();
+  const mdaTotals = new Map<string, { count: number; amount: number; repeats: number }>();
+  for (const it of items) {
+    const cat = it.category || 'Uncategorized';
+    const cEntry = catTotals.get(cat) || { count: 0, amount: 0 };
+    cEntry.count += 1;
+    if (it.amountNaira > 0) cEntry.amount += it.amountNaira;
+    catTotals.set(cat, cEntry);
+
+    const mda = cleanEntityDisplayName(it.mdaName || 'Consolidated / Cross-MDA') || 'Consolidated / Cross-MDA';
+    const mEntry = mdaTotals.get(mda) || { count: 0, amount: 0, repeats: 0 };
+    mEntry.count += 1;
+    if (it.amountNaira > 0) mEntry.amount += it.amountNaira;
+    if (it.repeatNeglect) mEntry.repeats += 1;
+    mdaTotals.set(mda, mEntry);
+  }
+
+  const categoryRows = Array.from(catTotals.entries())
+    .sort((a, b) => b[1].count - a[1].count || b[1].amount - a[1].amount)
+    .map(([cat, stats]) => [
+      cat,
+      stats.count.toLocaleString('en-US'),
+      stats.amount > 0 ? formatNairaExact(stats.amount) : '-',
+    ]);
+
+  const mdaRows = Array.from(mdaTotals.entries())
+    .sort((a, b) => b[1].amount - a[1].amount || b[1].count - a[1].count)
+    .slice(0, 15)
+    .map(([mda, stats]) => [
+      mda.slice(0, 56),
+      stats.count.toLocaleString('en-US'),
+      stats.repeats.toLocaleString('en-US'),
+      stats.amount > 0 ? formatNairaExact(stats.amount) : '-',
+    ]);
+
+  const sortedFindings = [...items].sort(
+    (a, b) => (a.page || 0) - (b.page || 0) || (b.amountNaira || 0) - (a.amountNaira || 0)
+  );
+
+  const yearsLabel =
+    input.years && input.years.length > 0
+      ? input.years.length === 1
+        ? String(input.years[0])
+        : `${input.years[0]}-${input.years[input.years.length - 1]}`
+      : 'N/A';
+
+  const tables: ExportSectionTable[] = [];
+  if (categoryRows.length > 0) {
+    tables.push({
+      heading: 'Finding Categories Summary (Extracted Sample)',
+      columns: ['Audit Category', 'Findings', 'Referenced Amount (NGN)'],
+      rows: categoryRows,
+      rightAlignColumns: [1, 2],
+    });
+  }
+  if (mdaRows.length > 0) {
+    tables.push({
+      heading: 'Top Affected MDAs & Entities (Up to 15)',
+      columns: ['MDA / Entity', 'Findings', 'Repeat Queries', 'Referenced Amount (NGN)'],
+      rows: mdaRows,
+      rightAlignColumns: [1, 2, 3],
+    });
+  }
+  tables.push({
+    heading: `Extracted Audit Findings & Recommendations${
+      totalAvailable > items.length
+        ? ` (Showing ${items.length} of ${totalAvailable.toLocaleString('en-US')} indexed findings)`
+        : ''
+    }`,
+    columns: ['Page', 'MDA / Entity', 'Category', 'Audit Finding & Recommendation', 'Amount (NGN)', 'Flags'],
+    rows:
+      sortedFindings.length > 0
+        ? sortedFindings.map((it) => {
+            const parts = [it.heading];
+            if (it.excerpt && it.excerpt.trim() && it.excerpt.trim() !== it.heading.trim()) {
+              parts.push(it.excerpt.trim().slice(0, 140));
+            }
+            if (it.recommendation && it.recommendation.trim()) {
+              parts.push(`Rec: ${it.recommendation.trim().slice(0, 110)}`);
+            }
+            return [
+              `p.${it.page}`,
+              (cleanEntityDisplayName(it.mdaName || 'Consolidated / Cross-MDA') || 'Consolidated / Cross-MDA').slice(0, 36),
+              it.category,
+              parts.join(' | ').slice(0, 260),
+              it.amountNaira > 0 ? formatNairaExact(it.amountNaira) : '-',
+              [it.repeatNeglect ? 'REPEAT' : '', it.recoveryRequired ? 'RECOVER/REFUND' : '']
+                .filter(Boolean)
+                .join(', ') || 'AUDIT QUERY',
+            ];
+          })
+        : [['-', '-', '-', 'No individual audit findings were parsed for this report.', '-', '-']],
+    rightAlignColumns: [4],
+  });
+
+  return {
+    filenameBase: `BudgetLens_OAuGF_${sanitizeFilenameBase(input.title)}`,
+    eyebrow: 'OFFICE OF THE AUDITOR-GENERAL FOR THE FEDERATION (OAuGF) | EXTRACTED REPORT BRIEF',
+    title: input.title,
+    subtitle: `${input.category} | BudgetLens Structured Audit Extract (Generated from indexed findings, not raw PDF redistribution)`,
+    orientation: 'landscape',
+    metadata: [
+      { label: 'Category', value: input.category },
+      { label: 'Year(s)', value: yearsLabel },
+      { label: 'Source Pages', value: `${input.pageCount.toLocaleString('en-US')} pp.` },
+      { label: 'Published', value: input.publishedDate || 'OAuGF Archive' },
+      { label: 'Source Ref', value: input.sourceCitation || 'oaugf.ng' },
+    ],
+    kpis: [
+      {
+        label: 'Indexed Audit Issues',
+        value: totalAvailable.toLocaleString('en-US'),
+        subtext: items.length < totalAvailable ? `${items.length} included in this brief` : 'Full parsed set included',
+      },
+      {
+        label: 'Referenced Amount',
+        value: totalFlagged > 0 ? formatNairaCompact(totalFlagged) : 'Not quantified',
+        subtext: 'Across included findings',
+      },
+      {
+        label: 'Repeat / Ignored',
+        value: repeatCount.toLocaleString('en-US'),
+        subtext: 'Prior queries recurring',
+      },
+      {
+        label: 'Recovery / Surcharge',
+        value: recoveryCount.toLocaleString('en-US'),
+        subtext: 'Refund or sanction directives',
+      },
+    ],
+    narrative:
+      `Structured audit brief compiled by BudgetLens from extracted records of "${input.title}" (${input.pageCount.toLocaleString('en-US')} original pages). ` +
+      (totalAvailable > items.length
+        ? `This brief includes the top ${items.length} of ${totalAvailable.toLocaleString('en-US')} parsed findings ordered by referenced amount, then sorted by source page.`
+        : `All ${items.length} parsed audit findings from this report are listed below sorted by source page.`),
+    tables,
+    permalink: input.permalink,
+    footnote:
+      `Compiled by BudgetLens from structured extracts of the official OAuGF report "${input.title}" (oaugf.ng). This document replaces raw PDF redistribution with searchable, page-cited civic summaries.`,
+  };
+}
+
+export async function buildOaugfReportPdfBytes(
+  input: OaugfReportExportInput
+): Promise<Uint8Array> {
+  return buildTabularDossierPdfBytes(buildOaugfReportSpec(input));
+}
+
+export async function exportOaugfReportPdf(
+  input: OaugfReportExportInput
+): Promise<string> {
+  const bytes = await buildOaugfReportPdfBytes(input);
+  return triggerVerifiedDocumentDownload(
+    bytes,
+    `BudgetLens_OAuGF_${sanitizeFilenameBase(input.title)}`,
+    'pdf'
+  );
+}
+
 export interface EvidenceEngineDossierExportInput {
   financialYear: number;
   modeLabel: string;
