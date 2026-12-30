@@ -547,20 +547,18 @@ export const GeoMapWidget: React.FC<Props> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '1.25rem',
+            padding: 0,
           }}
           onClick={() => setSelectedZoneName(null)}
         >
           <div
             style={{
-              width: '100%',
-              maxWidth: '760px',
-              maxHeight: '85vh',
+              width: '100vw',
+              height: '100dvh',
               overflowY: 'auto',
               backgroundColor: 'var(--card-bg)',
-              borderRadius: '12px',
-              border: '1px solid var(--border-subtle)',
-              boxShadow: '0 25px 50px -12px rgba(0,0,0,0.3)',
+              borderRadius: 0,
+              border: 'none',
             }}
             onClick={(e) => e.stopPropagation()}
           >

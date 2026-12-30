@@ -322,7 +322,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
         display: 'flex',
         alignItems: 'flex-start',
         justifyContent: 'center',
-        padding: '4.5rem 1rem 1rem',
+        padding: 0,
       }}
     >
       <div
@@ -332,15 +332,13 @@ export const UniversalSearchModal: React.FC<Props> = ({
         className="mobile-sheet-panel"
         onClick={(e) => e.stopPropagation()}
         style={{
-          width: '100%',
-          maxWidth: '720px',
-          maxHeight: '82dvh',
+          width: '100vw',
+          height: '100dvh',
           display: 'flex',
           flexDirection: 'column',
           backgroundColor: 'var(--card-bg)',
-          borderRadius: '14px',
-          boxShadow: '0 24px 60px rgba(9, 16, 23, 0.35)',
-          border: '1px solid var(--border-color)',
+          borderRadius: 0,
+          border: 'none',
           overflow: 'hidden',
         }}
       >

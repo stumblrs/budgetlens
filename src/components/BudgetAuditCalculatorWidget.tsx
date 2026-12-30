@@ -1312,19 +1312,20 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '1.25rem',
+            padding: 0,
           }}
           onClick={() => setActiveModalPillar(null)}
         >
           <div
             style={{
-              width: '100%',
-              maxWidth: '620px',
+              width: '100vw',
+              height: '100dvh',
               backgroundColor: 'var(--card-bg)',
-              borderRadius: '12px',
-              border: '1px solid var(--border-subtle)',
-              boxShadow: '0 25px 50px -12px rgba(0,0,0,0.3)',
-              overflow: 'hidden',
+              borderRadius: 0,
+              border: 'none',
+              display: 'flex',
+              flexDirection: 'column',
+              overflowY: 'auto',
             }}
             onClick={(e) => e.stopPropagation()}
           >

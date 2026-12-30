@@ -523,7 +523,7 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '1.25rem',
+        padding: 0,
       }}
       onClick={onClose}
     >
@@ -533,15 +533,13 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
         aria-label={`Evidence Record ${projectCode}`}
         className="mobile-sheet-panel"
         style={{
-          width: '100%',
-          maxWidth: '790px',
-          maxHeight: '90dvh',
+          width: '100vw',
+          height: '100dvh',
           display: 'flex',
           flexDirection: 'column',
           backgroundColor: 'var(--card-bg)',
-          borderRadius: '12px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.30)',
-          border: '1px solid var(--border-color)',
+          borderRadius: 0,
+          border: 'none',
           overflow: 'hidden',
         }}
         onClick={(e) => e.stopPropagation()}

@@ -142,7 +142,7 @@ export const ViewCitationModal: React.FC<ViewCitationModalProps> = ({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '1.25rem',
+        padding: 0,
       }}
     >
       <div
@@ -152,13 +152,13 @@ export const ViewCitationModal: React.FC<ViewCitationModalProps> = ({
         onClick={(e) => e.stopPropagation()}
         className="dossier-card mobile-sheet-panel"
         style={{
-          width: '100%',
-          maxWidth: '680px',
-          maxHeight: '90dvh',
+          width: '100vw',
+          height: '100dvh',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
-          boxShadow: 'var(--shadow-md)',
+          borderRadius: 0,
+          border: 'none',
         }}
       >
         <div className="mobile-sheet-handle" />

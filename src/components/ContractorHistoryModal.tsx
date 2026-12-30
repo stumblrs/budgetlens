@@ -309,18 +309,19 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '1rem',
+        padding: 0,
       }}
     >
       <div
         className="dossier-card mobile-sheet-panel"
         style={{
-          width: '100%',
-          maxWidth: '980px',
-          maxHeight: '90dvh',
+          width: '100vw',
+          height: '100dvh',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
+          borderRadius: 0,
+          border: 'none',
           backgroundColor: 'var(--card-bg)',
         }}
       >

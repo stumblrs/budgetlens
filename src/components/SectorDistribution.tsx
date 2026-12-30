@@ -1111,19 +1111,17 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '1rem',
+            padding: 0,
           }}
         >
           <div
             className="mobile-sheet-panel"
             onClick={(e) => e.stopPropagation()}
             style={{
-              width: '100%',
-              maxWidth: '940px',
-              maxHeight: '90dvh',
+              width: '100vw',
+              height: '100dvh',
               backgroundColor: 'var(--card-bg)',
-              borderRadius: '12px',
-              boxShadow: '0 24px 60px rgba(15, 23, 42, 0.35)',
+              borderRadius: 0,
               display: 'flex',
               flexDirection: 'column',
               overflow: 'hidden',

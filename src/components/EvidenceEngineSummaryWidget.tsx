@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Layers, ShieldAlert, SlidersHorizontal } from 'lucide-react';
+import { Layers, SlidersHorizontal } from 'lucide-react';
 import { getRulesSummary } from '../utils/ruleEngine';
 import type { YearEvidencePayload } from '../utils/evidenceEngineV3';
+import { FullPageOverlay } from './FullPageOverlay';
 
 interface EvidenceSummaryProps {
   totalExtracted?: number;
@@ -320,208 +321,112 @@ export const EvidenceEngineSummaryWidget: React.FC<EvidenceSummaryProps> = ({
         </button>
       </div>
 
-      {/* Active Rules Drawer Modal */}
+      {/* Active Rules Full-Page Registry */}
       {modalOpen && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.75)',
-            backdropFilter: 'blur(4px)',
-            zIndex: 1000,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '1.5rem',
-          }}
-          onClick={() => setModalOpen(false)}
+        <FullPageOverlay
+          eyebrow="Deterministic Transparency Rule Registry v3.0"
+          title={`All ${totalRulesCount} Active Forensic Rules (16 Domain + 6 Cross-Ledger)`}
+          subtitle="Click any rule to filter the Evidence Findings Ledger below."
+          onClose={() => setModalOpen(false)}
+          maxWidth="1160px"
+          zIndex={9100}
         >
-          <div
-            style={{
-              width: '100%',
-              maxWidth: '800px',
-              backgroundColor: 'var(--card-bg)',
-              borderRadius: '12px',
-              boxShadow: '0 25px 50px -12px rgba(0,0,0,0.3)',
-              border: '1px solid var(--border-subtle)',
-              overflow: 'hidden',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div
-              style={{
-                padding: '1.25rem 1.5rem',
-                backgroundColor: '#091017',
-                color: '#ffffff',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}
-            >
-              <div>
-                <span
-                  className="font-mono"
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+            {rulesSummary.map((r) => {
+              const stat = ruleStats.get(r.id);
+              const isCross = r.ledgerScope === 'CROSS_LEDGER';
+              return (
+                <div
+                  key={r.id}
+                  onClick={() => {
+                    onSelectRule?.(r.id);
+                    setModalOpen(false);
+                  }}
                   style={{
-                    fontSize: '0.68rem',
-                    backgroundColor: '#059669',
-                    color: '#ffffff',
-                    fontWeight: 700,
-                    padding: '0.15rem 0.5rem',
-                    borderRadius: '4px',
-                    display: 'inline-flex',
+                    padding: '0.9rem 1.1rem',
+                    backgroundColor: isCross ? 'var(--blue-bg)' : 'var(--card-bg)',
+                    border: isCross ? '1px solid var(--blue-border)' : '1px solid var(--border-subtle)',
+                    borderRadius: '10px',
+                    display: 'flex',
+                    justifyContent: 'space-between',
                     alignItems: 'center',
-                    gap: '0.3rem',
-                    marginBottom: '0.3rem',
+                    gap: '1rem',
+                    flexWrap: 'wrap',
+                    cursor: onSelectRule ? 'pointer' : 'default',
                   }}
                 >
-                  <ShieldAlert size={11} /> Deterministic Transparency Rule Registry v3.0
-                </span>
-                <h2 className="font-editorial" style={{ fontSize: '1.25rem', fontWeight: 600, color: '#ffffff', margin: 0 }}>
-                  All {totalRulesCount} Active Forensic Rules (16 Domain + 6 Cross-Ledger)
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setModalOpen(false)}
-                style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', fontSize: '1.2rem' }}
-              >
-                ✕
-              </button>
-            </div>
-
-            <div
-              style={{
-                padding: '1.25rem 1.5rem',
-                maxHeight: '62vh',
-                overflowY: 'auto',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.65rem',
-              }}
-            >
-              {rulesSummary.map((r) => {
-                const stat = ruleStats.get(r.id);
-                const isCross = r.ledgerScope === 'CROSS_LEDGER';
-                return (
-                  <div
-                    key={r.id}
-                    onClick={() => {
-                      onSelectRule?.(r.id);
-                      setModalOpen(false);
-                    }}
-                    style={{
-                      padding: '0.75rem 0.9rem',
-                      backgroundColor: isCross ? '#f8fafc' : 'var(--bg-canvas)',
-                      border: isCross ? '1px solid #bfdbfe' : '1px solid var(--border-subtle)',
-                      borderRadius: '8px',
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      cursor: onSelectRule ? 'pointer' : 'default',
-                    }}
-                  >
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.2rem', flexWrap: 'wrap' }}>
+                  <div style={{ flex: 1, minWidth: '240px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
+                      <span
+                        className="font-mono"
+                        style={{
+                          fontSize: '0.67rem',
+                          backgroundColor: 'var(--bg-secondary)',
+                          color: 'var(--text-primary)',
+                          border: '1px solid var(--border-subtle)',
+                          fontWeight: 700,
+                          padding: '0.12rem 0.45rem',
+                          borderRadius: '4px',
+                        }}
+                      >
+                        {r.id} (v{r.version})
+                      </span>
+                      <span
+                        style={{
+                          fontSize: '0.66rem',
+                          backgroundColor:
+                            r.severity === 'high' ? 'var(--badge-high-bg)' : r.severity === 'medium' ? 'var(--orange-bg)' : 'var(--bg-secondary)',
+                          color:
+                            r.severity === 'high' ? 'var(--badge-high-text)' : r.severity === 'medium' ? 'var(--badge-medium-text)' : 'var(--text-secondary)',
+                          fontWeight: 700,
+                          padding: '0.12rem 0.45rem',
+                          borderRadius: '4px',
+                          textTransform: 'capitalize',
+                        }}
+                      >
+                        {r.severity} Severity
+                      </span>
+                      {isCross && (
                         <span
                           className="font-mono"
                           style={{
-                            fontSize: '0.65rem',
-                            backgroundColor: '#e2e8f0',
-                            color: 'var(--text-primary)',
+                            fontSize: '0.64rem',
+                            backgroundColor: 'var(--card-bg)',
+                            color: 'var(--blue-primary)',
+                            border: '1px solid var(--blue-border)',
                             fontWeight: 700,
-                            padding: '0.1rem 0.4rem',
+                            padding: '0.12rem 0.45rem',
                             borderRadius: '4px',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.25rem',
                           }}
                         >
-                          {r.id} (v{r.version})
+                          <Layers size={10} /> CROSS-LEDGER FORENSIC RULE
                         </span>
-                        <span
-                          style={{
-                            fontSize: '0.65rem',
-                            backgroundColor:
-                              r.severity === 'high' ? '#fee2e2' : r.severity === 'medium' ? '#ffedd5' : '#f1f5f9',
-                            color:
-                              r.severity === 'high' ? '#dc2626' : r.severity === 'medium' ? '#d97706' : '#475569',
-                            fontWeight: 700,
-                            padding: '0.1rem 0.4rem',
-                            borderRadius: '4px',
-                            textTransform: 'capitalize',
-                          }}
-                        >
-                          {r.severity} Severity
-                        </span>
-                        {isCross && (
-                          <span
-                            className="font-mono"
-                            style={{
-                              fontSize: '0.63rem',
-                              backgroundColor: '#dbeafe',
-                              color: '#1e40af',
-                              fontWeight: 700,
-                              padding: '0.1rem 0.42rem',
-                              borderRadius: '4px',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '0.25rem',
-                            }}
-                          >
-                            <Layers size={10} /> CROSS-LEDGER FORENSIC RULE
-                          </span>
-                        )}
-                      </div>
-                      <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                        {r.name}
-                      </div>
-                      <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '0.1rem' }}>
-                        {r.description}
-                      </div>
+                      )}
                     </div>
-
-                    <div style={{ textAlign: 'right', flexShrink: 0, marginLeft: '1rem' }}>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--accent-primary)' }}>
-                        {stat ? `${stat.count.toLocaleString()} Items (${formatNairaShort(stat.totalAmount)})` : '0 Findings'}
-                      </div>
-                      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
-                        {r.category}
-                      </div>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                      {r.name}
+                    </div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.15rem', lineHeight: 1.45 }}>
+                      {r.description}
                     </div>
                   </div>
-                );
-              })}
-            </div>
 
-            <div
-              style={{
-                padding: '1rem 1.5rem',
-                backgroundColor: 'var(--bg-canvas)',
-                borderTop: '1px solid var(--border-subtle)',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}
-            >
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                Click any rule to filter the Evidence Findings Ledger below.
-              </span>
-              <button
-                type="button"
-                onClick={() => setModalOpen(false)}
-                style={{
-                  backgroundColor: '#091017',
-                  color: '#ffffff',
-                  border: 'none',
-                  borderRadius: '6px',
-                  padding: '0.45rem 0.9rem',
-                  fontSize: '0.8rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                }}
-              >
-                Close
-              </button>
-            </div>
+                  <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                    <div className="font-mono tabular-nums" style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--accent-primary)' }}>
+                      {stat ? `${stat.count.toLocaleString()} Items (${formatNairaShort(stat.totalAmount)})` : '0 Findings'}
+                    </div>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                      {r.category}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        </div>
+        </FullPageOverlay>
       )}
     </div>
   );

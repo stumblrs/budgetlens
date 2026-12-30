@@ -117,7 +117,7 @@ export const PlainEnglishGuideModal: React.FC<PlainEnglishGuideModalProps> = ({ 
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '1rem',
+        padding: 0,
       }}
     >
       <div
@@ -127,13 +127,11 @@ export const PlainEnglishGuideModal: React.FC<PlainEnglishGuideModalProps> = ({ 
         aria-label="Plain-English Observatory Guide"
         className="mobile-sheet-panel"
         style={{
-          width: '100%',
-          maxWidth: '780px',
-          maxHeight: '88dvh',
+          width: '100vw',
+          height: '100dvh',
           backgroundColor: 'var(--card-bg)',
-          borderRadius: '12px',
-          border: '1px solid var(--border-color)',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.3)',
+          borderRadius: 0,
+          border: 'none',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
