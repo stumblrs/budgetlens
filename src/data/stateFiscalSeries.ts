@@ -160,7 +160,7 @@ export const STATE_FISCAL_SERIES: Record<StateFiscalMetricKey, StateFiscalDatase
   igr: {
     label: 'Internally Generated Revenue (IGR)',
     sourceLabel: 'NBS / JTB State IGR (2008–2025 · 18 consecutive years, zero gaps)',
-    note: 'Annual State IGR in ₦ Billions. 2008–2010 from NBS/JTB 2008–2017 workbook; 2011–2015 from official NBS/JTB PDF (all 36 states, exact p.38 totals); Final 2016 & 2017 from NBS/JTB Excel (36/36 states); 2018 annualized (H1 Q1+Q2 × 2, 36 states + FCT); 2019–2025 from IGR_DATA_2019_2025.xlsx (36 states + FCT, cross-checked vs. Agora Policy/NBS 2024 summary).',
+    note: 'Annual State IGR in ₦ Billions. 2008–2010 from NBS/JTB 2008–2017 workbook (2008 FCT ₦9.1B backfilled from CBN Annual Report 2008 Table 25); 2011–2015 from official NBS/JTB PDF (all 36 states, exact p.38 totals); Final 2016 & 2017 from NBS/JTB Excel (36/36 states); 2018 annualized (H1 Q1+Q2 × 2, 36 states + FCT); 2019–2025 from IGR_DATA_2019_2025.xlsx (36 states + FCT, cross-checked vs. Agora Policy/NBS 2024 summary).',
     rows: [
       {
         year: 2008,
@@ -201,6 +201,7 @@ export const STATE_FISCAL_SERIES: Record<StateFiscalMetricKey, StateFiscalDatase
           'Taraba': 1.509,
           'Yobe': 1.222,
           'Zamfara': 1.337,
+          'FCT': 9.1,
         },
       },
       {
