@@ -263,7 +263,7 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
                   gap: '0.25rem',
                   padding: '0.45rem 0.6rem',
                   backgroundColor: 'var(--bg-secondary)',
-                  border: '1px solid #f1f5f9',
+                  border: '1px solid var(--border-row)',
                   borderRadius: '6px',
                   cursor: 'pointer',
                   transition: 'background 0.15s ease'
@@ -271,7 +271,7 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.775rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', minWidth: 0, flex: 1 }}>
-                    <span style={{ fontSize: '0.65rem', fontWeight: 700, backgroundColor: '#e2e8f0', color: 'var(--text-primary)', padding: '0.1rem 0.35rem', borderRadius: '4px', flexShrink: 0 }}>
+                    <span style={{ fontSize: '0.65rem', fontWeight: 700, backgroundColor: 'var(--badge-neutral-bg)', color: 'var(--text-primary)', padding: '0.1rem 0.35rem', borderRadius: '4px', flexShrink: 0 }}>
                       #{m.rank}
                     </span>
                     <span style={{ color: 'var(--text-primary)', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -313,7 +313,7 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
                 </div>
 
                 {/* Progress Bar */}
-                <div style={{ width: '100%', height: '5px', backgroundColor: '#e2e8f0', borderRadius: '3px', overflow: 'hidden', marginTop: '0.15rem' }}>
+                <div style={{ width: '100%', height: '5px', backgroundColor: 'var(--badge-neutral-bg)', borderRadius: '3px', overflow: 'hidden', marginTop: '0.15rem' }}>
                   <div style={{ width: `${m.relativePct}%`, height: '100%', backgroundColor: '#10b981', borderRadius: '3px' }} />
                 </div>
               </div>
@@ -323,7 +323,7 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
       </div>
 
       {/* 4. Actions Footer */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.65rem', borderTop: '1px solid #f1f5f9', marginTop: '0.75rem', fontSize: '0.725rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.65rem', borderTop: '1px solid var(--border-row)', marginTop: '0.75rem', fontSize: '0.725rem' }}>
         <button
           onClick={handleCopySummary}
           style={{ backgroundColor: 'transparent', border: 'none', color: '#10b981', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.2rem' }}
@@ -433,9 +433,9 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
                             fontWeight: 700,
                             padding: '0.1rem 0.35rem',
                             borderRadius: '4px',
-                            backgroundColor: pv === null ? '#ffffff' : pg.bg,
+                            backgroundColor: pv === null ? 'var(--card-bg)' : pg.bg,
                             color: pv === null ? '#94a3b8' : pg.color,
-                            border: `1px solid ${pv === null ? '#e2e8f0' : pg.border}`,
+                            border: `1px solid ${pv === null ? 'var(--border-color)' : pg.border}`,
                           }}
                         >
                           {shortLbl}: {pv !== null && pv !== undefined ? pv.toFixed(0) : 'N/A'}
@@ -459,7 +459,7 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                 {mdaProjects.map((p, idx) => (
-                  <div key={idx} style={{ padding: '0.35rem 0.5rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid #f1f5f9', borderRadius: '4px', fontSize: '0.7rem' }}>
+                  <div key={idx} style={{ padding: '0.35rem 0.5rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-row)', borderRadius: '4px', fontSize: '0.7rem' }}>
                     <div style={{ fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.35 }}>
                       <ExpandableText text={p.projectName} maxChars={130} />
                     </div>

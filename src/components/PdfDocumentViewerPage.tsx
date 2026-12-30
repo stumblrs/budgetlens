@@ -509,7 +509,7 @@ export const PdfDocumentViewerPage: React.FC<PdfDocumentViewerPageProps> = ({
                                 ref={hit ? highlightedRef : undefined}
                                 style={{
                                   borderBottom: '1px solid var(--border-color)',
-                                  backgroundColor: hit ? '#ecfdf5' : undefined,
+                                  backgroundColor: hit ? 'var(--emerald-bg)' : undefined,
                                   outline: hit ? '2px solid #10b981' : undefined,
                                 }}
                               >

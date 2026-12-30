@@ -280,7 +280,7 @@ export const Topbar: React.FC<TopbarProps> = ({
                 fontWeight: 700,
                 padding: '0.06rem 0.36rem',
                 borderRadius: '999px',
-                backgroundColor: casebookMetrics.totalPins > 0 ? '#059669' : '#e2e8f0',
+                backgroundColor: casebookMetrics.totalPins > 0 ? '#059669' : 'var(--badge-neutral-bg)',
                 color: casebookMetrics.totalPins > 0 ? '#ffffff' : '#475569',
               }}
             >
@@ -448,7 +448,7 @@ export const Topbar: React.FC<TopbarProps> = ({
                         padding: '0.48rem 0.62rem',
                         borderRadius: '6px',
                         border: active ? '1px solid #059669' : '1px solid var(--border-subtle)',
-                        backgroundColor: active ? '#ecfdf5' : '#faf9f6',
+                        backgroundColor: active ? 'var(--emerald-bg)' : 'var(--bg-secondary)',
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
@@ -513,7 +513,7 @@ export const Topbar: React.FC<TopbarProps> = ({
                         padding: '0.42rem 0.25rem',
                         borderRadius: '6px',
                         border: active ? '1px solid #059669' : '1px solid var(--border-subtle)',
-                        backgroundColor: active ? '#091017' : '#ffffff',
+                        backgroundColor: active ? '#091017' : 'var(--card-bg)',
                         color: active ? '#ffffff' : 'var(--text-primary)',
                         fontSize: '0.73rem',
                         fontWeight: active ? 700 : 500,

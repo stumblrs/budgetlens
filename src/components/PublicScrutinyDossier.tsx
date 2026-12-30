@@ -1222,8 +1222,8 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                                   fontWeight: 700,
                                   padding: '0.08rem 0.36rem',
                                   borderRadius: '4px',
-                                  backgroundColor: lc.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? '#fef2f2' : '#fffbeb',
-                                  color: lc.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? '#b91c1c' : '#b45309',
+                                  backgroundColor: lc.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)',
+                                  color: lc.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? 'var(--badge-high-text)' : 'var(--badge-medium-text)',
                                   border:
                                     lc.paidOnPaperTier === 'DIRECT_PROJECT_PAID'
                                       ? '1px solid #fecaca'
@@ -1305,7 +1305,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                       </div>
                     </td>
                     {showUnitCol && (
-                      <td className="font-mono tabular-nums" style={{ padding: '0.6rem 0.65rem', textAlign: 'right', fontWeight: 600, color: it.impliedUnitCostNaira ? '#b91c1c' : 'var(--text-muted)' }}>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.6rem 0.65rem', textAlign: 'right', fontWeight: 600, color: it.impliedUnitCostNaira ? 'var(--badge-high-text)' : 'var(--text-muted)' }}>
                         {it.impliedUnitCostNaira
                           ? `${currencyView === 'usd' ? fmtUsd(it.impliedUnitCostNaira / (it.fxRate || 1)) : fmtNaira(it.impliedUnitCostNaira)} (${it.unitCount})`
                           : '—'}
@@ -1455,7 +1455,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
               textAlign: 'left',
               padding: '0.85rem 0.95rem',
               borderRadius: '10px',
-              backgroundColor: selectedPresident === 'ALL' ? '#091017' : '#ffffff',
+              backgroundColor: selectedPresident === 'ALL' ? '#091017' : 'var(--card-bg)',
               color: selectedPresident === 'ALL' ? '#ffffff' : 'var(--text-dark)',
               border: selectedPresident === 'ALL' ? '1.5px solid #10b981' : '1px solid var(--card-border)',
               display: 'flex',
@@ -1504,7 +1504,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                   textAlign: 'left',
                   padding: '0.85rem 0.95rem',
                   borderRadius: '10px',
-                  backgroundColor: active ? '#091017' : '#ffffff',
+                  backgroundColor: active ? '#091017' : 'var(--card-bg)',
                   color: active ? '#ffffff' : 'var(--text-dark)',
                   border: active ? `2px solid ${accent}` : '1px solid var(--card-border)',
                   display: 'flex',
@@ -1544,7 +1544,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
 
                 <div className="font-mono" style={{ fontSize: '0.64rem', opacity: 0.86, display: 'flex', flexDirection: 'column', gap: '0.12rem' }}>
                   <span>FX {p.fxRangeLabel} · MW {p.minWageRangeLabel}</span>
-                  <span style={{ color: active ? '#fcd34d' : '#b45309', fontWeight: 600 }}>
+                  <span style={{ color: active ? '#fcd34d' : 'var(--badge-medium-text)', fontWeight: 600 }}>
                     OAuGF: {oaIssues.toLocaleString()} queries{oaRepeat > 0 ? ` (${oaRepeat} repeat)` : ''}
                     {lpCycles > 0 ? ` · Pad: +${fmtNaira(lpInsNaira)}` : ''}
                   </span>
@@ -1581,8 +1581,8 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                 padding: '0.28rem 0.62rem',
                 borderRadius: '6px',
                 border: '1px solid #059669',
-                backgroundColor: activePillar === 'oaugfAndCrossLedger' ? '#059669' : '#ecfdf5',
-                color: activePillar === 'oaugfAndCrossLedger' ? '#ffffff' : '#065f46',
+                backgroundColor: activePillar === 'oaugfAndCrossLedger' ? '#059669' : 'var(--emerald-bg)',
+                color: activePillar === 'oaugfAndCrossLedger' ? '#ffffff' : 'var(--banner-green-text)',
                 fontSize: '0.69rem',
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -1642,7 +1642,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
               <div className="font-mono tabular-nums" style={{ fontSize: '0.96rem', fontWeight: 700, color: 'var(--badge-high-text)', marginTop: '0.15rem' }}>
                 ₦1.49T Personal Accts · ₦2.44T Opaque Cash
               </div>
-              <div style={{ fontSize: '0.69rem', color: '#7f1d1d', marginTop: '0.1rem' }}>
+              <div style={{ fontSize: '0.69rem', color: 'var(--badge-high-text)', marginTop: '0.1rem' }}>
                 Plus <strong>{(crossTotals?.billActInsertionsCount ?? 115658).toLocaleString()}</strong> Bill&rarr;Act insertions ({crossTotals?.billActCyclesCount ?? 7} cycles) &amp; <strong>₦1.31T</strong> non-competitive procurement awards.
               </div>
             </div>
@@ -1681,7 +1681,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                     return (
                       <>
                         {' '}· BIR Mean Capital Exec: <strong>{ac.avgCapitalPerformancePct !== null ? `${ac.avgCapitalPerformancePct.toFixed(1)}%` : 'N/A'}</strong> ·
-                        Debt Service Exec: <strong style={{ color: (ac.avgDebtServicePerformancePct || 0) > 100 ? '#b91c1c' : undefined }}>
+                        Debt Service Exec: <strong style={{ color: (ac.avgDebtServicePerformancePct || 0) > 100 ? 'var(--badge-high-text)' : undefined }}>
                           {ac.avgDebtServicePerformancePct !== null ? `${ac.avgDebtServicePerformancePct.toFixed(1)}%` : 'N/A'} ({ac.debtServiceOverrunYears} overrun yrs)
                         </strong>
                       </>
@@ -1901,7 +1901,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                     style={{
                       borderBottom: '1px solid var(--card-border)',
                       cursor: 'pointer',
-                      backgroundColor: isSel ? '#ecfdf5' : undefined,
+                      backgroundColor: isSel ? 'var(--emerald-bg)' : undefined,
                     }}
                   >
                     <td style={{ padding: '0.55rem 0.6rem', fontWeight: 700, color: 'var(--text-dark)' }}>
@@ -1941,7 +1941,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                     <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'right', fontSize: '0.71rem', color: lp && lp.cyclesCount > 0 ? '#7e22ce' : '#94a3b8', fontWeight: lp && lp.cyclesCount > 0 ? 700 : 500 }}>
                       {lp && lp.cyclesCount > 0 ? `+${fmtNaira(lp.insertionsTotalNaira)} (${lp.cyclesCount}y)` : 'Pre-2017'}
                     </td>
-                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'right', fontSize: '0.72rem', color: isPreBir ? '#94a3b8' : '#047857', fontWeight: isPreBir ? 500 : 700 }}>
+                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.6rem', textAlign: 'right', fontSize: '0.72rem', color: isPreBir ? '#94a3b8' : 'var(--banner-green-text)', fontWeight: isPreBir ? 500 : 700 }}>
                       {isPreBir
                         ? 'N/A (Pre-2009)'
                         : ac.avgCapitalPerformancePct !== null
@@ -1954,7 +1954,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                         padding: '0.55rem 0.6rem',
                         textAlign: 'right',
                         fontSize: '0.72rem',
-                        color: isPreBir ? '#94a3b8' : (ac.avgDebtServicePerformancePct || 0) > 100 ? '#b91c1c' : '#0f172a',
+                        color: isPreBir ? '#94a3b8' : (ac.avgDebtServicePerformancePct || 0) > 100 ? 'var(--badge-high-text)' : '#0f172a',
                         fontWeight: isPreBir ? 500 : 700,
                       }}
                     >
@@ -1984,7 +1984,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                 padding: '0.32rem 0.65rem',
                 borderRadius: '6px',
                 border: '1px solid var(--card-border)',
-                backgroundColor: yearFilter === 'ALL' ? '#091017' : '#ffffff',
+                backgroundColor: yearFilter === 'ALL' ? '#091017' : 'var(--card-bg)',
                 color: yearFilter === 'ALL' ? '#ffffff' : 'var(--text-muted)',
                 fontSize: '0.73rem',
                 fontWeight: 700,
@@ -2003,7 +2003,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                   padding: '0.3rem 0.55rem',
                   borderRadius: '6px',
                   border: '1px solid var(--card-border)',
-                  backgroundColor: yearFilter === yr ? '#091017' : '#ffffff',
+                  backgroundColor: yearFilter === yr ? '#091017' : 'var(--card-bg)',
                   color: yearFilter === yr ? '#ffffff' : 'var(--text-muted)',
                   fontSize: '0.72rem',
                   fontWeight: 600,
@@ -2042,8 +2042,8 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
               padding: '0.38rem 0.72rem',
               borderRadius: '6px',
               border: paidOnPaperOnly ? '1px solid #b91c1c' : '1px solid var(--card-border)',
-              backgroundColor: paidOnPaperOnly ? '#fef2f2' : '#ffffff',
-              color: paidOnPaperOnly ? '#b91c1c' : 'var(--text-muted)',
+              backgroundColor: paidOnPaperOnly ? 'var(--badge-high-bg)' : 'var(--card-bg)',
+              color: paidOnPaperOnly ? 'var(--badge-high-text)' : 'var(--text-muted)',
               fontSize: '0.72rem',
               fontWeight: 700,
               cursor: 'pointer',
@@ -2072,8 +2072,8 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                   padding: '0.42rem 0.72rem',
                   borderRadius: '6px',
                   border: active ? '1px solid var(--emerald-primary)' : '1px solid var(--card-border)',
-                  backgroundColor: active ? '#ecfdf5' : '#ffffff',
-                  color: active ? '#065f46' : 'var(--text-muted)',
+                  backgroundColor: active ? 'var(--emerald-bg)' : 'var(--card-bg)',
+                  color: active ? 'var(--banner-green-text)' : 'var(--text-muted)',
                   fontSize: '0.75rem',
                   fontWeight: active ? 700 : 500,
                   cursor: 'pointer',
@@ -2081,7 +2081,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
               >
                 {t.icon}
                 <span>{t.label}</span>
-                <span className="font-mono tabular-nums" style={{ fontSize: '0.67rem', padding: '0.05rem 0.35rem', borderRadius: '4px', backgroundColor: active ? '#059669' : 'var(--card-subtle)', color: active ? '#ffffff' : 'var(--text-muted)' }}>
+                <span className="font-mono tabular-nums" style={{ fontSize: '0.67rem', padding: '0.05rem 0.35rem', borderRadius: '4px', backgroundColor: active ? '#059669' : 'var(--card-subtle)', color: active ? 'var(--card-bg)' : 'var(--text-muted)' }}>
                   {t.badge}
                 </span>
               </button>
@@ -2172,7 +2172,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                       borderRadius: '6px',
                       backgroundColor: 'var(--purple-bg)',
                       color: 'var(--purple-primary)',
-                      border: '1px solid #ddd6fe',
+                      border: '1px solid var(--purple-border)',
                       fontSize: '0.7rem',
                       fontWeight: 700,
                       textDecoration: 'none',
@@ -2252,7 +2252,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                             </div>
                           </td>
                           <td className="font-mono tabular-nums" style={{ padding: '0.6rem 0.65rem', textAlign: 'right' }}>
-                            <div style={{ fontWeight: 700, color: (oa?.repeatNeglectCount || 0) > 0 ? '#b91c1c' : 'var(--text-dark)' }}>
+                            <div style={{ fontWeight: 700, color: (oa?.repeatNeglectCount || 0) > 0 ? 'var(--badge-high-text)' : 'var(--text-dark)' }}>
                               {oa ? `${oa.repeatNeglectCount} repeat neglected` : '0'}
                             </div>
                             <div style={{ fontSize: '0.66rem', color: 'var(--banner-green-text)', fontWeight: 600 }}>
@@ -2277,7 +2277,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                             {ot && ot.totalDisbursedNaira > 0 ? (
                               <>
                                 <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{fmtNaira(ot.totalDisbursedNaira)}</div>
-                                <div style={{ fontSize: '0.66rem', color: (ot.avgDecemberRushRatio || 0) >= 2.5 ? '#b91c1c' : 'var(--text-muted)', fontWeight: 600 }}>
+                                <div style={{ fontSize: '0.66rem', color: (ot.avgDecemberRushRatio || 0) >= 2.5 ? 'var(--badge-high-text)' : 'var(--text-muted)', fontWeight: 600 }}>
                                   Dec: {fmtNaira(ot.decemberNaira)} ({ot.avgDecemberRushRatio ? `${ot.avgDecemberRushRatio}x rush` : 'N/A'})
                                 </div>
                               </>
@@ -2421,7 +2421,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                             </div>
                           </td>
                           <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.65rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
-                            <div style={{ fontWeight: 700, color: f.amountNaira > 0 ? '#b45309' : 'var(--text-muted)' }}>
+                            <div style={{ fontWeight: 700, color: f.amountNaira > 0 ? 'var(--badge-medium-text)' : 'var(--text-muted)' }}>
                               {f.amountNaira > 0 ? fmtPrimary(f.amountNaira, f.amountUsd) : 'Non-Monetary / Control'}
                             </div>
                             {f.amountNaira > 0 && (
@@ -2504,7 +2504,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                     padding: '0.35rem 0.7rem',
                     borderRadius: '6px',
                     border: '1px solid var(--card-border)',
-                    backgroundColor: dupScope === 'crossYear' ? '#091017' : '#ffffff',
+                    backgroundColor: dupScope === 'crossYear' ? '#091017' : 'var(--card-bg)',
                     color: dupScope === 'crossYear' ? '#ffffff' : 'var(--text-muted)',
                     fontSize: '0.74rem',
                     fontWeight: 600,
@@ -2520,7 +2520,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                     padding: '0.35rem 0.7rem',
                     borderRadius: '6px',
                     border: '1px solid var(--card-border)',
-                    backgroundColor: dupScope === 'withinYear' ? '#091017' : '#ffffff',
+                    backgroundColor: dupScope === 'withinYear' ? '#091017' : 'var(--card-bg)',
                     color: dupScope === 'withinYear' ? '#ffffff' : 'var(--text-muted)',
                     fontSize: '0.74rem',
                     fontWeight: 600,
@@ -2569,7 +2569,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                       style={{
                         width: '100%',
                         padding: '0.8rem 1rem',
-                        backgroundColor: open ? 'var(--card-subtle)' : '#ffffff',
+                        backgroundColor: open ? 'var(--card-subtle)' : 'var(--card-bg)',
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
@@ -2666,7 +2666,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                       style={{
                         width: '100%',
                         padding: '0.8rem 1rem',
-                        backgroundColor: open ? 'var(--card-subtle)' : '#ffffff',
+                        backgroundColor: open ? 'var(--card-subtle)' : 'var(--card-bg)',
                         border: 'none',
                         display: 'flex',
                         justifyContent: 'space-between',

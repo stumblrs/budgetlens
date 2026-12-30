@@ -306,10 +306,10 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
           style={{
             padding: '0.45rem 0.7rem',
             borderRadius: '6px',
-            backgroundColor: colorMode === 'contracted' ? '#eff6ff' : '#f5f3ff',
-            border: `1px solid ${colorMode === 'contracted' ? '#bfdbfe' : '#ddd6fe'}`,
+            backgroundColor: colorMode === 'contracted' ? 'var(--blue-bg)' : 'var(--purple-bg)',
+            border: `1px solid ${colorMode === 'contracted' ? 'var(--blue-border)' : '#ddd6fe'}`,
             fontSize: '0.7rem',
-            color: colorMode === 'contracted' ? '#1e3a8a' : '#4c1d95',
+            color: colorMode === 'contracted' ? 'var(--blue-text)' : '#4c1d95',
             display: 'flex',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
@@ -524,8 +524,8 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
                     fontWeight: 700,
                     padding: '0.24rem 0.6rem',
                     borderRadius: '6px',
-                    backgroundColor: activeState.anomalyScore === 'High' ? '#fef2f2' : activeState.anomalyScore === 'Medium' ? '#fffbeb' : '#ecfdf5',
-                    color: activeState.anomalyScore === 'High' ? '#b91c1c' : activeState.anomalyScore === 'Medium' ? '#b45309' : '#059669',
+                    backgroundColor: activeState.anomalyScore === 'High' ? 'var(--badge-high-bg)' : activeState.anomalyScore === 'Medium' ? 'var(--badge-medium-bg)' : 'var(--emerald-bg)',
+                    color: activeState.anomalyScore === 'High' ? 'var(--badge-high-text)' : activeState.anomalyScore === 'Medium' ? 'var(--badge-medium-text)' : '#059669',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '0.25rem',
@@ -545,13 +545,13 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
                 </div>
                 <div style={{ backgroundColor: 'var(--bg-canvas)', padding: '0.55rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-subtle)' }}>
                   <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>Flagged / Total Items</div>
-                  <div className="font-mono tabular-nums" style={{ fontSize: '0.9rem', fontWeight: 700, color: activeState.flaggedCount > 0 ? '#b91c1c' : '#059669' }}>
+                  <div className="font-mono tabular-nums" style={{ fontSize: '0.9rem', fontWeight: 700, color: activeState.flaggedCount > 0 ? 'var(--badge-high-text)' : '#059669' }}>
                     {activeState.flaggedCount} / {activeState.projectCount}
                   </div>
                 </div>
                 <div style={{ backgroundColor: 'var(--bg-canvas)', padding: '0.55rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-subtle)' }}>
                   <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>YoY Change</div>
-                  <div className="font-mono tabular-nums" style={{ fontSize: '0.9rem', fontWeight: 700, color: activeState.yoyDeltaPct === null ? 'var(--text-muted)' : activeState.yoyDeltaPct >= 0 ? '#059669' : '#b45309' }}>
+                  <div className="font-mono tabular-nums" style={{ fontSize: '0.9rem', fontWeight: 700, color: activeState.yoyDeltaPct === null ? 'var(--text-muted)' : activeState.yoyDeltaPct >= 0 ? '#059669' : 'var(--badge-medium-text)' }}>
                     {activeState.yoyDeltaPct !== null
                       ? `${activeState.yoyDeltaPct >= 0 ? '+' : ''}${activeState.yoyDeltaPct}%`
                       : `FY ${activeYear}`}
@@ -572,7 +572,7 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
                   <div style={{ fontSize: '0.63rem', color: 'var(--blue-primary)', fontWeight: 700 }}>
                     Contracted (NOCOPO · FY {activeYear})
                   </div>
-                  <div className="font-mono tabular-nums" style={{ fontSize: '0.88rem', fontWeight: 700, color: '#1e3a8a' }}>
+                  <div className="font-mono tabular-nums" style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--blue-text)' }}>
                     {fmtNaira(activeState.contractedNaira || 0)}{' '}
                     <span style={{ fontSize: '0.66rem', fontWeight: 500 }}>({activeState.contractedCount || 0})</span>
                   </div>
@@ -580,7 +580,7 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
                     2018–26: {fmtNaira(execSummary?.cumulativeByState?.[activeState.name]?.contractedNaira || 0)}
                   </div>
                 </div>
-                <div style={{ backgroundColor: 'var(--purple-bg)', border: '1px solid #ddd6fe', borderRadius: '6px', padding: '0.5rem 0.65rem' }}>
+                <div style={{ backgroundColor: 'var(--purple-bg)', border: '1px solid var(--purple-border)', borderRadius: '6px', padding: '0.5rem 0.65rem' }}>
                   <div style={{ fontSize: '0.63rem', color: 'var(--purple-primary)', fontWeight: 700 }}>
                     Disbursed (Treasury · FY {activeYear})
                   </div>
@@ -596,8 +596,8 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
 
               {/* Primary Item Card */}
               {activeState.primaryItem ? (
-                <div style={{ backgroundColor: activeState.primaryItem.isFlagged ? '#fef2f2' : 'var(--bg-canvas)', border: `1px solid ${activeState.primaryItem.isFlagged ? '#fecaca' : 'var(--border-subtle)'}`, borderRadius: '7px', padding: '0.75rem', marginBottom: '0.85rem' }}>
-                  <div style={{ fontSize: '0.66rem', color: activeState.primaryItem.isFlagged ? '#b91c1c' : 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.2rem' }}>
+                <div style={{ backgroundColor: activeState.primaryItem.isFlagged ? 'var(--badge-high-bg)' : 'var(--bg-canvas)', border: `1px solid ${activeState.primaryItem.isFlagged ? 'var(--rose-border)' : 'var(--border-subtle)'}`, borderRadius: '7px', padding: '0.75rem', marginBottom: '0.85rem' }}>
+                  <div style={{ fontSize: '0.66rem', color: activeState.primaryItem.isFlagged ? 'var(--badge-high-text)' : 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.2rem' }}>
                     {activeState.primaryItem.isFlagged
                       ? activeState.primaryItem.ruleReason || 'Primary Flagged Allocation'
                       : 'Largest State-Tagged Allocation'}
@@ -656,7 +656,7 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
               {/* Top 3 NOCOPO Contractors in State */}
               {(execSummary?.cumulativeByState?.[activeState.name]?.topContractors?.length || 0) > 0 && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-                  <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#1e3a8a', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                  <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--blue-text)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                     <Building2 size={11} /> Top 3 NOCOPO Contractors in {activeState.displayName} (2018–26)
                   </div>
                   {(execSummary?.cumulativeByState?.[activeState.name]?.topContractors || []).map((tc) => (
@@ -829,7 +829,7 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
                     onClick={() => handleSelectState(st.name)}
                     style={{
                       borderBottom: '1px solid var(--border-subtle)',
-                      backgroundColor: activeState?.name === st.name ? '#ecfdf5' : '#ffffff',
+                      backgroundColor: activeState?.name === st.name ? 'var(--emerald-bg)' : 'var(--card-bg)',
                       cursor: 'pointer',
                     }}
                   >
@@ -934,7 +934,7 @@ export const InvestigatorHeatmapWidget: React.FC<Props> = ({
                     <div style={{ textAlign: 'right', flexShrink: 0 }}>
                       <div className="font-mono tabular-nums" style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--accent-primary)' }}>{fmtNaira(lga.amountNaira)}</div>
                       <div className="font-mono tabular-nums" style={{ fontSize: '0.69rem', color: 'var(--text-muted)' }}>
-                        {lga.projectCount} items · <span style={{ color: lga.flaggedCount > 0 ? '#b91c1c' : 'var(--text-muted)' }}>{lga.flaggedCount} flags</span>
+                        {lga.projectCount} items · <span style={{ color: lga.flaggedCount > 0 ? 'var(--badge-high-text)' : 'var(--text-muted)' }}>{lga.flaggedCount} flags</span>
                       </div>
                     </div>
                   </div>

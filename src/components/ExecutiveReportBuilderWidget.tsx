@@ -1254,7 +1254,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                   padding: '0.65rem 0.8rem',
                   borderRadius: '8px',
                   border: active ? '1.5px solid #059669' : '1px solid rgba(15, 23, 42, 0.09)',
-                  backgroundColor: active ? '#ecfdf5' : '#faf9f6',
+                  backgroundColor: active ? 'var(--emerald-bg)' : 'var(--bg-secondary)',
                   transition: 'all 0.15s ease',
                   display: 'flex',
                   flexDirection: 'column',
@@ -1269,7 +1269,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                       gap: '0.35rem',
                       fontSize: '0.78rem',
                       fontWeight: 700,
-                      color: active ? '#065f46' : '#0f172a',
+                      color: active ? 'var(--banner-green-text)' : '#0f172a',
                     }}
                   >
                     <span style={{ color: active ? '#059669' : '#64748b', display: 'inline-flex' }}>{item.icon}</span>
@@ -1281,7 +1281,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                   style={{
                     fontSize: '0.67rem',
                     fontWeight: 600,
-                    color: active ? '#047857' : '#64748b',
+                    color: active ? 'var(--banner-green-text)' : '#64748b',
                   }}
                 >
                   {item.badge}
@@ -1394,8 +1394,8 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                       padding: '0.28rem 0.5rem',
                       borderRadius: '5px',
                       border: active ? '1px solid #059669' : '1px solid rgba(15, 23, 42, 0.12)',
-                      backgroundColor: active ? '#ecfdf5' : '#ffffff',
-                      color: active ? '#047857' : '#475569',
+                      backgroundColor: active ? 'var(--emerald-bg)' : 'var(--card-bg)',
+                      color: active ? 'var(--banner-green-text)' : '#475569',
                     }}
                   >
                     {preset.label}
@@ -1414,9 +1414,9 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                   const active = selectedSeverities.has(sev);
                   const tone =
                     sev === 'high'
-                      ? { bg: '#fef2f2', fg: '#b91c1c', border: '#fecaca' }
+                      ? { bg: '#fef2f2', fg: '#b91c1c', border: 'var(--rose-border)' }
                       : sev === 'medium'
-                      ? { bg: '#fffbeb', fg: '#b45309', border: '#fde68a' }
+                      ? { bg: '#fffbeb', fg: '#b45309', border: 'var(--amber-border)' }
                       : { bg: '#f0f9ff', fg: '#0369a1', border: '#bae6fd' };
                   return (
                     <button
@@ -1431,7 +1431,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                         fontWeight: 700,
                         textTransform: 'uppercase',
                         border: `1px solid ${active ? tone.border : 'rgba(15, 23, 42, 0.12)'}`,
-                        backgroundColor: active ? tone.bg : '#ffffff',
+                        backgroundColor: active ? tone.bg : 'var(--card-bg)',
                         color: active ? tone.fg : '#94a3b8',
                       }}
                     >
@@ -1483,7 +1483,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                       fontSize: '0.7rem',
                       fontWeight: 600,
                       border: 'none',
-                      backgroundColor: orientation === dir ? '#0f172a' : '#ffffff',
+                      backgroundColor: orientation === dir ? '#0f172a' : 'var(--card-bg)',
                       color: orientation === dir ? '#ffffff' : '#475569',
                       textTransform: 'capitalize',
                     }}
@@ -1725,7 +1725,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
 
               <div style={kpiCardStyle}>
                 <div style={kpiLabelStyle}>Evidence Engine v3.0 Flags</div>
-                <div className="font-mono" style={{ ...kpiValStyle, color: effectiveRuleFindingsCount > 0 ? '#b91c1c' : '#0f172a' }}>
+                <div className="font-mono" style={{ ...kpiValStyle, color: effectiveRuleFindingsCount > 0 ? 'var(--badge-high-text)' : '#0f172a' }}>
                   {effectiveRuleFindingsCount.toLocaleString()}
                 </div>
                 <div style={kpiSubStyle}>
@@ -1735,7 +1735,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
 
               <div style={kpiCardStyle}>
                 <div style={kpiLabelStyle}>Duplicate Clusters</div>
-                <div className="font-mono" style={{ ...kpiValStyle, color: stats.duplicateClusterCount > 0 ? '#b45309' : '#0f172a' }}>
+                <div className="font-mono" style={{ ...kpiValStyle, color: stats.duplicateClusterCount > 0 ? 'var(--badge-medium-text)' : '#0f172a' }}>
                   {stats.duplicateClusterCount.toLocaleString()}
                 </div>
                 <div style={kpiSubStyle}>{formatNairaCompact(stats.duplicateTotalAmount)} cumulative</div>
@@ -1879,7 +1879,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                           {yoyComparison.officialDelta >= 0 ? '+' : ''}
                           {formatNairaCompact(yoyComparison.officialDelta)}
                         </td>
-                        <td style={{ ...tdNumStyle, fontWeight: 700, color: yoyComparison.officialDeltaPct >= 0 ? '#047857' : '#b91c1c' }}>
+                        <td style={{ ...tdNumStyle, fontWeight: 700, color: yoyComparison.officialDeltaPct >= 0 ? 'var(--banner-green-text)' : 'var(--badge-high-text)' }}>
                           {yoyComparison.officialDeltaPct >= 0 ? '+' : ''}
                           {yoyComparison.officialDeltaPct.toFixed(1)}%
                         </td>
@@ -1892,7 +1892,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                           {yoyComparison.extractedDelta >= 0 ? '+' : ''}
                           {formatNairaCompact(yoyComparison.extractedDelta)}
                         </td>
-                        <td style={{ ...tdNumStyle, fontWeight: 700, color: yoyComparison.extractedDeltaPct >= 0 ? '#047857' : '#b91c1c' }}>
+                        <td style={{ ...tdNumStyle, fontWeight: 700, color: yoyComparison.extractedDeltaPct >= 0 ? 'var(--banner-green-text)' : 'var(--badge-high-text)' }}>
                           {yoyComparison.extractedDeltaPct >= 0 ? '+' : ''}
                           {yoyComparison.extractedDeltaPct.toFixed(1)}%
                         </td>
@@ -2060,7 +2060,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
 
                       <div style={{ ...kpiCardStyle, borderColor: 'var(--rose-border)', backgroundColor: 'var(--badge-high-bg)' }}>
                         <div style={{ ...kpiLabelStyle, color: 'var(--badge-high-text)' }}>OAuGF Constitutional Audits</div>
-                        <div className="font-mono" style={{ fontSize: '1.15rem', fontWeight: 700, color: '#7f1d1d' }}>
+                        <div className="font-mono" style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--badge-high-text)' }}>
                           {(sixLedgerSummary.oaugf?.parsedAuditIssuesCount ?? 7028).toLocaleString()} Queries ({sixLedgerSummary.oaugf?.reportsIndexed ?? 36} Reports)
                         </div>
                         <div style={kpiSubStyle}>
@@ -2149,7 +2149,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                                 )}
                               </div>
                             </td>
-                            <td style={{ ...tdNumStyle, fontWeight: 700, color: cp.compoundRiskScore >= 70 ? '#b91c1c' : '#b45309' }}>
+                            <td style={{ ...tdNumStyle, fontWeight: 700, color: cp.compoundRiskScore >= 70 ? 'var(--badge-high-text)' : 'var(--badge-medium-text)' }}>
                               {cp.compoundRiskScore}/100
                             </td>
                             <td style={{ ...tdNumStyle, fontWeight: 700 }}>{formatNairaCompact(cp.amount)}</td>
@@ -2262,7 +2262,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                           <React.Fragment key={f.id}>
                             <tr
                               onClick={() => setExpandedFindingId(expanded ? null : f.id)}
-                              style={{ cursor: 'pointer', backgroundColor: expanded ? '#f8fafc' : undefined }}
+                              style={{ cursor: 'pointer', backgroundColor: expanded ? 'var(--bg-secondary)' : undefined }}
                             >
                               {sections.includeCitations && (
                                 <td style={{ ...tdStyle, fontFamily: 'var(--font-mono)', fontSize: '0.73rem', color: 'var(--banner-green-text)', fontWeight: 600 }}>
@@ -2368,9 +2368,9 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
                                 padding: '0.14rem 0.45rem',
                                 borderRadius: '4px',
                                 textTransform: 'uppercase',
-                                backgroundColor: c.patternType === 'Disguised Rewording' ? '#fef2f2' : '#fffbeb',
-                                color: c.patternType === 'Disguised Rewording' ? '#b91c1c' : '#b45309',
-                                border: `1px solid ${c.patternType === 'Disguised Rewording' ? '#fecaca' : '#fde68a'}`,
+                                backgroundColor: c.patternType === 'Disguised Rewording' ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)',
+                                color: c.patternType === 'Disguised Rewording' ? 'var(--badge-high-text)' : 'var(--badge-medium-text)',
+                                border: `1px solid ${c.patternType === 'Disguised Rewording' ? 'var(--rose-border)' : '#fde68a'}`,
                               }}
                             >
                               {c.patternType}
@@ -2656,9 +2656,9 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
 function renderSeverityBadge(severity: 'high' | 'medium' | 'low') {
   const palette =
     severity === 'high'
-      ? { bg: '#fef2f2', fg: '#b91c1c', border: '#fecaca' }
+      ? { bg: '#fef2f2', fg: '#b91c1c', border: 'var(--rose-border)' }
       : severity === 'medium'
-      ? { bg: '#fffbeb', fg: '#b45309', border: '#fde68a' }
+      ? { bg: '#fffbeb', fg: '#b45309', border: 'var(--amber-border)' }
       : { bg: '#f0f9ff', fg: '#0369a1', border: '#bae6fd' };
 
   return (

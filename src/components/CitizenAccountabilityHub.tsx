@@ -372,8 +372,8 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
                     padding: '0.35rem 0.7rem',
                     borderRadius: '999px',
                     border: selected ? '1px solid #059669' : '1px solid var(--border-color)',
-                    backgroundColor: selected ? '#ecfdf5' : 'var(--bg-secondary)',
-                    color: selected ? '#047857' : 'var(--text-primary)',
+                    backgroundColor: selected ? 'var(--emerald-bg)' : 'var(--bg-secondary)',
+                    color: selected ? 'var(--banner-green-text)' : 'var(--text-primary)',
                     fontSize: '0.76rem',
                     fontWeight: selected ? 700 : 500,
                     cursor: 'pointer',
@@ -446,15 +446,15 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
                 style={{
                   padding: '0.75rem 0.9rem',
                   borderRadius: '8px',
-                  border: s.key === 'debt' ? '1px solid #fecaca' : '1px solid var(--border-color)',
-                  backgroundColor: s.key === 'debt' ? '#fef2f2' : 'var(--bg-secondary)',
+                  border: s.key === 'debt' ? '1px solid var(--rose-border)' : '1px solid var(--border-color)',
+                  backgroundColor: s.key === 'debt' ? 'var(--badge-high-bg)' : 'var(--bg-secondary)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                     {s.label} <span className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>({s.sharePct}%)</span>
                   </span>
-                  <span className="font-mono tabular-nums" style={{ fontSize: '0.95rem', fontWeight: 700, color: s.key === 'debt' ? '#b91c1c' : '#047857' }}>
+                  <span className="font-mono tabular-nums" style={{ fontSize: '0.95rem', fontWeight: 700, color: s.key === 'debt' ? 'var(--badge-high-text)' : 'var(--banner-green-text)' }}>
                     {fmtNairaExact(s.annualNaira)} / yr
                   </span>
                 </div>
@@ -617,11 +617,11 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
                 </div>
               </div>
 
-              <div style={{ padding: '0.55rem 0.7rem', borderRadius: '7px', backgroundColor: 'var(--card-bg)', border: '1px solid #fed7aa' }}>
-                <div style={{ fontSize: '0.64rem', fontWeight: 700, color: '#c2410c', textTransform: 'uppercase' }}>
+              <div style={{ padding: '0.55rem 0.7rem', borderRadius: '7px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--amber-border)' }}>
+                <div style={{ fontSize: '0.64rem', fontWeight: 700, color: 'var(--badge-medium-text)', textTransform: 'uppercase' }}>
                   OAuGF-Indicted MDAs Here
                 </div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '0.98rem', fontWeight: 700, color: '#c2410c' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                   {localSummary.oaugfIndictedMdaCount.toLocaleString('en-US')} agencies
                 </div>
                 <div className="font-mono" style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
@@ -667,8 +667,8 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
                 style={{
                   padding: '0.75rem 0.9rem',
                   borderRadius: '8px',
-                  border: h.paidOnPaper ? '1px solid #fca5a5' : '1px solid var(--border-color)',
-                  backgroundColor: h.paidOnPaper ? '#fff7ed' : 'var(--bg-secondary)',
+                  border: h.paidOnPaper ? '1px solid var(--rose-border)' : '1px solid var(--border-color)',
+                  backgroundColor: h.paidOnPaper ? 'var(--badge-medium-bg)' : 'var(--bg-secondary)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -677,11 +677,11 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
                       <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 700 }}>
                         {h.projectCode}
                       </span>
-                      <span style={{ fontSize: '0.7rem', padding: '0.1rem 0.42rem', borderRadius: '999px', backgroundColor: '#e2e8f0', color: '#1e293b', fontWeight: 600 }}>
+                      <span style={{ fontSize: '0.7rem', padding: '0.1rem 0.42rem', borderRadius: '999px', backgroundColor: 'var(--badge-neutral-bg)', color: '#1e293b', fontWeight: 600 }}>
                         {h.state}
                       </span>
                       {h.constituency && (
-                        <span style={{ fontSize: '0.7rem', padding: '0.1rem 0.42rem', borderRadius: '999px', backgroundColor: '#dbeafe', color: '#1e40af', fontWeight: 600 }}>
+                        <span style={{ fontSize: '0.7rem', padding: '0.1rem 0.42rem', borderRadius: '999px', backgroundColor: 'var(--blue-bg)', color: 'var(--blue-text)', fontWeight: 600 }}>
                           {h.constituency}
                         </span>
                       )}
@@ -697,9 +697,9 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
                             fontSize: '0.67rem',
                             padding: '0.1rem 0.42rem',
                             borderRadius: '999px',
-                            backgroundColor: h.compoundRiskScore >= 60 ? '#fef2f2' : '#fffbeb',
-                            color: h.compoundRiskScore >= 60 ? '#b91c1c' : '#b45309',
-                            border: `1px solid ${h.compoundRiskScore >= 60 ? '#fecaca' : '#fde68a'}`,
+                            backgroundColor: h.compoundRiskScore >= 60 ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)',
+                            color: h.compoundRiskScore >= 60 ? 'var(--badge-high-text)' : 'var(--badge-medium-text)',
+                            border: `1px solid ${h.compoundRiskScore >= 60 ? 'var(--rose-border)' : '#fde68a'}`,
                             fontWeight: 700,
                           }}
                         >
@@ -713,7 +713,7 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
                             fontSize: '0.67rem',
                             padding: '0.1rem 0.42rem',
                             borderRadius: '999px',
-                            backgroundColor: '#fef3c7',
+                            backgroundColor: 'var(--badge-medium-bg)',
                             color: 'var(--badge-medium-text)',
                             border: '1px solid var(--amber-border)',
                             fontWeight: 700,
@@ -729,9 +729,9 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
                             fontSize: '0.67rem',
                             padding: '0.1rem 0.42rem',
                             borderRadius: '999px',
-                            backgroundColor: '#fff7ed',
-                            color: '#c2410c',
-                            border: '1px solid #fed7aa',
+                            backgroundColor: 'var(--badge-medium-bg)',
+                            color: 'var(--badge-medium-text)',
+                            border: '1px solid var(--amber-border)',
                             fontWeight: 700,
                           }}
                         >

@@ -402,7 +402,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
                 fontSize: '0.68rem',
                 fontWeight: 600,
                 cursor: 'pointer',
-                backgroundColor: searchScope === 'year' ? '#091017' : '#ffffff',
+                backgroundColor: searchScope === 'year' ? '#091017' : 'var(--card-bg)',
                 color: searchScope === 'year' ? '#ffffff' : '#64748b',
               }}
             >
@@ -418,7 +418,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
                 fontSize: '0.68rem',
                 fontWeight: 600,
                 cursor: 'pointer',
-                backgroundColor: searchScope === 'all' ? '#091017' : '#ffffff',
+                backgroundColor: searchScope === 'all' ? '#091017' : 'var(--card-bg)',
                 color: searchScope === 'all' ? '#ffffff' : '#64748b',
               }}
             >
@@ -432,7 +432,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
 
         {/* Faceted Filter Bar (All 28 Years Mode) */}
         {searchScope === 'all' && (
-          <div style={{ padding: '0.45rem 1rem', backgroundColor: 'var(--card-bg)', borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', fontSize: '0.7rem' }}>
+          <div style={{ padding: '0.45rem 1rem', backgroundColor: 'var(--card-bg)', borderBottom: '1px solid var(--border-row)', display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', fontSize: '0.7rem' }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', color: 'var(--text-muted)', fontWeight: 700 }}>
               <Filter size={11} /> Facets:
             </span>
@@ -478,7 +478,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
 
         {/* Quick Chips */}
         {!query && (
-          <div className="mobile-chip-scroll" style={{ padding: '0.65rem 1.05rem', display: 'flex', gap: '0.4rem', flexWrap: 'wrap', borderBottom: '1px solid #f1f5f9', flexShrink: 0 }}>
+          <div className="mobile-chip-scroll" style={{ padding: '0.65rem 1.05rem', display: 'flex', gap: '0.4rem', flexWrap: 'wrap', borderBottom: '1px solid var(--border-row)', flexShrink: 0 }}>
             <span style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 600, alignSelf: 'center', display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
               <Sparkles size={11} color="#10b981" /> Try:
             </span>
@@ -530,7 +530,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
                   onSelectProject({ isAiCommand: true, command: cmd.label });
                   onClose();
                 }}
-                style={{ padding: '0.75rem 1.25rem', display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer', borderBottom: i < commands.length - 1 ? '1px solid #f1f5f9' : 'none' }}
+                style={{ padding: '0.75rem 1.25rem', display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer', borderBottom: i < commands.length - 1 ? '1px solid var(--border-row)' : 'none' }}
               >
                 {cmd.icon}
                 <span style={{ fontSize: '0.85rem', color: 'var(--text-primary)', fontWeight: 500 }}>{cmd.label}</span>
@@ -559,7 +559,7 @@ export const UniversalSearchModal: React.FC<Props> = ({
                     justifyContent: 'space-between',
                     gap: '1rem',
                     cursor: 'pointer',
-                    backgroundColor: activeIdx === idx ? '#f0fdf4' : '#ffffff',
+                    backgroundColor: activeIdx === idx ? '#f0fdf4' : 'var(--card-bg)',
                     borderLeft: activeIdx === idx ? '3px solid #10b981' : '3px solid transparent',
                     borderBottom: idx < results.length - 1 ? '1px solid #f8fafc' : 'none',
                   }}

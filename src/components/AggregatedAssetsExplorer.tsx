@@ -456,7 +456,7 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
               fontWeight: 700,
               cursor: 'pointer',
               border: '1px solid var(--border-subtle)',
-              backgroundColor: activeTab === 'physical_ledger' ? '#091017' : '#ffffff',
+              backgroundColor: activeTab === 'physical_ledger' ? '#091017' : 'var(--card-bg)',
               color: activeTab === 'physical_ledger' ? '#ffffff' : 'var(--text-secondary)',
             }}
           >
@@ -473,8 +473,8 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
               fontWeight: 700,
               cursor: 'pointer',
               border: activeTab === 'antiquity_alerts' ? '1px solid #b91c1c' : '1px solid var(--border-subtle)',
-              backgroundColor: activeTab === 'antiquity_alerts' ? '#b91c1c' : '#ffffff',
-              color: activeTab === 'antiquity_alerts' ? '#ffffff' : '#b91c1c',
+              backgroundColor: activeTab === 'antiquity_alerts' ? '#b91c1c' : 'var(--card-bg)',
+              color: activeTab === 'antiquity_alerts' ? '#ffffff' : 'var(--badge-high-text)',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.35rem',
@@ -572,7 +572,7 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                   fontWeight: 600,
                   cursor: 'pointer',
                   border: '1px solid var(--border-subtle)',
-                  backgroundColor: scope === s.id ? '#091017' : '#ffffff',
+                  backgroundColor: scope === s.id ? '#091017' : 'var(--card-bg)',
                   color: scope === s.id ? '#ffffff' : 'var(--text-secondary)',
                 }}
               >
@@ -594,8 +594,8 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                 fontWeight: 600,
                 cursor: 'pointer',
                 border: selectedGroup === 'all' ? '1px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
-                backgroundColor: selectedGroup === 'all' ? '#ecfdf5' : '#ffffff',
-                color: selectedGroup === 'all' ? '#065f46' : 'var(--text-secondary)',
+                backgroundColor: selectedGroup === 'all' ? 'var(--emerald-bg)' : 'var(--card-bg)',
+                color: selectedGroup === 'all' ? 'var(--banner-green-text)' : 'var(--text-secondary)',
               }}
             >
               All Groups
@@ -612,8 +612,8 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                   fontWeight: 600,
                   cursor: 'pointer',
                   border: selectedGroup === group ? '1px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
-                  backgroundColor: selectedGroup === group ? '#ecfdf5' : '#ffffff',
-                  color: selectedGroup === group ? '#065f46' : 'var(--text-secondary)',
+                  backgroundColor: selectedGroup === group ? 'var(--emerald-bg)' : 'var(--card-bg)',
+                  color: selectedGroup === group ? 'var(--banner-green-text)' : 'var(--text-secondary)',
                 }}
               >
                 {group}
@@ -636,7 +636,7 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                   fontWeight: 700,
                   cursor: 'pointer',
                   border: '1px solid var(--border-subtle)',
-                  backgroundColor: riskFilter === r ? '#091017' : '#ffffff',
+                  backgroundColor: riskFilter === r ? '#091017' : 'var(--card-bg)',
                   color: riskFilter === r ? '#ffffff' : 'var(--text-secondary)',
                 }}
               >
@@ -653,8 +653,8 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                 fontWeight: 700,
                 cursor: 'pointer',
                 border: oaugfOnly ? '1px solid #c2410c' : '1px solid var(--border-subtle)',
-                backgroundColor: oaugfOnly ? '#c2410c' : '#ffffff',
-                color: oaugfOnly ? '#ffffff' : '#c2410c',
+                backgroundColor: oaugfOnly ? '#c2410c' : 'var(--card-bg)',
+                color: oaugfOnly ? '#ffffff' : 'var(--badge-medium-text)',
               }}
             >
               With OAuGF Asset / Unvouched Queries Only
@@ -875,7 +875,7 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                   >
                     <div style={{ flex: '1 1 360px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
-                        <span style={{ fontSize: '0.66rem', fontWeight: 700, padding: '0.12rem 0.45rem', borderRadius: '4px', backgroundColor: alert.wasteRisk === 'HIGH' ? '#fef2f2' : '#fffbeb', color: alert.wasteRisk === 'HIGH' ? '#b91c1c' : '#b45309' }}>
+                        <span style={{ fontSize: '0.66rem', fontWeight: 700, padding: '0.12rem 0.45rem', borderRadius: '4px', backgroundColor: alert.wasteRisk === 'HIGH' ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)', color: alert.wasteRisk === 'HIGH' ? '#b91c1c' : '#b45309' }}>
                           {alert.wasteRisk} PRIORITY
                         </span>
                         <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-primary)' }}>
@@ -893,7 +893,7 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
                           <span
                             className="font-mono"
                             title={`${oaugfAsset.totalQueries} OAuGF queries (${oaugfAsset.assetManagementCount} Asset Management, ${oaugfAsset.unvouchedCount} Unvouched Payment Vouchers, ${oaugfAsset.unretiredAdvanceCount} Unretired Advances)`}
-                            style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: '4px', backgroundColor: '#fff7ed', color: '#c2410c', border: '1px solid #fed7aa' }}
+                            style={{ fontSize: '0.62rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: '4px', backgroundColor: 'var(--badge-medium-bg)', color: 'var(--badge-medium-text)', border: '1px solid var(--amber-border)' }}
                           >
                             OAuGF: {oaugfAsset.assetManagementCount} Asset · {oaugfAsset.unvouchedCount} Unvouched ({oaugfAsset.totalQueries} Q)
                           </span>

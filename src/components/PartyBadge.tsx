@@ -57,7 +57,7 @@ export const PartyBadge: React.FC<PartyBadgeProps> = ({ party, size = 20 }) => {
         width: `${size}px`,
         height: `${size}px`,
         borderRadius: '4px',
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--card-bg)',
         border: '1px solid var(--border-subtle)',
         overflow: 'hidden',
         flexShrink: 0,

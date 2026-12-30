@@ -829,7 +829,7 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
               {mdaRiskProfile && (mdaRiskProfile.oi > 0 || mdaRiskProfile.po === 1 || mdaRiskProfile.cf.length > 0 || mdaRiskProfile.g !== 'N/A') && (
                 <div
                   style={{
-                    backgroundColor: mdaRiskProfile.oi >= 10 || mdaRiskProfile.g === 'F' ? '#fef2f2' : '#f8fafc',
+                    backgroundColor: mdaRiskProfile.oi >= 10 || mdaRiskProfile.g === 'F' ? 'var(--badge-high-bg)' : 'var(--bg-secondary)',
                     border:
                       mdaRiskProfile.oi >= 10 || mdaRiskProfile.g === 'F'
                         ? '1px solid #fecaca'
@@ -867,21 +867,21 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.55rem', fontSize: '0.74rem' }}>
                     <div style={{ backgroundColor: 'var(--card-bg)', padding: '0.48rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
                       <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>OAuGF Audit Queries</div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '0.92rem', fontWeight: 700, color: mdaRiskProfile.oi > 0 ? '#b91c1c' : 'var(--text-primary)' }}>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '0.92rem', fontWeight: 700, color: mdaRiskProfile.oi > 0 ? 'var(--badge-high-text)' : 'var(--text-primary)' }}>
                         {mdaRiskProfile.oi.toLocaleString()} queries
                         {mdaRiskProfile.or > 0 ? ` (${mdaRiskProfile.or} repeat)` : ''}
                       </div>
                     </div>
                     <div style={{ backgroundColor: 'var(--card-bg)', padding: '0.48rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
                       <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>MDA Integrity Grade</div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '0.92rem', fontWeight: 700, color: mdaRiskProfile.g === 'F' || mdaRiskProfile.g === 'D' ? '#b91c1c' : 'var(--text-primary)' }}>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '0.92rem', fontWeight: 700, color: mdaRiskProfile.g === 'F' || mdaRiskProfile.g === 'D' ? 'var(--badge-high-text)' : 'var(--text-primary)' }}>
                         Grade {mdaRiskProfile.g}
                         {mdaRiskProfile.s !== null ? ` (${mdaRiskProfile.s}/100)` : ''}
                       </div>
                     </div>
                     <div style={{ backgroundColor: 'var(--card-bg)', padding: '0.48rem 0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
                       <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>Treasury Payout Risk</div>
-                      <div className="font-mono" style={{ fontSize: '0.78rem', fontWeight: 700, color: mdaRiskProfile.po === 1 ? '#1e40af' : '#059669' }}>
+                      <div className="font-mono" style={{ fontSize: '0.78rem', fontWeight: 700, color: mdaRiskProfile.po === 1 ? 'var(--blue-text)' : '#059669' }}>
                         {mdaRiskProfile.po === 1 ? 'Personal / Opaque Payouts Flagged' : 'Standard Corporate Payouts'}
                       </div>
                     </div>
@@ -955,7 +955,7 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                   <h3 style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     <ShieldCheck size={17} color="var(--emerald-primary)" /> Why Flagged (Rule Engine v3.0 &amp; Verification Criteria)
                   </h3>
-                  <span style={{ fontSize: '0.72rem', backgroundColor: triggeredRulesForProject.length > 0 ? '#fef2f2' : 'var(--emerald-bg)', color: triggeredRulesForProject.length > 0 ? '#b91c1c' : '#047857', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: '12px' }}>
+                  <span style={{ fontSize: '0.72rem', backgroundColor: triggeredRulesForProject.length > 0 ? 'var(--badge-high-bg)' : 'var(--emerald-bg)', color: triggeredRulesForProject.length > 0 ? '#b91c1c' : '#047857', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: '12px' }}>
                     {triggeredRulesForProject.length > 0
                       ? `${triggeredRulesForProject.length} Forensic Rule${triggeredRulesForProject.length === 1 ? '' : 's'} Triggered`
                       : 'Line Code Verified'}
@@ -1194,7 +1194,7 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                           style={{
                             border: active ? '1px solid var(--emerald-primary)' : '1px solid var(--border-color)',
                             backgroundColor: active ? 'var(--emerald-bg)' : 'var(--card-bg)',
-                            color: active ? '#047857' : 'var(--text-secondary)',
+                            color: active ? 'var(--banner-green-text)' : 'var(--text-secondary)',
                             fontWeight: active ? 700 : 500,
                             padding: '0.28rem 0.65rem',
                           }}
@@ -1352,7 +1352,7 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                         marginTop: '0.45rem',
                         padding: '0.6rem 0.75rem',
                         borderRadius: '6px',
-                        backgroundColor: lifecycle.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? '#fef2f2' : '#fff7ed',
+                        backgroundColor: lifecycle.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)',
                         border:
                           lifecycle.paidOnPaperTier === 'DIRECT_PROJECT_PAID'
                             ? '1px solid #fecaca'
@@ -1362,7 +1362,7 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                             ? '4px solid #b91c1c'
                             : '4px solid #d97706',
                         fontSize: '0.74rem',
-                        color: lifecycle.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? '#7f1d1d' : '#7c2d12',
+                        color: lifecycle.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? 'var(--badge-high-text)' : '#7c2d12',
                         lineHeight: 1.45,
                       }}
                     >
@@ -1484,7 +1484,7 @@ Verified via BudgetLens Civic Fiscal Observatory (${canonicalPermalink})`;
                           <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
                             {tip.status.replace(/_/g, ' ')} · <span style={{ fontWeight: 500, color: 'var(--text-muted)' }}>{tip.reporter_alias}</span>
                           </span>
-                          <span style={{ fontSize: '0.66rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: '999px', backgroundColor: '#fef3c7', color: 'var(--badge-medium-text)' }}>
+                          <span style={{ fontSize: '0.66rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: '999px', backgroundColor: 'var(--badge-medium-bg)', color: 'var(--badge-medium-text)' }}>
                             {tip.moderation_status}
                           </span>
                         </div>

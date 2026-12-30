@@ -334,13 +334,13 @@ function getQuarantineAnomalyMeta(anomalyType: string): {
 } {
   switch (anomalyType) {
     case 'PORTAL_TEST_RECORD':
-      return { label: 'Portal Test Entry', bg: '#f1f5f9', color: 'var(--text-primary)', border: '#cbd5e1' };
+      return { label: 'Portal Test Entry', bg: '#f1f5f9', color: 'var(--text-primary)', border: 'var(--border-strong)' };
     case 'KOBO_SHIFT_100X':
-      return { label: '100x Kobo Shift', bg: '#fffbeb', color: 'var(--badge-medium-text)', border: '#fde68a' };
+      return { label: '100x Kobo Shift', bg: '#fffbeb', color: 'var(--badge-medium-text)', border: 'var(--amber-border)' };
     case 'DECIMAL_SHIFT_1000X':
-      return { label: '1,000x Decimal Shift', bg: '#fff7ed', color: '#9a3412', border: '#fed7aa' };
+      return { label: '1,000x Decimal Shift', bg: '#fff7ed', color: '#9a3412', border: 'var(--amber-border)' };
     case 'DECIMAL_SHIFT_10000X':
-      return { label: '10,000x Decimal Shift', bg: '#fef2f2', color: 'var(--badge-high-text)', border: '#fecaca' };
+      return { label: '10,000x Decimal Shift', bg: '#fef2f2', color: 'var(--badge-high-text)', border: 'var(--rose-border)' };
     default:
       return { label: 'Unit Scale Typo', bg: '#fdf4ff', color: '#86198f', border: '#f5d0fe' };
   }
@@ -787,9 +787,9 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                     <span
                       className="editorial-pill font-mono"
                       style={{
-                        backgroundColor: activeReport.isPartialYear || activeReport.quarterCovered !== 'Q4' ? '#fffbeb' : '#eff6ff',
-                        color: activeReport.isPartialYear || activeReport.quarterCovered !== 'Q4' ? '#b45309' : '#1d4ed8',
-                        borderColor: activeReport.isPartialYear || activeReport.quarterCovered !== 'Q4' ? '#fde68a' : '#bfdbfe',
+                        backgroundColor: activeReport.isPartialYear || activeReport.quarterCovered !== 'Q4' ? 'var(--badge-medium-bg)' : 'var(--blue-bg)',
+                        color: activeReport.isPartialYear || activeReport.quarterCovered !== 'Q4' ? 'var(--badge-medium-text)' : 'var(--blue-primary)',
+                        borderColor: activeReport.isPartialYear || activeReport.quarterCovered !== 'Q4' ? 'var(--amber-border)' : '#bfdbfe',
                       }}
                     >
                       {activeReport.reportPeriodLabel || activeReport.quarterCovered}
@@ -799,7 +799,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                     <span
                       className="editorial-pill font-mono"
                       style={{
-                        backgroundColor: '#fef3c7',
+                        backgroundColor: 'var(--badge-medium-bg)',
                         color: 'var(--badge-medium-text)',
                         borderColor: '#f59e0b',
                         fontWeight: 700,
@@ -931,7 +931,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                     </thead>
                     <tbody>
                       {filteredMdas.slice(0, 60).map((m) => (
-                        <tr key={`${m.sn}-${m.mdaName}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                        <tr key={`${m.sn}-${m.mdaName}`} style={{ borderBottom: '1px solid var(--border-row)' }}>
                           <td style={{ padding: '0.6rem 1rem', fontWeight: 600 }}>{cleanEntityDisplayName(m.mdaName)}</td>
                           <td className="font-mono tabular-nums" style={{ padding: '0.6rem 1rem', textAlign: 'right' }}>
                             {m.appropriatedNaira > 0 ? formatNairaCompact(m.appropriatedNaira) : '—'}
@@ -985,7 +985,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                     </thead>
                     <tbody>
                       {activeReport.macroRows.map((r) => (
-                        <tr key={r.label} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                        <tr key={r.label} style={{ borderBottom: '1px solid var(--border-row)' }}>
                           <td style={{ padding: '0.6rem 1rem', fontWeight: 600 }}>
                             <span>{r.label}</span>
                             {r.derivedFromComponents && (
@@ -1117,7 +1117,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                   </thead>
                   <tbody>
                     {procData.contractorConcentration.map((c) => (
-                      <tr key={c.contractorName} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <tr key={c.contractorName} style={{ borderBottom: '1px solid var(--border-row)' }}>
                         <td style={{ padding: '0.6rem 1rem', fontWeight: 700 }}>{cleanEntityDisplayName(c.contractorName)}</td>
                         <td className="font-mono" style={{ padding: '0.6rem 1rem', fontSize: '0.74rem' }}>{c.bppContractorId || '—'}</td>
                         <td className="font-mono" style={{ padding: '0.6rem 1rem', color: 'var(--text-muted)' }}>{c.cacRcNumber || 'Pending CAC'}</td>
@@ -1170,7 +1170,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                   </thead>
                   <tbody>
                     {displayedContracts.map((l, idx) => (
-                      <tr key={`${l.ocdsReleaseId || l.budgetRecordId}-${idx}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <tr key={`${l.ocdsReleaseId || l.budgetRecordId}-${idx}`} style={{ borderBottom: '1px solid var(--border-row)' }}>
                         <td style={{ padding: '0.55rem 0.9rem', maxWidth: '300px' }}>
                           <div style={{ fontWeight: 600 }}>
                             <ExpandableText text={l.budgetTitle || 'Untitled OCDS Release'} maxChars={140} />
@@ -1298,7 +1298,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                       <span
                         className="editorial-pill font-mono"
                         style={{
-                          backgroundColor: '#fef3c7',
+                          backgroundColor: 'var(--badge-medium-bg)',
                           color: 'var(--badge-medium-text)',
                           borderColor: '#f59e0b',
                           fontWeight: 700,
@@ -1345,7 +1345,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                     <div style={{ overflowX: 'auto', backgroundColor: 'var(--card-bg)', borderRadius: '6px', border: '1px solid var(--amber-border)' }}>
                       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem', textAlign: 'left' }}>
                         <thead>
-                          <tr style={{ backgroundColor: '#fefce8', borderBottom: '1px solid var(--amber-border)', color: 'var(--badge-medium-text)' }}>
+                          <tr style={{ backgroundColor: 'var(--badge-low-bg)', borderBottom: '1px solid var(--amber-border)', color: 'var(--badge-medium-text)' }}>
                             <th style={{ padding: '0.55rem 0.8rem' }}>Class</th>
                             <th style={{ padding: '0.55rem 0.8rem' }}>FY / OCID</th>
                             <th style={{ padding: '0.55rem 0.8rem' }}>Executing MDA</th>
@@ -1360,7 +1360,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                           {(riskData.portalDataEntryAnomalies || []).slice(0, 50).map((anom, idx) => {
                             const meta = getQuarantineAnomalyMeta(anom.anomalyType);
                             return (
-                              <tr key={`${anom.ocid}-${anom.anomalyType}-${idx}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                              <tr key={`${anom.ocid}-${anom.anomalyType}-${idx}`} style={{ borderBottom: '1px solid var(--border-row)' }}>
                                 <td style={{ padding: '0.5rem 0.8rem', whiteSpace: 'nowrap' }}>
                                   <span
                                     className="font-mono"
@@ -1628,7 +1628,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                           const mConv = lookupMdaConvergence(convergenceData, m.mdaName);
                           const mOaugf = lookupOaugfProcurementViolations(oaugfIndex, m.mdaName);
                           return (
-                          <tr key={m.mdaName} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                          <tr key={m.mdaName} style={{ borderBottom: '1px solid var(--border-row)' }}>
                             <td style={{ padding: '0.58rem 0.9rem', fontWeight: 700 }}>{cleanEntityDisplayName(m.mdaName)}</td>
                             <td style={{ padding: '0.58rem 0.9rem' }}>
                               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.26rem' }}>
@@ -1641,9 +1641,9 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                                       fontWeight: 700,
                                       padding: '0.08rem 0.36rem',
                                       borderRadius: '4px',
-                                      backgroundColor: mConv.flagCount >= 3 ? '#fef2f2' : '#fffbeb',
-                                      color: mConv.flagCount >= 3 ? '#b91c1c' : '#b45309',
-                                      border: `1px solid ${mConv.flagCount >= 3 ? '#fecaca' : '#fde68a'}`,
+                                      backgroundColor: mConv.flagCount >= 3 ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)',
+                                      color: mConv.flagCount >= 3 ? 'var(--badge-high-text)' : 'var(--badge-medium-text)',
+                                      border: `1px solid ${mConv.flagCount >= 3 ? 'var(--rose-border)' : '#fde68a'}`,
                                     }}
                                   >
                                     {mConv.flagCount} Flags
@@ -1658,9 +1658,9 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                                       fontWeight: 700,
                                       padding: '0.08rem 0.36rem',
                                       borderRadius: '4px',
-                                      backgroundColor: mOaugf.procurementViolationCount > 0 ? '#fff7ed' : '#fffbeb',
-                                      color: mOaugf.procurementViolationCount > 0 ? '#c2410c' : '#92400e',
-                                      border: `1px solid ${mOaugf.procurementViolationCount > 0 ? '#fed7aa' : '#fde68a'}`,
+                                      backgroundColor: mOaugf.procurementViolationCount > 0 ? 'var(--badge-medium-bg)' : 'var(--badge-medium-bg)',
+                                      color: mOaugf.procurementViolationCount > 0 ? 'var(--badge-medium-text)' : 'var(--badge-medium-text)',
+                                      border: `1px solid ${mOaugf.procurementViolationCount > 0 ? 'var(--amber-border)' : '#fde68a'}`,
                                     }}
                                   >
                                     {mOaugf.procurementViolationCount > 0
@@ -1685,7 +1685,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                             <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', fontWeight: 700 }}>
                               {m.nonCompetitiveSharePct.toFixed(1)}%
                             </td>
-                            <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', color: m.overrunDeltaNaira > 0 ? '#b91c1c' : 'var(--text-muted)', fontWeight: 600 }}>
+                            <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right', color: m.overrunDeltaNaira > 0 ? 'var(--badge-high-text)' : 'var(--text-muted)', fontWeight: 600 }}>
                               {m.overrunDeltaNaira > 0 ? `+${formatNairaCompact(m.overrunDeltaNaira)} (${m.overrunCount})` : '—'}
                             </td>
                             <td className="font-mono tabular-nums" style={{ padding: '0.58rem 0.9rem', textAlign: 'right' }}>
@@ -1698,8 +1698,8 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                                   borderRadius: '4px',
                                   fontWeight: 700,
                                   fontSize: '0.72rem',
-                                  backgroundColor: m.riskScore >= 50 ? '#fef2f2' : m.riskScore >= 25 ? '#fffbeb' : '#ecfdf5',
-                                  color: m.riskScore >= 50 ? '#b91c1c' : m.riskScore >= 25 ? '#b45309' : '#047857',
+                                  backgroundColor: m.riskScore >= 50 ? 'var(--badge-high-bg)' : m.riskScore >= 25 ? 'var(--badge-medium-bg)' : 'var(--emerald-bg)',
+                                  color: m.riskScore >= 50 ? 'var(--badge-high-text)' : m.riskScore >= 25 ? 'var(--badge-medium-text)' : 'var(--banner-green-text)',
                                 }}
                               >
                                 {m.riskScore.toFixed(1)}
@@ -1761,7 +1761,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                           const mConv = lookupMdaConvergence(convergenceData, c.mdaName);
                           const mOaugf = lookupOaugfProcurementViolations(oaugfIndex, c.mdaName);
                           return (
-                          <tr key={`${riskView}-${c.ocid}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                          <tr key={`${riskView}-${c.ocid}`} style={{ borderBottom: '1px solid var(--border-row)' }}>
                             <td className="font-mono" style={{ padding: '0.58rem 0.9rem', whiteSpace: 'nowrap' }}>
                               <div style={{ fontWeight: 700 }}>{c.financialYear || '—'}</div>
                               <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>{c.ocid}</div>
@@ -1793,9 +1793,9 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                                       fontWeight: 700,
                                       padding: '0.08rem 0.32rem',
                                       borderRadius: '4px',
-                                      backgroundColor: mConv.flagCount >= 3 ? '#fef2f2' : '#fffbeb',
-                                      color: mConv.flagCount >= 3 ? '#b91c1c' : '#b45309',
-                                      border: `1px solid ${mConv.flagCount >= 3 ? '#fecaca' : '#fde68a'}`,
+                                      backgroundColor: mConv.flagCount >= 3 ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)',
+                                      color: mConv.flagCount >= 3 ? 'var(--badge-high-text)' : 'var(--badge-medium-text)',
+                                      border: `1px solid ${mConv.flagCount >= 3 ? 'var(--rose-border)' : '#fde68a'}`,
                                     }}
                                   >
                                     MDA {mConv.flagCount} Flags
@@ -1809,9 +1809,9 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                                       fontWeight: 700,
                                       padding: '0.08rem 0.32rem',
                                       borderRadius: '4px',
-                                      backgroundColor: '#fff7ed',
-                                      color: '#c2410c',
-                                      border: '1px solid #fed7aa',
+                                      backgroundColor: 'var(--badge-medium-bg)',
+                                      color: 'var(--badge-medium-text)',
+                                      border: '1px solid var(--amber-border)',
                                     }}
                                   >
                                     {mOaugf.procurementViolationCount > 0
@@ -1867,9 +1867,9 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                                         fontWeight: 700,
                                         padding: '0.07rem 0.34rem',
                                         borderRadius: '4px',
-                                        backgroundColor: cConv.flagCount >= 3 ? '#fef2f2' : '#fffbeb',
-                                        color: cConv.flagCount >= 3 ? '#b91c1c' : '#b45309',
-                                        border: `1px solid ${cConv.flagCount >= 3 ? '#fecaca' : '#fde68a'}`,
+                                        backgroundColor: cConv.flagCount >= 3 ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)',
+                                        color: cConv.flagCount >= 3 ? 'var(--badge-high-text)' : 'var(--badge-medium-text)',
+                                        border: `1px solid ${cConv.flagCount >= 3 ? 'var(--rose-border)' : '#fde68a'}`,
                                       }}
                                     >
                                       Convergence ({cConv.flagCount} Flags) · {cConv.flags.slice(0, 2).map(formatConvergenceFlagLabel).join(', ')}
@@ -1895,7 +1895,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                                   </div>
                                 </>
                               ) : (
-                                <span style={{ color: c.paidNaira > 0 ? '#047857' : '#64748b', fontWeight: 600 }}>
+                                <span style={{ color: c.paidNaira > 0 ? 'var(--banner-green-text)' : '#64748b', fontWeight: 600 }}>
                                   {formatNairaCompact(c.paidNaira)}
                                 </span>
                               )}
@@ -2054,7 +2054,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                         <tr
                           key={`${c.contractorName}-${rank}`}
                           onClick={() => setSelectedContractor(c)}
-                          style={{ borderBottom: '1px solid #f1f5f9', cursor: 'pointer' }}
+                          style={{ borderBottom: '1px solid var(--border-row)', cursor: 'pointer' }}
                         >
                           <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.9rem', color: 'var(--text-muted)' }}>
                             {rank}
@@ -2077,9 +2077,9 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                                     fontWeight: 700,
                                     padding: '0.07rem 0.36rem',
                                     borderRadius: '4px',
-                                    backgroundColor: cConv.flagCount >= 3 ? '#fef2f2' : '#fffbeb',
-                                    color: cConv.flagCount >= 3 ? '#b91c1c' : '#b45309',
-                                    border: `1px solid ${cConv.flagCount >= 3 ? '#fecaca' : '#fde68a'}`,
+                                    backgroundColor: cConv.flagCount >= 3 ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)',
+                                    color: cConv.flagCount >= 3 ? 'var(--badge-high-text)' : 'var(--badge-medium-text)',
+                                    border: `1px solid ${cConv.flagCount >= 3 ? 'var(--rose-border)' : '#fde68a'}`,
                                   }}
                                 >
                                   {cConv.flagCount >= 3
@@ -2112,8 +2112,8 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                                 display: 'inline-block',
                                 padding: '0.12rem 0.5rem',
                                 borderRadius: '999px',
-                                backgroundColor: c.contractCount >= 5 ? '#ecfdf5' : '#f1f5f9',
-                                color: c.contractCount >= 5 ? '#047857' : '#334155',
+                                backgroundColor: c.contractCount >= 5 ? 'var(--emerald-bg)' : 'var(--badge-neutral-bg)',
+                                color: c.contractCount >= 5 ? 'var(--banner-green-text)' : '#334155',
                                 fontWeight: 700,
                               }}
                             >
@@ -2277,7 +2277,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                     </thead>
                     <tbody>
                       {govData.nocopoCrossLinks.slice(0, 25).map((x) => (
-                        <tr key={x.contractorName} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                        <tr key={x.contractorName} style={{ borderBottom: '1px solid var(--border-row)' }}>
                           <td style={{ padding: '0.55rem 0.9rem', fontWeight: 700 }}>
                             <button
                               type="button"
@@ -2353,7 +2353,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                     </thead>
                     <tbody>
                       {govApiResults.map((p) => (
-                        <tr key={p.paymentNo} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                        <tr key={p.paymentNo} style={{ borderBottom: '1px solid var(--border-row)' }}>
                           <td className="font-mono" style={{ padding: '0.55rem 0.9rem', whiteSpace: 'nowrap' }}>
                             <div>{p.paymentDate}</div>
                             <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>{p.paymentNo}</div>
@@ -2408,7 +2408,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                     </thead>
                     <tbody>
                       {govData.splitPaymentAlerts.slice(0, 25).map((s, idx) => (
-                        <tr key={`${s.date}-${s.beneficiaryName}-${idx}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                        <tr key={`${s.date}-${s.beneficiaryName}-${idx}`} style={{ borderBottom: '1px solid var(--border-row)' }}>
                           <td className="font-mono" style={{ padding: '0.55rem 0.9rem', whiteSpace: 'nowrap' }}>{s.date}</td>
                           <td style={{ padding: '0.55rem 0.9rem' }}>{cleanEntityDisplayName(s.organizationName)}</td>
                           <td style={{ padding: '0.55rem 0.9rem' }}>

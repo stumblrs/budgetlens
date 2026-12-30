@@ -351,7 +351,7 @@ export const GeoMapWidget: React.FC<Props> = ({
                   backgroundColor: 'var(--blue-bg)',
                   border: '1px solid var(--blue-border)',
                   fontSize: '0.69rem',
-                  color: '#1e3a8a',
+                  color: 'var(--blue-text)',
                   marginBottom: '0.75rem',
                   display: 'flex',
                   justifyContent: 'space-between',
@@ -380,9 +380,9 @@ export const GeoMapWidget: React.FC<Props> = ({
                 padding: '0.45rem 0.65rem',
                 borderRadius: '6px',
                 backgroundColor: 'var(--purple-bg)',
-                border: '1px solid #ddd6fe',
+                border: '1px solid var(--purple-border)',
                 fontSize: '0.69rem',
-                color: '#5b21b6',
+                color: 'var(--purple-text)',
                 marginBottom: '0.75rem',
                 display: 'flex',
                 justifyContent: 'space-between',
@@ -480,7 +480,7 @@ export const GeoMapWidget: React.FC<Props> = ({
                   padding: '0.45rem 0.6rem',
                   borderRadius: '6px',
                   border: selectedZoneName === zName ? `1px solid ${zColor.color}` : '1px solid var(--border-subtle)',
-                  backgroundColor: selectedZoneName === zName ? '#f8fafc' : '#ffffff',
+                  backgroundColor: selectedZoneName === zName ? 'var(--bg-secondary)' : 'var(--card-bg)',
                   cursor: 'pointer',
                   display: 'flex',
                   justifyContent: 'space-between',
@@ -584,14 +584,14 @@ export const GeoMapWidget: React.FC<Props> = ({
                 </div>
                 <div style={{ padding: '0.65rem', borderRadius: '8px', backgroundColor: 'var(--blue-bg)', border: '1px solid var(--blue-border)' }}>
                   <div style={{ fontSize: '0.68rem', color: 'var(--blue-primary)', fontWeight: 600 }}>Contracted (NOCOPO)</div>
-                  <div className="font-mono tabular-nums" style={{ fontSize: '1.02rem', fontWeight: 700, color: '#1e3a8a' }}>
+                  <div className="font-mono tabular-nums" style={{ fontSize: '1.02rem', fontWeight: 700, color: 'var(--blue-text)' }}>
                     {fmtNaira(selectedZone.contractedNaira || 0)}
                   </div>
                   <div className="font-mono" style={{ fontSize: '0.65rem', color: '#3b82f6' }}>
                     2018–26: {fmtNaira(execSummary?.cumulativeByZone?.[selectedZone.name]?.contractedNaira || 0)}
                   </div>
                 </div>
-                <div style={{ padding: '0.65rem', borderRadius: '8px', backgroundColor: 'var(--purple-bg)', border: '1px solid #ddd6fe' }}>
+                <div style={{ padding: '0.65rem', borderRadius: '8px', backgroundColor: 'var(--purple-bg)', border: '1px solid var(--purple-border)' }}>
                   <div style={{ fontSize: '0.68rem', color: 'var(--purple-primary)', fontWeight: 600 }}>Disbursed (Treasury)</div>
                   <div className="font-mono tabular-nums" style={{ fontSize: '1.02rem', fontWeight: 700, color: '#4c1d95' }}>
                     {fmtNaira(selectedZone.govspendDisbursedNaira || 0)}

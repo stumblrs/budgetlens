@@ -219,7 +219,7 @@ export const EvidenceEngineSummaryWidget: React.FC<EvidenceSummaryProps> = ({
                   padding: '0.45rem 0.6rem',
                   borderRadius: '6px',
                   border: isSelected ? '1px solid var(--accent-primary)' : '1px solid transparent',
-                  backgroundColor: isSelected ? '#ecfdf5' : 'transparent',
+                  backgroundColor: isSelected ? 'var(--emerald-bg)' : 'transparent',
                   borderBottom: isSelected ? '1px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
                   cursor: onSelectRule ? 'pointer' : 'default',
                   textAlign: 'left',

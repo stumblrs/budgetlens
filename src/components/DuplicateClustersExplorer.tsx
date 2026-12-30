@@ -227,12 +227,12 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
       return { bg: '#faf5ff', color: '#7e22ce', border: '#e9d5ff' };
     }
     if (pattern === 'Cross-MDA Duplicate') {
-      return { bg: '#fef2f2', color: 'var(--badge-high-text)', border: '#fecaca' };
+      return { bg: '#fef2f2', color: 'var(--badge-high-text)', border: 'var(--rose-border)' };
     }
     if (pattern === 'Same-MDA Split') {
-      return { bg: '#fffbeb', color: 'var(--badge-medium-text)', border: '#fde68a' };
+      return { bg: '#fffbeb', color: 'var(--badge-medium-text)', border: 'var(--amber-border)' };
     }
-    return { bg: '#eff6ff', color: 'var(--blue-primary)', border: '#bfdbfe' };
+    return { bg: '#eff6ff', color: 'var(--blue-primary)', border: 'var(--blue-border)' };
   };
 
   const handleExport = async (fmt: 'pdf' | 'docx') => {
@@ -417,7 +417,7 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
                   fontSize: '0.74rem',
                   fontWeight: 600,
                   cursor: 'pointer',
-                  backgroundColor: patternFilter === pat ? '#091017' : '#ffffff',
+                  backgroundColor: patternFilter === pat ? '#091017' : 'var(--card-bg)',
                   color: patternFilter === pat ? '#ffffff' : 'var(--text-secondary)',
                 }}
               >
@@ -470,8 +470,8 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
                 padding: '0.24rem 0.6rem',
                 borderRadius: '999px',
                 border: crossFilter === pill.id ? '1px solid #047857' : '1px solid var(--border-subtle)',
-                backgroundColor: crossFilter === pill.id ? '#ecfdf5' : '#ffffff',
-                color: crossFilter === pill.id ? '#065f46' : 'var(--text-secondary)',
+                backgroundColor: crossFilter === pill.id ? 'var(--emerald-bg)' : 'var(--card-bg)',
+                color: crossFilter === pill.id ? 'var(--banner-green-text)' : 'var(--text-secondary)',
                 fontSize: '0.7rem',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -510,7 +510,7 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
                     }}
                     style={{
                       width: '100%',
-                      background: isOpen ? 'var(--bg-canvas)' : '#ffffff',
+                      background: isOpen ? 'var(--bg-canvas)' : 'var(--card-bg)',
                       padding: '0.95rem 1.25rem',
                       display: 'flex',
                       justifyContent: 'space-between',
@@ -600,7 +600,7 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
                                 fontSize: '0.62rem',
                                 fontWeight: 700,
                                 backgroundColor: 'var(--blue-bg)',
-                                color: '#1e40af',
+                                color: 'var(--blue-text)',
                                 border: '1px solid var(--blue-border)',
                                 padding: '0.08rem 0.4rem',
                                 borderRadius: '4px',

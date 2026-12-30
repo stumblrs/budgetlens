@@ -760,7 +760,7 @@ export const GroundedAiAssistantWidget: React.FC<Props> = ({ onSelectProject }) 
             borderRadius: '7px',
             cursor: 'pointer',
             backgroundColor: isSelected ? 'var(--emerald-bg)' : 'transparent',
-            color: isSelected ? '#047857' : 'var(--text-primary)',
+            color: isSelected ? 'var(--banner-green-text)' : 'var(--text-primary)',
             fontSize: '0.79rem',
             fontWeight: isSelected ? 600 : 400,
           }}
@@ -996,7 +996,7 @@ export const GroundedAiAssistantWidget: React.FC<Props> = ({ onSelectProject }) 
                         borderRadius: '7px',
                         cursor: 'pointer',
                         backgroundColor: isSelected ? 'var(--emerald-bg)' : 'transparent',
-                        color: isSelected ? '#047857' : 'var(--text-primary)',
+                        color: isSelected ? 'var(--banner-green-text)' : 'var(--text-primary)',
                         fontSize: '0.8rem',
                         fontWeight: isSelected ? 600 : 500,
                         textAlign: 'left',
@@ -1015,8 +1015,8 @@ export const GroundedAiAssistantWidget: React.FC<Props> = ({ onSelectProject }) 
                             fontSize: '0.68rem',
                             padding: '0.1rem 0.44rem',
                             borderRadius: '999px',
-                            backgroundColor: isSelected ? '#d1fae5' : 'var(--bg-primary)',
-                            color: isSelected ? '#047857' : 'var(--text-secondary)',
+                            backgroundColor: isSelected ? 'var(--emerald-bg)' : 'var(--bg-primary)',
+                            color: isSelected ? 'var(--banner-green-text)' : 'var(--text-secondary)',
                           }}
                         >
                           {String(count).padStart(2, '0')}

@@ -185,19 +185,19 @@ const COVERAGE_META: Record<
     label: 'Full Project Schedule',
     bg: '#ecfdf5',
     fg: '#047857',
-    border: '#a7f3d0',
+    border: 'var(--emerald-border)',
   },
   partial_schedule: {
     label: 'Partial Schedule',
     bg: '#fffbeb',
     fg: '#b45309',
-    border: '#fde68a',
+    border: 'var(--amber-border)',
   },
   summary_act_only: {
     label: 'Summary Act Only',
     bg: '#f1f5f9',
     fg: '#475569',
-    border: '#cbd5e1',
+    border: 'var(--border-strong)',
   },
 };
 
@@ -900,7 +900,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                 borderRadius: '7px',
                 border: active ? '1px solid var(--emerald-primary)' : '1px solid transparent',
                 backgroundColor: active ? 'var(--emerald-bg)' : 'transparent',
-                color: active ? '#047857' : 'var(--text-secondary)',
+                color: active ? 'var(--banner-green-text)' : 'var(--text-secondary)',
                 fontWeight: active ? 700 : 500,
                 fontSize: '0.8rem',
                 display: 'flex',
@@ -1258,7 +1258,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                         <span className="editorial-pill" style={{ fontSize: '0.67rem' }}>{rep.category}</span>
                       </td>
                       <td className="font-mono tabular-nums" style={{ textAlign: 'right' }}>{rep.pageCount.toLocaleString()}</td>
-                      <td className="font-mono tabular-nums" style={{ textAlign: 'right', fontWeight: 700, color: rep.issueCount > 0 ? '#b91c1c' : 'var(--text-muted)' }}>
+                      <td className="font-mono tabular-nums" style={{ textAlign: 'right', fontWeight: 700, color: rep.issueCount > 0 ? 'var(--badge-high-text)' : 'var(--text-muted)' }}>
                         {rep.issueCount.toLocaleString()}
                       </td>
                       <td className="font-mono" style={{ fontSize: '0.71rem', color: 'var(--text-secondary)' }}>
@@ -1764,8 +1764,8 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                       className="editorial-pill"
                       style={{
                         border: ruleScopeFilter === sc.id ? '1px solid #1d4ed8' : '1px solid var(--border-color)',
-                        backgroundColor: ruleScopeFilter === sc.id ? '#eff6ff' : 'var(--card-bg)',
-                        color: ruleScopeFilter === sc.id ? '#1e40af' : 'var(--text-secondary)',
+                        backgroundColor: ruleScopeFilter === sc.id ? 'var(--blue-bg)' : 'var(--card-bg)',
+                        color: ruleScopeFilter === sc.id ? 'var(--blue-text)' : 'var(--text-secondary)',
                         fontWeight: ruleScopeFilter === sc.id ? 700 : 500,
                         cursor: 'pointer',
                       }}
@@ -1784,7 +1784,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                       style={{
                         border: ruleSeverityFilter === sev ? '1px solid var(--emerald-primary)' : '1px solid var(--border-color)',
                         backgroundColor: ruleSeverityFilter === sev ? 'var(--emerald-bg)' : 'var(--card-bg)',
-                        color: ruleSeverityFilter === sev ? '#047857' : 'var(--text-secondary)',
+                        color: ruleSeverityFilter === sev ? 'var(--banner-green-text)' : 'var(--text-secondary)',
                         fontWeight: ruleSeverityFilter === sev ? 700 : 500,
                         textTransform: 'uppercase',
                         cursor: 'pointer',
@@ -1826,9 +1826,9 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                             fontWeight: 700,
                             padding: '0.1rem 0.38rem',
                             borderRadius: '4px',
-                            backgroundColor: isCross ? '#eff6ff' : '#f1f5f9',
-                            color: isCross ? '#1d4ed8' : '#475569',
-                            border: isCross ? '1px solid #bfdbfe' : '1px solid #cbd5e1',
+                            backgroundColor: isCross ? 'var(--blue-bg)' : 'var(--badge-neutral-bg)',
+                            color: isCross ? 'var(--blue-primary)' : '#475569',
+                            border: isCross ? '1px solid var(--blue-border)' : '1px solid #cbd5e1',
                             whiteSpace: 'nowrap',
                           }}
                         >
@@ -1973,7 +1973,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                       style={{
                         border: active ? '1px solid var(--emerald-primary)' : '1px solid var(--border-color)',
                         backgroundColor: active ? 'var(--emerald-bg)' : 'var(--card-bg)',
-                        color: active ? '#047857' : 'var(--text-secondary)',
+                        color: active ? 'var(--banner-green-text)' : 'var(--text-secondary)',
                         fontWeight: active ? 700 : 500,
                         padding: '0.26rem 0.65rem',
                         cursor: 'pointer',

@@ -103,7 +103,7 @@ const CLASSIFICATION_META: Record<
     shortLabel: 'Vendor-Switched',
     bg: '#fef2f2',
     color: 'var(--badge-high-text)',
-    border: '#fecaca',
+    border: 'var(--rose-border)',
     note: 'Repeated across budget cycles with multiple different contractors winning awards — high priority for completion & duplication review.',
   },
   ACTIVE_PHASED_BUILD: {
@@ -111,7 +111,7 @@ const CLASSIFICATION_META: Record<
     shortLabel: 'Active Phased',
     bg: '#ecfdf5',
     color: 'var(--banner-green-text)',
-    border: '#a7f3d0',
+    border: 'var(--emerald-border)',
     note: 'Consistent contractor award with verified NOCOPO disbursement or MDA Treasury cash payouts.',
   },
   AWARDED_UNPAID: {
@@ -119,7 +119,7 @@ const CLASSIFICATION_META: Record<
     shortLabel: 'Awarded Unpaid',
     bg: '#fffbeb',
     color: 'var(--badge-medium-text)',
-    border: '#fde68a',
+    border: 'var(--amber-border)',
     note: 'Public contract award recorded without matching recorded disbursement in NOCOPO or MDA Treasury.',
   },
   PLANNED_ONLY_REPEAT: {
@@ -127,7 +127,7 @@ const CLASSIFICATION_META: Record<
     shortLabel: 'Planned Only',
     bg: '#eff6ff',
     color: 'var(--blue-primary)',
-    border: '#bfdbfe',
+    border: 'var(--blue-border)',
     note: 'Procurement planning or tender entries exist without a recorded contract award.',
   },
   BUDGET_ONLY_REPEAT: {
@@ -135,7 +135,7 @@ const CLASSIFICATION_META: Record<
     shortLabel: 'Budget Only',
     bg: '#f1f5f9',
     color: 'var(--text-secondary)',
-    border: '#cbd5e1',
+    border: 'var(--border-strong)',
     note: 'Repeated in annual Appropriation Acts with no matching public NOCOPO tender or contract award.',
   },
 };
@@ -499,7 +499,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                     fontWeight: 600,
                     borderRadius: '4px',
                     border: '1px solid var(--border-color)',
-                    backgroundColor: severityFilter === sev ? '#0f172a' : '#ffffff',
+                    backgroundColor: severityFilter === sev ? '#0f172a' : 'var(--card-bg)',
                     color: severityFilter === sev ? '#ffffff' : '#475569',
                     cursor: 'pointer',
                     textTransform: 'capitalize'
@@ -520,7 +520,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                   fontWeight: 600,
                   borderRadius: '4px',
                   border: '1px solid var(--border-strong)',
-                  backgroundColor: classificationFilter === 'all' ? '#047857' : '#ffffff',
+                  backgroundColor: classificationFilter === 'all' ? '#047857' : 'var(--card-bg)',
                   color: classificationFilter === 'all' ? '#ffffff' : '#475569',
                   cursor: 'pointer',
                 }}
@@ -536,8 +536,8 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                   fontWeight: 700,
                   borderRadius: '4px',
                   border: oaugfMdaOnly ? '1px solid #c2410c' : '1px solid #fed7aa',
-                  backgroundColor: oaugfMdaOnly ? '#c2410c' : '#fff7ed',
-                  color: oaugfMdaOnly ? '#ffffff' : '#c2410c',
+                  backgroundColor: oaugfMdaOnly ? '#c2410c' : 'var(--badge-medium-bg)',
+                  color: oaugfMdaOnly ? '#ffffff' : 'var(--badge-medium-text)',
                   cursor: 'pointer',
                 }}
               >
@@ -564,8 +564,8 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                       fontSize: '0.66rem',
                       fontWeight: 600,
                       borderRadius: '4px',
-                      border: `1px solid ${active ? meta.color : '#e2e8f0'}`,
-                      backgroundColor: active ? meta.bg : '#ffffff',
+                      border: `1px solid ${active ? meta.color : 'var(--border-color)'}`,
+                      backgroundColor: active ? meta.bg : 'var(--card-bg)',
                       color: active ? meta.color : '#475569',
                       cursor: 'pointer',
                     }}
@@ -593,7 +593,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                     padding: '0.75rem',
                     border: isSelected ? '2px solid #10b981' : '1px solid #f1f5f9',
                     borderRadius: '8px',
-                    backgroundColor: isSelected ? '#f0fdf4' : '#ffffff',
+                    backgroundColor: isSelected ? '#f0fdf4' : 'var(--card-bg)',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease'
                   }}
@@ -620,9 +620,9 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                         className="font-mono"
                         style={{
                           fontSize: '0.61rem',
-                          backgroundColor: '#fff7ed',
-                          color: '#c2410c',
-                          border: '1px solid #fed7aa',
+                          backgroundColor: 'var(--badge-medium-bg)',
+                          color: 'var(--badge-medium-text)',
+                          border: '1px solid var(--amber-border)',
                           fontWeight: 700,
                           padding: '0.07rem 0.34rem',
                           borderRadius: '4px',
@@ -665,7 +665,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                 <span style={{ fontSize: '0.75rem', backgroundColor: '#10b981', color: '#ffffff', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: '4px' }}>
                   Code: {selectedLineage.project_code}
                 </span>
-                <span style={{ fontSize: '0.75rem', backgroundColor: '#fee2e2', color: '#ef4444', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: '4px' }}>
+                <span style={{ fontSize: '0.75rem', backgroundColor: 'var(--badge-high-bg)', color: '#ef4444', fontWeight: 700, padding: '0.2rem 0.6rem', borderRadius: '4px' }}>
                   Match Confidence: {(selectedLineage.match_confidence * 100).toFixed(0)}%
                 </span>
               </div>
@@ -768,7 +768,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
                               fontSize: '0.72rem',
                               padding: '0.3rem 0.6rem',
                               borderRadius: '6px',
-                              border: '1px solid #93c5fd',
+                              border: '1px solid var(--blue-border)',
                               backgroundColor: 'var(--card-bg)',
                               color: 'var(--blue-primary)',
                               fontWeight: 600,

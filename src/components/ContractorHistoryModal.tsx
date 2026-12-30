@@ -511,7 +511,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
                     </tr>
                   ) : (
                     contractsToShow.map((row, idx) => (
-                      <tr key={`${row.ocdsReleaseId}-${idx}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <tr key={`${row.ocdsReleaseId}-${idx}`} style={{ borderBottom: '1px solid var(--border-row)' }}>
                         <td className="font-mono" style={{ padding: '0.52rem 0.85rem', whiteSpace: 'nowrap', verticalAlign: 'top' }}>
                           <div style={{ fontWeight: 700 }}>{row.financialYear ? `FY ${row.financialYear}` : '—'}</div>
                           {row.awardDate && (
@@ -565,7 +565,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
                     </tr>
                   ) : (
                     paymentsToShow.map((p, idx) => (
-                      <tr key={`${p.paymentNo}-${idx}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <tr key={`${p.paymentNo}-${idx}`} style={{ borderBottom: '1px solid var(--border-row)' }}>
                         <td className="font-mono" style={{ padding: '0.52rem 0.85rem', whiteSpace: 'nowrap', verticalAlign: 'top' }}>
                           <div style={{ fontWeight: 700 }}>{p.paymentDate}</div>
                           <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>{p.paymentNo}</div>
@@ -600,7 +600,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
                 </thead>
                 <tbody>
                   {(historyData?.ritcPayments || []).map((rp) => (
-                    <tr key={rp.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={rp.id} style={{ borderBottom: '1px solid var(--border-row)' }}>
                       <td className="font-mono" style={{ padding: '0.52rem 0.85rem', whiteSpace: 'nowrap' }}>
                         <div style={{ fontWeight: 700 }}>{rp.paymentDate || '—'}</div>
                         <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>

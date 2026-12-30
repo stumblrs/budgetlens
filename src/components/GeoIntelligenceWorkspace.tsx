@@ -346,7 +346,7 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
                     fontSize: '0.67rem',
                     fontWeight: 700,
                     cursor: 'pointer',
-                    backgroundColor: splitLayer === k ? '#059669' : '#ffffff',
+                    backgroundColor: splitLayer === k ? '#059669' : 'var(--card-bg)',
                     color: splitLayer === k ? '#ffffff' : 'var(--text-secondary)',
                   }}
                 >
@@ -381,7 +381,7 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
               height: '12px',
               borderRadius: '6px',
               overflow: 'hidden',
-              backgroundColor: '#e2e8f0',
+              backgroundColor: 'var(--badge-neutral-bg)',
               display: 'flex',
             }}
           >
@@ -583,7 +583,7 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
               </thead>
               <tbody>
                 {leagueRows.map((row) => (
-                  <tr key={row.state} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                  <tr key={row.state} style={{ borderBottom: '1px solid var(--border-row)' }}>
                     <td style={{ padding: '0.5rem 0.55rem' }}>
                       <button
                         type="button"
@@ -610,16 +610,16 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
                     <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.55rem', textAlign: 'right', fontWeight: 600 }}>
                       {fmtNairaCompact(row.budgetedNaira)}
                     </td>
-                    <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.55rem', textAlign: 'right', color: row.flaggedCount > 0 ? '#b91c1c' : '#059669', fontWeight: 700 }}>
+                    <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.55rem', textAlign: 'right', color: row.flaggedCount > 0 ? 'var(--badge-high-text)' : '#059669', fontWeight: 700 }}>
                       {row.flaggedSharePct.toFixed(1)}% ({row.flaggedCount})
                     </td>
-                    <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.55rem', textAlign: 'right', color: '#1e3a8a', fontWeight: 700 }}>
+                    <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.55rem', textAlign: 'right', color: 'var(--blue-text)', fontWeight: 700 }}>
                       {fmtNairaCompact(row.contractedNaira)}
                       <div style={{ fontSize: '0.63rem', color: 'var(--text-muted)', fontWeight: 500 }}>
                         {row.contractedCount.toLocaleString()} awards
                       </div>
                     </td>
-                    <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.55rem', textAlign: 'right', color: '#5b21b6', fontWeight: 700 }}>
+                    <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.55rem', textAlign: 'right', color: 'var(--purple-text)', fontWeight: 700 }}>
                       {fmtNairaCompact(row.disbursedNaira)}
                       <div style={{ fontSize: '0.63rem', color: 'var(--text-muted)', fontWeight: 500 }}>
                         {row.govspendVoucherCount.toLocaleString()} vouchers
@@ -636,9 +636,9 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
                               fontWeight: 700,
                               padding: '0.08rem 0.36rem',
                               borderRadius: '4px',
-                              backgroundColor: '#fff7ed',
-                              color: '#c2410c',
-                              border: '1px solid #fed7aa',
+                              backgroundColor: 'var(--badge-medium-bg)',
+                              color: 'var(--badge-medium-text)',
+                              border: '1px solid var(--amber-border)',
                               whiteSpace: 'nowrap',
                             }}
                           >
@@ -653,7 +653,7 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
                               fontWeight: 700,
                               padding: '0.08rem 0.36rem',
                               borderRadius: '4px',
-                              backgroundColor: '#fef3c7',
+                              backgroundColor: 'var(--badge-medium-bg)',
                               color: 'var(--badge-medium-text)',
                               border: '1px solid var(--amber-border)',
                               whiteSpace: 'nowrap',

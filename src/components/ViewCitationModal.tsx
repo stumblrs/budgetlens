@@ -319,7 +319,7 @@ export const ViewCitationModal: React.FC<ViewCitationModalProps> = ({
                       style={{
                         border: active ? '1px solid var(--emerald-primary)' : '1px solid var(--border-color)',
                         backgroundColor: active ? 'var(--emerald-bg)' : 'var(--card-bg)',
-                        color: active ? '#047857' : 'var(--text-secondary)',
+                        color: active ? 'var(--banner-green-text)' : 'var(--text-secondary)',
                         fontWeight: active ? 700 : 500,
                         padding: '0.28rem 0.65rem',
                       }}

@@ -593,7 +593,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 padding: '0.55rem 1rem',
                 borderRadius: '8px',
                 border: subView === key ? '1px solid #10b981' : '1px solid #e2e8f0',
-                backgroundColor: subView === key ? '#0f172a' : '#ffffff',
+                backgroundColor: subView === key ? '#0f172a' : 'var(--card-bg)',
                 color: subView === key ? '#ffffff' : '#475569',
                 fontSize: '0.8rem',
                 fontWeight: 700,
@@ -606,7 +606,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
         </div>
 
         {subView !== 'years' && subView !== 'credibility' && (
-          <div style={{ display: 'flex', backgroundColor: '#e2e8f0', borderRadius: '6px', padding: '0.2rem' }}>
+          <div style={{ display: 'flex', backgroundColor: 'var(--badge-neutral-bg)', borderRadius: '6px', padding: '0.2rem' }}>
             <button
               onClick={() => setScopeMode('terms')}
               style={{
@@ -615,7 +615,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 padding: '0.3rem 0.7rem',
                 fontSize: '0.725rem',
                 fontWeight: 700,
-                backgroundColor: scopeMode === 'terms' ? '#ffffff' : 'transparent',
+                backgroundColor: scopeMode === 'terms' ? 'var(--card-bg)' : 'transparent',
                 color: scopeMode === 'terms' ? '#0f172a' : '#475569',
               }}
             >
@@ -629,7 +629,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 padding: '0.3rem 0.7rem',
                 fontSize: '0.725rem',
                 fontWeight: 700,
-                backgroundColor: scopeMode === 'presidents' ? '#ffffff' : 'transparent',
+                backgroundColor: scopeMode === 'presidents' ? 'var(--card-bg)' : 'transparent',
                 color: scopeMode === 'presidents' ? '#0f172a' : '#475569',
               }}
             >
@@ -790,7 +790,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     </div>
                   </div>
                   {term.endDebtNairaM ? (
-                    <div style={{ gridColumn: '1 / -1', paddingTop: '0.45rem', borderTop: '1px dashed #cbd5e1', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                    <div style={{ gridColumn: '1 / -1', paddingTop: '0.45rem', borderTop: '1px dashed var(--border-strong)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                       <div>
                         <div style={{ fontSize: '0.63rem', color: 'var(--badge-medium-text)', fontWeight: 700, textTransform: 'uppercase' }}>
                           DMO Public Debt (End of Term)
@@ -802,7 +802,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                       {term.netDebtAddedNairaM !== null ? (
                         <div style={{ textAlign: 'right' }}>
                           <div style={{ fontSize: '0.63rem', color: 'var(--text-muted)' }}>Term Debt Delta</div>
-                          <div className="font-mono tabular-nums" style={{ fontSize: '0.8rem', fontWeight: 700, color: term.netDebtAddedNairaM >= 0 ? '#b45309' : '#059669' }}>
+                          <div className="font-mono tabular-nums" style={{ fontSize: '0.8rem', fontWeight: 700, color: term.netDebtAddedNairaM >= 0 ? 'var(--badge-medium-text)' : '#059669' }}>
                             {term.netDebtAddedNairaM >= 0 ? '+' : ''}₦{(term.netDebtAddedNairaM / 1e6).toFixed(2)}T
                           </div>
                         </div>
@@ -811,7 +811,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                   ) : null}
 
                   {term.crossLedger && (
-                    <div style={{ gridColumn: '1 / -1', paddingTop: '0.5rem', borderTop: '1px dashed #cbd5e1', display: 'flex', flexDirection: 'column', gap: '0.38rem' }}>
+                    <div style={{ gridColumn: '1 / -1', paddingTop: '0.5rem', borderTop: '1px dashed var(--border-strong)', display: 'flex', flexDirection: 'column', gap: '0.38rem' }}>
                       <div style={{ fontSize: '0.62rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.28rem' }}>
                         <ShieldAlert size={11} color="#991b1b" />
                         6-Ledger Accountability{term.isSingleTermSlice ? ' (Full Presidency)' : ''}
@@ -833,13 +833,13 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                         </div>
                         <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '5px', padding: '0.32rem 0.45rem' }}>
                           <div style={{ color: 'var(--text-muted)', fontSize: '0.61rem' }}>Bill &rarr; Act Insertions</div>
-                          <div className="font-mono tabular-nums" style={{ fontWeight: 700, color: term.crossLedger.legislativePadding.cyclesCount > 0 ? '#b45309' : '#94a3b8' }}>
+                          <div className="font-mono tabular-nums" style={{ fontWeight: 700, color: term.crossLedger.legislativePadding.cyclesCount > 0 ? 'var(--badge-medium-text)' : '#94a3b8' }}>
                             {formatPresidentialBillPadding(term.crossLedger)}
                           </div>
                         </div>
                         <div style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '5px', padding: '0.32rem 0.45rem' }}>
                           <div style={{ color: 'var(--text-muted)', fontSize: '0.61rem' }}>Open Treasury Cash</div>
-                          <div className="font-mono tabular-nums" style={{ fontWeight: 700, color: term.crossLedger.openTreasury.yearsCovered.length > 0 ? '#991b1b' : '#94a3b8' }}>
+                          <div className="font-mono tabular-nums" style={{ fontWeight: 700, color: term.crossLedger.openTreasury.yearsCovered.length > 0 ? 'var(--badge-high-text)' : '#94a3b8' }}>
                             {formatPresidentialOpenTreasury(term.crossLedger)}
                           </div>
                         </div>
@@ -909,7 +909,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                 </div>
 
                 {term.note && (
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.48, display: 'flex', gap: '0.35rem', alignItems: 'flex-start', borderTop: '1px solid #f1f5f9', paddingTop: '0.55rem' }}>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.48, display: 'flex', gap: '0.35rem', alignItems: 'flex-start', borderTop: '1px solid var(--border-row)', paddingTop: '0.55rem' }}>
                     <Info size={13} style={{ flexShrink: 0, marginTop: '3px' }} />
                     <span>{term.note}</span>
                   </div>
@@ -950,7 +950,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                       border: '1px solid var(--border-subtle)',
                       fontSize: '0.72rem',
                       fontWeight: 600,
-                      backgroundColor: debtBasisMode === 'handover' ? '#059669' : '#ffffff',
+                      backgroundColor: debtBasisMode === 'handover' ? '#059669' : 'var(--card-bg)',
                       color: debtBasisMode === 'handover' ? '#ffffff' : 'var(--text-secondary)',
                     }}
                   >
@@ -965,7 +965,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                       border: '1px solid var(--border-subtle)',
                       fontSize: '0.72rem',
                       fontWeight: 600,
-                      backgroundColor: debtBasisMode === 'raw' ? '#059669' : '#ffffff',
+                      backgroundColor: debtBasisMode === 'raw' ? '#059669' : 'var(--card-bg)',
                       color: debtBasisMode === 'raw' ? '#ffffff' : 'var(--text-secondary)',
                     }}
                   >
@@ -980,7 +980,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                       border: '1px solid var(--border-subtle)',
                       fontSize: '0.74rem',
                       fontWeight: 600,
-                      backgroundColor: debtMetricUnit === 'usd' ? '#091017' : '#ffffff',
+                      backgroundColor: debtMetricUnit === 'usd' ? '#091017' : 'var(--card-bg)',
                       color: debtMetricUnit === 'usd' ? '#ffffff' : 'var(--text-secondary)',
                     }}
                   >
@@ -995,7 +995,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                       border: '1px solid var(--border-subtle)',
                       fontSize: '0.74rem',
                       fontWeight: 600,
-                      backgroundColor: debtMetricUnit === 'naira' ? '#091017' : '#ffffff',
+                      backgroundColor: debtMetricUnit === 'naira' ? '#091017' : 'var(--card-bg)',
                       color: debtMetricUnit === 'naira' ? '#ffffff' : 'var(--text-secondary)',
                     }}
                   >
@@ -1246,10 +1246,10 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                           <td className="font-mono tabular-nums" style={{ padding: '0.65rem 0.7rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
                             ${(row.startTotalUsdM / 1e3).toFixed(1)}B → ${(row.endTotalUsdM / 1e3).toFixed(1)}B
                           </td>
-                          <td className="font-mono tabular-nums" style={{ padding: '0.65rem 0.7rem', textAlign: 'right', fontWeight: 700, color: row.netAddedUsdM >= 0 ? '#b45309' : '#059669', whiteSpace: 'nowrap' }}>
+                          <td className="font-mono tabular-nums" style={{ padding: '0.65rem 0.7rem', textAlign: 'right', fontWeight: 700, color: row.netAddedUsdM >= 0 ? 'var(--badge-medium-text)' : '#059669', whiteSpace: 'nowrap' }}>
                             {row.netAddedUsdM >= 0 ? '+' : ''}${(row.netAddedUsdM / 1e3).toFixed(2)}B ({row.pctChangeUsd >= 0 ? '+' : ''}{row.pctChangeUsd}%)
                           </td>
-                          <td className="font-mono tabular-nums" style={{ padding: '0.65rem 0.7rem', textAlign: 'right', fontWeight: 700, color: (row.netAddedExternalUsdM || 0) >= 0 ? '#991b1b' : '#059669', whiteSpace: 'nowrap' }}>
+                          <td className="font-mono tabular-nums" style={{ padding: '0.65rem 0.7rem', textAlign: 'right', fontWeight: 700, color: (row.netAddedExternalUsdM || 0) >= 0 ? 'var(--badge-high-text)' : '#059669', whiteSpace: 'nowrap' }}>
                             {row.netAddedExternalUsdM !== null
                               ? `${row.netAddedExternalUsdM >= 0 ? '+' : ''}$${(row.netAddedExternalUsdM / 1e3).toFixed(2)}B`
                               : 'N/A'}
@@ -1257,7 +1257,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                           <td className="font-mono tabular-nums" style={{ padding: '0.65rem 0.7rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
                             ₦{(row.startTotalNairaM / 1e6).toFixed(2)}T → ₦{(row.endTotalNairaM / 1e6).toFixed(2)}T
                           </td>
-                          <td className="font-mono tabular-nums" style={{ padding: '0.65rem 0.7rem', textAlign: 'right', fontWeight: 700, color: row.netAddedNairaM >= 0 ? '#b45309' : '#059669', whiteSpace: 'nowrap' }}>
+                          <td className="font-mono tabular-nums" style={{ padding: '0.65rem 0.7rem', textAlign: 'right', fontWeight: 700, color: row.netAddedNairaM >= 0 ? 'var(--badge-medium-text)' : '#059669', whiteSpace: 'nowrap' }}>
                             {row.netAddedNairaM >= 0 ? '+' : ''}₦{(row.netAddedNairaM / 1e6).toFixed(2)}T ({row.pctChangeNaira >= 0 ? '+' : ''}{row.pctChangeNaira}%)
                           </td>
                         </tr>
@@ -1523,7 +1523,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                   </tr>
                 </thead>
                 <tbody>
-                  <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
+                  <tr style={{ borderBottom: '1px solid var(--border-row)' }}>
                     <td style={{ padding: '0.55rem 0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                       <ShieldAlert size={13} color="#991b1b" /> OAuGF Constitutional Audit Queries
                     </td>
@@ -1541,35 +1541,35 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                       36 OAuGF Reports (1999–2024)
                     </td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
+                  <tr style={{ borderBottom: '1px solid var(--border-row)' }}>
                     <td style={{ padding: '0.55rem 0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                       <FileWarning size={13} color="#b45309" /> Legislative Bill &rarr; Act Insertions
                     </td>
-                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.7rem', fontWeight: 700, color: leftTerm.crossLedger?.legislativePadding.cyclesCount ? '#b45309' : '#94a3b8' }}>
+                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.7rem', fontWeight: 700, color: leftTerm.crossLedger?.legislativePadding.cyclesCount ? 'var(--badge-medium-text)' : '#94a3b8' }}>
                       {formatPresidentialBillPadding(leftTerm.crossLedger)}
                     </td>
-                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.7rem', fontWeight: 700, color: rightTerm.crossLedger?.legislativePadding.cyclesCount ? '#b45309' : '#94a3b8' }}>
+                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.7rem', fontWeight: 700, color: rightTerm.crossLedger?.legislativePadding.cyclesCount ? 'var(--badge-medium-text)' : '#94a3b8' }}>
                       {formatPresidentialBillPadding(rightTerm.crossLedger)}
                     </td>
                     <td style={{ padding: '0.55rem 0.7rem', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                       Bill-vs-Act archive starts FY 2017
                     </td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
+                  <tr style={{ borderBottom: '1px solid var(--border-row)' }}>
                     <td style={{ padding: '0.55rem 0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                       <Wallet size={13} color="#9f1239" /> Open Treasury Cash &amp; Dec Rush
                     </td>
-                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.7rem', fontWeight: 700, color: leftTerm.crossLedger?.openTreasury.yearsCovered.length ? '#991b1b' : '#94a3b8' }}>
+                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.7rem', fontWeight: 700, color: leftTerm.crossLedger?.openTreasury.yearsCovered.length ? 'var(--badge-high-text)' : '#94a3b8' }}>
                       {formatPresidentialOpenTreasury(leftTerm.crossLedger)}
                     </td>
-                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.7rem', fontWeight: 700, color: rightTerm.crossLedger?.openTreasury.yearsCovered.length ? '#991b1b' : '#94a3b8' }}>
+                    <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.7rem', fontWeight: 700, color: rightTerm.crossLedger?.openTreasury.yearsCovered.length ? 'var(--badge-high-text)' : '#94a3b8' }}>
                       {formatPresidentialOpenTreasury(rightTerm.crossLedger)}
                     </td>
                     <td style={{ padding: '0.55rem 0.7rem', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                       Open Treasury portal starts Sep 2018
                     </td>
                   </tr>
-                  <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
+                  <tr style={{ borderBottom: '1px solid var(--border-row)' }}>
                     <td style={{ padding: '0.55rem 0.7rem', fontWeight: 700 }}>
                       Evidence Engine v3.0 Rule Hits (22 Rules)
                     </td>
@@ -1742,8 +1742,8 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                     style={{
                       padding: '0.3rem 0.65rem',
                       borderRadius: '6px',
-                      border: isSelected ? `1px solid ${pres.accentColor}` : '1px solid #e2e8f0',
-                      backgroundColor: isSelected ? pres.accentColor : '#f8fafc',
+                      border: isSelected ? `1px solid ${pres.accentColor}` : '1px solid var(--border-color)',
+                      backgroundColor: isSelected ? pres.accentColor : 'var(--bg-secondary)',
                       color: isSelected ? '#ffffff' : '#334155',
                       fontSize: '0.75rem',
                       fontWeight: 700,
@@ -1964,8 +1964,8 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                             fontWeight: 700,
                             padding: '0.15rem 0.45rem',
                             borderRadius: '999px',
-                            backgroundColor: isPreBir ? '#f1f5f9' : '#ecfdf5',
-                            color: isPreBir ? '#64748b' : '#047857',
+                            backgroundColor: isPreBir ? 'var(--badge-neutral-bg)' : 'var(--emerald-bg)',
+                            color: isPreBir ? '#64748b' : 'var(--banner-green-text)',
                           }}
                         >
                           {isPreBir ? 'Pre-2009 N/A' : `${adm.birYearsCovered} BIR Yrs`}
@@ -1997,7 +1997,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                           </div>
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                             <span style={{ color: 'var(--text-muted)' }}>Avg Debt Svc Exec:</span>
-                            <strong style={{ color: (adm.avgDebtServicePerformancePct || 0) > 100 ? '#b91c1c' : '#0f172a' }}>
+                            <strong style={{ color: (adm.avgDebtServicePerformancePct || 0) > 100 ? 'var(--badge-high-text)' : '#0f172a' }}>
                               {adm.avgDebtServicePerformancePct !== null ? `${adm.avgDebtServicePerformancePct.toFixed(1)}%` : 'N/A'} ({adm.debtServiceOverrunYears} overruns)
                             </strong>
                           </div>
@@ -2007,7 +2007,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                           </div>
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                             <span style={{ color: 'var(--text-muted)' }}>Mean FX Slippage:</span>
-                            <strong style={{ color: (adm.avgFxSlippagePct || 0) > 25 ? '#b45309' : '#0f172a' }}>
+                            <strong style={{ color: (adm.avgFxSlippagePct || 0) > 25 ? 'var(--badge-medium-text)' : '#0f172a' }}>
                               {adm.avgFxSlippagePct !== null ? `${adm.avgFxSlippagePct > 0 ? '+' : ''}${adm.avgFxSlippagePct.toFixed(1)}%` : 'N/A'}
                             </strong>
                           </div>
@@ -2090,10 +2090,10 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                   </thead>
                   <tbody>
                     {macroCredibility.yearlySeries.map((r) => (
-                      <tr key={r.financialYear} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <tr key={r.financialYear} style={{ borderBottom: '1px solid var(--border-row)' }}>
                         <td className="font-mono" style={{ padding: '0.48rem 0.55rem', whiteSpace: 'nowrap' }}>
                           <strong style={{ color: 'var(--text-primary)' }}>{r.financialYear}</strong>{' '}
-                          <span style={{ fontSize: '0.65rem', color: r.isPartialYearReport ? '#b45309' : '#64748b' }}>
+                          <span style={{ fontSize: '0.65rem', color: r.isPartialYearReport ? 'var(--badge-medium-text)' : '#64748b' }}>
                             ({r.quarterCovered || 'Q4'})
                           </span>
                         </td>
@@ -2106,7 +2106,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                         <td className="font-mono tabular-nums" style={{ padding: '0.48rem 0.55rem', textAlign: 'right' }}>
                           ₦{r.realized.cbnFxRateNairaPerUsd ?? '–'}
                           {r.realized.fxSlippagePct !== null && (
-                            <span style={{ color: r.realized.fxSlippagePct > 20 ? '#b45309' : '#64748b', marginLeft: '0.25rem' }}>
+                            <span style={{ color: r.realized.fxSlippagePct > 20 ? 'var(--badge-medium-text)' : '#64748b', marginLeft: '0.25rem' }}>
                               ({r.realized.fxSlippagePct > 0 ? '+' : ''}{r.realized.fxSlippagePct.toFixed(1)}%)
                             </span>
                           )}
@@ -2123,7 +2123,7 @@ export const HistoricalPresidentialCompare: React.FC<HistoricalPresidentialCompa
                             padding: '0.48rem 0.55rem',
                             textAlign: 'right',
                             fontWeight: 700,
-                            color: r.bir.debtServiceOverrunFlag ? '#b91c1c' : '#0f172a',
+                            color: r.bir.debtServiceOverrunFlag ? 'var(--badge-high-text)' : '#0f172a',
                           }}
                         >
                           {r.bir.debtServicePerformancePct !== null

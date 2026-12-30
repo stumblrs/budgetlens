@@ -414,7 +414,7 @@ export const SpendingTrendChart: React.FC = () => {
           </div>
 
           {/* Bi-Color Ratio Progress Bar */}
-          <div style={{ height: '8px', backgroundColor: '#e2e8f0', borderRadius: '4px', overflow: 'hidden', display: 'flex', marginBottom: '0.4rem' }}>
+          <div style={{ height: '8px', backgroundColor: 'var(--badge-neutral-bg)', borderRadius: '4px', overflow: 'hidden', display: 'flex', marginBottom: '0.4rem' }}>
             <div style={{ width: `${activeSelectedItem.capitalRatio}%`, backgroundColor: '#3b82f6' }} title={`Capital: ${activeSelectedItem.capitalRatio}%`} />
             <div style={{ width: `${activeSelectedItem.recurrentRatio}%`, backgroundColor: '#a855f7' }} title={`Recurrent: ${activeSelectedItem.recurrentRatio}%`} />
           </div>
@@ -431,7 +431,7 @@ export const SpendingTrendChart: React.FC = () => {
       )}
 
       {/* 6. Export & Citation Bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.5rem', borderTop: '1px solid #f1f5f9', fontSize: '0.725rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.5rem', borderTop: '1px solid var(--border-row)', fontSize: '0.725rem' }}>
         <button
           onClick={handleCopySummary}
           style={{ backgroundColor: 'transparent', border: 'none', color: '#10b981', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem' }}

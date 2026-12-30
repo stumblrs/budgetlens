@@ -61,31 +61,31 @@ const STATUS_BADGE: Record<
     label: 'NASS Insertion',
     bg: '#fef2f2',
     color: 'var(--badge-high-text)',
-    border: '#fecaca',
+    border: 'var(--rose-border)',
   },
   ALLOCATION_INFLATED: {
     label: 'Inflated',
     bg: '#fffbeb',
     color: 'var(--badge-medium-text)',
-    border: '#fde68a',
+    border: 'var(--amber-border)',
   },
   ALLOCATION_CUT: {
     label: 'Cut',
     bg: '#eff6ff',
     color: 'var(--blue-primary)',
-    border: '#bfdbfe',
+    border: 'var(--blue-border)',
   },
   REMOVED_BY_NASS: {
     label: 'Removed',
     bg: '#f1f5f9',
     color: 'var(--text-secondary)',
-    border: '#cbd5e1',
+    border: 'var(--border-strong)',
   },
   UNCHANGED: {
     label: 'Unchanged',
     bg: '#ecfdf5',
     color: 'var(--banner-green-text)',
-    border: '#a7f3d0',
+    border: 'var(--emerald-border)',
   },
 };
 
@@ -580,7 +580,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                 style={{
                   fontSize: '1.4rem',
                   fontWeight: 700,
-                  color: yearDataset.netDeltaNaira >= 0 ? '#b45309' : '#1d4ed8',
+                  color: yearDataset.netDeltaNaira >= 0 ? 'var(--badge-medium-text)' : 'var(--blue-primary)',
                   marginTop: '0.22rem',
                 }}
               >
@@ -646,7 +646,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                   <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>
                     OAuGF-Queried MDAs
                   </div>
-                  <div className="font-mono tabular-nums" style={{ fontSize: '1.05rem', fontWeight: 700, color: '#c2410c' }}>
+                  <div className="font-mono tabular-nums" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--badge-medium-text)' }}>
                     {oaugfQueriedItemCount.toLocaleString('en-US')} lines
                   </div>
                 </div>
@@ -791,7 +791,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                         <tr
                           key={item.id}
                           onClick={() => handleOpenEvidence(item)}
-                          style={{ borderBottom: '1px solid #f1f5f9', cursor: 'pointer' }}
+                          style={{ borderBottom: '1px solid var(--border-row)', cursor: 'pointer' }}
                         >
                           <td style={{ padding: '0.62rem 1rem', whiteSpace: 'nowrap' }}>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.22rem', alignItems: 'flex-start' }}>
@@ -813,7 +813,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                                   style={{
                                     backgroundColor: 'var(--purple-bg)',
                                     color: 'var(--purple-primary)',
-                                    borderColor: '#ddd6fe',
+                                    borderColor: 'var(--purple-border)',
                                     fontSize: '0.63rem',
                                   }}
                                 >
@@ -846,9 +846,9 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                                     fontWeight: 700,
                                     padding: '0.07rem 0.35rem',
                                     borderRadius: '4px',
-                                    backgroundColor: '#fff7ed',
-                                    color: '#c2410c',
-                                    border: '1px solid #fed7aa',
+                                    backgroundColor: 'var(--badge-medium-bg)',
+                                    color: 'var(--badge-medium-text)',
+                                    border: '1px solid var(--amber-border)',
                                   }}
                                 >
                                   OAuGF MDA: {mdaOaugf.findingCount} Q
@@ -871,7 +871,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                               padding: '0.62rem 1rem',
                               textAlign: 'right',
                               fontWeight: 700,
-                              color: item.deltaNaira > 0 ? '#b91c1c' : item.deltaNaira < 0 ? '#1d4ed8' : '#047857',
+                              color: item.deltaNaira > 0 ? 'var(--badge-high-text)' : item.deltaNaira < 0 ? 'var(--blue-primary)' : 'var(--banner-green-text)',
                             }}
                           >
                             {item.deltaNaira > 0 ? '+' : ''}

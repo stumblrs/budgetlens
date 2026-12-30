@@ -339,7 +339,7 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
                   padding: '0.32rem 0.65rem',
                   borderRadius: '6px',
                   border: `1px solid ${rangeMode === k ? '#0f172a' : '#cbd5e1'}`,
-                  backgroundColor: rangeMode === k ? '#0f172a' : '#ffffff',
+                  backgroundColor: rangeMode === k ? '#0f172a' : 'var(--card-bg)',
                   color: rangeMode === k ? '#ffffff' : '#475569',
                   cursor: 'pointer',
                 }}
@@ -360,8 +360,8 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
                 padding: '0.32rem 0.6rem',
                 borderRadius: '6px',
                 border: `1px solid ${debtUnit === 'naira' ? '#d97706' : '#cbd5e1'}`,
-                backgroundColor: debtUnit === 'naira' ? '#fffbeb' : '#ffffff',
-                color: debtUnit === 'naira' ? '#92400e' : '#475569',
+                backgroundColor: debtUnit === 'naira' ? 'var(--badge-medium-bg)' : 'var(--card-bg)',
+                color: debtUnit === 'naira' ? 'var(--badge-medium-text)' : '#475569',
                 cursor: 'pointer',
               }}
             >
@@ -377,8 +377,8 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
                 padding: '0.32rem 0.6rem',
                 borderRadius: '6px',
                 border: `1px solid ${debtUnit === 'usd' ? '#d97706' : '#cbd5e1'}`,
-                backgroundColor: debtUnit === 'usd' ? '#fffbeb' : '#ffffff',
-                color: debtUnit === 'usd' ? '#92400e' : '#475569',
+                backgroundColor: debtUnit === 'usd' ? 'var(--badge-medium-bg)' : 'var(--card-bg)',
+                color: debtUnit === 'usd' ? 'var(--badge-medium-text)' : '#475569',
                 cursor: 'pointer',
               }}
             >
@@ -401,8 +401,8 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
                   fontWeight: 700,
                   padding: '0.28rem 0.6rem',
                   borderRadius: '999px',
-                  border: `1px solid ${btn.active ? btn.color : '#cbd5e1'}`,
-                  backgroundColor: btn.active ? btn.color : '#f8fafc',
+                  border: `1px solid ${btn.active ? btn.color : 'var(--border-strong)'}`,
+                  backgroundColor: btn.active ? btn.color : 'var(--bg-secondary)',
                   color: btn.active ? '#ffffff' : '#64748b',
                   cursor: 'pointer',
                 }}
@@ -412,7 +412,7 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
                     width: '7px',
                     height: '7px',
                     borderRadius: '999px',
-                    backgroundColor: btn.active ? '#ffffff' : btn.color,
+                    backgroundColor: btn.active ? 'var(--card-bg)' : btn.color,
                   }}
                 />
                 {btn.label}
@@ -663,7 +663,7 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
             </thead>
             <tbody>
               {visibleSeries.map((r) => (
-                <tr key={r.year} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                <tr key={r.year} style={{ borderBottom: '1px solid var(--border-row)' }}>
                   <td style={{ padding: '0.46rem 0.7rem', whiteSpace: 'nowrap' }}>
                     {onSelectYear ? (
                       <button
@@ -713,7 +713,7 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
                       padding: '0.46rem 0.7rem',
                       textAlign: 'right',
                       fontWeight: r.birDebtOverrun ? 700 : 500,
-                      color: r.birDebtOverrun ? '#b91c1c' : '#334155',
+                      color: r.birDebtOverrun ? 'var(--badge-high-text)' : '#334155',
                     }}
                   >
                     {r.birDebtServiceExecPct !== null

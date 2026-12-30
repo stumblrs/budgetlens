@@ -616,7 +616,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                           ? '#b45309'
                           : '#0f172a'
                       : 'transparent',
-                  color: convergenceFilter === k ? '#ffffff' : k === 'highRisk3Plus' ? '#991b1b' : '#475569',
+                  color: convergenceFilter === k ? '#ffffff' : k === 'highRisk3Plus' ? 'var(--badge-high-text)' : '#475569',
                 }}
               >
                 {lbl}
@@ -693,7 +693,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                     <tr
                       onClick={() => setExpandedKey(isExpanded ? null : m.mdaKey)}
                       style={{
-                        borderBottom: isExpanded ? 'none' : '1px solid #f1f5f9',
+                        borderBottom: isExpanded ? 'none' : '1px solid var(--border-row)',
                         cursor: 'pointer',
                         backgroundColor: isExpanded ? '#f0fdf4' : undefined,
                       }}
@@ -731,9 +731,9 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                       fontWeight: 700,
                                       padding: '0.07rem 0.36rem',
                                       borderRadius: '4px',
-                                      backgroundColor: enrich.flagCount >= 3 ? '#fef2f2' : '#fffbeb',
-                                      color: enrich.flagCount >= 3 ? '#b91c1c' : '#b45309',
-                                      border: `1px solid ${enrich.flagCount >= 3 ? '#fecaca' : '#fde68a'}`,
+                                      backgroundColor: enrich.flagCount >= 3 ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)',
+                                      color: enrich.flagCount >= 3 ? 'var(--badge-high-text)' : 'var(--badge-medium-text)',
+                                      border: `1px solid ${enrich.flagCount >= 3 ? 'var(--rose-border)' : '#fde68a'}`,
                                     }}
                                   >
                                     {enrich.flagCount >= 3 ? `High-Risk Convergence (${enrich.flagCount} Flags)` : `Convergence (${enrich.flagCount} Flags)`}
@@ -780,9 +780,9 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                       fontWeight: 700,
                                       padding: '0.07rem 0.36rem',
                                       borderRadius: '4px',
-                                      backgroundColor: '#fff7ed',
-                                      color: '#c2410c',
-                                      border: '1px solid #fed7aa',
+                                      backgroundColor: 'var(--badge-medium-bg)',
+                                      color: 'var(--badge-medium-text)',
+                                      border: '1px solid var(--amber-border)',
                                     }}
                                   >
                                     Repeat Asset ({enrich.repeatAssetCategories.length})
@@ -845,9 +845,9 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                 borderRadius: '5px',
                                 fontSize: '0.69rem',
                                 fontWeight: 700,
-                                backgroundColor: pv === null ? '#f8fafc' : pg.bg,
+                                backgroundColor: pv === null ? 'var(--bg-secondary)' : pg.bg,
                                 color: pv === null ? '#94a3b8' : pg.color,
-                                border: `1px solid ${pv === null ? '#e2e8f0' : pg.border}`,
+                                border: `1px solid ${pv === null ? 'var(--border-color)' : pg.border}`,
                               }}
                             >
                               {pv !== null && pv !== undefined ? pv.toFixed(0) : 'N/A'}
@@ -1013,7 +1013,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                                   </span>
                                 )}
                                 {enrich.repeatAssetCategories.length > 0 && (
-                                  <span className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, padding: '0.12rem 0.42rem', borderRadius: '4px', backgroundColor: '#fff7ed', color: '#c2410c', border: '1px solid #fed7aa' }}>
+                                  <span className="font-mono" style={{ fontSize: '0.64rem', fontWeight: 700, padding: '0.12rem 0.42rem', borderRadius: '4px', backgroundColor: 'var(--badge-medium-bg)', color: 'var(--badge-medium-text)', border: '1px solid var(--amber-border)' }}>
                                     Repeat Asset Lifespan: {enrich.repeatAssetCategories.map((c) => c.replace(/_/g, ' ')).join(', ')}
                                   </span>
                                 )}

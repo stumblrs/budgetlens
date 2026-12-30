@@ -441,9 +441,9 @@ export const OfficialRecordCard: React.FC<OfficialRecordCardProps> = ({
                 key={`${hit.ruleId}-${idx}`}
                 className="editorial-pill"
                 style={{
-                  backgroundColor: hit.severity === 'high' ? '#fef2f2' : '#fffbeb',
-                  color: hit.severity === 'high' ? '#b91c1c' : '#b45309',
-                  borderColor: hit.severity === 'high' ? '#fecaca' : '#fde68a',
+                  backgroundColor: hit.severity === 'high' ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)',
+                  color: hit.severity === 'high' ? 'var(--badge-high-text)' : 'var(--badge-medium-text)',
+                  borderColor: hit.severity === 'high' ? 'var(--rose-border)' : '#fde68a',
                 }}
               >
                 <AlertTriangle size={11} /> {hit.ruleName}
@@ -584,12 +584,12 @@ export const OfficialRecordCard: React.FC<OfficialRecordCardProps> = ({
                           if (!isTarget) onSelectSiblingRecord?.(record);
                         }}
                         style={{
-                          borderBottom: '1px solid #f1f5f9',
-                          backgroundColor: isTarget ? '#ecfdf5' : '#ffffff',
+                          borderBottom: '1px solid var(--border-row)',
+                          backgroundColor: isTarget ? 'var(--emerald-bg)' : 'var(--card-bg)',
                           cursor: !isTarget && onSelectSiblingRecord ? 'pointer' : 'default',
                         }}
                       >
-                        <td className="font-mono" style={{ padding: '0.55rem 0.95rem', fontWeight: 700, color: isTarget ? '#047857' : '#059669' }}>
+                        <td className="font-mono" style={{ padding: '0.55rem 0.95rem', fontWeight: 700, color: isTarget ? 'var(--banner-green-text)' : '#059669' }}>
                           {record.recordIdentity.projectCode || 'ERGP'}
                         </td>
                         <td style={{ padding: '0.55rem 0.95rem', fontWeight: isTarget ? 700 : 500, color: 'var(--text-primary)' }}>

@@ -464,7 +464,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                   </thead>
                   <tbody>
                     {data.offNocopoAudit.topExcludedInstitutionalTransfers.map((row) => (
-                      <tr key={row.beneficiaryName} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <tr key={row.beneficiaryName} style={{ borderBottom: '1px solid var(--border-row)' }}>
                         <td style={{ padding: '0.45rem 0.8rem', fontWeight: 600 }}>{cleanEntityDisplayName(row.beneficiaryName)}</td>
                         <td className="font-mono" style={{ padding: '0.45rem 0.8rem', fontSize: '0.68rem' }}>
                           {TAXONOMY_META[row.category].label}
@@ -503,7 +503,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                       );
                     })
                     .map((v) => (
-                      <tr key={v.beneficiaryName} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <tr key={v.beneficiaryName} style={{ borderBottom: '1px solid var(--border-row)' }}>
                         <td style={{ padding: '0.55rem 0.85rem' }}>
                           <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{cleanEntityDisplayName(v.beneficiaryName)}</div>
                           <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>
@@ -537,7 +537,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
         {/* View A2: Staff / Personal Accounts & Unclassified Off-Portal Payouts (CP-2) */}
         {innerView === 'staff' && (
           <div style={{ padding: '1rem 1.2rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-            <div style={{ padding: '0.75rem 1rem', borderRadius: '8px', backgroundColor: 'var(--badge-high-bg)', border: '1px solid var(--rose-border)', fontSize: '0.76rem', color: '#7f1d1d', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div style={{ padding: '0.75rem 1rem', borderRadius: '8px', backgroundColor: 'var(--badge-high-bg)', border: '1px solid var(--rose-border)', fontSize: '0.76rem', color: 'var(--badge-high-text)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <ShieldAlert size={16} color="#dc2626" style={{ flexShrink: 0 }} />
               <span>
                 <strong>₦1.49 Trillion across {(h.offNocopoStaffCount || 10851).toLocaleString()} Personal / Staff-Named Beneficiaries</strong> ({h.offNocopoStaffBillionPlusCount || 235} &ge; ₦1B) plus <strong>₦1.26 Trillion across {(h.offNocopoUnclassifiedCount || 4169).toLocaleString()} Unclassified Payees</strong>. OAuGF reports repeatedly warn against paying contractors or project funds through personal staff bank accounts (Financial Regulations para. 601). Inspect the verbatim voucher description to distinguish legitimate imprest/allowance transfers from contract/supply payments routed to individuals.
@@ -570,7 +570,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                       );
                     })
                     .map((v, idx) => (
-                      <tr key={`${v.beneficiaryName}-${idx}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <tr key={`${v.beneficiaryName}-${idx}`} style={{ borderBottom: '1px solid var(--border-row)' }}>
                         <td style={{ padding: '0.55rem 0.85rem' }}>
                           <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{cleanEntityDisplayName(v.beneficiaryName)}</div>
                           <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>
@@ -647,7 +647,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                   .map((m) => {
                     const hb = formatHhiBand(m.hhi);
                     return (
-                      <tr key={m.mdaName} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <tr key={m.mdaName} style={{ borderBottom: '1px solid var(--border-row)' }}>
                         <td style={{ padding: '0.58rem 0.9rem' }}>
                           <div style={{ fontWeight: 700 }}>{cleanEntityDisplayName(m.mdaName)}</div>
                           <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>
@@ -736,7 +736,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                 {data.captivePairs
                   .filter((p) => !q || p.mdaName.toLowerCase().includes(q) || p.contractorName.toLowerCase().includes(q))
                   .map((p) => (
-                    <tr key={`${p.mdaName}-${p.contractorName}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={`${p.mdaName}-${p.contractorName}`} style={{ borderBottom: '1px solid var(--border-row)' }}>
                       <td style={{ padding: '0.58rem 0.9rem', fontWeight: 600 }}>
                         <Building2 size={12} style={{ verticalAlign: 'middle', marginRight: '0.3rem', color: 'var(--text-muted)' }} />
                         {cleanEntityDisplayName(p.mdaName)}
@@ -810,7 +810,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                       c.topMdaBreakdown.some((m) => m.mdaName.toLowerCase().includes(q))
                   )
                   .map((c) => (
-                    <tr key={c.contractorName} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={c.contractorName} style={{ borderBottom: '1px solid var(--border-row)' }}>
                       <td style={{ padding: '0.58rem 0.9rem' }}>
                         <button
                           type="button"
@@ -895,7 +895,7 @@ export const VendorCaptureNetworkView: React.FC<VendorCaptureNetworkViewProps> =
                         d.topPayingMdas.some((m) => m.toLowerCase().includes(q))
                     )
                     .map((d) => (
-                      <tr key={d.contractorName} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <tr key={d.contractorName} style={{ borderBottom: '1px solid var(--border-row)' }}>
                         <td style={{ padding: '0.58rem 0.9rem' }}>
                           <button
                             type="button"

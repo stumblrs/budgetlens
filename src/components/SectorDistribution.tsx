@@ -546,8 +546,8 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                   padding: '0.12rem 0.42rem',
                   borderRadius: '999px',
                   border: '1px solid var(--border-strong)',
-                  backgroundColor: showExplainer ? '#eff6ff' : '#f8fafc',
-                  color: showExplainer ? '#1d4ed8' : '#475569',
+                  backgroundColor: showExplainer ? 'var(--blue-bg)' : 'var(--bg-secondary)',
+                  color: showExplainer ? 'var(--blue-primary)' : '#475569',
                   cursor: 'pointer',
                 }}
               >
@@ -565,9 +565,9 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                   fontWeight: 700,
                   padding: '0.1rem 0.45rem',
                   borderRadius: '4px',
-                  backgroundColor: yearRecords.length > 0 ? '#ecfdf5' : '#f1f5f9',
-                  color: yearRecords.length > 0 ? '#047857' : '#475569',
-                  border: `1px solid ${yearRecords.length > 0 ? '#a7f3d0' : '#cbd5e1'}`,
+                  backgroundColor: yearRecords.length > 0 ? 'var(--emerald-bg)' : 'var(--badge-neutral-bg)',
+                  color: yearRecords.length > 0 ? 'var(--banner-green-text)' : '#475569',
+                  border: `1px solid ${yearRecords.length > 0 ? 'var(--emerald-border)' : '#cbd5e1'}`,
                 }}
               >
                 {yearRecords.length > 0 ? 'Extracted Schedule · 100% Reconciled' : 'Summary Index · 100% Reconciled'}
@@ -915,7 +915,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                     padding: '0.28rem 0.42rem',
                     borderRadius: '6px',
                     border: isActive ? `1px solid ${slice.color}` : '1px solid transparent',
-                    backgroundColor: isActive ? '#f8fafc' : 'transparent',
+                    backgroundColor: isActive ? 'var(--bg-secondary)' : 'transparent',
                     cursor: 'pointer',
                     transition: 'background-color 0.14s ease, border-color 0.14s ease',
                   }}
@@ -990,7 +990,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                       marginTop: '0.2rem',
                       height: '3px',
                       width: '100%',
-                      backgroundColor: '#e2e8f0',
+                      backgroundColor: 'var(--badge-neutral-bg)',
                       borderRadius: '999px',
                       overflow: 'hidden',
                     }}
@@ -1271,7 +1271,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
             </div>
 
             {/* Modal Search Bar */}
-            <div style={{ padding: '0.75rem 1.25rem', borderBottom: '1px solid #f1f5f9', backgroundColor: 'var(--bg-secondary)' }}>
+            <div style={{ padding: '0.75rem 1.25rem', borderBottom: '1px solid var(--border-row)', backgroundColor: 'var(--bg-secondary)' }}>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
                 <Search size={14} color="#64748b" style={{ position: 'absolute', left: '0.7rem' }} />
                 <input
@@ -1361,7 +1361,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                         style={{
                           fontSize: '0.95rem',
                           fontWeight: 800,
-                          color: (focusedSlice.flaggedSharePct || 0) >= 15 ? '#b45309' : '#0f172a',
+                          color: (focusedSlice.flaggedSharePct || 0) >= 15 ? 'var(--badge-medium-text)' : '#0f172a',
                           marginTop: '0.15rem',
                         }}
                       >
@@ -1411,7 +1411,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                         padding: '1.25rem',
                         borderRadius: '8px',
                         backgroundColor: 'var(--bg-secondary)',
-                        border: '1px dashed #cbd5e1',
+                        border: '1px dashed var(--border-strong)',
                         fontSize: '0.8rem',
                         color: 'var(--text-secondary)',
                       }}
@@ -1433,7 +1433,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                       <div style={{ overflowX: 'auto' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem' }}>
                           <thead>
-                            <tr style={{ borderBottom: '2px solid #e2e8f0', textAlign: 'left', color: 'var(--text-secondary)' }}>
+                            <tr style={{ borderBottom: '2px solid var(--border-color)', textAlign: 'left', color: 'var(--text-secondary)' }}>
                               <th style={{ padding: '0.45rem 0.5rem' }}>Code</th>
                               <th style={{ padding: '0.45rem 0.5rem' }}>Project Description</th>
                               <th style={{ padding: '0.45rem 0.5rem' }}>{dimension === 'sector' ? 'Agency / MDA' : 'Sector'}</th>
@@ -1461,7 +1461,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                                     }
                                   }}
                                   style={{
-                                    borderBottom: '1px solid #f1f5f9',
+                                    borderBottom: '1px solid var(--border-row)',
                                     cursor: onSelectProject ? 'pointer' : 'default',
                                   }}
                                 >
@@ -1479,7 +1479,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                                   </td>
                                   <td style={{ padding: '0.45rem 0.5rem', textAlign: 'center' }}>
                                     {flagged ? (
-                                      <span style={{ fontSize: '0.64rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '4px', backgroundColor: '#fef3c7', color: 'var(--badge-medium-text)' }}>
+                                      <span style={{ fontSize: '0.64rem', fontWeight: 700, padding: '0.1rem 0.35rem', borderRadius: '4px', backgroundColor: 'var(--badge-medium-bg)', color: 'var(--badge-medium-text)' }}>
                                         Flagged
                                       </span>
                                     ) : (
@@ -1499,7 +1499,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem' }}>
                     <thead>
-                      <tr style={{ borderBottom: '2px solid #e2e8f0', textAlign: 'left', color: 'var(--text-secondary)' }}>
+                      <tr style={{ borderBottom: '2px solid var(--border-color)', textAlign: 'left', color: 'var(--text-secondary)' }}>
                         <th style={{ padding: '0.45rem 0.5rem' }}>#</th>
                         <th style={{ padding: '0.45rem 0.5rem' }}>{dimension === 'sector' ? 'Sector' : 'Ministry / Agency'}</th>
                         <th style={{ padding: '0.45rem 0.5rem', textAlign: 'right' }}>Allocation</th>
@@ -1521,7 +1521,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                               setModalFocusIsOther(false);
                               setModalSearch('');
                             }}
-                            style={{ borderBottom: '1px solid #f1f5f9', cursor: 'pointer' }}
+                            style={{ borderBottom: '1px solid var(--border-row)', cursor: 'pointer' }}
                           >
                             <td style={{ padding: '0.45rem 0.5rem', fontWeight: 700, color: 'var(--text-muted)' }}>{entry.rank}</td>
                             <td style={{ padding: '0.45rem 0.5rem', fontWeight: 600, color: 'var(--text-primary)' }}>{entry.fullName}</td>

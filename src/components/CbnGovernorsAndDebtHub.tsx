@@ -66,14 +66,14 @@ function getEfccBadgeStyle(status: EfccInvestigationStatus): {
 } {
   switch (status) {
     case 'CHARGED_TRIAL_ONGOING':
-      return { bg: '#fef2f2', color: 'var(--badge-high-text)', border: '#fecaca', headingColor: '#7f1d1d' };
+      return { bg: '#fef2f2', color: 'var(--badge-high-text)', border: 'var(--rose-border)', headingColor: '#7f1d1d' };
     case 'INVESTIGATED_CLEARED':
-      return { bg: '#ecfdf5', color: 'var(--banner-green-text)', border: '#a7f3d0', headingColor: '#064e3b' };
+      return { bg: '#ecfdf5', color: 'var(--banner-green-text)', border: 'var(--emerald-border)', headingColor: '#064e3b' };
     case 'SCRUTINIZED_NO_EFCC_CHARGE':
-      return { bg: '#fffbeb', color: 'var(--badge-medium-text)', border: '#fde68a', headingColor: '#78350f' };
+      return { bg: '#fffbeb', color: 'var(--badge-medium-text)', border: 'var(--amber-border)', headingColor: '#78350f' };
     case 'NO_EFCC_INVESTIGATION':
     default:
-      return { bg: '#f8fafc', color: 'var(--text-secondary)', border: '#cbd5e1', headingColor: '#334155' };
+      return { bg: '#f8fafc', color: 'var(--text-secondary)', border: 'var(--border-strong)', headingColor: '#334155' };
   }
 }
 
@@ -599,7 +599,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                       padding: '0.3rem 0.65rem',
                       borderRadius: '6px',
                       border: '1px solid var(--border-color)',
-                      backgroundColor: chartMode === mKey ? '#059669' : '#ffffff',
+                      backgroundColor: chartMode === mKey ? '#059669' : 'var(--card-bg)',
                       color: chartMode === mKey ? '#ffffff' : 'var(--text-secondary)',
                       fontSize: '0.72rem',
                       fontWeight: 700,
@@ -713,11 +713,11 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
 
                   {/* Debt Delta Tiles */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
-                    <div style={{ backgroundColor: isReducer ? '#ecfdf5' : '#fffbeb', border: `1px solid ${isReducer ? '#a7f3d0' : '#fde68a'}`, borderRadius: '8px', padding: '0.55rem 0.65rem' }}>
+                    <div style={{ backgroundColor: isReducer ? 'var(--emerald-bg)' : 'var(--badge-medium-bg)', border: `1px solid ${isReducer ? 'var(--emerald-border)' : '#fde68a'}`, borderRadius: '8px', padding: '0.55rem 0.65rem' }}>
                       <div className="font-mono" style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                         Net USD Change
                       </div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 800, color: isReducer ? '#047857' : '#b45309' }}>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 800, color: isReducer ? 'var(--banner-green-text)' : 'var(--badge-medium-text)' }}>
                         {fmtUsdB(rec.netAddedUsdM, true)}
                       </div>
                       <div className="font-mono" style={{ fontSize: '0.66rem', color: 'var(--text-secondary)' }}>
@@ -729,7 +729,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                       <div className="font-mono" style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                         Net Naira Jump
                       </div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 800, color: rec.netAddedNairaM < 0 ? '#047857' : '#0f172a' }}>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '1rem', fontWeight: 800, color: rec.netAddedNairaM < 0 ? 'var(--banner-green-text)' : '#0f172a' }}>
                         {fmtNairaT(rec.netAddedNairaM, true)}
                       </div>
                       <div className="font-mono" style={{ fontSize: '0.66rem', color: 'var(--text-secondary)' }}>
@@ -741,7 +741,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                       <div className="font-mono" style={{ fontSize: '0.61rem', color: 'var(--text-muted)' }}>
                         External USD Delta
                       </div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '0.84rem', fontWeight: 700, color: rec.netAddedExternalUsdM < 0 ? '#059669' : '#991b1b' }}>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '0.84rem', fontWeight: 700, color: rec.netAddedExternalUsdM < 0 ? '#059669' : 'var(--badge-high-text)' }}>
                         {fmtUsdB(rec.netAddedExternalUsdM, true)}
                       </div>
                     </div>
@@ -827,10 +827,10 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                       <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.65rem', textAlign: 'right' }}>
                         {fmtUsdB(r.startTotalUsdM)} → {fmtUsdB(r.endTotalUsdM)}
                       </td>
-                      <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.65rem', textAlign: 'right', fontWeight: 700, color: r.netAddedUsdM < 0 ? '#059669' : '#b45309' }}>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.65rem', textAlign: 'right', fontWeight: 700, color: r.netAddedUsdM < 0 ? '#059669' : 'var(--badge-medium-text)' }}>
                         {fmtUsdB(r.netAddedUsdM, true)}
                       </td>
-                      <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.65rem', textAlign: 'right', fontWeight: 700, color: r.netAddedExternalUsdM < 0 ? '#059669' : '#991b1b' }}>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.65rem', textAlign: 'right', fontWeight: 700, color: r.netAddedExternalUsdM < 0 ? '#059669' : 'var(--badge-high-text)' }}>
                         {fmtUsdB(r.netAddedExternalUsdM, true)}
                       </td>
                       <td className="font-mono tabular-nums" style={{ padding: '0.55rem 0.65rem', textAlign: 'right' }}>
@@ -887,7 +887,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                   padding: '0.32rem 0.62rem',
                   borderRadius: '6px',
                   border: '1px solid var(--border-color)',
-                  backgroundColor: sortOrder === 'newest' ? '#091017' : '#ffffff',
+                  backgroundColor: sortOrder === 'newest' ? '#091017' : 'var(--card-bg)',
                   color: sortOrder === 'newest' ? '#ffffff' : 'var(--text-secondary)',
                   fontSize: '0.72rem',
                   fontWeight: 700,
@@ -902,7 +902,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                   padding: '0.32rem 0.62rem',
                   borderRadius: '6px',
                   border: '1px solid var(--border-color)',
-                  backgroundColor: sortOrder === 'chronological' ? '#091017' : '#ffffff',
+                  backgroundColor: sortOrder === 'chronological' ? '#091017' : 'var(--card-bg)',
                   color: sortOrder === 'chronological' ? '#ffffff' : 'var(--text-secondary)',
                   fontSize: '0.72rem',
                   fontWeight: 700,
@@ -969,7 +969,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                     padding: '0.32rem 0.65rem',
                     borderRadius: '999px',
                     border: '1px solid var(--border-color)',
-                    backgroundColor: eraFilter === eKey ? '#059669' : '#ffffff',
+                    backgroundColor: eraFilter === eKey ? '#059669' : 'var(--card-bg)',
                     color: eraFilter === eKey ? '#ffffff' : 'var(--text-secondary)',
                     fontSize: '0.72rem',
                     fontWeight: 700,
@@ -995,8 +995,8 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                   padding: '0.32rem 0.65rem',
                   borderRadius: '999px',
                   border: efccOnly ? '1px solid #991b1b' : '1px solid #fecaca',
-                  backgroundColor: efccOnly ? '#b91c1c' : '#fef2f2',
-                  color: efccOnly ? '#ffffff' : '#991b1b',
+                  backgroundColor: efccOnly ? '#b91c1c' : 'var(--badge-high-bg)',
+                  color: efccOnly ? '#ffffff' : 'var(--badge-high-text)',
                   fontSize: '0.72rem',
                   fontWeight: 700,
                 }}
@@ -1092,9 +1092,9 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                         className="editorial-pill"
                         style={{
                           fontSize: '0.67rem',
-                          backgroundColor: gov.era === 'FOURTH_REPUBLIC' ? '#ecfdf5' : '#f1f5f9',
-                          color: gov.era === 'FOURTH_REPUBLIC' ? '#047857' : '#475569',
-                          borderColor: gov.era === 'FOURTH_REPUBLIC' ? '#a7f3d0' : '#cbd5e1',
+                          backgroundColor: gov.era === 'FOURTH_REPUBLIC' ? 'var(--emerald-bg)' : 'var(--badge-neutral-bg)',
+                          color: gov.era === 'FOURTH_REPUBLIC' ? 'var(--banner-green-text)' : '#475569',
+                          borderColor: gov.era === 'FOURTH_REPUBLIC' ? 'var(--emerald-border)' : '#cbd5e1',
                         }}
                       >
                         {gov.era === 'FOURTH_REPUBLIC' ? 'Fourth Republic' : '1958–1999 Era'}
@@ -1210,7 +1210,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
                     >
                       <ShieldAlert size={14} /> Documented Criticisms &amp; Mismanagement Risks
                     </div>
-                    <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.76rem', color: '#7f1d1d', lineHeight: 1.48 }}>
+                    <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.76rem', color: 'var(--badge-high-text)', lineHeight: 1.48 }}>
                       {gov.documentedCriticisms.map((pt, i) => (
                         <li key={i}>{pt}</li>
                       ))}

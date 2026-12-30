@@ -148,7 +148,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
         <div
           role="status"
           style={{
-            backgroundColor: resolved.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? '#fef2f2' : '#fffbeb',
+            backgroundColor: resolved.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)',
             border:
               resolved.paidOnPaperTier === 'DIRECT_PROJECT_PAID'
                 ? '1px solid #fecaca'
@@ -196,7 +196,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               style={{
                 margin: '0.35rem 0 0',
                 fontSize: '0.77rem',
-                color: resolved.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? '#7f1d1d' : '#78350f',
+                color: resolved.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? 'var(--badge-high-text)' : '#78350f',
                 lineHeight: 1.45,
               }}
             >
@@ -211,8 +211,8 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
               style={{
                 flexShrink: 0,
                 backgroundColor: 'var(--card-bg)',
-                borderColor: resolved.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? '#fca5a5' : '#fcd34d',
-                color: resolved.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? '#991b1b' : '#92400e',
+                borderColor: resolved.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? 'var(--rose-border)' : '#fcd34d',
+                color: resolved.paidOnPaperTier === 'DIRECT_PROJECT_PAID' ? 'var(--badge-high-text)' : 'var(--badge-medium-text)',
                 fontWeight: 700,
                 fontSize: '0.73rem',
               }}
@@ -481,7 +481,7 @@ export const ProjectLifecycleStepper: React.FC<ProjectLifecycleStepperProps> = (
                 <div className="font-mono tabular-nums" style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                   {nocopo.awardedContractCount} Award(s) · {formatNairaCompact(nocopo.totalAwardedNaira)}
                 </div>
-                <div className="font-mono tabular-nums" style={{ fontSize: '0.68rem', color: nocopo.totalNocopoDisbursedNaira > 0 ? '#047857' : '#b45309' }}>
+                <div className="font-mono tabular-nums" style={{ fontSize: '0.68rem', color: nocopo.totalNocopoDisbursedNaira > 0 ? 'var(--banner-green-text)' : 'var(--badge-medium-text)' }}>
                   NOCOPO Paid: {formatNairaCompact(nocopo.totalNocopoDisbursedNaira)}
                   {nocopo.nonCompetitiveCount > 0 ? ` · ${nocopo.nonCompetitiveCount} Non-Open` : ''}
                 </div>

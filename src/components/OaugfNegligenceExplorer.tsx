@@ -441,8 +441,8 @@ export const OaugfNegligenceExplorer: React.FC = () => {
               padding: '0.35rem 0.7rem',
               borderRadius: '999px',
               border: categoryFilter === 'ALL' ? '1px solid #059669' : '1px solid var(--border-color)',
-              backgroundColor: categoryFilter === 'ALL' ? '#ecfdf5' : 'var(--card-bg)',
-              color: categoryFilter === 'ALL' ? '#047857' : 'var(--text-primary)',
+              backgroundColor: categoryFilter === 'ALL' ? 'var(--emerald-bg)' : 'var(--card-bg)',
+              color: categoryFilter === 'ALL' ? 'var(--banner-green-text)' : 'var(--text-primary)',
               fontSize: '0.75rem',
               fontWeight: 700,
             }}
@@ -460,8 +460,8 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                   padding: '0.35rem 0.7rem',
                   borderRadius: '999px',
                   border: active ? '1px solid #b45309' : '1px solid var(--border-color)',
-                  backgroundColor: active ? '#fffbeb' : 'var(--card-bg)',
-                  color: active ? '#92400e' : 'var(--text-secondary)',
+                  backgroundColor: active ? 'var(--badge-medium-bg)' : 'var(--card-bg)',
+                  color: active ? 'var(--badge-medium-text)' : 'var(--text-secondary)',
                   fontSize: '0.74rem',
                   fontWeight: active ? 700 : 500,
                 }}
@@ -582,14 +582,14 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                 style={{
                   padding: '0.78rem 0.95rem',
                   borderRadius: '8px',
-                  border: it.repeatNeglect ? '1px solid #fca5a5' : '1px solid var(--border-color)',
-                  backgroundColor: it.repeatNeglect ? '#fef2f2' : 'var(--bg-secondary)',
+                  border: it.repeatNeglect ? '1px solid var(--rose-border)' : '1px solid var(--border-color)',
+                  backgroundColor: it.repeatNeglect ? 'var(--badge-high-bg)' : 'var(--bg-secondary)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
                   <div style={{ flex: 1, minWidth: '250px' }}>
                     <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '0.25rem' }}>
-                      <span style={{ fontSize: '0.69rem', padding: '0.1rem 0.45rem', borderRadius: '999px', backgroundColor: '#fef3c7', color: 'var(--badge-medium-text)', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.69rem', padding: '0.1rem 0.45rem', borderRadius: '999px', backgroundColor: 'var(--badge-medium-bg)', color: 'var(--badge-medium-text)', fontWeight: 700 }}>
                         {it.category}
                       </span>
                       {it.repeatNeglect && (
@@ -721,7 +721,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
         {/* SUB-TAB 2B: 6-LEDGER RED-FLAG CONVERGENCE (CP-4) */}
         {subTab === 'convergence' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <div style={{ padding: '0.75rem 1rem', borderRadius: '8px', backgroundColor: 'var(--badge-high-bg)', border: '1px solid var(--rose-border)', fontSize: '0.77rem', color: '#7f1d1d' }}>
+            <div style={{ padding: '0.75rem 1rem', borderRadius: '8px', backgroundColor: 'var(--badge-high-bg)', border: '1px solid var(--rose-border)', fontSize: '0.77rem', color: 'var(--badge-high-text)' }}>
               <strong>Multi-Layer Red-Flag Convergence Across All 6 Forensic Ledgers:</strong> Ranks contractors and federal MDAs that trigger multiple independent forensic alerts simultaneously (Legislative Padding, Non-Competitive Procurement, Variation Overruns, &gt;125% Treasury Overpayment, December Rush / Opaque Staff Payouts, and OAuGF Constitutional Audit Queries).
             </div>
 
@@ -735,7 +735,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                     .filter((c) => !query.trim() || c.contractorName.toLowerCase().includes(query.trim().toLowerCase()))
                     .slice(0, 25)
                     .map((c) => (
-                      <div key={c.contractorName} style={{ padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--rose-border)', backgroundColor: '#fff7ed' }}>
+                      <div key={c.contractorName} style={{ padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--rose-border)', backgroundColor: 'var(--badge-medium-bg)' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'center' }}>
                           <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)' }}>{c.contractorName}</span>
                           <span className="font-mono" style={{ fontSize: '0.7rem', padding: '0.1rem 0.45rem', borderRadius: '999px', backgroundColor: '#dc2626', color: '#ffffff', fontWeight: 700 }}>
@@ -744,7 +744,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                         </div>
                         <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap', marginTop: '0.35rem' }}>
                           {c.flags.map((fl) => (
-                            <span key={fl} className="font-mono" style={{ fontSize: '0.64rem', padding: '0.08rem 0.38rem', borderRadius: '4px', backgroundColor: '#fee2e2', color: 'var(--badge-high-text)', fontWeight: 700 }}>
+                            <span key={fl} className="font-mono" style={{ fontSize: '0.64rem', padding: '0.08rem 0.38rem', borderRadius: '4px', backgroundColor: 'var(--badge-high-bg)', color: 'var(--badge-high-text)', fontWeight: 700 }}>
                               {fl}
                             </span>
                           ))}
@@ -777,7 +777,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                         </div>
                         <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap', marginTop: '0.35rem' }}>
                           {m.flags.map((fl) => (
-                            <span key={fl} className="font-mono" style={{ fontSize: '0.64rem', padding: '0.08rem 0.38rem', borderRadius: '4px', backgroundColor: '#fef3c7', color: 'var(--badge-medium-text)', fontWeight: 700 }}>
+                            <span key={fl} className="font-mono" style={{ fontSize: '0.64rem', padding: '0.08rem 0.38rem', borderRadius: '4px', backgroundColor: 'var(--badge-medium-bg)', color: 'var(--badge-medium-text)', fontWeight: 700 }}>
                               {fl}
                             </span>
                           ))}
@@ -807,7 +807,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
             {reportDocs.map((d) => (
               <div key={d.id} style={{ padding: '0.8rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-secondary)', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.4rem', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.68rem', fontWeight: 700, padding: '0.1rem 0.42rem', borderRadius: '999px', backgroundColor: '#e2e8f0', color: '#1e293b' }}>
+                  <span style={{ fontSize: '0.68rem', fontWeight: 700, padding: '0.1rem 0.42rem', borderRadius: '999px', backgroundColor: 'var(--badge-neutral-bg)', color: '#1e293b' }}>
                     {d.category}
                   </span>
                   <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
@@ -891,7 +891,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                   </thead>
                   <tbody>
                     {ceptiData.cepti.phase4.stateDistribution.map((s) => (
-                      <tr key={s.sn} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <tr key={s.sn} style={{ borderBottom: '1px solid var(--border-row)' }}>
                         <td className="font-mono" style={{ padding: '0.45rem 0.75rem' }}>{s.sn}</td>
                         <td style={{ padding: '0.45rem 0.75rem', fontWeight: 600 }}>{s.state}</td>
                         <td className="font-mono tabular-nums" style={{ padding: '0.45rem 0.75rem', textAlign: 'right' }}>{s.trackedProjects}</td>
@@ -908,7 +908,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
         {/* SUB-TAB 5: ICPC ONGOING COURT DOCKET */}
         {subTab === 'icpc' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-            <div style={{ padding: '0.7rem 0.9rem', borderRadius: '8px', backgroundColor: 'var(--blue-bg)', border: '1px solid var(--blue-border)', fontSize: '0.76rem', color: '#1e3a8a' }}>
+            <div style={{ padding: '0.7rem 0.9rem', borderRadius: '8px', backgroundColor: 'var(--blue-bg)', border: '1px solid var(--blue-border)', fontSize: '0.76rem', color: 'var(--blue-text)' }}>
               <strong>Legal Presumption of Innocence:</strong> {icpcLegalNotice}
             </div>
             <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -936,7 +936,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
                 </thead>
                 <tbody>
                   {icpcCases.map((c) => (
-                    <tr key={c.caseId} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={c.caseId} style={{ borderBottom: '1px solid var(--border-row)' }}>
                       <td className="font-mono" style={{ padding: '0.48rem 0.75rem', whiteSpace: 'nowrap', verticalAlign: 'top' }}>
                         <div style={{ fontWeight: 700 }}>#{c.caseNumber}</div>
                         <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>p. {c.pdfPage}</div>

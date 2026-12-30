@@ -75,12 +75,12 @@ function getRiskScoreBadgeStyle(score: number): {
   border: string;
 } {
   if (score >= 60) {
-    return { bg: '#fef2f2', color: 'var(--badge-high-text)', border: '#fecaca' };
+    return { bg: '#fef2f2', color: 'var(--badge-high-text)', border: 'var(--rose-border)' };
   }
   if (score >= 35) {
-    return { bg: '#fffbeb', color: 'var(--badge-medium-text)', border: '#fde68a' };
+    return { bg: '#fffbeb', color: 'var(--badge-medium-text)', border: 'var(--amber-border)' };
   }
-  return { bg: '#f1f5f9', color: 'var(--text-primary)', border: '#cbd5e1' };
+  return { bg: '#f1f5f9', color: 'var(--text-primary)', border: 'var(--border-strong)' };
 }
 
 function summarizeBadgesText(compound: CompoundFlaggedProject | null): string {
@@ -749,8 +749,8 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
               style={{
                 padding: '0.3rem 0.62rem',
                 borderRadius: '999px',
-                border: active ? `1px solid ${activeBg}` : '1px solid #cbd5e1',
-                backgroundColor: active ? activeBg : '#ffffff',
+                border: active ? `1px solid ${activeBg}` : '1px solid var(--border-strong)',
+                backgroundColor: active ? activeBg : 'var(--card-bg)',
                 color: active ? '#ffffff' : '#334155',
                 fontSize: '0.71rem',
                 fontWeight: 700,
@@ -826,7 +826,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                     <tr
                       key={p.id || idx}
                       onClick={() => onSelectProject(p)}
-                      style={{ borderBottom: '1px solid #f1f5f9', cursor: 'pointer' }}
+                      style={{ borderBottom: '1px solid var(--border-row)', cursor: 'pointer' }}
                     >
                       <td
                         style={{
@@ -896,9 +896,9 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                                 style={{
                                   fontSize: '0.62rem',
                                   fontWeight: 700,
-                                  backgroundColor: '#fff7ed',
-                                  color: '#c2410c',
-                                  border: '1px solid #fed7aa',
+                                  backgroundColor: 'var(--badge-medium-bg)',
+                                  color: 'var(--badge-medium-text)',
+                                  border: '1px solid var(--amber-border)',
                                   padding: '0.07rem 0.38rem',
                                   borderRadius: '4px',
                                 }}
@@ -1205,7 +1205,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
                         </span>
                       )}
                       {badges && badges.mdaOaugfIssuesCount > 0 && (
-                        <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, backgroundColor: '#fff7ed', color: '#c2410c', border: '1px solid #fed7aa', padding: '0.06rem 0.34rem', borderRadius: '4px' }}>
+                        <span className="font-mono" style={{ fontSize: '0.62rem', fontWeight: 700, backgroundColor: 'var(--badge-medium-bg)', color: 'var(--badge-medium-text)', border: '1px solid var(--amber-border)', padding: '0.06rem 0.34rem', borderRadius: '4px' }}>
                           OAuGF ({badges.mdaOaugfIssuesCount})
                         </span>
                       )}

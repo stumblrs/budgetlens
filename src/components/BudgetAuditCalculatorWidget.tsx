@@ -690,7 +690,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
               padding: '0.38rem 0.7rem',
               borderRadius: '6px',
               border: '1px solid var(--border-subtle)',
-              backgroundColor: showYearComparison ? '#091017' : '#ffffff',
+              backgroundColor: showYearComparison ? '#091017' : 'var(--card-bg)',
               color: showYearComparison ? '#ffffff' : 'var(--text-secondary)',
               fontSize: '0.74rem',
               fontWeight: 600,
@@ -810,7 +810,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
           </div>
           <div>
             <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Nominal Envelope Shift</div>
-            <div className="font-mono tabular-nums" style={{ fontSize: '0.95rem', fontWeight: 700, color: (yoyBudgetChangePct || 0) >= 0 ? '#059669' : '#b45309' }}>
+            <div className="font-mono tabular-nums" style={{ fontSize: '0.95rem', fontWeight: 700, color: (yoyBudgetChangePct || 0) >= 0 ? '#059669' : 'var(--badge-medium-text)' }}>
               {yoyBudgetChangePct !== null ? `${yoyBudgetChangePct >= 0 ? '+' : ''}${yoyBudgetChangePct.toFixed(1)}%` : '—'}
             </div>
           </div>
@@ -831,7 +831,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
           <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
             Enacted Statutory Split (FY {financialYear})
           </span>
-          <span className="font-mono tabular-nums" style={{ color: isExactMatch ? '#059669' : '#b45309', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+          <span className="font-mono tabular-nums" style={{ color: isExactMatch ? '#059669' : 'var(--badge-medium-text)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
             <CheckCircle2 size={13} /> Σ = {fmtNaira(calculatedSum)} {isExactMatch ? '(Exact Reconciliation)' : `(Residual ${fmtNaira(discrepancyAmount)})`}
           </span>
         </div>
@@ -909,15 +909,15 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
                 flex: '1 1 250px',
                 padding: '0.55rem 0.75rem',
                 borderRadius: '6px',
-                backgroundColor: sig.severity === 'high' ? '#fef2f2' : sig.severity === 'medium' ? '#fffbeb' : 'var(--bg-canvas)',
-                border: `1px solid ${sig.severity === 'high' ? '#fecaca' : sig.severity === 'medium' ? '#fde68a' : 'var(--border-subtle)'}`,
+                backgroundColor: sig.severity === 'high' ? 'var(--badge-high-bg)' : sig.severity === 'medium' ? 'var(--badge-medium-bg)' : 'var(--bg-canvas)',
+                border: `1px solid ${sig.severity === 'high' ? 'var(--rose-border)' : sig.severity === 'medium' ? '#fde68a' : 'var(--border-subtle)'}`,
                 fontSize: '0.74rem',
                 display: 'flex',
                 alignItems: 'flex-start',
                 gap: '0.45rem',
               }}
             >
-              <AlertTriangle size={14} style={{ color: sig.severity === 'high' ? '#b91c1c' : sig.severity === 'medium' ? '#b45309' : '#64748b', flexShrink: 0, marginTop: '0.1rem' }} />
+              <AlertTriangle size={14} style={{ color: sig.severity === 'high' ? 'var(--badge-high-text)' : sig.severity === 'medium' ? 'var(--badge-medium-text)' : '#64748b', flexShrink: 0, marginTop: '0.1rem' }} />
               <div>
                 <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{sig.title}</div>
                 <div style={{ color: 'var(--text-secondary)', fontSize: '0.71rem' }}>{sig.detail}</div>

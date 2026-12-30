@@ -53,12 +53,14 @@
   --blue-primary: #2563eb;
   --blue-bg: #eff6ff;
   --blue-border: #bfdbfe;
+  --blue-text: #1e40af;
   --orange-primary: #d97706;
   --orange-bg: #fffbeb;
   --amber-border: #fde68a;
   --purple-primary: #7c3aed;
   --purple-bg: #f5f3ff;
   --purple-border: #ddd6fe;
+  --purple-text: #5b21b6;
 
   /* Severity Badges & Banners */
   --badge-high-bg: #fef2f2;
@@ -68,6 +70,9 @@
   --badge-medium-text: #d97706;
   --badge-low-bg: #fefce8;
   --badge-low-text: #a16207;
+  --badge-neutral-bg: #f1f5f9;
+  --badge-neutral-text: #334155;
+  --border-row: #f1f5f9;
   --banner-green-bg: #ecfdf5;
   --banner-green-text: #065f46;
 
@@ -127,12 +132,14 @@ html[data-theme="dark"] {
   --blue-primary: #60a5fa;
   --blue-bg: rgba(59, 130, 246, 0.14);
   --blue-border: rgba(59, 130, 246, 0.32);
+  --blue-text: #93c5fd;
   --orange-primary: #fbbf24;
   --orange-bg: rgba(245, 158, 11, 0.14);
   --amber-border: rgba(245, 158, 11, 0.32);
   --purple-primary: #a78bfa;
   --purple-bg: rgba(139, 92, 246, 0.14);
   --purple-border: rgba(139, 92, 246, 0.32);
+  --purple-text: #c4b5fd;
 
   --badge-high-bg: rgba(244, 63, 94, 0.15);
   --badge-high-text: #fda4af;
@@ -141,6 +148,9 @@ html[data-theme="dark"] {
   --badge-medium-text: #fcd34d;
   --badge-low-bg: rgba(234, 179, 8, 0.14);
   --badge-low-text: #fde047;
+  --badge-neutral-bg: rgba(148, 163, 184, 0.14);
+  --badge-neutral-text: #cbd5e1;
+  --border-row: rgba(148, 163, 184, 0.12);
   --banner-green-bg: rgba(16, 185, 129, 0.14);
   --banner-green-text: #6ee7b7;
 

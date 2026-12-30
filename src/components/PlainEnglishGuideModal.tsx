@@ -211,7 +211,7 @@ export const PlainEnglishGuideModal: React.FC<PlainEnglishGuideModalProps> = ({ 
                   border: '1px solid var(--border-subtle)',
                   fontSize: '0.72rem',
                   fontWeight: 600,
-                  backgroundColor: cat === c ? '#091017' : '#ffffff',
+                  backgroundColor: cat === c ? '#091017' : 'var(--card-bg)',
                   color: cat === c ? '#ffffff' : 'var(--text-secondary)',
                 }}
               >

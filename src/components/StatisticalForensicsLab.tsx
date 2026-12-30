@@ -625,9 +625,9 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
               fontWeight: 700,
               padding: '0.08rem 0.36rem',
               borderRadius: '4px',
-              backgroundColor: prof.or > 0 ? '#fef2f2' : '#fffbeb',
-              color: prof.or > 0 ? '#991b1b' : '#92400e',
-              border: `1px solid ${prof.or > 0 ? '#fecaca' : '#fde68a'}`,
+              backgroundColor: prof.or > 0 ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)',
+              color: prof.or > 0 ? 'var(--badge-high-text)' : 'var(--badge-medium-text)',
+              border: `1px solid ${prof.or > 0 ? 'var(--rose-border)' : '#fde68a'}`,
               cursor: onNavigateTab ? 'pointer' : 'default',
             }}
           >
@@ -650,7 +650,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
               fontWeight: 700,
               padding: '0.08rem 0.36rem',
               borderRadius: '4px',
-              backgroundColor: (prof.cf?.length || 0) >= 3 ? '#fff1f2' : '#f8fafc',
+              backgroundColor: (prof.cf?.length || 0) >= 3 ? '#fff1f2' : 'var(--bg-secondary)',
               color: (prof.cf?.length || 0) >= 3 ? '#be123c' : '#334155',
               border: `1px solid ${(prof.cf?.length || 0) >= 3 ? '#fecdd3' : '#cbd5e1'}`,
               cursor: onNavigateTab ? 'pointer' : 'default',
@@ -1003,7 +1003,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                     fontSize: '0.66rem',
                     padding: '0.08rem 0.42rem',
                     borderRadius: '999px',
-                    backgroundColor: active ? 'rgba(16, 185, 129, 0.22)' : '#f1f5f9',
+                    backgroundColor: active ? 'rgba(16, 185, 129, 0.22)' : 'var(--badge-neutral-bg)',
                     color: active ? '#6ee7b7' : '#475569',
                   }}
                 >
@@ -1263,7 +1263,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                 </thead>
                 <tbody>
                   {benford.breakdown.map((row) => (
-                    <tr key={row.digit} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={row.digit} style={{ borderBottom: '1px solid var(--border-row)' }}>
                       <td className="font-mono" style={{ padding: '0.6rem 1rem', fontWeight: 700 }}>{row.digit}</td>
                       <td className="font-mono tabular-nums" style={{ padding: '0.6rem 1rem', textAlign: 'right' }}>
                         {row.actualCount.toLocaleString()}
@@ -1280,7 +1280,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                           padding: '0.6rem 1rem',
                           textAlign: 'right',
                           fontWeight: 600,
-                          color: row.deviationPct > 0 ? '#b91c1c' : '#0f172a',
+                          color: row.deviationPct > 0 ? 'var(--badge-high-text)' : '#0f172a',
                         }}
                       >
                         {row.deviationPct >= 0 ? `+${row.deviationPct.toFixed(2)}%` : `${row.deviationPct.toFixed(2)}%`}
@@ -1379,7 +1379,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                     filteredMdas.map((m) => {
                       const style = BAND_STYLES[m.conformityBand] || BAND_STYLES.NON_CONFORMITY;
                       return (
-                        <tr key={m.mdaName} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                        <tr key={m.mdaName} style={{ borderBottom: '1px solid var(--border-row)' }}>
                           <td style={{ padding: '0.62rem 1rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                             {m.mdaName}
                           </td>
@@ -1510,9 +1510,9 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                             <span
                               className="editorial-pill font-mono"
                               style={{
-                                backgroundColor: alert.wasteRisk === 'HIGH' ? '#fef2f2' : '#fffbeb',
-                                color: alert.wasteRisk === 'HIGH' ? '#b91c1c' : '#b45309',
-                                borderColor: alert.wasteRisk === 'HIGH' ? '#fecaca' : '#fde68a',
+                                backgroundColor: alert.wasteRisk === 'HIGH' ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)',
+                                color: alert.wasteRisk === 'HIGH' ? 'var(--badge-high-text)' : 'var(--badge-medium-text)',
+                                borderColor: alert.wasteRisk === 'HIGH' ? 'var(--rose-border)' : '#fde68a',
                               }}
                             >
                               {alert.wasteRisk} RISK
@@ -1672,7 +1672,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                     padding: '0.95rem 1.15rem',
                     textAlign: 'left',
                     borderColor: selected ? '#059669' : undefined,
-                    backgroundColor: selected ? '#ecfdf5' : undefined,
+                    backgroundColor: selected ? 'var(--emerald-bg)' : undefined,
                   }}
                 >
                   <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.04em' }}>
@@ -1764,7 +1764,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                       <tr
                         key={`${rec.id || rec.projectCode}-${idx}`}
                         onClick={() => openModalRecord(rec)}
-                        style={{ borderBottom: '1px solid #f1f5f9', cursor: 'pointer' }}
+                        style={{ borderBottom: '1px solid var(--border-row)', cursor: 'pointer' }}
                       >
                         <td className="font-mono" style={{ padding: '0.6rem 1rem', fontWeight: 700, color: '#059669' }}>
                           {rec.projectCode || 'ERGP'}
@@ -2339,7 +2339,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                       <div style={{ fontSize: '0.68rem', color: 'var(--badge-high-text)', textTransform: 'uppercase', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.28rem' }}>
                         <EyeOff size={12} /> Opaque &amp; Discretionary Cash
                       </div>
-                      <div className="font-mono tabular-nums" style={{ fontSize: '1.26rem', fontWeight: 800, color: '#7f1d1d', marginTop: '0.2rem' }}>
+                      <div className="font-mono tabular-nums" style={{ fontSize: '1.26rem', fontWeight: 800, color: 'var(--badge-high-text)', marginTop: '0.2rem' }}>
                         {formatNairaCompact(opaqueHeadlineNaira)}
                       </div>
                       <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--badge-high-text)', marginTop: '0.16rem' }}>
@@ -2418,7 +2418,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                           </thead>
                           <tbody>
                             {govForensics.decemberRush.yearlyRush.map((y) => (
-                              <tr key={y.financialYear} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                              <tr key={y.financialYear} style={{ borderBottom: '1px solid var(--border-row)' }}>
                                 <td className="font-mono" style={{ padding: '0.5rem 0.75rem', fontWeight: 700 }}>{y.financialYear}</td>
                                 <td className="font-mono" style={{ padding: '0.5rem 0.75rem' }}>
                                   {y.isPartialYear ? (
@@ -2435,7 +2435,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                 <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right' }}>
                                   {y.decemberSharePct.toFixed(1)}%
                                 </td>
-                                <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 700, color: (y.decemberRushRatio || 0) >= 2.5 ? '#b91c1c' : 'var(--text-primary)' }}>
+                                <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 700, color: (y.decemberRushRatio || 0) >= 2.5 ? 'var(--badge-high-text)' : 'var(--text-primary)' }}>
                                   {y.decemberRushRatio !== null ? `${y.decemberRushRatio.toFixed(2)}x` : 'N/A (Partial)'}
                                 </td>
                               </tr>
@@ -2463,7 +2463,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                           </thead>
                           <tbody>
                             {govForensics.thresholdSplitting.tiers.map((t) => (
-                              <tr key={t.tierLabel} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                              <tr key={t.tierLabel} style={{ borderBottom: '1px solid var(--border-row)' }}>
                                 <td className="font-mono" style={{ padding: '0.5rem 0.75rem', fontWeight: 700 }}>
                                   Below {t.tierLabel}
                                 </td>
@@ -2498,9 +2498,9 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                             fontWeight: 700,
                             padding: '0.1rem 0.42rem',
                             borderRadius: '4px',
-                            backgroundColor: includePayrollInGovspend ? '#fef3c7' : '#ecfdf5',
-                            color: includePayrollInGovspend ? '#92400e' : '#047857',
-                            border: `1px solid ${includePayrollInGovspend ? '#fde68a' : '#a7f3d0'}`,
+                            backgroundColor: includePayrollInGovspend ? 'var(--badge-medium-bg)' : 'var(--emerald-bg)',
+                            color: includePayrollInGovspend ? 'var(--badge-medium-text)' : 'var(--banner-green-text)',
+                            border: `1px solid ${includePayrollInGovspend ? 'var(--amber-border)' : '#a7f3d0'}`,
                           }}
                         >
                           {includePayrollInGovspend ? 'Incl. IPPIS / Military Payroll' : 'Commercial & Discretionary Only'}
@@ -2518,7 +2518,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                           </thead>
                           <tbody>
                             {displayedRollingClusters.slice(0, 15).map((cl, i) => (
-                              <tr key={`${cl.startDate}-${cl.beneficiaryName}-${i}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                              <tr key={`${cl.startDate}-${cl.beneficiaryName}-${i}`} style={{ borderBottom: '1px solid var(--border-row)' }}>
                                 <td className="font-mono" style={{ padding: '0.48rem 0.75rem', whiteSpace: 'nowrap' }}>
                                   {cl.startDate} &rarr; {cl.endDate.slice(5)}
                                 </td>
@@ -2579,7 +2579,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                           </thead>
                           <tbody>
                             {govForensics.benfordCash.topFlaggedMdas.slice(0, 15).map((m) => (
-                              <tr key={m.organizationName} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                              <tr key={m.organizationName} style={{ borderBottom: '1px solid var(--border-row)' }}>
                                 <td style={{ padding: '0.48rem 0.75rem', fontWeight: 600 }}>
                                   <div>{m.organizationName}</div>
                                   {renderMdaAuditBadges(m.organizationName)}
@@ -2675,7 +2675,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                           padding: '0.24rem 0.6rem',
                           borderRadius: '999px',
                           border: `1px solid ${personalPurposeFilter === 'ALL' ? '#0f172a' : '#cbd5e1'}`,
-                          backgroundColor: personalPurposeFilter === 'ALL' ? '#0f172a' : '#f8fafc',
+                          backgroundColor: personalPurposeFilter === 'ALL' ? '#0f172a' : 'var(--bg-secondary)',
                           color: personalPurposeFilter === 'ALL' ? '#ffffff' : '#334155',
                           cursor: 'pointer',
                         }}
@@ -2738,7 +2738,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                   const tag = row.purposeTag || 'ALLOWANCE_WELFARE_OR_OTHER';
                                   const meta = STAFF_PURPOSE_META[tag] || STAFF_PURPOSE_META.ALLOWANCE_WELFARE_OR_OTHER;
                                   return (
-                                    <tr key={`${personalBucket}-${row.beneficiaryName}`} style={{ borderBottom: '1px solid #f1f5f9', verticalAlign: 'top' }}>
+                                    <tr key={`${personalBucket}-${row.beneficiaryName}`} style={{ borderBottom: '1px solid var(--border-row)', verticalAlign: 'top' }}>
                                       <td style={{ padding: '0.55rem 0.75rem', minWidth: '185px' }}>
                                         <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{row.beneficiaryName}</div>
                                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.28rem', marginTop: '0.25rem', alignItems: 'center' }}>
@@ -2887,7 +2887,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                 padding: '0.75rem 0.9rem',
                                 borderRadius: '8px',
                                 border: isSelected ? '2px solid #991b1b' : '1px solid #fecaca',
-                                backgroundColor: isSelected ? '#fee2e2' : '#fef2f2',
+                                backgroundColor: isSelected ? 'var(--badge-high-bg)' : 'var(--badge-high-bg)',
                                 cursor: 'pointer',
                                 transition: 'border-color 0.15s ease',
                               }}
@@ -2907,7 +2907,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                                 {catVoucherCount.toLocaleString()} vouchers · Top: {catMdas[0]?.organizationName.slice(0, 26) || 'Federal MDA'}
                               </div>
                               {catVouchers[0] && (
-                                <div style={{ fontSize: '0.68rem', color: '#7f1d1d', marginTop: '0.3rem', borderTop: '1px dashed #fca5a5', paddingTop: '0.25rem' }}>
+                                <div style={{ fontSize: '0.68rem', color: 'var(--badge-high-text)', marginTop: '0.3rem', borderTop: '1px dashed var(--rose-border)', paddingTop: '0.25rem' }}>
                                   Largest: <strong>{catVouchers[0].beneficiaryName.slice(0, 24)}</strong> ({formatNairaCompact(catVouchers[0].amountNaira)})
                                 </div>
                               )}
@@ -2982,7 +2982,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                               </tr>
                             ) : (
                               pagedOpaqueVouchers.map((v, idx) => (
-                                <tr key={`${v.categoryKey}-${v.paymentDate}-${v.beneficiaryName}-${idx}`} style={{ borderBottom: '1px solid #f1f5f9', verticalAlign: 'top' }}>
+                                <tr key={`${v.categoryKey}-${v.paymentDate}-${v.beneficiaryName}-${idx}`} style={{ borderBottom: '1px solid var(--border-row)', verticalAlign: 'top' }}>
                                   <td className="font-mono" style={{ padding: '0.5rem 0.75rem', whiteSpace: 'nowrap' }}>
                                     {v.paymentDate}
                                   </td>

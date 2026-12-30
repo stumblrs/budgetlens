@@ -451,7 +451,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
             padding: '0.85rem 1rem',
             borderRadius: '9px',
             backgroundColor: 'var(--purple-bg)',
-            border: '1px solid #ddd6fe',
+            border: '1px solid var(--purple-border)',
             cursor: 'pointer',
             display: 'flex',
             flexDirection: 'column',
@@ -477,7 +477,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
                 : `${(crossTotals?.billActInsertionsCount ?? 115658).toLocaleString()} inserted lines (+${fmtNaira(crossTotals?.billActInsertionsNaira ?? 52710000000000)})`}
             </div>
           </div>
-          <div style={{ fontSize: '0.68rem', color: '#5b21b6' }}>
+          <div style={{ fontSize: '0.68rem', color: 'var(--purple-text)' }}>
             Compares Executive Appropriation Bills vs. Enacted Acts line-by-line to isolate legislative insertions.
           </div>
         </div>
@@ -504,7 +504,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
             <ArrowUpRight size={14} color="#b91c1c" />
           </div>
           <div>
-            <div className="font-mono tabular-nums" style={{ fontSize: '1.15rem', fontWeight: 700, color: '#7f1d1d' }}>
+            <div className="font-mono tabular-nums" style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--badge-high-text)' }}>
               {gsYear
                 ? `FY ${financialYear}: ${fmtNaira(gsYear.totalNaira)} Cash`
                 : '₦1.49T Personal · ₦2.44T Opaque'}
@@ -542,14 +542,14 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
             <ArrowUpRight size={14} color="#1d4ed8" />
           </div>
           <div>
-            <div className="font-mono tabular-nums" style={{ fontSize: '1.15rem', fontWeight: 700, color: '#1e3a8a' }}>
+            <div className="font-mono tabular-nums" style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--blue-text)' }}>
               ₦4.38T Awarded (16,726 Contracts)
             </div>
             <div className="font-mono tabular-nums" style={{ fontSize: '0.72rem', color: 'var(--blue-primary)', fontWeight: 600 }}>
               ₦1.31T non-competitive · +₦939.85B variation overruns
             </div>
           </div>
-          <div style={{ fontSize: '0.68rem', color: '#1e40af' }}>
+          <div style={{ fontSize: '0.68rem', color: 'var(--blue-text)' }}>
             <strong>3,096</strong> Paid-on-Paper projects linked across Budget &rarr; Contract &rarr; Cash for citizen site verification.
           </div>
         </div>
@@ -587,7 +587,7 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
               className="font-mono tabular-nums"
               style={{
                 fontSize: '0.72rem',
-                color: macroYear?.bir?.debtServiceOverrunFlag ? '#b91c1c' : '#047857',
+                color: macroYear?.bir?.debtServiceOverrunFlag ? 'var(--badge-high-text)' : 'var(--banner-green-text)',
                 fontWeight: 600,
               }}
             >
@@ -693,9 +693,9 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
                           borderRadius: '4px',
                           fontWeight: 700,
                           fontSize: '0.68rem',
-                          backgroundColor: cp.compoundRiskScore >= 80 ? '#fef2f2' : '#fffbeb',
-                          color: cp.compoundRiskScore >= 80 ? '#b91c1c' : '#b45309',
-                          border: cp.compoundRiskScore >= 80 ? '1px solid #fecaca' : '1px solid #fde68a',
+                          backgroundColor: cp.compoundRiskScore >= 80 ? 'var(--badge-high-bg)' : 'var(--badge-medium-bg)',
+                          color: cp.compoundRiskScore >= 80 ? 'var(--badge-high-text)' : 'var(--badge-medium-text)',
+                          border: cp.compoundRiskScore >= 80 ? '1px solid var(--rose-border)' : '1px solid #fde68a',
                         }}
                       >
                         {cp.compoundRiskScore}/100 ({cp.ruleCount} rules)
@@ -721,9 +721,9 @@ export const OverviewCrossLedgerWidget: React.FC<OverviewCrossLedgerWidgetProps>
                               fontWeight: 600,
                               padding: '0.05rem 0.34rem',
                               borderRadius: '4px',
-                              backgroundColor: tr.ledgerScope === 'CROSS_LEDGER' ? '#f5f3ff' : '#f1f5f9',
-                              color: tr.ledgerScope === 'CROSS_LEDGER' ? '#6d28d9' : '#334155',
-                              border: tr.ledgerScope === 'CROSS_LEDGER' ? '1px solid #ddd6fe' : '1px solid #cbd5e1',
+                              backgroundColor: tr.ledgerScope === 'CROSS_LEDGER' ? 'var(--purple-bg)' : 'var(--badge-neutral-bg)',
+                              color: tr.ledgerScope === 'CROSS_LEDGER' ? 'var(--purple-primary)' : '#334155',
+                              border: tr.ledgerScope === 'CROSS_LEDGER' ? '1px solid var(--purple-border)' : '1px solid #cbd5e1',
                             }}
                           >
                             {tr.ruleName}

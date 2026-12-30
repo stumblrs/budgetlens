@@ -401,9 +401,9 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
                 </thead>
                 <tbody>
                   {liabItems.map((it) => (
-                    <tr key={it.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={it.id} style={{ borderBottom: '1px solid var(--border-row)' }}>
                       <td className="font-mono" style={{ padding: '0.5rem 0.75rem', whiteSpace: 'nowrap' }}>
-                        <span className="editorial-pill" style={{ backgroundColor: it.agency === 'FIRS' ? '#eff6ff' : '#fef3c7', color: it.agency === 'FIRS' ? '#1d4ed8' : '#92400e' }}>
+                        <span className="editorial-pill" style={{ backgroundColor: it.agency === 'FIRS' ? 'var(--blue-bg)' : 'var(--badge-medium-bg)', color: it.agency === 'FIRS' ? '#1d4ed8' : '#92400e' }}>
                           {it.agency}
                         </span>
                         <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>{it.asAtDate}</div>
@@ -414,7 +414,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
                         {it.businessArrangement && <div className="font-mono" style={{ fontSize: '0.67rem', color: 'var(--text-muted)' }}>{it.businessArrangement}</div>}
                       </td>
                       <td style={{ padding: '0.5rem 0.75rem', color: 'var(--text-secondary)' }}>{it.sheetCategory}</td>
-                      <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 700, color: it.totalAmount < 0 ? '#047857' : '#b91c1c' }}>
+                      <td className="font-mono tabular-nums" style={{ padding: '0.5rem 0.75rem', textAlign: 'right', fontWeight: 700, color: it.totalAmount < 0 ? 'var(--banner-green-text)' : 'var(--badge-high-text)' }}>
                         {fmtCurr(it.totalAmount, it.currency)}
                         <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)', fontWeight: 400 }}>{it.currency}</div>
                       </td>
@@ -655,7 +655,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
                 </thead>
                 <tbody>
                   {(summary?.pmsImportation?.periodSummaries || []).map((ps) => (
-                    <tr key={ps.sheetName} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={ps.sheetName} style={{ borderBottom: '1px solid var(--border-row)' }}>
                       <td className="font-mono" style={{ padding: '0.45rem 0.55rem', whiteSpace: 'nowrap' }}>{formatPmsWindow(ps.sheetName)}</td>
                       <td className="font-mono tabular-nums" style={{ padding: '0.45rem 0.55rem', textAlign: 'right' }}>{ps.cargoCount}</td>
                       <td className="font-mono tabular-nums" style={{ padding: '0.45rem 0.55rem', textAlign: 'right', fontWeight: 700, whiteSpace: 'nowrap' }}>
@@ -680,7 +680,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
                 </thead>
                 <tbody>
                   {(summary?.crudeLifting?.['2023Top'] || []).slice(0, 12).map((cl) => (
-                    <tr key={cl.company} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={cl.company} style={{ borderBottom: '1px solid var(--border-row)' }}>
                       <td style={{ padding: '0.45rem 0.55rem', fontWeight: 600 }}>{cl.company}</td>
                       <td className="font-mono tabular-nums" style={{ padding: '0.45rem 0.55rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
                         {cl.totalBarrels.toLocaleString('en-US', { maximumFractionDigits: 0 })}
@@ -707,7 +707,7 @@ export const ExtractiveAndFaacExplorer: React.FC = () => {
                 </thead>
                 <tbody>
                   {(summary?.jvCostAssessment2023 || []).map((row) => (
-                    <tr key={`${row.sn}-${row.companyPair}`} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={`${row.sn}-${row.companyPair}`} style={{ borderBottom: '1px solid var(--border-row)' }}>
                       <td style={{ padding: '0.45rem 0.6rem', fontWeight: 600 }}>{row.companyPair}</td>
                       <td className="font-mono" style={{ padding: '0.45rem 0.6rem', fontSize: '0.72rem' }}>OML {row.assets} · {row.terminal}</td>
                       <td className="font-mono tabular-nums" style={{ padding: '0.45rem 0.6rem', textAlign: 'right' }}>{fmtCurr(row.approvedBudgetUsd, 'USD')}</td>

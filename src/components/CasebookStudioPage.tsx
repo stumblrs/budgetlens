@@ -42,12 +42,12 @@ function formatNairaCompact(amt: number): string {
 }
 
 const LEDGER_TAG_STYLES: Record<CasebookLedgerTag, { bg: string; color: string; border: string }> = {
-  'OAuGF Query': { bg: '#fef2f2', color: 'var(--badge-high-text)', border: '#fecaca' },
+  'OAuGF Query': { bg: '#fef2f2', color: 'var(--badge-high-text)', border: 'var(--rose-border)' },
   'Treasury Cash': { bg: '#fff1f2', color: '#be123c', border: '#fecdd3' },
-  'Bill Insertion': { bg: '#fffbeb', color: 'var(--badge-medium-text)', border: '#fde68a' },
-  'Paid on Paper': { bg: '#fee2e2', color: '#7f1d1d', border: '#fca5a5' },
+  'Bill Insertion': { bg: '#fffbeb', color: 'var(--badge-medium-text)', border: 'var(--amber-border)' },
+  'Paid on Paper': { bg: '#fee2e2', color: 'var(--badge-high-text)', border: 'var(--rose-border)' },
   'Compound Risk': { bg: '#fdf4ff', color: '#86198f', border: '#f5d0fe' },
-  'Zombie Lineage': { bg: '#eff6ff', color: '#1e40af', border: '#bfdbfe' },
+  'Zombie Lineage': { bg: '#eff6ff', color: 'var(--blue-text)', border: 'var(--blue-border)' },
 };
 
 function resolvePinLedgerProvenance(
@@ -336,7 +336,7 @@ export const CasebookStudioPage: React.FC = () => {
               padding: '0.24rem 0.58rem',
               borderRadius: '999px',
               border: `1px solid ${activeLedgerFilter === 'ALL' ? '#0f172a' : '#cbd5e1'}`,
-              backgroundColor: activeLedgerFilter === 'ALL' ? '#0f172a' : '#f8fafc',
+              backgroundColor: activeLedgerFilter === 'ALL' ? '#0f172a' : 'var(--bg-secondary)',
               color: activeLedgerFilter === 'ALL' ? '#ffffff' : '#334155',
               cursor: 'pointer',
             }}
@@ -468,8 +468,8 @@ export const CasebookStudioPage: React.FC = () => {
                         fontWeight: 600,
                         padding: '0.12rem 0.4rem',
                         borderRadius: '4px',
-                        border: `1px solid ${active ? tone.color : '#e2e8f0'}`,
-                        backgroundColor: active ? tone.bg : '#ffffff',
+                        border: `1px solid ${active ? tone.color : 'var(--border-color)'}`,
+                        backgroundColor: active ? tone.bg : 'var(--card-bg)',
                         color: active ? tone.color : '#64748b',
                         cursor: 'pointer',
                       }}

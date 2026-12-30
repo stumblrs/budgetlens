@@ -496,7 +496,7 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
               {debtClock && (
                 <span
                   className="font-mono tabular-nums"
-                  style={{ fontSize: '0.63rem', fontWeight: 700, color: '#b91c1c' }}
+                  style={{ fontSize: '0.63rem', fontWeight: 700, color: 'var(--badge-high-text)' }}
                 >
                   +₦{Math.round(debtClock.conservativeRatePerSec).toLocaleString('en-US')}/sec · conservative pace
                 </span>
@@ -517,7 +517,7 @@ export const HeaderStats: React.FC<HeaderStatsProps> = ({
             <div className="font-mono tabular-nums" style={{ fontSize: '1.45rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0.35rem 0 0.25rem' }}>
               {formatNairaCompact(totalAmount)}
             </div>
-            <div className="font-mono tabular-nums" style={{ fontSize: '0.74rem', color: yoy ? (yoy.positive ? 'var(--accent-primary)' : '#b45309') : 'var(--text-muted)', fontWeight: 600 }}>
+            <div className="font-mono tabular-nums" style={{ fontSize: '0.74rem', color: yoy ? (yoy.positive ? 'var(--accent-primary)' : 'var(--badge-medium-text)') : 'var(--text-muted)', fontWeight: 600 }}>
               {yoy ? yoy.text : `FY ${effectiveYear} appropriation`}
             </div>
           </div>
