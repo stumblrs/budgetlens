@@ -35,6 +35,9 @@ const SpendingTrendChart = lazy(() =>
 const EvidenceEngineSummary = lazy(() =>
   import('./components/EvidenceEngineSummaryWidget').then((m) => ({ default: m.EvidenceEngineSummaryWidget }))
 );
+const AgencyMismatchPanel = lazy(() =>
+  import('./components/AgencyMismatchPanel').then((m) => ({ default: m.AgencyMismatchPanel }))
+);
 const GroundedAiAssistantWidget = lazy(() =>
   import('./components/GroundedAiAssistantWidget').then((m) => ({ default: m.GroundedAiAssistantWidget }))
 );
@@ -839,6 +842,10 @@ export function App() {
                                     onSelectProject={(p: any) => setSelectedModalProject(p)}
                                     onSelectYear={(yr) => setSelectedYear(yr)}
                                   />
+                                </div>
+
+                                <div style={{ marginTop: '0.5rem' }}>
+                                  <AgencyMismatchPanel />
                                 </div>
                               </div>
                             ) :
