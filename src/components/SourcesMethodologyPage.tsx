@@ -8,7 +8,6 @@ import {
   ChevronUp,
   Copy,
   Database,
-  Download,
   ExternalLink,
   FileCheck2,
   FileText,
@@ -30,7 +29,7 @@ import {
   loadSourceProvenance,
   resolveYearProvenance,
 } from '../utils/citationFormatter';
-import { exportTabularDossierDocx, exportTabularDossierPdf, TabularDossierSpec } from '../utils/documentExporter';
+import { exportTabularDossierPdf, TabularDossierSpec } from '../utils/documentExporter';
 import { formatNairaCompact, formatNairaExact } from '../utils/reportExporter';
 import { getRulesSummary } from '../utils/ruleEngine';
 import {
@@ -682,18 +681,6 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
     }
   };
 
-  const handleExportDocx = async (kind: 'ledger' | 'complete') => {
-    const key = `${kind}-docx`;
-    if (exportingKey) return;
-    setExportingKey(key);
-    try {
-      const spec = kind === 'ledger' ? buildSourceLedgerSpec() : buildCompleteMethodologySpec();
-      await exportTabularDossierDocx(spec);
-    } finally {
-      setExportingKey(null);
-    }
-  };
-
   const subTabs: Array<{ id: MethodologyTab; label: string; icon: React.ReactNode }> = [
     {
       id: 'ledger',
@@ -780,16 +767,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
               <FileText size={14} />
               {exportingKey === 'complete-pdf' ? 'Generating PDF...' : 'Methodology Dossier (PDF)'}
             </button>
-            <button
-              type="button"
-              onClick={() => handleExportDocx('complete')}
-              disabled={loading || exportingKey !== null}
-              className="editorial-btn"
-              style={{ backgroundColor: '#111b27', color: '#ffffff', borderColor: '#334155' }}
-            >
-              <Download size={14} color="#34d399" />
-              {exportingKey === 'complete-docx' ? 'Generating DOCX...' : 'Methodology Dossier (DOCX)'}
-            </button>
+            
           </div>
         </div>
 
@@ -976,15 +954,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                   <FileText size={14} />
                   {exportingKey === 'ledger-pdf' ? 'Building PDF...' : 'Export Source Ledger (PDF)'}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => handleExportDocx('ledger')}
-                  disabled={loading || exportingKey !== null}
-                  className="editorial-btn"
-                >
-                  <Download size={14} color="#059669" />
-                  {exportingKey === 'ledger-docx' ? 'Building DOCX...' : 'Export Source Ledger (DOCX)'}
-                </button>
+                
               </div>
             </div>
 
@@ -1944,14 +1914,7 @@ export const SourcesMethodologyPage: React.FC<SourcesMethodologyPageProps> = ({
                 >
                   <FileText size={14} /> Download Methodology Dossier (PDF)
                 </button>
-                <button
-                  type="button"
-                  onClick={() => handleExportDocx('complete')}
-                  disabled={loading || exportingKey !== null}
-                  className="editorial-btn"
-                >
-                  <Download size={14} color="#059669" /> Download Methodology Dossier (DOCX)
-                </button>
+                
               </div>
             </div>
           </div>

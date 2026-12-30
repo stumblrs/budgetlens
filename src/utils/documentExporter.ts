@@ -9,6 +9,7 @@ import type {
 import type { BillActDiffItem, BillActYearSummary, PaddingDiffFilter } from './billActDiff';
 import type { Casebook, CasebookPin } from '../context/CasebookContext';
 import {
+  COMPLEMENTARY_NIGERIAN_LAWS,
   FOI_ACT_2011_CLAUSES,
   calculateFoiStatutoryDeadline,
   resolveFoiDeskForMda,
@@ -2100,55 +2101,107 @@ export interface FormalFoiPacketInput {
 export function buildFormalFoiPacketSpec(input: FormalFoiPacketInput): TabularDossierSpec {
   const desk = resolveFoiDeskForMda(input.agencyName);
   const deadline = calculateFoiStatutoryDeadline(new Date(), 7);
+  const transferDeadline = calculateFoiStatutoryDeadline(new Date(), 3);
   const pres = getPresidentForYear(input.financialYear);
+  const refNo = `BL/FOI/${input.financialYear}/${(input.projectCode || 'REC').replace(/[^A-Z0-9-]/gi, '').slice(0, 18)}`;
 
   const scheduleTable: ExportSectionTable = {
-    heading: 'Primary Source Exhibit & Mandatory Disclosure Schedule',
-    columns: ['Exhibit Field', 'Statutory / Verbatim Detail'],
+    heading: 'Schedule A: Primary Source Exhibit & Statutory Timeline',
+    columns: ['Statutory / Exhibit Field', 'Verified Record Detail'],
     rows: [
+      ['Formal Reference No.', refNo],
       ['Executing Public Institution', `${desk.ministryTitle} (${input.agencyName})`],
-      ['Addressee', `${desk.foiOfficerRole}, ${desk.addressLines.join(', ')}`],
-      ['Appropriation Cycle', `FY ${input.financialYear} (${pres.presidentName} Administration)`],
-      ['Budget / ERGP Line Code', `${input.projectCode || 'ERGP'} · Schedule Page ${input.page}`],
-      ['Verbatim Line Item', input.projectName],
-      ['Allocated Amount', formatNairaExact(input.amountNaira)],
-      ['Statutory Notice Date', `${deadline.submittedIso} -> 7-Working-Day Deadline: ${deadline.deadlineFormatted}`],
-      ['Penalty Warning', 'FOI Act 2011 Section 7(5): Wrongful denial attracts a ₦500,000 fine on conviction.'],
+      ['Addressee (Statutory Officer)', `${desk.foiOfficerRole}, ${desk.addressLines.join(', ')}`],
+      ['Appropriation Act / Cycle', `FY ${input.financialYear} Federal Appropriation Act (${pres.presidentName} Administration)`],
+      ['Budget / ERGP / Project Code', `${input.projectCode || 'ERGP'} | Schedule Page ${input.page}`],
+      ['Location / Jurisdiction', input.state || 'Federal / As stated in schedule'],
+      ['Verbatim Appropriated Description', input.projectName],
+      ['Appropriated Amount', formatNairaExact(input.amountNaira)],
+      ['Application Date', deadline.submittedIso],
+      ['Section 5(1) Transfer Deadline', `3 working days (${transferDeadline.deadlineFormatted})`],
+      ['Section 4(a) Response Deadline', `7 working days (${deadline.deadlineFormatted})`],
+      ['Section 10 Anti-Destruction Notice', 'Willful destruction/falsification carries min. 1 year imprisonment.'],
+      ['Section 7(5) Penalty Notice', 'Wrongful denial attracts NGN 500,000 fine on conviction.'],
     ],
+  };
+
+  const lawsTable: ExportSectionTable = {
+    heading: 'Schedule B: Complementary Nigerian Statutory Mandate Matrix',
+    columns: ['Enactment / Statute', 'Relevant Sections', 'Enforceable Legal Duty / Remedy'],
+    rows: COMPLEMENTARY_NIGERIAN_LAWS.map((law) => [
+      law.statute,
+      law.sections,
+      law.summary,
+    ]),
   };
 
   return {
     filenameBase: `BudgetLens_FOI_Packet_FY${input.financialYear}_${input.projectCode || 'record'}`,
-    eyebrow: 'FREEDOM OF INFORMATION ACT (2011) · FORMAL PUBLIC RECORD APPLICATION',
-    title: `FOI Statutory Disclosure Request — ${input.projectCode || 'Line Item'} (FY ${input.financialYear})`,
-    subtitle: `Addressed to: ${desk.foiOfficerRole}, ${desk.ministryTitle} | Statutory Deadline: ${deadline.deadlineFormatted}`,
+    eyebrow: 'IN RE: FREEDOM OF INFORMATION ACT, 2011 | FORMAL STATUTORY APPLICATION',
+    title: `Formal Statutory Demand for Certified Public Records — ${input.projectCode || 'Line Item'} (FY ${input.financialYear})`,
+    subtitle: `To: ${desk.foiOfficerRole}, ${desk.ministryTitle} | Ref: ${refNo} | Mandatory Deadline: ${deadline.deadlineFormatted}`,
     orientation: 'portrait',
     metadata: [
-      { label: 'Statute', value: 'FOI Act 2011 (§1, §4, §7(5), §20)' },
+      { label: 'Ref', value: refNo },
+      { label: 'Statutes', value: 'CFRN 1999 (as altered) | FOI Act 2011 | PPA 2007 | FRA 2007' },
       { label: '7-Day Deadline', value: deadline.deadlineIso },
-      { label: 'Reference', value: `${input.projectCode || 'ERGP'} / FY${input.financialYear} p.${input.page}` },
     ],
-    narrative: `Pursuant to Sections 1 and 4 of the Freedom of Information Act (2011), application is hereby made for certified procurement, contract, and disbursement records relating to the appropriated item below. Under Section 4(a), response is due within 7 working days (${deadline.deadlineFormatted}).`,
+    narrative:
+      `TAKE NOTICE that pursuant to Sections 1(1), 1(2), 2(3)(d), 3, and 4 of the Freedom of Information Act, 2011 (Laws of the Federation of Nigeria), ` +
+      `read alongside Sections 15(5), 80–81, and 85 of the Constitution of the Federal Republic of Nigeria 1999 (as altered), the Public Procurement Act, 2007, ` +
+      `and Section 51 of the Fiscal Responsibility Act, 2007, formal statutory application is hereby made for Certified True Copies (electronic PDF/CSV preferred ` +
+      `under Section 8) of all procurement, contractual, financial, and implementation records listed in the Mandatory Disclosure Schedule below relating to ` +
+      `FY ${input.financialYear} appropriation line item ${input.projectCode || 'ERGP'} (${formatNairaExact(input.amountNaira)}). ` +
+      `Under Section 1(2) of the FOI Act, no specific interest need be demonstrated. Take further notice that failure to provide the requested records or a lawful ` +
+      `written refusal specifying the exact statutory exemption within seven (7) working days (on or before ${deadline.deadlineFormatted}) constitutes a deemed ` +
+      `refusal under Section 7(4), entitling the Applicant to seek expedited judicial review and a mandatory order of disclosure at the Federal High Court within ` +
+      `thirty (30) days pursuant to Sections 20, 21, and 25 of the Act, together with criminal sanctions referrals under Sections 7(5) and 10 where applicable.`,
     bulletBlocks: [
       {
-        heading: 'Numbered Mandatory Disclosure Schedule',
+        heading: 'Part I — Mandatory 10-Point Certified Record Disclosure Schedule',
         items: [
-          '1. Certified Bill of Quantities (BOQ), technical specifications, and physical site coordinates.',
-          '2. Bureau of Public Procurement (BPP) Certificate of "No Objection" and NOCOPO / OCDS award notice.',
-          '3. Executing contractor full corporate name and Corporate Affairs Commission (CAC) RC Number.',
-          '4. Capital cash releases, payment vouchers, and stage-completion certificates issued to date.',
+          '1. Procurement Plan & Tender Advertisement: Approved annual procurement plan entry, public advertisement clippings, and Federal Tenders Journal / newspaper publication dates (PPA 2007, s.19 & s.25).',
+          '2. Bidding & Evaluation Records: List of all responsive and non-responsive bidders, technical/financial bid evaluation matrix, and Tenders Board minutes recommending the winning contractor (PPA 2007, s.32 & s.38).',
+          '3. Regulatory Clearance: Certified copy of the Bureau of Public Procurement (BPP) Certificate of "No Objection" (where applicable) and NOCOPO / Open Contracting Data Standard (OCDS) publication reference.',
+          '4. Executed Contract & BOQ: Signed contract agreement, itemized Bill of Quantities (BOQ), engineering drawings/technical specifications, contract duration, and exact commencement/completion dates.',
+          '5. Contractor Identity & Ownership: Full corporate name, registered address, Corporate Affairs Commission (CAC) RC Number, Tax Clearance Certificate (TCC) status, and beneficial ownership declaration.',
+          '6. Treasury Releases & Disbursements: Capital cash release warrants (AIEs/DFIs), Open Treasury / GIFMIS payment vouchers, remittance dates, payee account institution, and cumulative amount disbursed to date.',
+          '7. Physical Site Verification & GPS Coordinates: Exact physical location (State, LGA, Ward, community, and GPS coordinates) alongside milestone inspection reports and stage-completion certificates.',
+          '8. Variations, Extensions & Abandonment Status: All approved variation orders, price adjustments, time extensions, termination notices, or records evidencing unspent/reverted balances.',
+          '9. Internal & Constitutional Audit Trail: Any Internal Audit memos, Office of the Auditor-General for the Federation (OAuGF) audit queries, management responses, and Public Accounts Committee (PAC) directives touching this line item.',
+          '10. Custodian Attestation: Name, rank, official email, and telephone contact of the designated FOI Compliance Officer certifying completeness of the response (or identifying any transferee MDA under Section 5(1)).',
         ],
       },
       {
-        heading: 'Applicable Statutory Clauses (FOI Act 2011)',
-        items: FOI_ACT_2011_CLAUSES.map((c) => `${c.section} (${c.title}): ${c.summary}`),
+        heading: 'Part II — Statutory Clauses Relied Upon (Freedom of Information Act, 2011)',
+        items: FOI_ACT_2011_CLAUSES.map((c) => `${c.section} — ${c.title}: ${c.summary}`),
+      },
+      {
+        heading: 'Part III — Delivery Format, Fee Waiver & Preservation Notice',
+        items: [
+          'Electronic Delivery (FOI Act 2011, s.8): To minimize duplication costs and expedite compliance, please transmit certified scanned PDFs and structured spreadsheets electronically to the Applicant return address inserted below.',
+          'Record Preservation Warning (FOI Act 2011, s.10 & PPA 2007, s.38): All responsive records must be preserved intact pending final determination of this request. Willful destruction, alteration, or falsification is a criminal offence carrying a minimum 1-year term of imprisonment.',
+          'Severability Duty (FOI Act 2011, s.9 & s.19): If any portion of a responsive record is claimed to be exempt, the non-exempt portions must be severed and disclosed promptly, accompanied by a written statement specifying the exact statutory section relied upon.',
+        ],
+      },
+      {
+        heading: 'Part IV — Applicant Execution Block (Complete Before Dispatch)',
+        items: [
+          'Full Name / Organization: _______________________________________________________',
+          'Address / Return Email & Phone: _________________________________________________',
+          'Signature & Date: _______________________________   Date: _______________________',
+          'Mode of Service: [ ] Hand Delivery (Stamped Duplicate)   [ ] Registered Courier   [ ] Official Email',
+        ],
       },
     ],
-    tables: [scheduleTable],
+    tables: [scheduleTable, lawsTable],
     sourceFilename: input.sourceFilename,
     sha256: input.sha256,
     permalink: input.permalink,
-    footnote: `Oversight Copy: ${desk.oversightCommittees.join(' | ')}`,
+    footnote:
+      `Statutory Oversight Copy (CC): ${desk.oversightCommittees.join(' | ')} | ` +
+      'Office of the Attorney-General of the Federation (FOI Act s.29 Annual Compliance) | ' +
+      'Bureau of Public Procurement (BPP) | Office of the Auditor-General for the Federation (OAuGF) | ICPC.',
   };
 }
 

@@ -6,7 +6,6 @@ import {
   BookmarkPlus,
   Check,
   Download,
-  FileSpreadsheet,
   GitCompare,
   Info,
   Search,
@@ -450,17 +449,7 @@ export const BudgetPaddingDiffExplorer: React.FC<BudgetPaddingDiffExplorerProps>
                 ? 'Generating PDF...'
                 : 'Export Legislative Padding Brief (PDF)'}
             </button>
-            <button
-              type="button"
-              disabled={!yearDataset || exportingFormat !== null}
-              onClick={() => handleExport('docx')}
-              className="editorial-btn"
-            >
-              <FileSpreadsheet size={14} />
-              {exportingFormat === 'docx'
-                ? 'Generating DOCX...'
-                : 'Export Legislative Padding Brief (DOCX)'}
-            </button>
+            
           </div>
         </div>
 

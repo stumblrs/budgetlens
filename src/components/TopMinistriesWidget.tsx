@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { apiUrl, fetchDataset } from '../services/apiClient';
-import { Search, Building2, Download, FileText, Copy, Check, X, ShieldCheck, Layers } from 'lucide-react';
+import { Search, Building2, FileText, Copy, Check, X, ShieldCheck, Layers } from 'lucide-react';
 import { useBudgetDatabase } from '../context/BudgetDatabaseContext';
 import { getPresidentForYear } from '../data/presidentialTerms';
 import { loadSourceProvenance, resolveYearProvenance } from '../utils/citationFormatter';
@@ -341,14 +341,7 @@ export const TopMinistriesWidget: React.FC<Props> = ({ financialYear }) => {
           >
             <FileText size={12} /> {exportingFormat === 'pdf' ? 'PDF...' : 'MDA PDF'}
           </button>
-          <button
-            type="button"
-            onClick={() => handleExportMdas('docx')}
-            disabled={ministries.length === 0 || exportingFormat !== null}
-            style={{ backgroundColor: 'transparent', border: 'none', color: 'var(--text-secondary)', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.2rem' }}
-          >
-            <Download size={12} /> {exportingFormat === 'docx' ? 'DOCX...' : 'MDA DOCX'}
-          </button>
+          
         </div>
       </div>
 

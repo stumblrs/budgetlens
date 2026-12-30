@@ -1075,23 +1075,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
           >
             {exportingFormat === 'pdf' ? 'Exporting…' : 'PDF'}
           </button>
-          <button
-            type="button"
-            onClick={() => handleExport('docx')}
-            disabled={exportingFormat !== null}
-            style={{
-              padding: '0.3rem 0.55rem',
-              fontSize: '0.69rem',
-              fontWeight: 700,
-              borderRadius: '6px',
-              border: '1px solid var(--border-strong)',
-              backgroundColor: 'var(--card-bg)',
-              color: 'var(--text-primary)',
-              cursor: exportingFormat ? 'wait' : 'pointer',
-            }}
-          >
-            {exportingFormat === 'docx' ? 'Exporting…' : 'DOCX'}
-          </button>
+          
         </div>
       </div>
 
@@ -1235,23 +1219,7 @@ export const SectorDistribution: React.FC<SectorDistributionProps> = ({
                 >
                   {exportingFormat === 'pdf' ? 'Exporting…' : 'Export PDF'}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => handleExport('docx')}
-                  disabled={exportingFormat !== null}
-                  style={{
-                    fontSize: '0.7rem',
-                    fontWeight: 700,
-                    padding: '0.32rem 0.6rem',
-                    borderRadius: '6px',
-                    border: '1px solid var(--border-strong)',
-                    backgroundColor: 'var(--card-bg)',
-                    color: 'var(--text-primary)',
-                    cursor: 'pointer',
-                  }}
-                >
-                  {exportingFormat === 'docx' ? 'Exporting…' : 'Export DOCX'}
-                </button>
+                
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(false)}

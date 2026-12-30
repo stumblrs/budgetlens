@@ -8,7 +8,6 @@ import {
   ChevronRight,
   Copy,
   Crown,
-  Download,
   ExternalLink,
   FileText,
   FileWarning,
@@ -1384,16 +1383,7 @@ export const PublicScrutinyDossier: React.FC<PublicScrutinyDossierProps> = ({ on
                 <FileText size={13} />
                 {exportingFormat === 'pdf' ? 'Building PDF...' : 'Export Scrutiny Brief (PDF)'}
               </button>
-              <button
-                type="button"
-                onClick={() => handleExportScrutinyBrief('docx')}
-                disabled={exportingFormat !== null}
-                className="editorial-btn"
-                title="Download scoped Presidential Scrutiny Brief as Word (.docx)"
-              >
-                <Download size={13} color="#059669" />
-                {exportingFormat === 'docx' ? 'Building DOCX...' : 'Export Scrutiny Brief (DOCX)'}
-              </button>
+              
             </div>
 
             <div

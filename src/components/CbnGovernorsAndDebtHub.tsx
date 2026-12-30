@@ -18,7 +18,6 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Download,
-  FileSpreadsheet,
   Landmark,
   RotateCcw,
   Scale,
@@ -365,14 +364,7 @@ export const CbnGovernorsAndDebtHub: React.FC<CbnGovernorsAndDebtHubProps> = ({
             >
               <Download size={14} /> Export Dossier (PDF)
             </button>
-            <button
-              type="button"
-              onClick={() => handleExport('docx')}
-              className="editorial-btn"
-              style={{ fontSize: '0.75rem', padding: '0.45rem 0.8rem' }}
-            >
-              <FileSpreadsheet size={14} /> Export Dossier (DOCX)
-            </button>
+            
             {onNavigateTab && (
               <button
                 type="button"

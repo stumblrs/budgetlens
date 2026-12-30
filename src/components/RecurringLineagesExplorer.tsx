@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { apiUrl, datasetUrl } from '../services/apiClient';
-import { Search, ExternalLink, Calendar, TrendingUp, AlertTriangle, ShieldCheck, Building2, Download, FileSpreadsheet } from 'lucide-react';
+import { Search, ExternalLink, Calendar, TrendingUp, AlertTriangle, ShieldCheck, Building2, Download } from 'lucide-react';
 import { useBudgetDatabase } from '../context/BudgetDatabaseContext';
 import { buildCanonicalPermalink } from '../utils/urlState';
 import { ExpandableText } from './ExpandableText';
@@ -410,15 +410,7 @@ export const RecurringLineagesExplorer: React.FC<Props> = ({ lineages: propLinea
           >
             <Download size={13} /> {exportingFormat === 'pdf' ? 'Exporting PDF...' : 'Export Lineages Dossier (PDF)'}
           </button>
-          <button
-            type="button"
-            disabled={exportingFormat !== null || filteredLineages.length === 0}
-            onClick={() => handleExportLineages('docx')}
-            className="editorial-btn"
-            style={{ fontSize: '0.76rem', padding: '0.45rem 0.78rem' }}
-          >
-            <FileSpreadsheet size={13} color="#059669" /> {exportingFormat === 'docx' ? 'Exporting DOCX...' : 'Export Lineages (DOCX)'}
-          </button>
+          
         </div>
       </div>
 

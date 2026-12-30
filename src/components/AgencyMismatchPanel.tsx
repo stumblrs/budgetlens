@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   Building2,
   Copy,
-  Download,
   FileText,
   MapPin,
   Search,
@@ -175,15 +174,7 @@ export const AgencyMismatchPanel: React.FC = () => {
           >
             <FileText size={12} /> {exporting === 'pdf' ? 'Preparing...' : 'Dossier PDF'}
           </button>
-          <button
-            type="button"
-            onClick={() => handleExport('docx')}
-            disabled={exporting !== null}
-            className="editorial-btn"
-            style={{ fontSize: '0.74rem', padding: '0.32rem 0.65rem' }}
-          >
-            <Download size={12} color="#059669" /> {exporting === 'docx' ? 'Preparing...' : 'Dossier DOCX'}
-          </button>
+          
         </div>
       </div>
 

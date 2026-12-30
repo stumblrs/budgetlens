@@ -5,7 +5,6 @@ import {
   Copy,
   Download,
   ExternalLink,
-  FileSpreadsheet,
   FileText,
   Hash,
   Layers,
@@ -350,16 +349,7 @@ export const OfficialRecordCard: React.FC<OfficialRecordCardProps> = ({
                 <Download size={13} />
                 {exportingFormat === 'pdf' ? 'PDF...' : 'PDF'}
               </button>
-              <button
-                type="button"
-                disabled={exportingFormat !== null}
-                onClick={() => handleDownload('docx')}
-                className="editorial-btn"
-                style={{ fontSize: '0.73rem' }}
-              >
-                <FileSpreadsheet size={13} />
-                {exportingFormat === 'docx' ? 'DOCX...' : 'DOCX'}
-              </button>
+              
             </div>
           </div>
         </div>

@@ -12,7 +12,6 @@ import {
   Download,
   Droplet,
   ExternalLink,
-  FileSpreadsheet,
   FileText,
   GraduationCap,
   Layers,
@@ -436,15 +435,7 @@ export const AggregatedAssetsExplorer: React.FC<AggregatedAssetsExplorerProps> =
           >
             <Download size={13} /> {exportingFormat === 'pdf' ? 'Exporting PDF...' : 'Export Ledger (PDF)'}
           </button>
-          <button
-            type="button"
-            disabled={exportingFormat !== null}
-            onClick={() => handleExportAssetLedger('docx')}
-            className="editorial-btn"
-            style={{ fontSize: '0.74rem', padding: '0.42rem 0.72rem' }}
-          >
-            <FileSpreadsheet size={13} color="#059669" /> {exportingFormat === 'docx' ? 'Exporting DOCX...' : 'Export Ledger (DOCX)'}
-          </button>
+          
 
           <button
             type="button"

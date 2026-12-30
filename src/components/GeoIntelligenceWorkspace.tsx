@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowDownUp,
   Building2,
-  Download,
   FileText,
   Globe,
   MapPin,
@@ -722,16 +721,7 @@ export const GeoIntelligenceWorkspace: React.FC<GeoIntelligenceWorkspaceProps> =
                         >
                           <FileText size={10} /> PDF
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => handleExportRowBrief(row, 'docx')}
-                          disabled={exportingKey !== null}
-                          className="editorial-btn"
-                          style={{ padding: '0.2rem 0.42rem', fontSize: '0.65rem' }}
-                          title={`Download ${row.displayName} State Brief (DOCX)`}
-                        >
-                          <Download size={10} color="#059669" /> DOCX
-                        </button>
+                        
                       </div>
                     </td>
                   </tr>

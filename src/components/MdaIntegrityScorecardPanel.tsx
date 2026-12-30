@@ -5,7 +5,6 @@ import {
   Building2,
   ChevronDown,
   ChevronRight,
-  Download,
   FileText,
   Search,
   ShieldCheck,
@@ -886,18 +885,7 @@ export const MdaIntegrityScorecardPanel: React.FC = () => {
                               >
                                 <FileText size={11} /> {exportingKey === `${m.mdaKey}:pdf` ? 'PDF...' : 'Brief (PDF)'}
                               </button>
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleExportMdaBrief(m, 'docx');
-                                }}
-                                disabled={exportingKey !== null}
-                                className="editorial-btn"
-                                style={{ fontSize: '0.68rem', padding: '0.24rem 0.52rem' }}
-                              >
-                                <Download size={11} color="#059669" /> {exportingKey === `${m.mdaKey}:docx` ? 'DOCX...' : 'Brief (DOCX)'}
-                              </button>
+                              
                             </div>
                           </div>
 

@@ -12,7 +12,6 @@ import {
   Download,
   ExternalLink,
   EyeOff,
-  FileSpreadsheet,
   Info,
   Network,
   Scale,
@@ -41,7 +40,6 @@ import { InfoHint } from './InfoHint';
 import { ExpandableText } from './ExpandableText';
 import { loadSourceProvenance, resolveYearProvenance } from '../utils/citationFormatter';
 import {
-  exportGovspendForensicsDocx,
   exportGovspendForensicsPdf,
   exportStatisticalForensicsDocx,
   exportStatisticalForensicsPdf,
@@ -960,17 +958,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                 ? 'Generating PDF...'
                 : 'Download Forensics Dossier (PDF)'}
             </button>
-            <button
-              type="button"
-              onClick={() => handleExport('docx')}
-              disabled={exportingFormat !== null}
-              className="editorial-btn"
-            >
-              <FileSpreadsheet size={14} />
-              {exportingFormat === 'docx'
-                ? 'Generating DOCX...'
-                : 'Download Forensics Dossier (DOCX)'}
-            </button>
+            
           </div>
         </div>
 
@@ -2201,22 +2189,7 @@ export const StatisticalForensicsLab: React.FC<StatisticalForensicsLabProps> = (
                         >
                           <Download size={13} /> Export Treasury Forensics (PDF)
                         </button>
-                        <button
-                          type="button"
-                          disabled={exportingFormat !== null}
-                          onClick={async () => {
-                            setExportingFormat('docx');
-                            try {
-                              await exportGovspendForensicsDocx(buildGovExportInput());
-                            } finally {
-                              setExportingFormat(null);
-                            }
-                          }}
-                          className="editorial-btn"
-                          style={{ fontSize: '0.74rem' }}
-                        >
-                          <FileSpreadsheet size={13} /> DOCX
-                        </button>
+                        
                       </div>
                     </div>
 

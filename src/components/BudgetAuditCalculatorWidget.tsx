@@ -8,7 +8,6 @@ import {
   Check,
   CheckCircle2,
   Copy,
-  Download,
   FileText,
   HeartPulse,
   GraduationCap,
@@ -744,26 +743,7 @@ export const BudgetAuditCalculatorWidget: React.FC<Props> = ({ financialYear }) 
             <FileText size={13} color="#059669" /> {exportingFormat === 'pdf' ? 'PDF...' : 'PDF'}
           </button>
 
-          <button
-            type="button"
-            onClick={() => handleExportDoc('docx')}
-            disabled={exportingFormat !== null}
-            style={{
-              padding: '0.38rem 0.65rem',
-              borderRadius: '6px',
-              border: '1px solid var(--border-subtle)',
-              backgroundColor: 'var(--card-bg)',
-              color: 'var(--text-secondary)',
-              fontSize: '0.74rem',
-              fontWeight: 600,
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.3rem',
-            }}
-          >
-            <Download size={13} /> {exportingFormat === 'docx' ? 'DOCX...' : 'DOCX'}
-          </button>
+          
 
           <button
             type="button"

@@ -15,7 +15,6 @@ import {
 import {
   Download,
   ExternalLink,
-  FileSpreadsheet,
   Layers,
   Scale,
   ShieldAlert,
@@ -306,15 +305,7 @@ export const MultiLedgerTrendExplorer: React.FC<MultiLedgerTrendExplorerProps> =
             >
               <Download size={13} /> Export 28-Year PDF
             </button>
-            <button
-              type="button"
-              disabled={loading || exportingFormat !== null}
-              onClick={() => handleExportMultiLedger('docx')}
-              className="editorial-btn"
-              style={{ fontSize: '0.74rem' }}
-            >
-              <FileSpreadsheet size={13} /> DOCX
-            </button>
+            
           </div>
         </div>
 

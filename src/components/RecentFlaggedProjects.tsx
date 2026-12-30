@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   BookmarkPlus,
   Check,
-  Download,
   ExternalLink,
   FileText,
   History,
@@ -455,16 +454,7 @@ export const RecentFlaggedProjects: React.FC<Props> = ({
             <FileText size={13} />
             {exportingFormat === 'pdf' ? 'Exporting PDF...' : 'Export Evidence Dossier (PDF)'}
           </button>
-          <button
-            type="button"
-            disabled={exportingFormat !== null}
-            onClick={() => handleExport('docx')}
-            className="editorial-btn"
-            style={{ padding: '0.4rem 0.72rem', fontSize: '0.73rem' }}
-          >
-            <Download size={13} color="#059669" />
-            {exportingFormat === 'docx' ? 'Exporting DOCX...' : 'Export DOCX'}
-          </button>
+          
         </div>
       </div>
 

@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   Check,
   Copy,
-  Download,
   ExternalLink,
   FileText,
   Layers,
@@ -524,14 +523,7 @@ export const GeoMapWidget: React.FC<Props> = ({
           >
             <FileText size={12} color="#059669" /> {exportingFormat === 'pdf' ? 'PDF...' : 'PDF'}
           </button>
-          <button
-            type="button"
-            onClick={() => handleExportGeo('docx')}
-            disabled={!yearData || exportingFormat !== null}
-            style={{ padding: '0.3rem 0.6rem', borderRadius: '5px', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--card-bg)', fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
-          >
-            <Download size={12} /> {exportingFormat === 'docx' ? 'DOCX...' : 'DOCX'}
-          </button>
+          
         </div>
       </div>
 

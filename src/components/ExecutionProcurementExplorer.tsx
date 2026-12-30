@@ -5,7 +5,6 @@ import {
   Building2,
   Download,
   FileCheck2,
-  FileSpreadsheet,
   Info,
   Search,
   ShieldCheck,
@@ -23,7 +22,6 @@ import {
 import {
   exportExecutionProcurementDocx,
   exportExecutionProcurementPdf,
-  exportProcurementRiskDocx,
   exportProcurementRiskPdf,
 } from '../utils/documentExporter';
 import { InfoHint } from './InfoHint';
@@ -642,15 +640,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
               <Download size={14} />
               {exportingFormat === 'pdf' ? 'Generating PDF...' : 'Export Execution Brief (PDF)'}
             </button>
-            <button
-              type="button"
-              disabled={exportingFormat !== null}
-              onClick={() => handleExport('docx')}
-              className="editorial-btn"
-            >
-              <FileSpreadsheet size={14} />
-              {exportingFormat === 'docx' ? 'Generating DOCX...' : 'Export Brief (DOCX)'}
-            </button>
+            
           </div>
         </div>
 
@@ -1476,32 +1466,7 @@ export const ExecutionProcurementExplorer: React.FC<ExecutionProcurementExplorer
                     >
                       <Download size={12} /> Risk PDF
                     </button>
-                    <button
-                      type="button"
-                      disabled={exportingFormat !== null}
-                      onClick={async () => {
-                        setExportingFormat('docx');
-                        try {
-                          await exportProcurementRiskDocx({
-                            headline: riskData.headline,
-                            mdaRiskRanking: riskData.mdaRiskRanking,
-                            topOverrunContracts: riskData.topOverrunContracts.map((c) => ({
-                              ...c,
-                              overrunDeltaNaira: c.overrunDeltaNaira || 0,
-                            })),
-                            topZeroPaidAwards: riskData.topZeroPaidAwards,
-                            portalDataEntryAnomalies: riskData.portalDataEntryAnomalies || [],
-                            permalink: buildCanonicalPermalink({ tab: 'execution', year: selectedYear }),
-                          });
-                        } finally {
-                          setExportingFormat(null);
-                        }
-                      }}
-                      className="editorial-btn"
-                      style={{ fontSize: '0.7rem', padding: '0.28rem 0.55rem' }}
-                    >
-                      <FileSpreadsheet size={12} /> DOCX
-                    </button>
+                    
                   </div>
                 </div>
                 <div style={{ width: '100%', height: '230px' }}>

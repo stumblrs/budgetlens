@@ -4,7 +4,6 @@ import {
   ArrowUp,
   Briefcase,
   Download,
-  FileSpreadsheet,
   Plus,
   Scale,
   ShieldAlert,
@@ -219,15 +218,7 @@ export const CasebookStudioPage: React.FC = () => {
               <Download size={14} />
               {exportingFormat === 'pdf' ? 'Generating PDF...' : 'Export Casebook Dossier (PDF)'}
             </button>
-            <button
-              type="button"
-              disabled={activeCasebook.pins.length === 0 || exportingFormat !== null}
-              onClick={() => handleExport('docx')}
-              className="editorial-btn"
-            >
-              <FileSpreadsheet size={14} />
-              {exportingFormat === 'docx' ? 'Generating DOCX...' : 'Export Casebook Dossier (DOCX)'}
-            </button>
+            
           </div>
         </div>
 

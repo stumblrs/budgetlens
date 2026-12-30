@@ -5,7 +5,6 @@ import {
   Calculator,
   Check,
   Copy,
-  Download,
   FileText,
   MapPin,
   Receipt,
@@ -347,15 +346,7 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
               >
                 <FileText size={13} /> {exporting === 'receipt-pdf' ? 'Generating...' : 'Receipt PDF'}
               </button>
-              <button
-                type="button"
-                onClick={() => handleExportTaxReceipt('docx')}
-                disabled={exporting !== null}
-                className="editorial-btn"
-                style={{ fontSize: '0.76rem', padding: '0.35rem 0.7rem' }}
-              >
-                <Download size={13} color="#059669" /> {exporting === 'receipt-docx' ? 'Generating...' : 'Receipt DOCX'}
-              </button>
+              
             </div>
           </div>
 
@@ -494,15 +485,7 @@ export const CitizenAccountabilityHub: React.FC<Props> = ({
               >
                 <FileText size={13} /> {exporting === 'area-pdf' ? 'Generating...' : 'Site-Check PDF'}
               </button>
-              <button
-                type="button"
-                onClick={() => handleExportCheckSheet('docx')}
-                disabled={exporting !== null}
-                className="editorial-btn"
-                style={{ fontSize: '0.76rem', padding: '0.35rem 0.7rem' }}
-              >
-                <Download size={13} color="#059669" /> {exporting === 'area-docx' ? 'Generating...' : 'Site-Check DOCX'}
-              </button>
+              
             </div>
           </div>
 

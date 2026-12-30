@@ -5,7 +5,6 @@ import {
   ChevronDown,
   ChevronRight,
   Copy,
-  Download,
   ExternalLink,
   FileText,
   Search,
@@ -308,16 +307,7 @@ export const DuplicateClustersExplorer: React.FC<DuplicateClustersExplorerProps>
               <FileText size={13} />
               {exportingFormat === 'pdf' ? 'Exporting PDF...' : 'Export Duplicate Dossier (PDF)'}
             </button>
-            <button
-              type="button"
-              disabled={exportingFormat !== null}
-              onClick={() => handleExport('docx')}
-              className="editorial-btn"
-              style={{ padding: '0.42rem 0.78rem', fontSize: '0.74rem' }}
-            >
-              <Download size={13} color="#059669" />
-              {exportingFormat === 'docx' ? 'Exporting DOCX...' : 'Export DOCX'}
-            </button>
+            
           </div>
         </div>
       </div>

@@ -3,7 +3,6 @@ import { apiUrl } from '../services/apiClient';
 import {
   ArrowUp,
   Download,
-  FileSpreadsheet,
   Folder,
   FolderPlus,
   PanelLeftClose,
@@ -27,7 +26,7 @@ import {
   loadSupplementalAiDatasets,
   sanitizeAiPublicText,
 } from '../utils/aiForensicEngine';
-import { exportAiBriefingDocx, exportAiBriefingPdf } from '../utils/documentExporter';
+import { exportAiBriefingPdf } from '../utils/documentExporter';
 import { buildCanonicalPermalink } from '../utils/urlState';
 import { ExpandableText } from './ExpandableText';
 
@@ -1328,33 +1327,7 @@ export const GroundedAiAssistantWidget: React.FC<Props> = ({ onSelectProject }) 
                               >
                                 <Download size={11} /> PDF
                               </button>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  exportAiBriefingDocx({
-                                    question: m.question || 'BudgetLens AI Investigation',
-                                    answer: m.text,
-                                    financialYear: activeYear || 2026,
-                                    groundingVerified: m.groundingVerified ?? true,
-                                    totalMatches: m.totalMatches,
-                                    totalExposureNaira: m.totalExposureNaira,
-                                    citations: (m.citations || []).map((c) => ({
-                                      code: c.code,
-                                      title: c.title,
-                                      amount: c.amount,
-                                      page: c.page,
-                                      agency: c.agency,
-                                      year: c.year,
-                                      sector: c.sector,
-                                    })),
-                                    permalink: buildCanonicalPermalink({ tab: 'ai', year: activeYear || 2026 }),
-                                  })
-                                }
-                                className="editorial-btn"
-                                style={{ fontSize: '0.72rem', padding: '0.2rem 0.5rem' }}
-                              >
-                                <FileSpreadsheet size={11} /> DOCX
-                              </button>
+                              
                             </div>
                           )}
                         </div>

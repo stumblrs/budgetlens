@@ -5,14 +5,12 @@ import {
   Briefcase,
   Download,
   ExternalLink,
-  FileSpreadsheet,
   FolderOpen,
   Trash2,
   X,
 } from 'lucide-react';
 import { computeCasebookMetrics, useCasebook } from '../context/CasebookContext';
 import {
-  exportCasebookDossierDocx,
   exportCasebookDossierPdf,
 } from '../utils/documentExporter';
 import { buildCanonicalPermalink } from '../utils/urlState';
@@ -256,15 +254,7 @@ export const InvestigatorCasebookDrawer: React.FC<InvestigatorCasebookDrawerProp
           >
             <Download size={13} /> Export PDF Dossier
           </button>
-          <button
-            type="button"
-            disabled={activeCasebook.pins.length === 0}
-            onClick={() => exportCasebookDossierDocx({ casebook: activeCasebook, permalink })}
-            className="editorial-btn"
-            style={{ flex: 1, justifyContent: 'center' }}
-          >
-            <FileSpreadsheet size={13} /> Export DOCX
-          </button>
+          
           <button
             type="button"
             onClick={() => {

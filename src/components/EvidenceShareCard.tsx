@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
-  Download,
   FileText,
   Hash,
   Landmark,
@@ -382,24 +381,7 @@ export const EvidenceShareCard: React.FC<Props> = ({ project, financialYear }) =
           {downloadingFormat === 'pdf' ? 'Building PDF...' : 'Download Evidence Sheet (PDF)'}
         </button>
 
-        <button
-          type="button"
-          onClick={() => handleDownloadDocument('docx')}
-          disabled={downloadingFormat !== null}
-          className="editorial-btn"
-          style={{
-            flex: '1 1 180px',
-            justifyContent: 'center',
-            padding: '0.62rem 1rem',
-            fontSize: '0.82rem',
-            backgroundColor: '#091017',
-            color: '#ffffff',
-            borderColor: '#091017',
-          }}
-        >
-          <Download size={15} color="#10b981" />
-          {downloadingFormat === 'docx' ? 'Building DOCX...' : 'Download Evidence Sheet (DOCX)'}
-        </button>
+        
 
         <button
           type="button"

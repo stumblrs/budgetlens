@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { apiUrl } from '../services/apiClient';
-import { Building2, Download, FileCheck2, FileText, Search, X } from 'lucide-react';
+import { Building2, FileCheck2, FileText, Search, X } from 'lucide-react';
 import { ExpandableText } from './ExpandableText';
 import {
   exportContractorBriefDocx,
@@ -388,16 +388,7 @@ export const ContractorHistoryModal: React.FC<ContractorHistoryModalProps> = ({
             >
               <FileText size={13} /> {exportingFormat === 'pdf' ? 'PDF...' : 'Brief (PDF)'}
             </button>
-            <button
-              type="button"
-              onClick={() => handleExportBrief('docx')}
-              disabled={exportingFormat !== null}
-              className="editorial-btn"
-              style={{ padding: '0.35rem 0.65rem', fontSize: '0.73rem' }}
-              title="Download Multi-Layer Contractor Forensic Brief as Word (.docx)"
-            >
-              <Download size={13} color="#059669" /> {exportingFormat === 'docx' ? 'DOCX...' : 'Brief (DOCX)'}
-            </button>
+            
             <button
               type="button"
               onClick={onClose}

@@ -8,34 +8,79 @@ export interface FoiDeskEntry {
 
 export const FOI_ACT_2011_CLAUSES = [
   {
-    section: 'Section 1(1)',
-    title: 'Right of Access to Public Records',
+    section: 'Section 1(1)–(3)',
+    title: 'Unconditional Right of Access (No Specific Interest Required)',
     summary:
-      'Establishes the enforceable right of any person to access or request information in the custody or possession of any public official, agency, or institution.',
+      'Establishes the enforceable right of any person to access or request information in the custody or possession of any public official, agency, or institution. Under Section 1(2), an applicant need NOT demonstrate any specific interest in the information applied for.',
   },
   {
-    section: 'Section 4(a)',
-    title: '7-Working-Day Statutory Response Window',
+    section: 'Section 2(3)(d)(v)',
+    title: 'Proactive Disclosure of Contracts & Public Funds',
     summary:
-      'Mandates the public institution to make the requested record available or issue a written notice of denial within 7 days of receiving the application.',
+      'Obligates every public institution to maintain and proactively publish contracts, details of contractors, financial transactions, and revenue/expenditure records involving public funds.',
   },
   {
-    section: 'Section 5(1)',
-    title: 'Transfer of Application Within 3 Days',
+    section: 'Section 4(a)–(b)',
+    title: '7-Working-Day Mandatory Response Window',
     summary:
-      'If another public institution has a greater interest in the record, the receiving MDA must transfer the request within 3 working days and notify the applicant.',
+      'Mandates the public institution to furnish the requested records or issue a written notice of denial (specifying the exact statutory exemption) within 7 days of receipt. Only one extension of up to 7 additional days is permitted under Section 6 for exceptionally voluminous records.',
   },
   {
-    section: 'Section 7(5)',
-    title: 'Wrongful Denial Penalty (₦500,000 Fine)',
+    section: 'Section 5(1)–(2)',
+    title: '3-Working-Day Transfer Duty',
     summary:
-      'Where a case of wrongful denial of access is established, the defaulting officer or institution commits an offence and is liable on conviction to a fine of ₦500,000.',
+      'If another public institution holds or has a greater interest in the record, the receiving institution must formally transfer the application within 3 days and notify the applicant in writing.',
   },
   {
-    section: 'Section 20',
-    title: 'Judicial Review (30-Day Federal High Court Filing)',
+    section: 'Section 7(1)–(5)',
+    title: 'Deemed Denial & ₦500,000 Criminal Penalty',
     summary:
-      'Any applicant denied access may apply to the Court for a review of the matter within 30 days after the public institution denies or is deemed to have denied the application.',
+      'Failure to respond within the statutory period constitutes a deemed refusal. Under Section 7(5), wrongful denial of access is a criminal offence liable on conviction to a fine of ₦500,000.',
+  },
+  {
+    section: 'Section 8',
+    title: 'Limitation of Fees & Public-Interest Electronic Copies',
+    summary:
+      'Fees are strictly limited to standard duplication and transcription costs; electronic delivery (PDF/spreadsheet) incurs negligible cost and may be waived in the public interest.',
+  },
+  {
+    section: 'Section 9 & Section 10',
+    title: 'Record-Keeping Duty & Destruction Offence (Min. 1-Year Imprisonment)',
+    summary:
+      'Requires accurate, properly organized public records. Under Section 10, willful destruction, alteration, or falsification of any requested record is a criminal offence punishable by a minimum of 1 year imprisonment.',
+  },
+  {
+    section: 'Sections 20, 21 & 25',
+    title: '30-Day Judicial Review & Summary Court Compulsion',
+    summary:
+      'Authorizes application to the Federal High Court or State High Court within 30 days of denial or deemed refusal for summary hearing (Section 21) and a mandatory order compelling disclosure where the public interest outweighs any claimed exemption (Section 25).',
+  },
+] as const;
+
+export const COMPLEMENTARY_NIGERIAN_LAWS = [
+  {
+    statute: 'Constitution of the Federal Republic of Nigeria 1999 (as altered)',
+    sections: 'Sections 15(5), 80, 81 & 85',
+    summary:
+      'Mandates the State to abolish all corrupt practices and abuse of power (s.15(5)), anchors federal appropriations to the Consolidated Revenue Fund (ss.80–81), and vests constitutional audit authority in the Auditor-General for the Federation (s.85).',
+  },
+  {
+    statute: 'Public Procurement Act, 2007 (PPA 2007)',
+    sections: 'Sections 16, 19, 24, 25, 32 & 38',
+    summary:
+      'Requires open competitive bidding, public advertisement of contract awards, Bureau of Public Procurement (BPP) Certificate of "No Objection", and mandatory preservation of complete procurement records for at least ten (10) years.',
+  },
+  {
+    statute: 'Fiscal Responsibility Act, 2007 (FRA 2007)',
+    sections: 'Sections 25–30, 48–50 & 51',
+    summary:
+      'Mandates transparent, value-for-money execution and quarterly budget implementation reporting. Crucially, Section 51 confers legal standing on any citizen to enforce compliance with the Act by prerogative orders in court.',
+  },
+  {
+    statute: 'FOI Act 2011 (AGF Oversight)',
+    sections: 'Section 29(1)–(8)',
+    summary:
+      'Compels every public institution to submit an annual FOI compliance report to the Attorney-General of the Federation on or before February 1 of each year, including the number of requests received, granted, denied, and pending.',
   },
 ] as const;
 

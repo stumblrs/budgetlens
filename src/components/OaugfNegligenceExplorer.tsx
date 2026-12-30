@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { apiUrl, fetchDataset } from '../services/apiClient';
 import {
   Building2,
-  Download,
   FileText,
   FileWarning,
   Repeat,
@@ -386,15 +385,7 @@ export const OaugfNegligenceExplorer: React.FC = () => {
             >
               <FileText size={13} /> {exporting === 'pdf' ? 'Exporting...' : 'Dossier PDF'}
             </button>
-            <button
-              type="button"
-              onClick={() => handleExport('docx')}
-              disabled={exporting !== null}
-              className="editorial-btn"
-              style={{ fontSize: '0.76rem', padding: '0.38rem 0.72rem', backgroundColor: 'var(--card-bg)', color: 'var(--text-primary)' }}
-            >
-              <Download size={13} color="#059669" /> {exporting === 'docx' ? 'Exporting...' : 'Dossier DOCX'}
-            </button>
+            
           </div>
         </div>
 

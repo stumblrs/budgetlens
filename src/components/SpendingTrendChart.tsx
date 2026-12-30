@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip } from 'recharts';
-import { TrendingUp, ShieldCheck, Download, FileText, Copy, Check } from 'lucide-react';
+import { TrendingUp, ShieldCheck, FileText, Copy, Check } from 'lucide-react';
 import { useBudgetDatabase } from '../context/BudgetDatabaseContext';
 import { getMacroForYear, HISTORICAL_MACRO_DATA } from '../data/historicalMacroData';
 import { getPresidentForYear } from '../data/presidentialTerms';
@@ -449,14 +449,7 @@ export const SpendingTrendChart: React.FC = () => {
           >
             <FileText size={13} /> {exportingFormat === 'pdf' ? 'PDF...' : 'Download PDF'}
           </button>
-          <button
-            type="button"
-            onClick={() => handleExportTrend('docx')}
-            disabled={!trendData.length || exportingFormat !== null}
-            style={{ backgroundColor: 'transparent', border: 'none', color: 'var(--text-secondary)', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.25rem' }}
-          >
-            <Download size={13} /> {exportingFormat === 'docx' ? 'DOCX...' : 'Download DOCX'}
-          </button>
+          
         </div>
       </div>
     </div>

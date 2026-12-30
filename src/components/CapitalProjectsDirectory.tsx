@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   Download,
   ExternalLink,
-  FileSpreadsheet,
   FolderKanban,
   Search,
   ShieldAlert,
@@ -587,16 +586,7 @@ export const CapitalProjectsDirectory: React.FC<CapitalProjectsDirectoryProps> =
           >
             <Download size={13} /> {exportingFormat === 'pdf' ? 'Exporting PDF...' : 'Export Filtered (PDF)'}
           </button>
-          <button
-            type="button"
-            disabled={exportingFormat !== null || paginatedRows.length === 0}
-            onClick={() => handleExportFiltered('docx')}
-            className="editorial-btn"
-            style={{ fontSize: '0.74rem', padding: '0.42rem 0.72rem' }}
-          >
-            <FileSpreadsheet size={13} color="#059669" />{' '}
-            {exportingFormat === 'docx' ? 'Exporting DOCX...' : 'Export Filtered (DOCX)'}
-          </button>
+          
 
           <select
             aria-label="Sort capital projects by"

@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   Check,
   Copy,
-  Download,
   FileSignature,
   FileText,
   Link2,
@@ -395,15 +394,7 @@ export const BudgetRecordDossierPage: React.FC<BudgetRecordDossierPageProps> = (
             <FileText size={13} />
             {exportingFormat === 'pdf' ? 'Building PDF...' : 'Forensic Brief (PDF)'}
           </button>
-          <button
-            type="button"
-            onClick={() => handleExportRecordBrief('docx')}
-            disabled={exportingFormat !== null}
-            className="editorial-btn"
-          >
-            <Download size={13} color="#059669" />
-            {exportingFormat === 'docx' ? 'Building DOCX...' : 'Forensic Brief (DOCX)'}
-          </button>
+          
           <button
             type="button"
             onClick={() => triggerCopy('link', permalink)}

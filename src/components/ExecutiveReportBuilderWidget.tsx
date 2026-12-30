@@ -5,7 +5,6 @@ import {
   Printer,
   Copy,
   Check,
-  Download,
   Search,
   RotateCcw,
   SlidersHorizontal,
@@ -57,7 +56,6 @@ import {
 } from '../utils/reportExporter';
 import {
   exportExecutiveReportPdf,
-  exportExecutiveReportDocx,
 } from '../utils/documentExporter';
 
 interface Props {
@@ -950,22 +948,6 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
       setExportingFormat(null);
     }
   }, [buildReportPayload, exportingFormat, notifyExport]);
-
-  const handleDownloadDocx = useCallback(async () => {
-    if (exportingFormat) return;
-    setExportingFormat('docx');
-    try {
-      const payload = buildReportPayload();
-      const savedName = await exportExecutiveReportDocx(payload);
-      notifyExport(`Downloaded ${savedName}`);
-    } catch (err) {
-      console.error('DOCX export failed:', err);
-      notifyExport('DOCX generation failed — please retry');
-    } finally {
-      setExportingFormat(null);
-    }
-  }, [buildReportPayload, exportingFormat, notifyExport]);
-
   const handleCopyBrief = useCallback(() => {
     const payload = buildReportPayload();
     const summaryText = buildClipboardSummaryText(payload);
@@ -1133,21 +1115,7 @@ export const ExecutiveReportBuilderWidget: React.FC<Props> = ({
               {copiedBrief ? 'Copied Brief' : 'Copy Brief'}
             </button>
 
-            <button
-              type="button"
-              onClick={handleDownloadDocx}
-              disabled={exportingFormat !== null}
-              style={{
-                ...secondaryBtnStyle,
-                opacity: exportingFormat !== null ? 0.65 : 1,
-                borderColor: '#059669',
-                color: 'var(--banner-green-text)',
-              }}
-              title="Download editable Microsoft Word dossier (.docx)"
-            >
-              <Download size={14} color="#059669" />
-              {exportingFormat === 'docx' ? 'Building DOCX...' : 'Download DOCX'}
-            </button>
+            
 
             <button
               type="button"
